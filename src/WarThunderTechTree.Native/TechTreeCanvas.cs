@@ -272,9 +272,7 @@ internal sealed class TechTreeCanvas : ScrollableControl
 
         var textX = imageRect.Right + S(7);
         var hasGroupToggle = card.GroupCount > 1;
-        var nameTop = card.Bounds.Y + S(hasGroupToggle ? 26 : 7);
-        var nameHeight = S(hasGroupToggle ? 20 : 38);
-        var nameRect = new Rectangle(textX, nameTop, card.Bounds.Right - textX - S(7), nameHeight);
+        var nameRect = new Rectangle(textX, card.Bounds.Y + S(7), card.Bounds.Right - textX - S(7), S(38));
         using var nameFont = new Font("Segoe UI Semibold", 12f * ScaleFactor, FontStyle.Bold, GraphicsUnit.Pixel);
         using var nameFormat = new StringFormat
         {
@@ -294,7 +292,7 @@ internal sealed class TechTreeCanvas : ScrollableControl
             using var groupBrush = new SolidBrush(Color.FromArgb(236, 197, 96));
             using var groupFormat = new StringFormat { Alignment = StringAlignment.Far };
             graphics.DrawString(groupText, Font, groupBrush,
-                new RectangleF(card.Bounds.Right - S(38), card.Bounds.Y + S(4), S(34), S(20)), groupFormat);
+                new RectangleF(card.Bounds.Right - S(38), card.Bounds.Bottom - S(24), S(34), S(20)), groupFormat);
         }
     }
 
@@ -325,7 +323,7 @@ internal sealed class TechTreeCanvas : ScrollableControl
         if (card is null) return;
         var content = ContentPoint(e.Location);
         var groupExpanded = card.GroupId is not null && _expandedGroups.Contains(card.GroupId);
-        var groupButtonClicked = content.X >= card.Bounds.Right - S(52);
+        var groupButtonClicked = content.X >= card.Bounds.Right - S(52) && content.Y >= card.Bounds.Bottom - S(27);
         if (e.Button == MouseButtons.Left && card.GroupCount > 1 && card.GroupId is not null &&
             (!groupExpanded || groupButtonClicked))
         {
