@@ -1,0 +1,203 @@
+/* Shared site header: identical on every page, sticky above page content. */
+:root[data-theme] {
+  --site-header-height: 60px;
+  --site-header-gutter: 24px;
+}
+#site-header-root {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.site-header {
+  position: relative;
+  padding-top: env(safe-area-inset-top, 0px);
+  background: var(--nav-surface);
+  color: var(--text);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 4px 18px light-dark(rgba(38, 55, 81, 0.04), rgba(0, 0, 0, 0.15));
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  font-family: Inter, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  line-height: 1.4;
+}
+.site-header-inner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  /* The bottom border completes the header height. */
+  height: calc(var(--site-header-height) - 1px);
+  padding-inline: max(var(--site-header-gutter), env(safe-area-inset-left))
+    max(var(--site-header-gutter), env(safe-area-inset-right));
+}
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  min-height: 44px;
+  color: var(--text);
+  text-decoration: none;
+}
+.site-brand:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius);
+}
+.site-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-lg);
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+}
+.site-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.site-brand-text b {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+}
+.site-brand-text small {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.3;
+}
+.site-header-nav {
+  flex: 1;
+  min-width: 0;
+  justify-content: center;
+}
+:root[data-theme] .site-header-nav a {
+  min-height: 38px;
+  padding: 7px 12px;
+}
+.site-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+.site-header .theme-control {
+  position: relative;
+  padding: 0;
+  height: 38px;
+  min-height: 38px;
+  border-radius: var(--radius);
+}
+.site-header .theme-control > svg {
+  position: absolute;
+  inset-inline-start: 8px;
+  pointer-events: none;
+}
+.site-header .theme-control:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.site-header .theme-control select:focus {
+  outline: none;
+}
+.site-header .theme-control select {
+  height: 36px;
+  min-height: 36px;
+  padding-block: 0;
+  padding-inline: 33px 10px;
+}
+.site-menu-button {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text-secondary);
+  background: var(--surface);
+  cursor: pointer;
+}
+.site-menu-button:hover,
+.site-menu-button[aria-expanded='true'] {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.site-menu-button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.site-menu-panel {
+  position: absolute;
+  top: 100%;
+  right: max(var(--site-header-gutter), env(safe-area-inset-right));
+  width: 240px;
+  max-width: calc(100vw - 2 * var(--site-header-gutter));
+  margin-top: 8px;
+  padding: 8px;
+  max-height: calc(100dvh - var(--site-header-height) - env(safe-area-inset-top, 0px) - 20px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-floating);
+  box-shadow: 0 12px 32px light-dark(rgba(45, 65, 100, 0.15), rgba(0, 0, 0, 0.35));
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+.site-menu-panel .site-nav {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+.site-menu-panel .site-nav a {
+  justify-content: flex-start;
+}
+/* Twelve links fit side by side from 1366px; narrower laptops close them up a little. */
+@media (max-width: 1365px) {
+  .site-header-nav {
+    gap: 2px;
+  }
+  :root[data-theme] .site-header-nav a {
+    padding: 7px 8px;
+  }
+}
+/* Below 1200px they move into the menu. */
+@media (max-width: 1199px) {
+  .site-header-nav {
+    display: none;
+  }
+  .site-menu-button {
+    display: inline-flex;
+  }
+}
+@media (max-width: 800px) {
+  :root[data-theme] {
+    --site-header-height: 56px;
+    --site-header-gutter: 12px;
+  }
+  .site-header-inner {
+    gap: 10px;
+  }
+  .site-header .theme-control {
+    height: 44px;
+    min-height: 44px;
+  }
+  .site-header .theme-control select {
+    height: 42px;
+    min-height: 42px;
+  }
+}
+@media (max-width: 420px) {
+  .site-brand-text small {
+    display: none;
+  }
+  .site-header .theme-control select {
+    max-width: 123px;
+  }
+}

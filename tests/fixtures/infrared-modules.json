@@ -1,0 +1,457 @@
+{
+  "version": "2.61.0.15",
+  "commit": "e350f3d2fc129917cab8cc40ca978c873af1653c",
+  "models": {
+    "ah_64e": {
+      "modifications": {
+        "MAW_system_heli_false_thermal_targets_large_dircm": {
+          "effects": {
+            "counterMeasures": {
+              "counterMeasure": [
+                {
+                  "blk": "gamedata/counterMeasures/circm_b_kit.blk",
+                  "dmPart": "ircm3_dm",
+                  "node": "emtr_ircm1",
+                  "turretIndex": 2
+                },
+                {
+                  "blk": "gamedata/counterMeasures/circm_b_kit.blk",
+                  "dmPart": "ircm2_dm",
+                  "node": "emtr_ircm2",
+                  "turretIndex": 3
+                }
+              ]
+            },
+            "ActiveProtectionSystem": {
+              "targetHoldTime": 1.5,
+              "selectClosestModule": true,
+              "LeftModule": {
+                "turretNodeName": "emtr_ircm1",
+                "emitter": "emtr_ircm1",
+                "dmPart": "ircm3_dm",
+                "horAngles": [
+                  -2,
+                  182
+                ],
+                "verAngles": [
+                  -90,
+                  90
+                ],
+                "standbyAngles": [
+                  0,
+                  0
+                ],
+                "parkWhenDisabled": true,
+                "requireSensorDetection": "handoff",
+                "sensorDistance": 8000,
+                "maxTargets": 1,
+                "reactionTime": 0.3,
+                "angularRateMax": 4,
+                "selfOccludingNodes": {
+                  "node": [
+                    "fin_dm",
+                    "elevator_dm",
+                    "tail_dm"
+                  ]
+                },
+                "targets": {
+                  "missile": {
+                    "speed": [
+                      50,
+                      1000
+                    ],
+                    "size": [
+                      0.05,
+                      0.5
+                    ],
+                    "ally": true
+                  }
+                }
+              },
+              "RightModule": {
+                "turretNodeName": "emtr_ircm2",
+                "emitter": "emtr_ircm2",
+                "dmPart": "ircm2_dm",
+                "horAngles": [
+                  -182,
+                  2
+                ],
+                "verAngles": [
+                  -90,
+                  90
+                ],
+                "standbyAngles": [
+                  0,
+                  0
+                ],
+                "parkWhenDisabled": true,
+                "requireSensorDetection": "handoff",
+                "sensorDistance": 8000,
+                "maxTargets": 1,
+                "reactionTime": 0.3,
+                "angularRateMax": 4,
+                "selfOccludingNodes": {
+                  "node": [
+                    "fin_dm",
+                    "elevator_dm",
+                    "tail_dm"
+                  ]
+                },
+                "targets": {
+                  "missile": {
+                    "speed": [
+                      50,
+                      1000
+                    ],
+                    "size": [
+                      0.05,
+                      0.5
+                    ],
+                    "ally": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ah_64e_china": {
+      "WeaponSlots": {
+        "WeaponSlot": [
+          {
+            "WeaponPreset": [
+              {
+                "counterMeasures": {
+                  "counterMeasure": {
+                    "blk": "gamedata/counterMeasures/circm_b_kit.blk",
+                    "dmPart": "ircm3_dm",
+                    "node": "emtr_ircm1",
+                    "turretIndex": 2
+                  }
+                },
+                "ActiveProtectionSystem": {
+                  "targetHoldTime": 1.5,
+                  "selectClosestModule": true,
+                  "LeftModule": {
+                    "turretNodeName": "emtr_ircm1",
+                    "emitter": "emtr_ircm1",
+                    "dmPart": "ircm3_dm",
+                    "horAngles": [
+                      -2,
+                      182
+                    ],
+                    "verAngles": [
+                      -90,
+                      90
+                    ],
+                    "standbyAngles": [
+                      0,
+                      0
+                    ],
+                    "parkWhenDisabled": true,
+                    "requireSensorDetection": "handoff",
+                    "sensorDistance": 8000,
+                    "maxTargets": 1,
+                    "reactionTime": 0.3,
+                    "angularRateMax": 4,
+                    "selfOccludingNodes": {
+                      "node": [
+                        "fin_dm",
+                        "elevator_dm",
+                        "tail_dm"
+                      ]
+                    },
+                    "targets": {
+                      "missile": {
+                        "speed": [
+                          50,
+                          1000
+                        ],
+                        "size": [
+                          0.05,
+                          0.5
+                        ],
+                        "ally": true
+                      }
+                    }
+                  },
+                  "RightModule": {
+                    "turretNodeName": "emtr_ircm2",
+                    "emitter": "emtr_ircm2",
+                    "dmPart": "ircm2_dm",
+                    "horAngles": [
+                      -182,
+                      2
+                    ],
+                    "verAngles": [
+                      -90,
+                      90
+                    ],
+                    "standbyAngles": [
+                      0,
+                      0
+                    ],
+                    "parkWhenDisabled": true,
+                    "requireSensorDetection": "handoff",
+                    "sensorDistance": 8000,
+                    "maxTargets": 1,
+                    "reactionTime": 0.3,
+                    "angularRateMax": 4,
+                    "selfOccludingNodes": {
+                      "node": [
+                        "fin_dm",
+                        "elevator_dm",
+                        "tail_dm"
+                      ]
+                    },
+                    "targets": {
+                      "missile": {
+                        "speed": [
+                          50,
+                          1000
+                        ],
+                        "size": [
+                          0.05,
+                          0.5
+                        ],
+                        "ally": true
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "WeaponPreset": [
+              {
+                "counterMeasures": {
+                  "counterMeasure": {
+                    "blk": "gamedata/counterMeasures/circm_b_kit.blk",
+                    "dmPart": "ircm2_dm",
+                    "node": "emtr_ircm2",
+                    "turretIndex": 3
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ka_52": {
+      "modifications": {
+        "MAW_system_heli_false_thermal_targets_large_dircm": {
+          "effects": {
+            "counterMeasures": {
+              "counterMeasure": [
+                {
+                  "blk": "gamedata/counterMeasures/l_370v52.blk",
+                  "dmPart": "ircm1_dm",
+                  "node": "gun3",
+                  "turretIndex": 2
+                },
+                {
+                  "blk": "gamedata/counterMeasures/l_370v52.blk",
+                  "dmPart": "ircm2_dm",
+                  "node": "gun4",
+                  "turretIndex": 3
+                }
+              ]
+            },
+            "ActiveProtectionSystem": {
+              "targetHoldTime": 1.5,
+              "selectClosestModule": true,
+              "LeftModule": {
+                "turretNodeName": "turret3",
+                "emitter": "turret3",
+                "dmPart": "ircm1_dm",
+                "horAngles": [
+                  -180,
+                  180
+                ],
+                "verAngles": [
+                  -90,
+                  70
+                ],
+                "standbyAngles": [
+                  -135,
+                  0
+                ],
+                "parkWhenDisabled": true,
+                "requireSensorDetection": "handoff",
+                "sensorDistance": 8000,
+                "maxTargets": 1,
+                "reactionTime": 0.3,
+                "angularRateMax": 4,
+                "selfOccludingNodes": {
+                  "node": [
+                    "ircm2_dm",
+                    "gear_c_dm",
+                    "optic_block1_dm",
+                    "fuse_dm",
+                    "tail_dm",
+                    "wing_l_dm",
+                    "stab1_dm"
+                  ]
+                },
+                "targets": {
+                  "missile": {
+                    "speed": [
+                      50,
+                      1000
+                    ],
+                    "size": [
+                      0.05,
+                      0.5
+                    ],
+                    "ally": true
+                  }
+                }
+              },
+              "RightModule": {
+                "turretNodeName": "turret4",
+                "emitter": "turret4",
+                "dmPart": "ircm2_dm",
+                "horAngles": [
+                  -180,
+                  180
+                ],
+                "verAngles": [
+                  -90,
+                  70
+                ],
+                "standbyAngles": [
+                  135,
+                  0
+                ],
+                "parkWhenDisabled": true,
+                "requireSensorDetection": "handoff",
+                "sensorDistance": 8000,
+                "maxTargets": 1,
+                "reactionTime": 0.3,
+                "angularRateMax": 4,
+                "targets": {
+                  "missile": {
+                    "speed": [
+                      50,
+                      1000
+                    ],
+                    "size": [
+                      0.05,
+                      0.5
+                    ],
+                    "ally": true
+                  }
+                },
+                "selfOccludingNodes": {
+                  "node": [
+                    "ircm1_dm",
+                    "gear_c_dm",
+                    "optic_block1_dm",
+                    "fuse_dm",
+                    "tail_dm",
+                    "cannon1_dm",
+                    "stab2_dm",
+                    "wing_r_dm"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "ActiveProtectionSystem": {
+        "LeftModule": {
+          "turretNodeName": "turret3",
+          "emitter": "turret3",
+          "standbyAngles": [
+            -135,
+            90
+          ],
+          "parkWhenDisabled": true,
+          "requireSensorDetection": "continuous"
+        },
+        "RightModule": {
+          "turretNodeName": "turret4",
+          "emitter": "turret4",
+          "standbyAngles": [
+            135,
+            90
+          ],
+          "parkWhenDisabled": true,
+          "requireSensorDetection": "continuous"
+        }
+      }
+    },
+    "mi_28nm": {
+      "modifications": {
+        "MAW_system_heli_false_thermal_targets_large_dircm": {
+          "effects": {
+            "counterMeasures": {
+              "counterMeasure": {
+                "blk": "gamedata/counterMeasures/l_370v28_5l.blk",
+                "dmPart": "ircm1_dm",
+                "node": "emtr_ircm",
+                "turretIndex": 2
+              }
+            },
+            "ActiveProtectionSystem": {
+              "targetHoldTime": 1.5,
+              "selectClosestModule": true,
+              "Module": {
+                "turretNodeName": "emtr_ircm",
+                "emitter": "emtr_ircm",
+                "dmPart": "ircm1_dm",
+                "horAngles": [
+                  -180,
+                  180
+                ],
+                "verAngles": [
+                  -90,
+                  50
+                ],
+                "standbyAngles": [
+                  0,
+                  -90
+                ],
+                "parkWhenDisabled": true,
+                "requireSensorDetection": "handoff",
+                "sensorDistance": 8000,
+                "maxTargets": 1,
+                "reactionTime": 0.3,
+                "angularRateMax": 4,
+                "selfOccludingNodes": {
+                  "node": [
+                    "fuse_dm",
+                    "wing_r_dm",
+                    "wing_l_dm",
+                    "tail_dm",
+                    "cannon1_dm",
+                    "gear_r_dm",
+                    "gear_l_dm",
+                    "gear_c_dm"
+                  ]
+                },
+                "targets": {
+                  "missile": {
+                    "speed": [
+                      50,
+                      1000
+                    ],
+                    "size": [
+                      0.05,
+                      0.5
+                    ],
+                    "ally": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

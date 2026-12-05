@@ -1,0 +1,47 @@
+{
+  "name": "war-thunder-tech-tree",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node tools/prepare-vehicle-details.mjs && vite --host 127.0.0.1",
+    "build": "tsc --noEmit && node tools/prepare-vehicle-details.mjs && node tools/build-replay-extension.mjs && vite build && node tools/build-replay-worker.mjs",
+    "build:self-host": "node tools/build-self-host.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "tsx --import ./tools/svg-text-loader.mjs --test tests/*.test.ts tests/*.test.mjs",
+    "test:e2e": "playwright test",
+    "format": "prettier --write src/tree tests *.ts pages/index.html",
+    "test:missile-pages": "node tests/missile-pages.browser.mjs",
+    "pretest": "node tools/prepare-vehicle-details.mjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^5.3.0",
+    "@napi-rs/canvas": "^0.1.80",
+    "drizzle-orm": "^0.45.3",
+    "fzstd": "0.1.1",
+    "html-to-image": "^1.11.13",
+    "lightweight-charts": "^5.2.1",
+    "lucide-react": "^0.577.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "three": "0.186.1",
+    "tough-cookie": "^6.0.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "0.186.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "drizzle-kit": "^0.31.11",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.9.9",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.0"
+  }
+}

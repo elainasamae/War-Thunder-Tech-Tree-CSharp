@@ -1,0 +1,49 @@
+.aircraft-radar-details { min-width: 0; margin: 26px 0; }
+.aircraft-radar-card { border: 1px solid var(--line); border-radius: 5px; padding: 16px; margin: 12px 0; min-width: 0; background: var(--surface); }
+.aircraft-radar-card > header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.aircraft-radar-card h4 { margin: 0; font-size: 17px; overflow-wrap: anywhere; }
+.aircraft-radar-card a, .radar-source a { color: var(--accent); font-size: 11px; }
+.radar-overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: var(--line); margin-bottom: 12px; }
+.radar-overview > div { display: grid; align-content: start; gap: 7px; padding: 12px; background: var(--surface-soft); min-width: 0; }
+.radar-overview span { color: var(--text-secondary); font-size: 11px; line-height: 1.5; }
+.radar-overview strong { font-size: 16px; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+.radar-detail-rows { margin: 0; font-size: 12px; line-height: 1.7; }
+.radar-detail-rows > div { display: grid; grid-template-columns: minmax(110px, 35%) minmax(0, 1fr); gap: 14px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.radar-detail-rows dt { color: var(--text-secondary); }
+.radar-detail-rows dd { margin: 0; overflow-wrap: anywhere; min-width: 0; }
+.radar-explainer, .radar-source { font-size: 11px; color: var(--text-secondary); line-height: 1.8; margin: 10px 0; overflow-wrap: anywhere; }
+.radar-mode { border: 1px solid var(--line); border-radius: 4px; margin-top: 7px; overflow-wrap: anywhere; }
+.radar-mode summary { cursor: pointer; padding: 12px; font-size: 12px; line-height: 1.6; min-height: 44px; }
+.radar-mode summary::marker { color: var(--accent); }
+.radar-mode summary > span { font-weight: 600; }
+.radar-mode summary small { margin-left: 10px; color: var(--text-secondary); font-weight: 400; }
+.radar-mode summary:hover, .radar-mode[open] > summary { background: var(--surface-soft); }
+.radar-mode summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.radar-mode-body { padding: 0 14px 10px; }
+.radar-scan { padding-top: 6px; }
+.radar-scan h5 { margin: 12px 0 3px; font-size: 12px; }
+.radar-scan h5 small { display: block; color: var(--text-secondary); font-size: 10px; font-weight: 400; margin-top: 4px; }
+.radar-load-state { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 12px; color: var(--text-secondary); margin: 0 0 18px; }
+.radar-load-state button { padding: 7px 10px; font-size: 12px; }
+@media (max-width: 600px) {
+  .aircraft-radar-card { padding: 11px; }
+  .radar-overview { grid-template-columns: 1fr; }
+  .radar-overview > div { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: baseline; gap: 10px; }
+  .radar-overview strong { font-size: 14px; }
+  .radar-detail-rows > div { grid-template-columns: minmax(0, 42%) minmax(0, 1fr); gap: 9px; }
+  .radar-mode-body { padding: 0 10px 8px; }
+}
+
+.radar-pointer { display: block; font-size: 10px; color: var(--text-secondary); overflow-wrap: anywhere; }
+.radar-configuration { font-size: 11px; color: var(--text-secondary); line-height: 1.8; overflow-wrap: anywhere; }
+.radar-configuration.conditional { color: var(--accent); background: var(--accent-soft); border-left: 3px solid var(--accent); padding: 8px 10px; }
+.radar-unresolved { background: var(--surface-soft); }
+.radar-unresolved ul { padding-left: 18px; }
+.radar-unresolved li { padding: 5px 0; }
+
+.radar-model-label { display: block; color: var(--text-secondary); font-size: 10px; font-weight: 400; margin-bottom: 5px; }
+
+.radar-array-badge { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 2px 6px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface-soft); color: var(--accent); font-size: 10px; line-height: 1.4; font-weight: 600; white-space: nowrap; }
+
+.radar-array-badge--aesa { color: #b9edff; background: #123849; border-color: #3984a3; }
+.radar-array-badge--pesa { color: #ffe1aa; background: #46331b; border-color: #a87a3c; }

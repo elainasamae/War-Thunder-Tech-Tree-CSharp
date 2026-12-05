@@ -1,0 +1,286 @@
+.winrate-panel {
+  margin-top: 18px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.winrate-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.winrate-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-soft);
+}
+.winrate-tabs button {
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  padding: 5px 14px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.winrate-tabs button small {
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.winrate-tabs button[aria-pressed='true'] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.winrate-meta {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.winrate-list {
+  display: grid;
+  gap: 2px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.winrate-list li {
+  display: grid;
+  grid-template-columns: 28px minmax(96px, 150px) minmax(0, 1fr) 64px 92px;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: var(--radius);
+  font-size: 14px;
+}
+.winrate-list li:nth-child(odd) {
+  background: var(--surface-soft);
+}
+.winrate-list li.is-few {
+  opacity: 0.55;
+}
+.winrate-rank {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-align: right;
+}
+.winrate-nation {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.winrate-nation img {
+  width: 26px;
+  height: 17px;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--line);
+}
+/* A track centred on 50 %, the bar grows right (above) or left (below). */
+.winrate-bar {
+  position: relative;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--surface-hover);
+}
+.winrate-bar::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  bottom: -3px;
+  width: 1px;
+  background: var(--line-strong);
+}
+.winrate-bar i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+.winrate-bar i.is-up {
+  background: var(--olive);
+  border-radius: 0 5px 5px 0;
+}
+.winrate-bar i.is-down {
+  background: var(--danger);
+  border-radius: 5px 0 0 5px;
+}
+.winrate-list strong {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.winrate-list strong.is-up {
+  color: var(--olive);
+}
+.winrate-list strong.is-down {
+  color: var(--danger);
+}
+.winrate-list small {
+  color: var(--muted);
+  font-size: 12px;
+  text-align: right;
+  white-space: nowrap;
+}
+.winrate-note {
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.winrate-status {
+  margin-top: 18px;
+  color: var(--muted);
+}
+@media (max-width: 640px) {
+  .winrate-panel {
+    padding: 14px 12px;
+  }
+  .winrate-tabs {
+    width: 100%;
+  }
+  .winrate-tabs button {
+    flex: 1;
+    padding: 5px 6px;
+  }
+  .winrate-list li {
+    grid-template-columns: 20px minmax(0, 1fr) 58px;
+    gap: 4px 8px;
+  }
+  .winrate-bar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .winrate-list li > small {
+    display: none;
+  }
+}
+.winrate-month {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.winrate-month select {
+  padding: 6px 8px;
+  font-size: 13px;
+}
+@media (max-width: 640px) {
+  .winrate-month {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+.winrate-toolbar + .winrate-toolbar {
+  margin-top: 12px;
+}
+/* Nations | tanks: the same segmented look as the bracket tabs, a little larger. */
+.winrate-views {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-soft);
+}
+.winrate-views button {
+  padding: 6px 16px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.winrate-views button[aria-pressed='true'] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.winrate-tank-meta {
+  margin-top: 12px;
+}
+.winrate-tanks li {
+  grid-template-columns: 28px 60px minmax(120px, 220px) minmax(0, 1fr) 64px 64px;
+  padding: 6px 10px;
+}
+.winrate-tank-image img {
+  display: block;
+  width: 60px;
+  height: 30px;
+  object-fit: contain;
+}
+.winrate-tank {
+  display: grid;
+  min-width: 0;
+}
+.winrate-tank b {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.winrate-tank small {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  text-align: left;
+}
+.winrate-tank small img {
+  width: 18px;
+  height: 12px;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.winrate-subhead {
+  margin: 18px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+@media (max-width: 640px) {
+  .winrate-views {
+    width: 100%;
+  }
+  .winrate-views button {
+    flex: 1;
+    padding: 6px 8px;
+  }
+  .winrate-tanks li {
+    grid-template-columns: 20px 48px minmax(0, 1fr) 58px;
+  }
+  .winrate-tank-image img {
+    width: 48px;
+    height: 24px;
+  }
+}
+
+/* No sample means unknown, never a neutral 50% or a 0% loss rate. */
+.winrate-list strong.is-pending {
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 12px;
+}
+@media (max-width: 640px) {
+  .winrate-bar-empty { display: none; }
+}

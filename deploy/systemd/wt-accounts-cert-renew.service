@@ -1,0 +1,6 @@
+[Unit]
+Description=Renew account API TLS certificate
+
+[Service]
+Type=oneshot
+ExecStart=/opt/wt-accounts/certbot/bin/certbot renew --quiet --deploy-hook "/usr/sbin/nginx -t && /usr/bin/systemctl reload nginx"

@@ -1,0 +1,44 @@
+.shot-stage > .shot-scene, .shot-stage > wt-hit-playback { grid-area: 2 / 1; }
+wt-hit-playback {
+  position: relative; z-index: 2; display: block; min-width: 0; min-height: 0;
+  overflow: hidden; border-radius: var(--radius-lg); pointer-events: none;
+}
+.hit-playback-surface {
+  position: absolute; inset: 1px; overflow: hidden; border-radius: inherit;
+  background: linear-gradient(180deg, var(--surface), var(--surface-soft));
+}
+.hit-playback-surface canvas, wt-hit-playback video { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hit-playback-tracer { position: absolute; inset: 1px; width: calc(100% - 2px); height: calc(100% - 2px); pointer-events: none; }
+.hit-playback-surface canvas, .hit-playback-tracer, .shot-scene[data-hit-inspection] > canvas {
+  transform-origin: 0 0;
+  transform: var(--shot-follow-view, none);
+}
+.shot-scene[data-hit-inspection], .shot-stage:has([data-hit-inspection]) .hit-playback-surface {
+  background: linear-gradient(180deg, #9aa8ae 0%, #c5c8c1 56%, #adb0a8 100%);
+}
+.shot-scene[data-hit-inspection] .shot-paint-label { display: none; }
+wt-hit-playback [hidden] { display: none !important; }
+.hit-playback-tools {
+  position: absolute; z-index: 2; right: 9px; top: 9px;
+  display: flex; gap: 4px; pointer-events: auto;
+}
+.hit-playback-tools button, .hit-playback-status, .hit-playback-error {
+  color: #fff; background: rgb(19 23 27 / 88%); border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: 6px; font-size: 13px;
+}
+.hit-playback-tools button { padding: 6px 10px; min-height: 32px; }
+.hit-playback-tools button:hover, .hit-playback-tools button:focus-visible { color: #ffdb91; }
+.hit-playback-status {
+  position: absolute; z-index: 1; left: 9px; top: 9px; padding: 6px 11px 8px; overflow: hidden;
+}
+.hit-playback-status i {
+  position: absolute; height: 2px; inset: auto 0 0; background: #ffbd56; transform-origin: left;
+}
+wt-hit-playback[data-phase='done'] .hit-playback-status i,
+wt-hit-playback[data-phase='sample'] .hit-playback-status i { display: none; }
+wt-hit-playback video { background: #101216; object-fit: contain; pointer-events: auto; }
+wt-hit-playback:not([data-phase='sample']) .hit-playback-tools { top: auto; bottom: 10px; }
+.hit-playback-error { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); padding: 8px 14px; pointer-events: auto; }
+@media (pointer: coarse) {
+  .hit-playback-tools button { min-height: 40px; }
+}

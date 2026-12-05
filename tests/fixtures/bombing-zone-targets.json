@@ -1,0 +1,1383 @@
+{
+  "commit": "ecbd610ff9aa0248bee3095db0cf28bde9ea5aee",
+  "note": "Relevant trigger actions and conditions copied from the pinned game templates; unrelated scenery/AI/actions omitted.",
+  "sources": {
+    "mis.vromfs.bin_u/gamedata/missions/templates/destroy_bomb_areas_template.blkx": {
+      "sha": "f843959334a72e9a15209e6966e140b1ea8382e2",
+      "document": {
+        "triggers": {
+          "is_enabled": true,
+          "bomb_areas_init": {
+            "is_enabled": true,
+            "props": {
+              "actionsType": "PERFORM_ONE_BY_ONE",
+              "conditionsType": "ALL",
+              "enableAfterComplete": false
+            },
+            "conditions": {},
+            "actions": {
+              "missionGetBalanceLevel": {
+                "input_var": "bomb_areas_balance_level"
+              },
+              "triggerEnable": {
+                "target": [
+                  "bomb_areas_0_3_check",
+                  "bomb_areas_4_7_check",
+                  "bomb_areas_8_11_check",
+                  "bomb_areas_12_16_check",
+                  "bomb_areas_17_20_check"
+                ]
+              }
+            },
+            "else_actions": {}
+          },
+          "bomb_areas_0_3_check": {
+            "is_enabled": false,
+            "props": {
+              "actionsType": "PERFORM_ONE_BY_ONE",
+              "conditionsType": "ALL",
+              "enableAfterComplete": false
+            },
+            "conditions": {
+              "varCompareInt": {
+                "var_value": "bomb_areas_balance_level",
+                "value": 4,
+                "comparasion_func": "less"
+              }
+            },
+            "actions": {
+              "varSetReal": [
+                {
+                  "value": 6000,
+                  "var": "baseHP"
+                },
+                {
+                  "value": 2.5,
+                  "var": "arcade_HP_mul"
+                }
+              ],
+              "triggerEnable": {
+                "target": [
+                  "bomb_areas_arcade_check",
+                  "bomb_areas_regular_check"
+                ]
+              }
+            },
+            "else_actions": {}
+          },
+          "bomb_areas_4_7_check": {
+            "is_enabled": false,
+            "props": {
+              "actionsType": "PERFORM_ONE_BY_ONE",
+              "conditionsType": "ALL",
+              "enableAfterComplete": false
+            },
+            "conditions": {
+              "varCompareInt": [
+                {
+                  "var_value": "bomb_areas_balance_level",
+                  "value": 3,
+                  "comparasion_func": "more"
+                },
+                {
+                  "var_value": "bomb_areas_balance_level",
+                  "value": 8,
+                  "comparasion_func": "less"
+                }
+              ]
+            },
+            "actions": {
+              "varSetReal": [
+                {
+                  "value": 8000,
+                  "var": "baseHP"
+                },
+                {
+                  "value": 3.2,
+                  "var": "arcade_HP_mul"
+                }
+              ],
+              "triggerEnable": {
+                "target": [
+                  "bomb_areas_arcade_check",
+                  "bomb_areas_regular_check"
+                ]
+              }
+            },
+            "else_actions": {}
+          },
+          "bomb_areas_8_11_check": {
+            "is_enabled": false,
+            "props": {
+              "actionsType": "PERFORM_ONE_BY_ONE",
+              "conditionsType": "ALL",
+              "enableAfterComplete": false
+            },
+            "conditions": {
+              "varCompareInt": [
+                {
+                  "var_value": "bomb_areas_balance_level",
+                  "value": 7,
+                  "comparasion_func": "more"
+                },
+                {
+                  "var_value": "bomb_areas_balance_level",
+                  "value": 12,
+                  "comparasion_func": "less"
+                }
+              ]
+            },
+            "actions": {
+              "varSetReal": [
+                {
+                  "value": 10000,
+                  "var": "baseHP"
+                },
+                {
+                  "value": 3.2,
+                  "var": "arcade_HP_mul"
+                }
+              ],
+              "triggerEnable": {
+                "target": [
+                  "bomb_areas_arcade_check",
+                  "bomb_areas_regular_check"
+                ]
+              }
+            },
+            "else_actions": {}
+          },
+          "bomb_areas_12_16_check": {
+            "is_enabled": false,
+            "props": {
+              "actionsType": "PERFORM_ONE_BY_ONE",
+              "conditionsType": "ALL",
+              "enableAfterComplete": false
+            },
+            "conditions": {
+              "varCompareInt": [
+                {
+                  "var_value": "bomb_areas_balance_level",
+                  "value": 11,
+                  "comparasion_func": "more"
+                },
+                {
+                  "var_value": "bomb_areas_balance_level",
+                  "value": 17,
+                  "comparasion_func": "less"
+                }
+              ]
+            },
+            "actions": {
+              "varSetReal": [
+                {
+                  "value": 12000,
+                  "var": "baseHP"
+                },
+                {
+                  "value": 4.2,
+                  "var": "arcade_HP_mul"
+                }
+              ],
+              "triggerEnable": {
+                "target": [
+                  "bomb_areas_arcade_check",
+                  "bomb_areas_regular_check"
+                ]
+              }
+            },
+            "else_actions": {}
+          },
+          "bomb_areas_17_20_check": {
+            "is_enabled": false,
+            "props": {
+              "actionsType": "PERFORM_ONE_BY_ONE",
+              "conditionsType": "ALL",
+              "enableAfterComplete": false
+            },
+            "conditions": {
+              "varCompareInt": {
+                "var_value": "bomb_areas_balance_level",
+                "value": 16,
+                "comparasion_func": "more"
+              }
+            },
+            "actions": {
+              "varSetReal": [
+                {
+                  "value": 12000,
+                  "var": "baseHP"
+                },
+                {
+                  "value": 4.2,
+                  "var": "arcade_HP_mul"
+                }
+              ],
+              "triggerEnable": {
+                "target": [
+                  "bomb_areas_arcade_check",
+                  "bomb_areas_regular_check"
+                ]
+              }
+            },
+            "else_actions": {}
+          },
+          "bomb_areas_arcade_check": {
+            "is_enabled": false,
+            "props": {
+              "actionsType": "PERFORM_ONE_BY_ONE",
+              "conditionsType": "ALL",
+              "enableAfterComplete": false
+            },
+            "conditions": {
+              "gameWhenDifficulty": {
+                "difficulty": "arcade",
+                "is": "equal"
+              },
+              "varCompareReal": {
+                "var_value": "baseHP",
+                "value": 0,
+                "comparasion_func": "more"
+              }
+            },
+            "actions": {
+              "varModify": {
+                "operator": "mul",
+                "value": 3,
+                "var": "baseHP",
+                "use_variable": true,
+                "var_value": "arcade_HP_mul"
+              },
+              "triggerEnable": {
+                "target": "bomb_areas_set"
+              }
+            },
+            "else_actions": {}
+          },
+          "bomb_areas_regular_check": {
+            "is_enabled": false,
+            "props": {
+              "actionsType": "PERFORM_ONE_BY_ONE",
+              "conditionsType": "ALL",
+              "enableAfterComplete": false
+            },
+            "conditions": {
+              "gameWhenDifficulty": {
+                "difficulty": "arcade",
+                "is": "notEqual"
+              },
+              "varCompareReal": {
+                "var_value": "baseHP",
+                "value": 0,
+                "comparasion_func": "more"
+              }
+            },
+            "actions": {
+              "varModify": {
+                "operator": "mul",
+                "value": 1,
+                "var": "baseHP"
+              },
+              "missionGetMaxRespawns": {
+                "input_var": "bomb_areas_spawns_count"
+              },
+              "triggerEnable": {
+                "target": "bomb_areas_spawns_check"
+              }
+            },
+            "else_actions": {}
+          },
+          "bomb_areas_spawns_check": {
+            "is_enabled": false,
+            "props": {
+              "actionsType": "PERFORM_ONE_BY_ONE",
+              "conditionsType": "ALL",
+              "enableAfterComplete": false
+            },
+            "conditions": {
+              "varCompareInt": {
+                "var_value": "bomb_areas_spawns_count",
+                "value": 0,
+                "comparasion_func": "more"
+              }
+            },
+            "actions": {
+              "varModify": {
+                "operator": "mul",
+                "value": 1,
+                "var": "baseHP",
+                "use_variable": true,
+                "var_value": "bomb_areas_spawns_count"
+              },
+              "triggerEnable": {
+                "target": "bomb_areas_set"
+              }
+            },
+            "else_actions": {
+              "varSetInt": {
+                "value": 4,
+                "var": "bomb_areas_spawns_count"
+              },
+              "varModify": {
+                "operator": "mul",
+                "value": 1,
+                "var": "baseHP",
+                "use_variable": true,
+                "var_value": "bomb_areas_spawns_count"
+              },
+              "triggerEnable": {
+                "target": "bomb_areas_set"
+              }
+            }
+          },
+          "t1_bomb_area_01_set": {
+            "is_enabled": false,
+            "props": {
+              "actionsType": "PERFORM_ONE_BY_ONE",
+              "conditionsType": "ALL",
+              "enableAfterComplete": false
+            },
+            "conditions": {
+              "objectExists": {
+                "target": "t1_bomb_area_01",
+                "type": "area"
+              },
+              "varCompareInt": {
+                "var_value": "max_bomb_areas",
+                "value": 0,
+                "comparasion_func": "more"
+              }
+            },
+            "actions": {
+              "varSetString": {
+                "value": "t1_bomb_area_01",
+                "var": "t1_bomb_area_01_name"
+              },
+              "missionSetBombingArea": {
+                "army": 1,
+                "target": "@t1_bomb_area_01_name",
+                "hp": 9000,
+                "hpFireMult": 0.1,
+                "fireSpeed": 0.03,
+                "use_variable": true,
+                "var_value": "baseHP"
+              },
+              "varModify": {
+                "operator": "add",
+                "value": 1,
+                "var": "t1_bases_counter"
+              },
+              "triggerEnable": {
+                "target": [
+                  "t1_bomb_areas_exist",
+                  "t1_bomb_area_01_destroyed"
+                ]
+              }
+            },
+            "else_actions": {}
+          },
+          "t2_bomb_area_01_set": {
+            "is_enabled": false,
+            "props": {
+              "actionsType": "PERFORM_ONE_BY_ONE",
+              "conditionsType": "ALL",
+              "enableAfterComplete": false
+            },
+            "conditions": {
+              "objectExists": {
+                "target": "t2_bomb_area_01",
+                "type": "area"
+              },
+              "varCompareInt": {
+                "var_value": "max_bomb_areas",
+                "value": 0,
+                "comparasion_func": "more"
+              }
+            },
+            "actions": {
+              "varSetString": {
+                "value": "t2_bomb_area_01",
+                "var": "t2_bomb_area_01_name"
+              },
+              "missionSetBombingArea": {
+                "army": 2,
+                "target": "@t2_bomb_area_01_name",
+                "hp": 9000,
+                "hpFireMult": 0.1,
+                "fireSpeed": 0.03,
+                "use_variable": true,
+                "var_value": "baseHP"
+              },
+              "varModify": {
+                "operator": "add",
+                "value": 1,
+                "var": "t2_bases_counter"
+              },
+              "triggerEnable": {
+                "target": [
+                  "t2_bomb_areas_exist",
+                  "t2_bomb_area_01_destroyed"
+                ]
+              }
+            },
+            "else_actions": {}
+          },
+          "t1_bomb_area_02_set": {
+            "is_enabled": false,
+            "props": {
+              "actionsType": "PERFORM_ONE_BY_ONE",
+              "conditionsType": "ALL",
+              "enableAfterComplete": false
+            },
+            "conditions": {
+              "objectExists": {
+                "target": "t1_bomb_area_02",
+                "type": "area"
+              },
+              "varCompareInt": {
+                "var_value": "max_bomb_areas",
+                "value": 1,
+                "comparasion_func": "more"
+              }
+            },
+            "actions": {
+              "varSetString": {
+                "value": "t1_bomb_area_02",
+                "var": "t1_bomb_area_02_name"
+              },
+              "missionSetBombingArea": {
+                "army": 1,
+                "target": "@t1_bomb_area_02_name",
+                "hp": 9000,
+                "hpFireMult": 0.1,
+                "fireSpeed": 0.03,
+                "use_variable": true,
+                "var_value": "baseHP"
+              },
+              "varModify": {
+                "operator": "add",
+                "value": 1,
+                "var": "t1_bases_counter"
+              },
+              "triggerEnable": {
+                "target": [
+                  "t1_bomb_areas_exist",
+                  "t1_bomb_area_02_destroyed"
+                ]
+              }
+            },
+            "else_actions": {}
+          },
+          "t2_bomb_area_02_set": {
+            "is_enabled": false,
+            "props": {
+              "actionsType": "PERFORM_ONE_BY_ONE",
+              "conditionsType": "ALL",
+              "enableAfterComplete": false
+            },
+            "conditions": {
+              "objectExists": {
+                "target": "t2_bomb_area_02",
+                "type": "area"
+              },
+              "varCompareInt": {
+                "var_value": "max_bomb_areas",
+                "value": 1,
+                "comparasion_func": "more"
+              }
+            },
+            "actions": {
+              "varSetString": {
+                "value": "t2_bomb_area_02",
+                "var": "t2_bomb_area_02_name"
+              },
+              "missionSetBombingArea": {
+                "army": 2,
+                "target": "@t2_bomb_area_02_name",
+                "hp": 9000,
+                "hpFireMult": 0.1,
+                "fireSpeed": 0.03,
+                "use_variable": true,
+                "var_value": "baseHP"
+              },
+              "varModify": {
+                "operator": "add",
+                "value": 1,
+                "var": "t2_bases_counter"
+              },
+              "triggerEnable": {
+                "target": [
+                  "t2_bomb_areas_exist",
+                  "t2_bomb_area_02_destroyed"
+                ]
+              }
+            },
+            "else_actions": {}
+          },
+          "t1_bomb_area_03_set": {
+            "is_enabled": false,
+            "props": {
+              "actionsType": "PERFORM_ONE_BY_ONE",
+              "conditionsType": "ALL",
+              "enableAfterComplete": false
+            },
+            "conditions": {
+              "objectExists": {
+                "target": "t1_bomb_area_03",
+                "type": "area"
+              },
+              "varCompareInt": {
+                "var_value": "max_bomb_areas",
+                "value": 2,
+                "comparasion_func": "more"
+              }
+            },
+            "actions": {
+              "varSetString": {
+                "value": "t1_bomb_area_03",
+                "var": "t1_bomb_area_03_name"
+              },
+              "missionSetBombingArea": {
+                "army": 1,
+                "target": "@t1_bomb_area_03_name",
+                "hp": 9000,
+                "hpFireMult": 0.1,
+                "fireSpeed": 0.03,
+                "use_variable": true,
+                "var_value": "baseHP"
+              },
+              "varModify": {
+                "operator": "add",
+                "value": 1,
+                "var": "t1_bases_counter"
+              },
+              "triggerEnable": {
+                "target": [
+                  "t1_bomb_areas_exist",
+                  "t1_bomb_area_03_destroyed"
+                ]
+              }
+            },
+            "else_actions": {}
+          },
+          "t2_bomb_area_03_set": {
+            "is_enabled": false,
+            "props": {
+              "actionsType": "PERFORM_ONE_BY_ONE",
+              "conditionsType": "ALL",
+              "enableAfterComplete": false
+            },
+            "conditions": {
+              "objectExists": {
+                "target": "t2_bomb_area_03",
+                "type": "area"
+              },
+              "varCompareInt": {
+                "var_value": "max_bomb_areas",
+                "value": 2,
+                "comparasion_func": "more"
+              }
+            },
+            "actions": {
+              "varSetString": {
+                "value": "t2_bomb_area_03",
+                "var": "t2_bomb_area_03_name"
+              },
+              "missionSetBombingArea": {
+                "army": 2,
+                "target": "@t2_bomb_area_03_name",
+                "hp": 9000,
+                "hpFireMult": 0.1,
+                "fireSpeed": 0.03,
+                "use_variable": true,
+                "var_value": "baseHP"
+              },
+              "varModify": {
+                "operator": "add",
+                "value": 1,
+                "var": "t2_bases_counter"
+              },
+              "triggerEnable": {
+                "target": [
+                  "t2_bomb_areas_exist",
+                  "t2_bomb_area_03_destroyed"
+                ]
+              }
+            },
+            "else_actions": {}
+          },
+          "t1_bomb_area_04_set": {
+            "is_enabled": false,
+            "props": {
+              "actionsType": "PERFORM_ONE_BY_ONE",
+              "conditionsType": "ALL",
+              "enableAfterComplete": false
+            },
+            "conditions": {
+              "objectExists": {
+                "target": "t1_bomb_area_04",
+                "type": "area"
+              },
+              "varCompareInt": {
+                "var_value": "max_bomb_areas",
+                "value": 3,
+                "comparasion_func": "more"
+              }
+            },
+            "actions": {
+              "varSetString": {
+                "value": "t1_bomb_area_04",
+                "var": "t1_bomb_area_04_name"
+              },
+              "missionSetBombingArea": {
+                "army": 1,
+                "target": "@t1_bomb_area_04_name",
+                "hp": 9000,
+                "hpFireMult": 0.1,
+                "fireSpeed": 0.03,
+                "use_variable": true,
+                "var_value": "baseHP"
+              },
+              "varModify": {
+                "operator": "add",
+                "value": 1,
+                "var": "t1_bases_counter"
+              },
+              "triggerEnable": {
+                "target": [
+                  "t1_bomb_areas_exist",
+                  "t1_bomb_area_04_destroyed"
+                ]
+              }
+            },
+            "else_actions": {}
+          },
+          "t2_bomb_area_04_set": {
+            "is_enabled": false,
+            "props": {
+              "actionsType": "PERFORM_ONE_BY_ONE",
+              "conditionsType": "ALL",
+              "enableAfterComplete": false
+            },
+            "conditions": {
+              "objectExists": {
+                "target": "t2_bomb_area_04",
+                "type": "area"
+              },
+              "varCompareInt": {
+                "var_value": "max_bomb_areas",
+                "value": 3,
+                "comparasion_func": "more"
+              }
+            },
+            "actions": {
+              "varSetString": {
+                "value": "t2_bomb_area_04",
+                "var": "t2_bomb_area_04_name"
+              },
+              "missionSetBombingArea": {
+                "army": 2,
+                "target": "@t2_bomb_area_04_name",
+                "hp": 9000,
+                "hpFireMult": 0.1,
+                "fireSpeed": 0.03,
+                "use_variable": true,
+                "var_value": "baseHP"
+              },
+              "varModify": {
+                "operator": "add",
+                "value": 1,
+                "var": "t2_bases_counter"
+              },
+              "triggerEnable": {
+                "target": [
+                  "t2_bomb_areas_exist",
+                  "t2_bomb_area_04_destroyed"
+                ]
+              }
+            },
+            "else_actions": {}
+          }
+        },
+        "variables": {}
+      }
+    },
+    "mis.vromfs.bin_u/gamedata/missions/templates/enduring_confrontation/bdt_bases_destroy_template.blkx": {
+      "sha": "2c302e225b1b0efcb2cba4976560c909bd1cb427",
+      "document": {
+        "triggers": {
+          "is_enabled": true,
+          "bdt_init": {
+            "is_enabled": true,
+            "props": {
+              "actionsType": "PERFORM_ONE_BY_ONE",
+              "conditionsType": "ALL",
+              "enableAfterComplete": false
+            },
+            "conditions": {},
+            "actions": {
+              "missionGetBalanceLevel": {
+                "input_var": "bdt_balance_level"
+              },
+              "triggerEnable": [
+                {
+                  "target": [
+                    "bomb_areas_0_3_check",
+                    "bomb_areas_4_7_check",
+                    "bomb_areas_8_11_check",
+                    "bomb_areas_12_16_check",
+                    "bomb_areas_17_20_check",
+                    "bomb_areas_21_50_check"
+                  ]
+                },
+                {
+                  "target": "bdt_start"
+                }
+              ]
+            },
+            "else_actions": {}
+          },
+          "bdt_spawn_routine": {
+            "is_enabled": true,
+            "bdt_t1_spawn_zone_show": {
+              "is_enabled": false,
+              "props": {
+                "actionsType": "PERFORM_ONE_BY_ONE",
+                "conditionsType": "ALL",
+                "enableAfterComplete": false
+              },
+              "conditions": {},
+              "actions": {
+                "missionSetBombingArea": {
+                  "army": 1,
+                  "target": "@bdt_t1_cur_spawn_zone_name",
+                  "hp": 2000,
+                  "hpFireMult": 0.1,
+                  "fireSpeed": 0.03,
+                  "use_variable": true,
+                  "var_value": "bdt_base_hp"
+                },
+                "varSetString": [
+                  {
+                    "value": "bdt_t1_zone_",
+                    "var": "bdt_t1_spawn_zone_var_name"
+                  },
+                  {
+                    "value": "",
+                    "var": "@bdt_t1_spawn_zone_var_name",
+                    "input_var": "bdt_t1_cur_spawn_zone_name"
+                  },
+                  {
+                    "value": "",
+                    "var": "bdt_t1_base_as_target_for_t2_name",
+                    "input_var": "bdt_t1_cur_spawn_zone_name"
+                  }
+                ],
+                "varModify": {
+                  "operator": "add",
+                  "value": 1,
+                  "var": "bdt_t1_cur_bases_count"
+                },
+                "triggerEnable": {
+                  "target": "bdt_t1_aaa_spawn_start"
+                }
+              },
+              "else_actions": {
+                "varModify": {
+                  "operator": "add",
+                  "value": -1,
+                  "var": "bdt_t1_cur_base_spawn_idx"
+                },
+                "triggerEnable": {
+                  "target": "bdt_t1_spawn_rotator"
+                }
+              }
+            },
+            "bdt_t2_spawn_zone_show": {
+              "is_enabled": false,
+              "props": {
+                "actionsType": "PERFORM_ONE_BY_ONE",
+                "conditionsType": "ALL",
+                "enableAfterComplete": false
+              },
+              "conditions": {},
+              "actions": {
+                "missionSetBombingArea": {
+                  "army": 2,
+                  "target": "@bdt_t2_cur_spawn_zone_name",
+                  "hp": 2000,
+                  "hpFireMult": 0.1,
+                  "fireSpeed": 0.03,
+                  "use_variable": true,
+                  "var_value": "bdt_base_hp"
+                },
+                "varSetString": [
+                  {
+                    "value": "bdt_t2_zone_",
+                    "var": "bdt_t2_spawn_zone_var_name"
+                  },
+                  {
+                    "value": "",
+                    "var": "@bdt_t2_spawn_zone_var_name",
+                    "input_var": "bdt_t2_cur_spawn_zone_name"
+                  },
+                  {
+                    "value": "",
+                    "var": "bdt_t2_base_as_target_for_t1_name",
+                    "input_var": "bdt_t2_cur_spawn_zone_name"
+                  }
+                ],
+                "varModify": {
+                  "operator": "add",
+                  "value": 1,
+                  "var": "bdt_t2_cur_bases_count"
+                },
+                "triggerEnable": {
+                  "target": "bdt_t2_aaa_spawn_start"
+                }
+              },
+              "else_actions": {
+                "varModify": {
+                  "operator": "add",
+                  "value": -1,
+                  "var": "bdt_t2_cur_base_spawn_idx"
+                },
+                "triggerEnable": {
+                  "target": "bdt_t2_spawn_rotator"
+                }
+              }
+            }
+          },
+          "bdt_balance_routine": {
+            "is_enabled": true,
+            "bomb_areas_0_3_check": {
+              "is_enabled": false,
+              "props": {
+                "actionsType": "PERFORM_ONE_BY_ONE",
+                "conditionsType": "ALL",
+                "enableAfterComplete": false
+              },
+              "conditions": {
+                "varCompareInt": {
+                  "var_value": "bdt_balance_level",
+                  "value": 4,
+                  "comparasion_func": "less"
+                }
+              },
+              "actions": {
+                "varSetReal": {
+                  "value": 4000,
+                  "var": "bdt_base_hp"
+                },
+                "triggerEnable": {
+                  "target": "bomb_areas_helicpoters_check"
+                }
+              },
+              "else_actions": {}
+            },
+            "bomb_areas_4_7_check": {
+              "is_enabled": false,
+              "props": {
+                "actionsType": "PERFORM_ONE_BY_ONE",
+                "conditionsType": "ALL",
+                "enableAfterComplete": false
+              },
+              "conditions": {
+                "varCompareInt": [
+                  {
+                    "var_value": "bdt_balance_level",
+                    "value": 3,
+                    "comparasion_func": "more"
+                  },
+                  {
+                    "var_value": "bdt_balance_level",
+                    "value": 8,
+                    "comparasion_func": "less"
+                  }
+                ]
+              },
+              "actions": {
+                "varSetReal": {
+                  "value": 6000,
+                  "var": "bdt_base_hp"
+                },
+                "triggerEnable": {
+                  "target": "bomb_areas_helicpoters_check"
+                }
+              },
+              "else_actions": {}
+            },
+            "bomb_areas_8_11_check": {
+              "is_enabled": false,
+              "props": {
+                "actionsType": "PERFORM_ONE_BY_ONE",
+                "conditionsType": "ALL",
+                "enableAfterComplete": false
+              },
+              "conditions": {
+                "varCompareInt": [
+                  {
+                    "var_value": "bdt_balance_level",
+                    "value": 7,
+                    "comparasion_func": "more"
+                  },
+                  {
+                    "var_value": "bdt_balance_level",
+                    "value": 12,
+                    "comparasion_func": "less"
+                  }
+                ]
+              },
+              "actions": {
+                "varSetReal": {
+                  "value": 10000,
+                  "var": "bdt_base_hp"
+                },
+                "triggerEnable": {
+                  "target": "bomb_areas_helicpoters_check"
+                }
+              },
+              "else_actions": {}
+            },
+            "bomb_areas_12_16_check": {
+              "is_enabled": false,
+              "props": {
+                "actionsType": "PERFORM_ONE_BY_ONE",
+                "conditionsType": "ALL",
+                "enableAfterComplete": false
+              },
+              "conditions": {
+                "varCompareInt": [
+                  {
+                    "var_value": "bdt_balance_level",
+                    "value": 11,
+                    "comparasion_func": "more"
+                  },
+                  {
+                    "var_value": "bdt_balance_level",
+                    "value": 17,
+                    "comparasion_func": "less"
+                  }
+                ]
+              },
+              "actions": {
+                "varSetReal": {
+                  "value": 16000,
+                  "var": "bdt_base_hp"
+                },
+                "triggerEnable": {
+                  "target": "bomb_areas_helicpoters_check"
+                }
+              },
+              "else_actions": {}
+            },
+            "bomb_areas_17_20_check": {
+              "is_enabled": false,
+              "props": {
+                "actionsType": "PERFORM_ONE_BY_ONE",
+                "conditionsType": "ALL",
+                "enableAfterComplete": false
+              },
+              "conditions": {
+                "varCompareInt": [
+                  {
+                    "var_value": "bdt_balance_level",
+                    "value": 16,
+                    "comparasion_func": "more"
+                  },
+                  {
+                    "var_value": "bdt_balance_level",
+                    "value": 21,
+                    "comparasion_func": "less"
+                  }
+                ]
+              },
+              "actions": {
+                "varSetReal": {
+                  "value": 22000,
+                  "var": "bdt_base_hp"
+                },
+                "triggerEnable": {
+                  "target": "bomb_areas_helicpoters_check"
+                }
+              },
+              "else_actions": {}
+            },
+            "bomb_areas_21_50_check": {
+              "is_enabled": false,
+              "props": {
+                "actionsType": "PERFORM_ONE_BY_ONE",
+                "conditionsType": "ALL",
+                "enableAfterComplete": false
+              },
+              "conditions": {
+                "varCompareInt": {
+                  "var_value": "bdt_balance_level",
+                  "value": 20,
+                  "comparasion_func": "more"
+                }
+              },
+              "actions": {
+                "varSetReal": {
+                  "value": 25900,
+                  "var": "bdt_base_hp"
+                },
+                "triggerEnable": {
+                  "target": "bomb_areas_helicpoters_check"
+                }
+              },
+              "else_actions": {}
+            },
+            "bomb_areas_helicpoters_check": {
+              "is_enabled": false,
+              "props": {
+                "actionsType": "PERFORM_ONE_BY_ONE",
+                "conditionsType": "ALL",
+                "enableAfterComplete": false
+              },
+              "conditions": {
+                "varCompareString": {
+                  "var_value": "bdt_mission_mode",
+                  "value": "heli",
+                  "comparasion_func": "equal"
+                }
+              },
+              "actions": {
+                "varModify": {
+                  "operator": "divAB",
+                  "value": 10,
+                  "var": "bdt_base_hp"
+                }
+              },
+              "else_actions": {}
+            }
+          }
+        },
+        "variables": {
+          "bdt_mission_mode": "planes"
+        }
+      }
+    },
+    "mis.vromfs.bin_u/gamedata/missions/templates/air_templates/jip/air_bdt_bases_destroy_template.blkx": {
+      "sha": "0ec0b237394104d470c1a667fd449933fbda29d4",
+      "document": {
+        "triggers": {
+          "is_enabled": true,
+          "bdt_init": {
+            "is_enabled": true,
+            "props": {
+              "actionsType": "PERFORM_ONE_BY_ONE",
+              "conditionsType": "ALL",
+              "enableAfterComplete": false
+            },
+            "conditions": {},
+            "actions": {
+              "missionGetBalanceLevel": {
+                "input_var": "bdt_balance_level"
+              },
+              "triggerEnable": [
+                {
+                  "target": [
+                    "bomb_areas_0_3_check",
+                    "bomb_areas_4_7_check",
+                    "bomb_areas_8_11_check",
+                    "bomb_areas_12_16_check",
+                    "bomb_areas_17_20_check"
+                  ]
+                },
+                {
+                  "target": "bdt_start"
+                }
+              ]
+            },
+            "else_actions": {}
+          },
+          "bdt_spawn_routine": {
+            "is_enabled": true,
+            "bdt_t1_spawn_zone_show": {
+              "is_enabled": false,
+              "props": {
+                "actionsType": "PERFORM_ONE_BY_ONE",
+                "conditionsType": "ALL",
+                "enableAfterComplete": false
+              },
+              "conditions": {},
+              "actions": {
+                "missionSetBombingArea": {
+                  "army": 1,
+                  "target": "@bdt_t1_cur_spawn_zone_name",
+                  "hp": 2000,
+                  "hpFireMult": 0.1,
+                  "fireSpeed": 0.03,
+                  "use_variable": true,
+                  "var_value": "bdt_base_hp"
+                },
+                "varSetString": [
+                  {
+                    "value": "bdt_t1_zone_",
+                    "var": "bdt_t1_spawn_zone_var_name"
+                  },
+                  {
+                    "value": "",
+                    "var": "@bdt_t1_spawn_zone_var_name",
+                    "input_var": "bdt_t1_cur_spawn_zone_name"
+                  },
+                  {
+                    "value": "",
+                    "var": "bdt_t1_base_as_target_for_t2_name",
+                    "input_var": "bdt_t1_cur_spawn_zone_name"
+                  }
+                ],
+                "varModify": {
+                  "operator": "add",
+                  "value": 1,
+                  "var": "bdt_t1_cur_bases_count"
+                },
+                "triggerEnable": {
+                  "target": "bdt_t1_aaa_spawn_start"
+                }
+              },
+              "else_actions": {
+                "varModify": {
+                  "operator": "add",
+                  "value": -1,
+                  "var": "bdt_t1_cur_base_spawn_idx"
+                },
+                "triggerEnable": {
+                  "target": "bdt_t1_spawn_rotator"
+                }
+              }
+            },
+            "bdt_t2_spawn_zone_show": {
+              "is_enabled": false,
+              "props": {
+                "actionsType": "PERFORM_ONE_BY_ONE",
+                "conditionsType": "ALL",
+                "enableAfterComplete": false
+              },
+              "conditions": {},
+              "actions": {
+                "missionSetBombingArea": {
+                  "army": 2,
+                  "target": "@bdt_t2_cur_spawn_zone_name",
+                  "hp": 2000,
+                  "hpFireMult": 0.1,
+                  "fireSpeed": 0.03,
+                  "use_variable": true,
+                  "var_value": "bdt_base_hp"
+                },
+                "varSetString": [
+                  {
+                    "value": "bdt_t2_zone_",
+                    "var": "bdt_t2_spawn_zone_var_name"
+                  },
+                  {
+                    "value": "",
+                    "var": "@bdt_t2_spawn_zone_var_name",
+                    "input_var": "bdt_t2_cur_spawn_zone_name"
+                  },
+                  {
+                    "value": "",
+                    "var": "bdt_t2_base_as_target_for_t1_name",
+                    "input_var": "bdt_t2_cur_spawn_zone_name"
+                  }
+                ],
+                "varModify": {
+                  "operator": "add",
+                  "value": 1,
+                  "var": "bdt_t2_cur_bases_count"
+                },
+                "triggerEnable": {
+                  "target": "bdt_t2_aaa_spawn_start"
+                }
+              },
+              "else_actions": {
+                "varModify": {
+                  "operator": "add",
+                  "value": -1,
+                  "var": "bdt_t2_cur_base_spawn_idx"
+                },
+                "triggerEnable": {
+                  "target": "bdt_t2_spawn_rotator"
+                }
+              }
+            }
+          },
+          "bdt_balance_routine": {
+            "is_enabled": true,
+            "bomb_areas_0_3_check": {
+              "is_enabled": false,
+              "props": {
+                "actionsType": "PERFORM_ONE_BY_ONE",
+                "conditionsType": "ALL",
+                "enableAfterComplete": false
+              },
+              "conditions": {
+                "varCompareInt": {
+                  "var_value": "bdt_balance_level",
+                  "value": 4,
+                  "comparasion_func": "less"
+                }
+              },
+              "actions": {
+                "varSetReal": {
+                  "value": 6100,
+                  "var": "bdt_base_hp"
+                },
+                "triggerEnable": {
+                  "target": "bomb_areas_helicpoters_check"
+                }
+              },
+              "else_actions": {}
+            },
+            "bomb_areas_4_7_check": {
+              "is_enabled": false,
+              "props": {
+                "actionsType": "PERFORM_ONE_BY_ONE",
+                "conditionsType": "ALL",
+                "enableAfterComplete": false
+              },
+              "conditions": {
+                "varCompareInt": [
+                  {
+                    "var_value": "bdt_balance_level",
+                    "value": 3,
+                    "comparasion_func": "more"
+                  },
+                  {
+                    "var_value": "bdt_balance_level",
+                    "value": 8,
+                    "comparasion_func": "less"
+                  }
+                ]
+              },
+              "actions": {
+                "varSetReal": {
+                  "value": 10500,
+                  "var": "bdt_base_hp"
+                },
+                "triggerEnable": {
+                  "target": "bomb_areas_helicpoters_check"
+                }
+              },
+              "else_actions": {}
+            },
+            "bomb_areas_8_11_check": {
+              "is_enabled": false,
+              "props": {
+                "actionsType": "PERFORM_ONE_BY_ONE",
+                "conditionsType": "ALL",
+                "enableAfterComplete": false
+              },
+              "conditions": {
+                "varCompareInt": [
+                  {
+                    "var_value": "bdt_balance_level",
+                    "value": 7,
+                    "comparasion_func": "more"
+                  },
+                  {
+                    "var_value": "bdt_balance_level",
+                    "value": 12,
+                    "comparasion_func": "less"
+                  }
+                ]
+              },
+              "actions": {
+                "varSetReal": {
+                  "value": 16000,
+                  "var": "bdt_base_hp"
+                },
+                "triggerEnable": {
+                  "target": "bomb_areas_helicpoters_check"
+                }
+              },
+              "else_actions": {}
+            },
+            "bomb_areas_12_16_check": {
+              "is_enabled": false,
+              "props": {
+                "actionsType": "PERFORM_ONE_BY_ONE",
+                "conditionsType": "ALL",
+                "enableAfterComplete": false
+              },
+              "conditions": {
+                "varCompareInt": [
+                  {
+                    "var_value": "bdt_balance_level",
+                    "value": 11,
+                    "comparasion_func": "more"
+                  },
+                  {
+                    "var_value": "bdt_balance_level",
+                    "value": 17,
+                    "comparasion_func": "less"
+                  }
+                ]
+              },
+              "actions": {
+                "varSetReal": {
+                  "value": 25900,
+                  "var": "bdt_base_hp"
+                },
+                "triggerEnable": {
+                  "target": "bomb_areas_helicpoters_check"
+                }
+              },
+              "else_actions": {}
+            },
+            "bomb_areas_17_20_check": {
+              "is_enabled": false,
+              "props": {
+                "actionsType": "PERFORM_ONE_BY_ONE",
+                "conditionsType": "ALL",
+                "enableAfterComplete": false
+              },
+              "conditions": {
+                "varCompareInt": {
+                  "var_value": "bdt_balance_level",
+                  "value": 16,
+                  "comparasion_func": "more"
+                }
+              },
+              "actions": {
+                "varSetReal": {
+                  "value": 25900,
+                  "var": "bdt_base_hp"
+                },
+                "triggerEnable": {
+                  "target": "bomb_areas_helicpoters_check"
+                }
+              },
+              "else_actions": {}
+            },
+            "bomb_areas_helicpoters_check": {
+              "is_enabled": false,
+              "props": {
+                "actionsType": "PERFORM_ONE_BY_ONE",
+                "conditionsType": "ALL",
+                "enableAfterComplete": false
+              },
+              "conditions": {
+                "varCompareBool": {
+                  "var_value": "ft_helicopters_pad_exclusive",
+                  "value": true,
+                  "comparasion_func": "equal"
+                }
+              },
+              "actions": {
+                "varModify": {
+                  "operator": "divAB",
+                  "value": 10,
+                  "var": "bdt_base_hp"
+                }
+              },
+              "else_actions": {}
+            }
+          }
+        },
+        "variables": {}
+      }
+    }
+  }
+}

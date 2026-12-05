@@ -1,0 +1,152 @@
+import { useEffect, useMemo, useState, type ComponentProps, type ReactNode } from 'react';
+import { Search } from 'lucide-react';
+import { AirReplay } from './AirReplay';
+import { airMapFrame, airMapListRating, airMissionLabels, airModeNames as modes, airRatingFor, brLabel, findAirBattleMap, runwayLines, type AirBattleMap, type AirRatings, type MissionLayout } from './airReplayMap';
+import { MapView, type Layers } from './MapView';
+import { MapListItem } from './MapListItem';
+import { AirMapObjects, missionLayoutBands, bombingBaseSummary, layoutMarkers, limitBombingBases, rankBr, teamAirfields } from './AirMapObjects';
+
+type Replay = Omit<ComponentProps<typeof AirReplay>, 'gameMap' | 'layers' | 'fields' | 'showGround' | 'ratingPanel' | 'targetKinds'>;
+
+export function AirBattleMaps({ replay, ratings, form, mapId, onSelect }: {
+  replay: Replay | null; ratings?: AirRatings | null; form: ReactNode; mapId: string; onSelect: (id: string) => void;
+}) {
+  const [maps, setMaps] = useState<AirBattleMap[]>([]);
+  const [targetKinds, setTargetKinds] = useState<Record<string,string>>();
+  const [error, setError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const [query, setQuery] = useState('');
+  const [showFields,setShowFields] = useState(true), [showGround,setShowGround] = useState(true);
+  const [requested,setRequested] = useState('');
+  const [layoutChoice,setLayoutChoice] = useState<{mission:string; min:number}>();
+  const [selectedMarker,setSelectedMarker] = useState<string | null>(null);
+  const [details,setDetails] = useState<{ url:string; layouts:Record<string,MissionLayout> | null }>();
+  const [retry,setRetry] = useState(0);
+  const [layers, setLayers] = useState<Layers>({ image: true, grid: true, captures: false, spawns: false });
+  useEffect(() => {
+    const controller = new AbortController();
+    setError(false);
+    fetch('/maps/air-replay.json', { signal: controller.signal })
+      .then(async r => {
+        if (!r.ok) throw Error('地图目录加载失败');
+        const data = await r.json();
+        if (!Array.isArray(data.maps) || !data.maps.length) throw Error('地图目录为空');
+        setMaps(data.maps);
+        setTargetKinds(data.targetKinds);
+      })
+      .catch(() => { if (!controller.signal.aborted) setError(true); });
+    return () => controller.abort();
+  }, [attempt]);
+  const battle = replay ? findAirBattleMap(maps, replay.tracks) : undefined;
+  const chosen = maps.find(m => m.level === mapId);
+  const selected = chosen ?? (replay ? battle : maps[0]);
+  const onBattle = !!replay && (!chosen || chosen === battle);
+  const url = selected?.objects;
+  useEffect(() => {
+    if (!url) return;
+    const controller = new AbortController();
+    fetch(url,{signal:controller.signal}).then(async r => {
+      if (!r.ok) throw Error('任务点位加载失败');
+      const layouts = await r.json() as Record<string,MissionLayout>;
+      if (!controller.signal.aborted) setDetails({url,layouts});
+    }).catch(() => { if (!controller.signal.aborted) setDetails({url,layouts:null}); });
+    return () => controller.abort();
+  }, [url,retry]);
+  const layouts = details?.url === url ? details?.layouts : undefined;
+  const missionLabels = useMemo(()=>selected ? airMissionLabels(selected,layouts) : [],[selected,layouts]);
+  const mission = onBattle ? replay?.tracks.mission?.toLowerCase() : selected?.missions.includes(requested) ? requested
+    : selected?.missions.find(id=>id.endsWith('_bfd_norespawn') && layouts?.[id]?.markers.length)
+      ?? selected?.missions.find(id=>layouts?.[id]?.markers.length) ?? selected?.missions[0];
+  const layout = mission ? layouts?.[mission] : undefined;
+  const rank = onBattle ? replay?.tracks.roomRank : undefined;
+  const recordedFields = onBattle ? replay?.tracks.airfields : undefined;
+  const bands = useMemo(()=>missionLayoutBands(layout),[layout]);
+  const band = bands.find(b=>layoutChoice?.mission===mission && layoutChoice?.min===b.min) ?? bands.at(-1);
+  const layoutRank = rank ?? band?.min;
+  const markers = useMemo(()=>layoutMarkers(layout,layoutRank,selected?.runwayModels),[layout,layoutRank,selected?.runwayModels]);
+  const fields = useMemo(()=>{
+    if (!showFields) return [];
+    const configured=markers.filter(m=>m.kind==='field');
+    if (!recordedFields?.length) return configured;
+    return teamAirfields(recordedFields.map(f=>{
+      const lines=f.model && f.tm ? runwayLines({model:f.model,tm:f.tm},selected?.runwayModels) : [];
+      if (lines.length) return {...f,kind:'field',runways:lines};
+      const match=layout?.markers.find(([kind,team,x,z,min=0,max=100])=>kind==='field' && (team===f.team || !f.team)
+        && Math.abs(x-f.x)<=2 && Math.abs(z-f.z)<=2 && (rank===undefined || (min<=rank && rank<=max)));
+      return {...f,kind:'field',runways:runwayLines(match?.[6],selected?.runwayModels)};
+    }));
+  },[markers,showFields,recordedFields,selected,layout,rank]);
+  const preview = useMemo(()=>limitBombingBases(markers).filter(m=>m.kind==='field' ? showFields : showGround),[markers,showFields,showGround]);
+  useEffect(()=>setSelectedMarker(null),[mission,selected?.level,onBattle,layoutRank]);
+  const frame = useMemo(() => selected && airMapFrame(selected.level, selected.map, selected.image), [selected]);
+  const term = query.trim().toLowerCase();
+  const mapItems=useMemo(()=>maps.map(map=>({map,rating:airMapListRating(map,ratings)})),[maps,ratings]);
+  const visible = mapItems.filter(({map:m}) => !term || [m.name.zh, m.name.en, m.level].some(name => name.toLowerCase().includes(term)));
+  const stats=useMemo(()=>ratings && layouts && mission ? airRatingFor(ratings,layouts,mission) : undefined,[ratings,layouts,mission]);
+  const sampleBr=stats && brLabel(stats);
+  const ratingPanel=selected && <section className="maps-air-br" aria-label="空战对局权重">
+    <span>{layout && (modes[layout.mode]+' · ')}对局权重</span>
+    {stats ? <><strong>BR {sampleBr}</strong>
+      <small>{stats.scope==='同图同模式'?'当前任务暂无样本，参考同图同模式':stats.scope} · 近 {ratings?.windowDays} 天 {stats.n} 场回放实测</small></>
+      : <small>{ratings===null || layouts===null ? '权重数据暂时无法加载' : !ratings || (url && layouts===undefined) ? '正在加载权重…' : '近 '+ratings.windowDays+' 天暂无该任务和同图同模式的回放样本'}</small>}
+    {rank!==undefined && <span>本场 <strong>BR {rankBr(rank)}</strong></span>}
+  </section>;
+  return <section className="maps-layout maps-air-layout" aria-label="空战回放">
+    <aside className="maps-list" aria-label="空战地图列表">
+      <label className="maps-search"><Search size={15} aria-hidden="true" />
+        <input type="search" aria-label="搜索空战地图" placeholder="搜索地图…" value={query} onChange={e => setQuery(e.target.value)} />
+      </label>
+      <select className="maps-select" aria-label="选择空战地图" value={selected?.level ?? ''} onChange={e => onSelect(e.target.value)}>
+        {!selected && <option value="">{replay ? '当前回放地图' : '选择地图'}</option>}
+        {mapItems.map(({map:m,rating}) => <option key={m.level} value={m.level}>{m.name.zh} · {'modeLabel' in rating ? rating.modeLabel+' BR ' : ''}{rating.label}</option>)}
+      </select>
+      <nav className="maps-items">{visible.map(({map:m,rating}) =>
+        <MapListItem key={m.level} name={m.name} image={m.image} selected={m === selected}
+          rating={rating} onSelect={() => onSelect(m.level)} />)}
+        {!!maps.length && !visible.length && <p className="maps-muted">没有匹配的地图</p>}
+      </nav>
+      {!!maps.length && <p className="maps-count">{maps.length} 张空战地图</p>}
+    </aside>
+    <div className="maps-stage">
+      {form}
+      {error && <p role="alert">空战地图目录加载失败。<button type="button" onClick={() => setAttempt(n => n + 1)}>重新加载</button></p>}
+      {!maps.length && !error && !replay && <p role="status">正在加载空战地图…</p>}
+      {replay && !onBattle && <p className="maps-replay-note">
+        当前回放位于「{battle?.name.zh ?? replay.tracks.level ?? '未收录地图'}」。
+        <button type="button" className="maps-link" onClick={() => onSelect('')}>返回回放地图</button>
+      </p>}
+      {(selected || replay) && <div className="maps-toolbar">
+        {selected && !onBattle && <strong>{selected.name.zh}</strong>}
+        {selected && !onBattle && selected.missions.length>1 && <label className="maps-air-mission">任务
+          <select value={mission} onChange={e=>setRequested(e.target.value)} aria-label="空战地图任务">
+            {selected.missions.map((id,i)=><option key={id} value={id}>{missionLabels[i]}</option>)}
+          </select>
+        </label>}
+        {mission && (onBattle ? showFields && !recordedFields?.length : showFields || showGround) && rank===undefined && bands.length>1 && <label className="maps-air-mission">任务布局
+          <select aria-label="任务布局权重" value={band?.min} onChange={e=>setLayoutChoice({mission,min:Number(e.target.value)})}>
+            {bands.map(b=><option key={b.min} value={b.min}>BR {rankBr(b.min)}{b.max>=50?' 起':b.max===b.min?'':'–'+rankBr(b.max)}</option>)}
+          </select>
+        </label>}
+        <div className="maps-layers maps-air-layers" role="group" aria-label="空战地图图层">
+          {([['image', '底图'], ['grid', '网格']] as const).map(([key, label]) =>
+            <label key={key}><input type="checkbox" checked={layers[key]} onChange={e => setLayers(s => ({ ...s, [key]: e.target.checked }))} />{label}</label>)}
+          <label><input type="checkbox" checked={showFields} onChange={e=>setShowFields(e.target.checked)}/>机场</label>
+          <label><input type="checkbox" checked={showGround} onChange={e=>setShowGround(e.target.checked)}/>地面目标</label>
+        </div>
+      </div>}
+      {url && layouts === null ? <p role="alert" className="maps-muted">任务点位加载失败。<button type="button" className="maps-link" onClick={()=>setRetry(n=>n+1)}>重试</button></p>
+        : (showFields || showGround) && selected && <p className="maps-muted maps-object-key">
+          <span><i className="side-one"/>队伍 1</span><span><i className="side-two"/>队伍 2</span><span><i/>中立或未知</span>
+          {onBattle ? (recordedFields?.length ? '机场来自本场回放。' : '机场来自任务配置，可能包含候选位置。')+'地面目标随时间轴显示。' : '任务配置点位，含候选位置。放大可展开相邻目标。'}
+          {!onBattle && layout?.mode==='historical' && preview.some(m=>m.kind==='base') && bombingBaseSummary(preview)}
+          {layout && showFields && !fields.length && ' 此任务未收录机场。'}
+        </p>}
+      {onBattle && replay
+        ? <AirReplay key={replay.tracks.replayId} {...replay} gameMap={battle} layers={layers} fields={fields} showGround={showGround}
+            targetKinds={targetKinds} ratingPanel={ratingPanel} />
+        : frame && selected && <><MapView {...frame} layers={layers} maxZoom={64} title={selected.name.zh + ' 空战战术地图'}
+            onBackgroundClick={()=>setSelectedMarker(null)}
+            foreground={(_,pixel,zoom)=><AirMapObjects pixel={pixel} zoom={zoom} markers={preview} selected={selectedMarker} onSelect={setSelectedMarker}/>}/>{ratingPanel}</>}
+    </div>
+  </section>;
+}

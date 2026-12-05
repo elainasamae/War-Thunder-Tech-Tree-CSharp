@@ -1,0 +1,862 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  AreaSeries,
+  createChart,
+  CrosshairMode,
+  type IChartApi,
+  type Time,
+} from 'lightweight-charts';
+import { SiteHeader } from '../shared/SiteHeader';
+import { useVehicleNames } from '../shared/vehicle-display-names';
+import { marketVehicleName } from './vehicle-names';
+
+// War Thunder items on the Gaijin Market as stock quotes (GET /api/market/overview, /items, /item;
+// the server samples the market every 15 minutes). Favourites, period and colours stay in this browser.
+type Status = { updating: boolean; lastRun: number | null; nextRun: number | null; items: number };
+type Run = { ts: number; idx: number; items: number; up: number; down: number; flat: number };
+type Overview = { game: { appid: number; name: string }; status: Status; index: Run[] };
+type Item = {
+  id: number;
+  name: string;
+  hash: string;
+  color: string | null;
+  icon: string | null;
+  firstSeen: number;
+  price: number | null;
+  buyPrice: number | null;
+  depth: number;
+  buyDepth: number;
+  change24: number | null;
+  change7d: number | null;
+  spark: (number | null)[];
+  spark7: (number | null)[];
+  /** From the listing's tags: "skin", "tank", "decal"…, the nation, and the vehicle a skin is for. */
+  type: string | null;
+  country: string | null;
+  vehicleType: string | null;
+};
+// The server returns its price buckets as candles; the page only draws each bucket's closing price.
+type Candle = { time: number; close: number | null };
+type Point = { time: number; price: number | null };
+type Detail = {
+  item: {
+    id: number;
+    name: string;
+    hash: string;
+    appid: number;
+    icon: string | null;
+    firstSeen: number;
+  };
+  ticks: number;
+  candles: Candle[];
+};
+type Tab = 'all' | 'gainers' | 'losers' | 'fav';
+type SortKey = 'name' | 'price' | 'change' | 'changeAmount' | 'buyPrice' | 'depth' | 'buyDepth';
+
+const PAGE = 100;
+// Kinds of items, as the market tags them; vehicles of every branch are one kind.
+const VEHICLES = ['tank', 'aircraft', 'helicopter', 'ship'];
+const KINDS: { id: string; label: string; types: string[] }[] = [
+  { id: 'vehicle', label: '载具', types: VEHICLES },
+  { id: 'skin', label: '涂装', types: ['skin'] },
+  { id: 'decal', label: '贴花', types: ['decal'] },
+  { id: 'attachable', label: '挂件', types: ['attachable'] },
+  { id: 'chest', label: '箱子', types: ['chest'] },
+  { id: 'key', label: '钥匙', types: ['key'] },
+  { id: 'profile_icon', label: '头像', types: ['profile_icon'] },
+];
+const kindOf = (it: Item) => KINDS.find((k) => k.types.includes(it.type ?? ''))?.id ?? 'other';
+// The branch of a vehicle, or of the vehicle a skin or attachment is for.
+const BRANCHES: [string, string][] = [
+  ['tank', '陆战'],
+  ['aircraft', '空战'],
+  ['helicopter', '直升机'],
+  ['ship', '海战'],
+];
+const branchOf = (it: Item) => (VEHICLES.includes(it.type ?? '') ? it.type : it.vehicleType);
+const COUNTRIES: Record<string, string> = {
+  usa: '美国',
+  germany: '德国',
+  ussr: '苏联',
+  britain: '英国',
+  japan: '日本',
+  china: '中国',
+  italy: '意大利',
+  france: '法国',
+  sweden: '瑞典',
+  israel: '以色列',
+  finland: '芬兰',
+  south_africa: '南非',
+};
+const countBy = <T,>(list: T[], key: (item: T) => string | null) => {
+  const counts = new Map<string, number>();
+  for (const item of list) {
+    const k = key(item);
+    if (k) counts.set(k, (counts.get(k) ?? 0) + 1);
+  }
+  return counts;
+};
+// Price chart ranges in days; 0 is the item's whole history.
+const RANGES = [
+  { label: '24 小时', days: 1 },
+  { label: '7 天', days: 7 },
+  { label: '30 天', days: 30 },
+  { label: '全部', days: 0 },
+];
+// The charts show UTC; shift to the viewer's clock.
+const SHIFT = -new Date().getTimezoneOffset() * 60;
+const at = (ts: number) => (ts + SHIFT) as Time;
+
+const stored = <T,>(key: string, fallback: T): T => {
+  try {
+    const value = localStorage.getItem(`wt-market-${key}`);
+    return value === null ? fallback : (JSON.parse(value) as T);
+  } catch {
+    return fallback;
+  }
+};
+const store = (key: string, value: unknown) => {
+  try {
+    localStorage.setItem(`wt-market-${key}`, JSON.stringify(value));
+  } catch {
+    // Private windows: kept for this visit only.
+  }
+};
+const price = (v: number | null | undefined) =>
+  v === null || v === undefined
+    ? '--'
+    : v.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const pct = (v: number | null | undefined) =>
+  v === null || v === undefined || !isFinite(v) ? '--' : `${v > 0 ? '+' : ''}${v.toFixed(2)}%`;
+const arrow = (v: number | null | undefined) =>
+  v === null || v === undefined || !isFinite(v)
+    ? '--'
+    : `${v > 0 ? '▲ ' : v < 0 ? '▼ ' : ''}${pct(v)}`;
+const dir = (v: number | null | undefined) =>
+  v === null || v === undefined || !isFinite(v) || Math.abs(v) < 1e-9
+    ? 'flat'
+    : v > 0
+      ? 'up'
+      : 'down';
+const ago = (ts: number | null) => {
+  if (!ts) return '从未';
+  const s = Math.round(Date.now() / 1000 - ts);
+  if (s < 60) return `${s} 秒前`;
+  if (s < 3600) return `${Math.round(s / 60)} 分钟前`;
+  if (s < 86400) return `${Math.round(s / 3600)} 小时前`;
+  return `${Math.round(s / 86400)} 天前`;
+};
+const clock = (ts: number) =>
+  new Date(ts * 1000).toLocaleTimeString('zh-CN', {
+    hour12: false,
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+const css = (name: string) =>
+  getComputedStyle(document.querySelector('.market-page')!).getPropertyValue(name).trim();
+const officialUrl = (appid: number, hash: string) =>
+  `https://trade.gaijin.net/market/${appid}/${encodeURIComponent(hash)}`;
+const safeColor = (color: string | null) =>
+  color && /^[0-9a-f]{3,8}$/i.test(color) ? `#${color}` : undefined;
+
+/** The item's picture (shrunk by the server), underlined in its rarity colour; empty if there is none. */
+function Thumb({ id, color, big }: { id: number; color: string | null; big?: boolean }) {
+  const [failed, setFailed] = useState(false);
+  return (
+    <span className={`market-thumb${big ? ' big' : ''}`} style={{ borderColor: safeColor(color) }}>
+      {!failed && (
+        <img
+          src={`/api/market/icon?id=${id}`}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          onError={() => setFailed(true)}
+        />
+      )}
+    </span>
+  );
+}
+
+function Spark({ values }: { values: (number | null)[] }) {
+  const points = values.flatMap((v, i) => (v === null ? [] : [[i, v] as const]));
+  if (points.length < 2) return <svg className="market-spark" width="96" height="28" />;
+  const n = values.length - 1;
+  let min = Math.min(...points.map((p) => p[1]));
+  let max = Math.max(...points.map((p) => p[1]));
+  if (max === min) {
+    max += 1;
+    min -= 1;
+  }
+  const d = points
+    .map(
+      ([i, v], k) =>
+        `${k ? 'L' : 'M'}${((i / n) * 94 + 1).toFixed(1)} ${(26 - ((v - min) / (max - min)) * 24).toFixed(1)}`,
+    )
+    .join('');
+  return (
+    <svg
+      className={`market-spark ${dir(points[points.length - 1][1] - points[0][1])}`}
+      width="96"
+      height="28"
+      aria-hidden="true"
+    >
+      <path d={d} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function chartOptions(el: HTMLElement, priceFormat: (p: number) => string) {
+  const line = css('--line');
+  return {
+    width: el.clientWidth,
+    height: el.clientHeight,
+    layout: {
+      background: { color: 'transparent' },
+      textColor: css('--muted'),
+      fontSize: 11,
+      attributionLogo: false,
+    },
+    grid: { vertLines: { color: line }, horzLines: { color: line } },
+    rightPriceScale: { borderColor: line },
+    timeScale: { borderColor: line, timeVisible: true, secondsVisible: false },
+    crosshair: { mode: CrosshairMode.Normal },
+    localization: { locale: 'zh-CN', priceFormatter: priceFormat },
+  };
+}
+/** Keeps a chart as wide as its box; returns the clean-up. */
+function follow(chart: IChartApi, el: HTMLElement) {
+  const observer = new ResizeObserver(() =>
+    chart.applyOptions({ width: el.clientWidth, height: el.clientHeight }),
+  );
+  observer.observe(el);
+  return () => {
+    observer.disconnect();
+    chart.remove();
+  };
+}
+
+function IndexChart({ runs, up, colors }: { runs: Run[]; up: boolean; colors: string }) {
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = box.current;
+    if (!el || runs.length < 2) return;
+    const chart = createChart(
+      el,
+      chartOptions(el, (p) => p.toFixed(2)),
+    );
+    const color = css(up ? '--market-up' : '--market-down');
+    const series = chart.addSeries(AreaSeries, {
+      lineColor: color,
+      topColor: `${color}44`,
+      bottomColor: `${color}00`,
+      lineWidth: 2,
+      priceLineVisible: false,
+    });
+    series.setData(runs.map((r) => ({ time: at(r.ts), value: r.idx })));
+    chart.timeScale().fitContent();
+    return follow(chart, el);
+  }, [runs, up, colors]);
+  return <div className="market-index-chart" ref={box} />;
+}
+
+const stamp = (ts: number) =>
+  new Date(ts * 1000).toLocaleString('zh-CN', {
+    hour12: false,
+    month: 'numeric',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+
+/** The lowest sell price over the chosen range, coloured by its rise or fall since the range began. */
+function PriceChart({ points, colors }: { points: Point[]; colors: string }) {
+  const box = useRef<HTMLDivElement>(null);
+  const first = points.find((p) => p.price !== null)?.price ?? null;
+  const last = [...points].reverse().find((p) => p.price !== null) ?? null;
+  const [hover, setHover] = useState<Point | null>(null);
+  useEffect(() => {
+    const el = box.current;
+    if (!el || !points.length) return;
+    const chart = createChart(el, chartOptions(el, price));
+    const color = css(
+      first !== null && last && last.price! < first ? '--market-down' : '--market-up',
+    );
+    const series = chart.addSeries(AreaSeries, {
+      lineColor: color,
+      topColor: `${color}44`,
+      bottomColor: `${color}00`,
+      lineWidth: 2,
+      priceLineVisible: false,
+    });
+    series.setData(
+      points.map((p) =>
+        p.price === null ? { time: at(p.time) } : { time: at(p.time), value: p.price },
+      ),
+    );
+    const byTime = new Map(points.map((p) => [p.time + SHIFT, p]));
+    chart.subscribeCrosshairMove((e) =>
+      setHover(e.time ? (byTime.get(e.time as number) ?? null) : null),
+    );
+    chart.timeScale().fitContent();
+    return follow(chart, el);
+  }, [points, colors]);
+  const shown = hover ?? last;
+  const change = shown?.price != null && first ? ((shown.price - first) / first) * 100 : null;
+  return (
+    <>
+      <p className="market-legend">
+        {shown && (
+          <>
+            {stamp(shown.time)} ·{' '}
+            {shown.price === null ? (
+              '售罄'
+            ) : (
+              <span className={dir(change)}>
+                {price(shown.price)}（{arrow(change)}）
+              </span>
+            )}
+          </>
+        )}
+      </p>
+      <div className="market-price-chart" ref={box} />
+    </>
+  );
+}
+
+export default function MarketPage() {
+  const [overview, setOverview] = useState<Overview | null>(null);
+  const [listings, setItems] = useState<Item[] | null>(null);
+  const names = useVehicleNames();
+  const items = useMemo(() => listings?.map(item => ({
+    ...item, ...marketVehicleName(item, names),
+  })) ?? null, [listings, names]);
+  const [firstRun, setFirstRun] = useState<number | null>(null);
+  const [error, setError] = useState('');
+  const [tab, setTab] = useState<Tab>('all');
+  const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 }>({ key: 'change', dir: -1 });
+  const [period, setPeriod] = useState<'change24' | 'change7d'>(() => stored('period', 'change24'));
+  const [search, setSearch] = useState('');
+  const [page, setPage] = useState(0);
+  const [fav, setFav] = useState(() => new Set(stored<number[]>('fav', [])));
+  const [greenUp, setGreenUp] = useState(() => stored('green-up', false));
+  const [selected, setSelected] = useState<number | null>(
+    () => Number(new URLSearchParams(location.search).get('item')) || null,
+  );
+  const [range, setRange] = useState(() => stored('range', 7));
+  const [kind, setKind] = useState(() => stored('kind', 'all'));
+  const [branch, setBranch] = useState(() => stored('branch', 'all'));
+  const [country, setCountry] = useState(() => stored('country', 'all'));
+  const [detail, setDetail] = useState<Detail | null>(null);
+  const lastRun = useRef<number | null>(null);
+
+  const load = useCallback(async () => {
+    try {
+      const ov = (await (await fetch('/api/market/overview')).json()) as Overview;
+      if (!ov.status) throw Error();
+      setOverview(ov);
+      if (ov.status.lastRun !== lastRun.current || !listings) {
+        lastRun.current = ov.status.lastRun;
+        const list = await (await fetch('/api/market/items')).json();
+        setItems(list.items);
+        setFirstRun(list.firstRun);
+      }
+      setError('');
+    } catch {
+      setError('行情数据加载失败，请稍后再试。');
+    }
+  }, [listings]);
+  useEffect(() => {
+    void load();
+    const timer = setInterval(load, 60000);
+    return () => clearInterval(timer);
+  }, [load]);
+  // "全部" uses the finest step that still covers the item's whole history in a few hundred points.
+  const firstSeen = items?.find((it) => it.id === selected)?.firstSeen;
+  const days = range || (firstSeen ? (Date.now() / 1000 - firstSeen) / 86400 : 30);
+  const bucket = days <= 1.5 ? 900 : days <= 8 ? 3600 : days <= 31 ? 14400 : 86400;
+  useEffect(() => {
+    if (!selected) return void setDetail(null);
+    const controller = new AbortController();
+    fetch(`/api/market/item?id=${selected}&bucket=${bucket}`, { signal: controller.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: Detail | null) => setDetail(d))
+      .catch(() => {});
+    const url = new URL(location.href);
+    url.searchParams.set('item', String(selected));
+    history.replaceState(null, '', url);
+    return () => controller.abort();
+  }, [selected, bucket, overview?.status.lastRun]);
+  useEffect(() => store('period', period), [period]);
+  useEffect(() => store('range', range), [range]);
+  useEffect(() => store('green-up', greenUp), [greenUp]);
+  useEffect(() => store('kind', kind), [kind]);
+  useEffect(() => store('branch', branch), [branch]);
+  useEffect(() => store('country', country), [country]);
+
+  const toggleFav = (id: number) =>
+    setFav((all) => {
+      const next = new Set(all);
+      if (!next.delete(id)) next.add(id);
+      store('fav', [...next]);
+      return next;
+    });
+
+  // Filters narrow one after another; each offers only what the ones before it leave.
+  const { kinds, branches, showBranches, countries, filtered } = useMemo(() => {
+    const all = items ?? [];
+    const kinds = countBy(all, kindOf);
+    const ofKind = kind === 'all' ? all : all.filter((it) => kindOf(it) === kind);
+    const branches = countBy(ofKind, branchOf);
+    const showBranches = kind !== 'all' && branches.size > 1;
+    const ofBranch =
+      !showBranches || branch === 'all' ? ofKind : ofKind.filter((it) => branchOf(it) === branch);
+    const countries = countBy(ofBranch, (it) => it.country);
+    const filtered = country === 'all' ? ofBranch : ofBranch.filter((it) => it.country === country);
+    return { kinds, branches, showBranches, countries, filtered };
+  }, [items, kind, branch, country]);
+  const rows = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    let list = filtered
+      .filter(
+        (it) =>
+          (!q || it.name.toLowerCase().includes(q) || it.searchNames?.toLowerCase().includes(q) || it.hash.toLowerCase().includes(q)) &&
+          (tab !== 'fav' || fav.has(it.id)),
+      )
+      .map((it) => {
+        const change = it[period];
+        return {
+          ...it,
+          change,
+          changeAmount:
+            change === null || it.price === null ? null : it.price - it.price / (1 + change / 100),
+        };
+      });
+    let { key, dir: order } = sort;
+    if (tab === 'gainers') {
+      key = 'change';
+      order = -1;
+      list = list.filter((it) => (it.change ?? 0) > 0);
+    }
+    if (tab === 'losers') {
+      key = 'change';
+      order = 1;
+      list = list.filter((it) => (it.change ?? 0) < 0);
+    }
+    return list.sort((a, b) => {
+      const av = a[key];
+      const bv = b[key];
+      if (av === null && bv === null) return 0;
+      if (av === null) return 1;
+      if (bv === null) return -1;
+      return (
+        (typeof av === 'string'
+          ? av.localeCompare(bv as string, 'zh-CN')
+          : (av as number) - (bv as number)) * order
+      );
+    });
+  }, [filtered, search, tab, fav, period, sort]);
+  const pages = Math.max(1, Math.ceil(rows.length / PAGE));
+  const shown = rows.slice(
+    Math.min(page, pages - 1) * PAGE,
+    (Math.min(page, pages - 1) + 1) * PAGE,
+  );
+  const current = items?.find((it) => it.id === selected) ?? null;
+  const points = useMemo<Point[]>(() => {
+    if (!detail) return [];
+    const from = range ? Date.now() / 1000 - range * 86400 : 0;
+    return detail.candles
+      .filter((c) => c.time >= from)
+      .map((c) => ({ time: c.time, price: c.close }));
+  }, [detail, range]);
+
+  const runs = overview?.index ?? [];
+  const latest = runs[runs.length - 1];
+  const dayBefore = latest
+    ? ([...runs].reverse().find((r) => r.ts <= latest.ts - 86400) ?? runs[0])
+    : undefined;
+  const indexChange =
+    latest && dayBefore ? ((latest.idx - dayBefore.idx) / dayBefore.idx) * 100 : null;
+  const span = firstRun ? Date.now() / 1000 - firstRun : 0;
+  const short = firstRun && span < (period === 'change7d' ? 7 * 86400 : 86400);
+  const colors = greenUp ? 'green' : 'red';
+  const header = (key: SortKey, label: string) => (
+    <th
+      className={
+        sort.key === key && tab !== 'gainers' && tab !== 'losers'
+          ? `sorted ${sort.dir === 1 ? 'asc' : ''}`
+          : ''
+      }
+      onClick={() => {
+        setSort((s) => ({
+          key,
+          dir: s.key === key ? (s.dir === 1 ? -1 : 1) : key === 'name' ? 1 : -1,
+        }));
+        if (tab !== 'fav') setTab('all');
+      }}
+    >
+      {label}
+    </th>
+  );
+
+  return (
+    <div className={`uid-page market-page${greenUp ? ' green-up' : ''}`}>
+      <SiteHeader current="/market/" />
+      <main className="uid-main market-main">
+        <div className="uid-heading">
+          <div>
+            <p className="uid-eyebrow">GAIJIN MARKET // WAR THUNDER</p>
+            <h1>市场行情</h1>
+            <p>
+              战争雷霆在 Gaijin
+              市场上的商品价格，像看股票一样看涨跌：市场指数、涨跌幅榜、价格走势和自选。
+            </p>
+          </div>
+        </div>
+        {error && (
+          <p className="market-status" role="alert">
+            {error}
+          </p>
+        )}
+        <section className="market-top" aria-label="市场指数">
+          <div className="market-index">
+            <span>市场指数</span>
+            <strong className={dir(indexChange)}>{latest ? latest.idx.toFixed(2) : '--'}</strong>
+            <em className={dir(indexChange)}>
+              {latest && dayBefore
+                ? `${latest.idx - dayBefore.idx >= 0 ? '+' : ''}${(latest.idx - dayBefore.idx).toFixed(2)}  ${arrow(indexChange)}`
+                : '等待首次抓取'}
+            </em>
+            {latest && (
+              <p className="market-breadth">
+                商品 <b>{latest.items}</b>{' '}
+                <span className="up">
+                  上涨 <b>{latest.up}</b>
+                </span>{' '}
+                <span className="down">
+                  下跌 <b>{latest.down}</b>
+                </span>{' '}
+                <span className="flat">
+                  持平 <b>{latest.flat}</b>
+                </span>
+              </p>
+            )}
+            <p className="market-updated">
+              {!overview
+                ? '加载中…'
+                : !overview.status.updating
+                  ? '行情暂停更新' +
+                    (overview.status.lastRun ? ` · 最后更新 ${ago(overview.status.lastRun)}` : '')
+                  : `更新于 ${ago(overview.status.lastRun)}${overview.status.nextRun ? ` · 下次 ${clock(overview.status.nextRun)}` : ''}`}
+            </p>
+          </div>
+          <IndexChart runs={runs} up={(indexChange ?? 0) >= 0} colors={colors} />
+        </section>
+        <div className="market-layout">
+          <section className="market-board" aria-label="商品行情">
+            <div className="market-toolbar">
+              <div className="market-tabs" role="group" aria-label="列表">
+                {(
+                  [
+                    ['all', '全部'],
+                    ['gainers', '涨幅榜'],
+                    ['losers', '跌幅榜'],
+                    ['fav', '自选 ★'],
+                  ] as const
+                ).map(([id, label]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-pressed={tab === id}
+                    onClick={() => {
+                      setTab(id);
+                      setPage(0);
+                    }}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <select
+                value={period}
+                onChange={(e) => setPeriod(e.target.value as typeof period)}
+                aria-label="涨跌幅周期"
+              >
+                <option value="change24">24 小时</option>
+                <option value="change7d">7 天</option>
+              </select>
+              <input
+                type="search"
+                placeholder="搜索商品…"
+                aria-label="搜索商品"
+                value={search}
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  setPage(0);
+                }}
+              />
+              <button type="button" className="market-colors" onClick={() => setGreenUp((g) => !g)}>
+                {greenUp ? '绿涨红跌' : '红涨绿跌'}
+              </button>
+            </div>
+            <div className="market-filters">
+              <div className="market-filter-row">
+                <div className="market-kinds" role="group" aria-label="商品类型">
+                  {[
+                    { id: 'all', label: '全部', count: items?.length ?? 0 },
+                    ...[...KINDS, { id: 'other', label: '其他', types: [] }].map((k) => ({
+                      id: k.id,
+                      label: k.label,
+                      count: kinds.get(k.id) ?? 0,
+                    })),
+                  ]
+                    .filter((k) => k.id === 'all' || k.count)
+                    .map((k) => (
+                      <button
+                        key={k.id}
+                        type="button"
+                        aria-pressed={kind === k.id}
+                        onClick={() => {
+                          setKind(k.id);
+                          setBranch('all');
+                          setPage(0);
+                        }}
+                      >
+                        {k.label}
+                        <small>{k.count}</small>
+                      </button>
+                    ))}
+                </div>
+                <select
+                  value={country}
+                  aria-label="国家"
+                  onChange={(e) => {
+                    setCountry(e.target.value);
+                    setPage(0);
+                  }}
+                >
+                  <option value="all">全部国家</option>
+                  {Object.entries(COUNTRIES)
+                    .filter(([code]) => countries.has(code) || code === country)
+                    .map(([code, name]) => (
+                      <option key={code} value={code}>
+                        {name}（{countries.get(code) ?? 0}）
+                      </option>
+                    ))}
+                </select>
+              </div>
+              {showBranches && (
+                <div className="market-kinds" role="group" aria-label="载具类型">
+                  {[
+                    ['all', '全部'] as [string, string],
+                    ...BRANCHES.filter(([id]) => branches.has(id)),
+                  ].map(([id, label]) => (
+                    <button
+                      key={id}
+                      type="button"
+                      aria-pressed={branch === id}
+                      onClick={() => {
+                        setBranch(id);
+                        setPage(0);
+                      }}
+                    >
+                      {label}
+                      {id !== 'all' && <small>{branches.get(id)}</small>}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+            <div className="market-table-wrap">
+              <table className="market-table">
+                <thead>
+                  <tr>
+                    <th className="market-star-col" aria-label="自选" />
+                    {header('name', '名称')}
+                    {header('price', '现价 (GJN)')}
+                    {header('change', '涨跌幅')}
+                    {header('changeAmount', '涨跌额')}
+                    {header('buyPrice', '最高求购')}
+                    {header('depth', '在售')}
+                    {header('buyDepth', '求购')}
+                    <th className="market-spark-col">走势</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {shown.map((it) => {
+                    const cls = dir(it.change);
+                    return (
+                      <tr
+                        key={it.id}
+                        className={selected === it.id ? 'selected' : ''}
+                        onClick={() => setSelected(it.id)}
+                      >
+                        <td>
+                          <button
+                            type="button"
+                            className={`market-star${fav.has(it.id) ? ' on' : ''}`}
+                            aria-label={fav.has(it.id) ? '移出自选' : '加入自选'}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              toggleFav(it.id);
+                            }}
+                          >
+                            {fav.has(it.id) ? '★' : '☆'}
+                          </button>
+                        </td>
+                        <td className="market-name" title={it.name}>
+                          <Thumb id={it.id} color={it.color} />
+                          {it.name}
+                        </td>
+                        <td className={cls}>
+                          {it.price === null ? (
+                            <span className="market-soldout">售罄</span>
+                          ) : (
+                            price(it.price)
+                          )}
+                        </td>
+                        <td>
+                          <span className={`market-badge ${cls}`}>{arrow(it.change)}</span>
+                        </td>
+                        <td className={cls}>
+                          {it.changeAmount === null
+                            ? '--'
+                            : `${it.changeAmount > 0 ? '+' : ''}${price(it.changeAmount)}`}
+                        </td>
+                        <td>{price(it.buyPrice)}</td>
+                        <td>{it.depth}</td>
+                        <td>{it.buyDepth}</td>
+                        <td>
+                          <Spark values={period === 'change7d' ? it.spark7 : it.spark} />
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+              {!rows.length && (
+                <p className="market-status">
+                  {!items
+                    ? '正在加载行情…'
+                    : !items.length
+                      ? '还没有行情数据，等待第一次抓取完成。'
+                      : tab === 'fav'
+                        ? '自选为空，点商品前面的 ☆ 加入自选。'
+                        : '没有符合条件的商品。'}
+                </p>
+              )}
+            </div>
+            {rows.length > 0 && (
+              <div className="market-pager">
+                {short && (
+                  <span className="market-hint">
+                    * 历史数据仅{' '}
+                    {span < 86400
+                      ? `${(span / 3600).toFixed(1)} 小时`
+                      : `${(span / 86400).toFixed(1)} 天`}
+                    ，涨跌幅暂从首次记录起算
+                  </span>
+                )}
+                <span>共 {rows.length} 件</span>
+                <button type="button" disabled={page <= 0} onClick={() => setPage((p) => p - 1)}>
+                  上一页
+                </button>
+                <span>
+                  {Math.min(page, pages - 1) + 1} / {pages}
+                </span>
+                <button
+                  type="button"
+                  disabled={page >= pages - 1}
+                  onClick={() => setPage((p) => p + 1)}
+                >
+                  下一页
+                </button>
+              </div>
+            )}
+          </section>
+          <aside className="market-detail" aria-label="商品详情">
+            {!current || !detail ? (
+              <p className="market-status">
+                {selected && !detail ? '正在加载价格走势…' : '点击任意商品查看价格走势'}
+              </p>
+            ) : (
+              <>
+                <div className="market-detail-head">
+                  <Thumb id={current.id} color={current.color} big />
+                  <div>
+                    <h2>{current.name}</h2>
+                    <a
+                      href={officialUrl(detail.item.appid, detail.item.hash)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      在官方市场打开 ↗
+                    </a>
+                  </div>
+                  <button
+                    type="button"
+                    className={`market-star big${fav.has(current.id) ? ' on' : ''}`}
+                    onClick={() => toggleFav(current.id)}
+                    aria-label="自选"
+                  >
+                    {fav.has(current.id) ? '★' : '☆'}
+                  </button>
+                </div>
+                <p className="market-detail-price">
+                  <strong className={dir(current.change24)}>
+                    {current.price === null ? '售罄' : price(current.price)}
+                  </strong>
+                  <span className={dir(current.change24)}>
+                    {arrow(current.change24)} <small>24h</small>
+                  </span>
+                  <span className={dir(current.change7d)}>
+                    {arrow(current.change7d)} <small>7天</small>
+                  </span>
+                </p>
+                <dl className="market-stats">
+                  <div>
+                    <dt>最高求购</dt>
+                    <dd>{price(current.buyPrice)}</dd>
+                  </div>
+                  <div>
+                    <dt>买卖价差</dt>
+                    <dd>
+                      {current.price !== null && current.buyPrice !== null
+                        ? price(current.price - current.buyPrice)
+                        : '--'}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>在售数量</dt>
+                    <dd>{current.depth}</dd>
+                  </div>
+                  <div>
+                    <dt>求购数量</dt>
+                    <dd>{current.buyDepth}</dd>
+                  </div>
+                </dl>
+                <div className="market-periods" role="group" aria-label="价格走势范围">
+                  {RANGES.map((r) => (
+                    <button
+                      key={r.days}
+                      type="button"
+                      aria-pressed={range === r.days}
+                      onClick={() => setRange(r.days)}
+                    >
+                      {r.label}
+                    </button>
+                  ))}
+                </div>
+                <PriceChart key={`${detail.item.id}-${range}`} points={points} colors={colors} />
+                <p className="market-note">
+                  {detail.ticks < 2
+                    ? '数据点还很少，需要多抓取几轮才会有走势。'
+                    : '最低售价走势，涨跌幅从所选范围的起点算起。'}
+                </p>
+              </>
+            )}
+          </aside>
+        </div>
+      </main>
+    </div>
+  );
+}

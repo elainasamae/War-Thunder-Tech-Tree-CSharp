@@ -1,0 +1,637 @@
+{
+  "schema": 1,
+  "unit_id": "f_15e",
+  "commit": "6869f5d428002e65ea6bc4965177fd1508e114f6",
+  "slot_count": 13,
+  "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/6869f5d428002e65ea6bc4965177fd1508e114f6/aces.vromfs.bin_u/gamedata/flightmodels/f_15e.blkx",
+  "limits": {
+    "max_mass_kg": 11793,
+    "max_left_mass_kg": 5896,
+    "max_right_mass_kg": 5896,
+    "max_imbalance_kg": 1900
+  },
+  "slots": [
+    {
+      "id": 1,
+      "tier": 12,
+      "order": 1,
+      "not_for_imbalance": false,
+      "options": [
+        {
+          "id": "aim_9l_default",
+          "name": "1 × AIM-9L Sidewinder air-to-air missiles",
+          "name_zh": "1 × AIM-9L 响尾蛇 空对空导弹",
+          "stores": [
+            {
+              "id": "us_aim9l_sidewinder_default",
+              "name": "AIM-9L Sidewinder air-to-air missiles",
+              "name_zh": "AIM-9L 响尾蛇 空对空导弹",
+              "count": 1
+            }
+          ],
+          "mass_kg": 84.46,
+          "weight_complete": true,
+          "requires": [],
+          "excludes": [],
+          "required_mods": [],
+          "icon": "missile_type_b_air_to_air",
+          "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/missile_type_b_air_to_air.png"
+        },
+        {
+          "id": "aim_9m_slot1",
+          "name": "1 × AIM-9M Sidewinder air-to-air missiles",
+          "name_zh": "1 × AIM-9M 响尾蛇 空对空导弹",
+          "stores": [
+            {
+              "id": "us_aim9m_sidewinder_default",
+              "name": "AIM-9M Sidewinder air-to-air missiles",
+              "name_zh": "AIM-9M 响尾蛇 空对空导弹",
+              "count": 1
+            }
+          ],
+          "mass_kg": 84.46,
+          "weight_complete": true,
+          "requires": [],
+          "excludes": [],
+          "required_mods": [],
+          "icon": "missile_type_f_air_to_air",
+          "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/missile_type_f_air_to_air.png"
+        },
+        {
+          "id": "aim_120b_slot1",
+          "name": "1 × AIM-120B AMRAAM air-to-air missiles",
+          "name_zh": "1 × AIM-120B AMRAAM 空对空导弹",
+          "stores": [
+            {
+              "id": "us_aim_120b",
+              "name": "AIM-120B AMRAAM air-to-air missiles",
+              "name_zh": "AIM-120B AMRAAM 空对空导弹",
+              "count": 1
+            }
+          ],
+          "mass_kg": 156.4894,
+          "weight_complete": true,
+          "requires": [],
+          "excludes": [],
+          "required_mods": [
+            "us_aim_120b_c"
+          ],
+          "icon": "missile_type_f_air_to_air_midrange",
+          "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/missile_type_f_air_to_air_midrange.png"
+        },
+        {
+          "id": "aim_120c_slot1",
+          "name": "1 × AIM-120C-5 AMRAAM air-to-air missiles",
+          "name_zh": "1 × AIM-120C-5 AMRAAM 空对空导弹",
+          "stores": [
+            {
+              "id": "us_aim_120c_5",
+              "name": "AIM-120C-5 AMRAAM air-to-air missiles",
+              "name_zh": "AIM-120C-5 AMRAAM 空对空导弹",
+              "count": 1
+            }
+          ],
+          "mass_kg": 161.4789,
+          "weight_complete": true,
+          "requires": [],
+          "excludes": [],
+          "required_mods": [
+            "us_aim_120b_c"
+          ],
+          "icon": "missile_type_s_air_to_air_midrange",
+          "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/missile_type_s_air_to_air_midrange.png"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tier": 11,
+      "order": 3,
+      "not_for_imbalance": false,
+      "options": [
+        {
+          "id": "us_gbu_12_slot2",
+          "name": "1 × GBU-12 Paveway II guided bomb",
+          "name_zh": "1 × GBU-12 宝石路 II 制导炸弹",
+          "stores": [
+            {
+              "id": "us_gbu_12_paveway_2",
+              "name": "GBU-12 Paveway II guided bomb",
+              "name_zh": "GBU-12 宝石路 II 制导炸弹",
+              "count": 1
+            }
+          ],
+          "mass_kg": 277.14,
+          "weight_complete": true,
+          "requires": [
+            {
+              "slot": 6,
+              "option": "sniper"
+            }
+          ],
+          "excludes": [
+            {
+              "slot": 1,
+              "option": "aim_9l_default"
+            },
+            {
+              "slot": 1,
+              "option": "aim_9m_slot1"
+            },
+            {
+              "slot": 1,
+              "option": "aim_120b_slot1"
+            },
+            {
+              "slot": 1,
+              "option": "aim_120c_slot1"
+            },
+            {
+              "slot": 3,
+              "option": "aim_9l_slot3"
+            },
+            {
+              "slot": 3,
+              "option": "aim_9m_slot3"
+            },
+            {
+              "slot": 3,
+              "option": "aim_120b_slot3_default"
+            },
+            {
+              "slot": 3,
+              "option": "aim_120c_slot3_default"
+            }
+          ],
+          "required_mods": [
+            "us_gbu_laser"
+          ],
+          "icon": "guided_bomb_middle_laser",
+          "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/guided_bomb_middle_laser.png"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tier": 10,
+      "order": 5,
+      "not_for_imbalance": false,
+      "options": [
+        {
+          "id": "aim_9l_slot3",
+          "name": "1 × AIM-9L Sidewinder air-to-air missiles",
+          "name_zh": "1 × AIM-9L 响尾蛇 空对空导弹",
+          "stores": [
+            {
+              "id": "us_aim9l_sidewinder",
+              "name": "AIM-9L Sidewinder air-to-air missiles",
+              "name_zh": "AIM-9L 响尾蛇 空对空导弹",
+              "count": 1
+            }
+          ],
+          "mass_kg": 84.46,
+          "weight_complete": true,
+          "requires": [],
+          "excludes": [],
+          "required_mods": [
+            "us_aim_9l"
+          ],
+          "icon": "missile_type_b_air_to_air",
+          "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/missile_type_b_air_to_air.png"
+        },
+        {
+          "id": "aim_9m_slot3",
+          "name": "1 × AIM-9M Sidewinder air-to-air missiles",
+          "name_zh": "1 × AIM-9M 响尾蛇 空对空导弹",
+          "stores": [
+            {
+              "id": "us_aim9m_sidewinder",
+              "name": "AIM-9M Sidewinder air-to-air missiles",
+              "name_zh": "AIM-9M 响尾蛇 空对空导弹",
+              "count": 1
+            }
+          ],
+          "mass_kg": 84.46,
+          "weight_complete": true,
+          "requires": [],
+          "excludes": [],
+          "required_mods": [
+            "us_aim_9m"
+          ],
+          "icon": "missile_type_f_air_to_air",
+          "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/missile_type_f_air_to_air.png"
+        },
+        {
+          "id": "aim_120b_slot3_default",
+          "name": "1 × AIM-120B AMRAAM air-to-air missiles",
+          "name_zh": "1 × AIM-120B AMRAAM 空对空导弹",
+          "stores": [
+            {
+              "id": "us_aim_120b_default",
+              "name": "AIM-120B AMRAAM air-to-air missiles",
+              "name_zh": "AIM-120B AMRAAM 空对空导弹",
+              "count": 1
+            }
+          ],
+          "mass_kg": 156.4894,
+          "weight_complete": true,
+          "requires": [],
+          "excludes": [],
+          "required_mods": [],
+          "icon": "missile_type_f_air_to_air_midrange",
+          "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/missile_type_f_air_to_air_midrange.png"
+        },
+        {
+          "id": "aim_120c_slot3_default",
+          "name": "1 × AIM-120C-5 AMRAAM air-to-air missiles",
+          "name_zh": "1 × AIM-120C-5 AMRAAM 空对空导弹",
+          "stores": [
+            {
+              "id": "us_aim_120c_5_default",
+              "name": "AIM-120C-5 AMRAAM air-to-air missiles",
+              "name_zh": "AIM-120C-5 AMRAAM 空对空导弹",
+              "count": 1
+            }
+          ],
+          "mass_kg": 161.4789,
+          "weight_complete": true,
+          "requires": [],
+          "excludes": [],
+          "required_mods": [],
+          "icon": "missile_type_s_air_to_air_midrange",
+          "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/missile_type_s_air_to_air_midrange.png"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tier": 9,
+      "order": 7,
+      "not_for_imbalance": true,
+      "options": []
+    },
+    {
+      "id": 5,
+      "tier": 8,
+      "order": 9,
+      "not_for_imbalance": true,
+      "options": []
+    },
+    {
+      "id": 6,
+      "tier": 7,
+      "order": 11,
+      "not_for_imbalance": true,
+      "options": [
+        {
+          "id": "sniper",
+          "name": "1 × Sniper targeting pod",
+          "name_zh": "1 × 狙击手 瞄准吊舱",
+          "stores": [
+            {
+              "id": "us_sniper_atp_targeting_pod",
+              "name": "Sniper targeting pod",
+              "name_zh": "狙击手 瞄准吊舱",
+              "count": 1
+            }
+          ],
+          "mass_kg": 202,
+          "weight_complete": true,
+          "requires": [],
+          "excludes": [],
+          "required_mods": [
+            "us_sniper_pod"
+          ],
+          "icon": "flir_container",
+          "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/flir_container.png"
+        },
+        {
+          "id": "ltc_left",
+          "name": "60 × Countermeasures + 30 × Large caliber countermeasures",
+          "name_zh": "60 × 干扰弹 + 30 × 大口径干扰弹",
+          "stores": [
+            {
+              "id": "countermeasure_split_launcher_jet",
+              "name": "Countermeasures",
+              "name_zh": "干扰弹",
+              "count": 60
+            },
+            {
+              "id": "countermeasure_large_split_launcher_jet",
+              "name": "Large caliber countermeasures",
+              "name_zh": "大口径干扰弹",
+              "count": 30
+            }
+          ],
+          "mass_kg": 0,
+          "weight_complete": true,
+          "requires": [],
+          "excludes": [],
+          "required_mods": [],
+          "icon": "ltc",
+          "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/ltc.png"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "tier": 6,
+      "order": 13,
+      "not_for_imbalance": true,
+      "options": []
+    },
+    {
+      "id": 8,
+      "tier": 5,
+      "order": 12,
+      "not_for_imbalance": true,
+      "options": []
+    },
+    {
+      "id": 9,
+      "tier": 4,
+      "order": 10,
+      "not_for_imbalance": true,
+      "options": []
+    },
+    {
+      "id": 10,
+      "tier": 3,
+      "order": 8,
+      "not_for_imbalance": true,
+      "options": []
+    },
+    {
+      "id": 11,
+      "tier": 2,
+      "order": 6,
+      "not_for_imbalance": false,
+      "options": [
+        {
+          "id": "aim_9l_slot11",
+          "name": "1 × AIM-9L Sidewinder air-to-air missiles",
+          "name_zh": "1 × AIM-9L 响尾蛇 空对空导弹",
+          "stores": [
+            {
+              "id": "us_aim9l_sidewinder",
+              "name": "AIM-9L Sidewinder air-to-air missiles",
+              "name_zh": "AIM-9L 响尾蛇 空对空导弹",
+              "count": 1
+            }
+          ],
+          "mass_kg": 84.46,
+          "weight_complete": true,
+          "requires": [],
+          "excludes": [],
+          "required_mods": [
+            "us_aim_9l"
+          ],
+          "icon": "missile_type_b_air_to_air",
+          "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/missile_type_b_air_to_air.png"
+        },
+        {
+          "id": "aim_9m_slot11",
+          "name": "1 × AIM-9M Sidewinder air-to-air missiles",
+          "name_zh": "1 × AIM-9M 响尾蛇 空对空导弹",
+          "stores": [
+            {
+              "id": "us_aim9m_sidewinder",
+              "name": "AIM-9M Sidewinder air-to-air missiles",
+              "name_zh": "AIM-9M 响尾蛇 空对空导弹",
+              "count": 1
+            }
+          ],
+          "mass_kg": 84.46,
+          "weight_complete": true,
+          "requires": [],
+          "excludes": [],
+          "required_mods": [
+            "us_aim_9m"
+          ],
+          "icon": "missile_type_f_air_to_air",
+          "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/missile_type_f_air_to_air.png"
+        },
+        {
+          "id": "aim_120b_slot11_default",
+          "name": "1 × AIM-120B AMRAAM air-to-air missiles",
+          "name_zh": "1 × AIM-120B AMRAAM 空对空导弹",
+          "stores": [
+            {
+              "id": "us_aim_120b_default",
+              "name": "AIM-120B AMRAAM air-to-air missiles",
+              "name_zh": "AIM-120B AMRAAM 空对空导弹",
+              "count": 1
+            }
+          ],
+          "mass_kg": 156.4894,
+          "weight_complete": true,
+          "requires": [],
+          "excludes": [],
+          "required_mods": [],
+          "icon": "missile_type_f_air_to_air_midrange",
+          "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/missile_type_f_air_to_air_midrange.png"
+        },
+        {
+          "id": "aim_120c_slot11_default",
+          "name": "1 × AIM-120C-5 AMRAAM air-to-air missiles",
+          "name_zh": "1 × AIM-120C-5 AMRAAM 空对空导弹",
+          "stores": [
+            {
+              "id": "us_aim_120c_5_default",
+              "name": "AIM-120C-5 AMRAAM air-to-air missiles",
+              "name_zh": "AIM-120C-5 AMRAAM 空对空导弹",
+              "count": 1
+            }
+          ],
+          "mass_kg": 161.4789,
+          "weight_complete": true,
+          "requires": [],
+          "excludes": [],
+          "required_mods": [],
+          "icon": "missile_type_s_air_to_air_midrange",
+          "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/missile_type_s_air_to_air_midrange.png"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "tier": 1,
+      "order": 4,
+      "not_for_imbalance": false,
+      "options": [
+        {
+          "id": "mer_cbu_87b_x4_slot12",
+          "name": "4 × CBU-87/B Combined Effects Munition",
+          "name_zh": "4 × CBU-87/B Combined Effects Munition",
+          "stores": [
+            {
+              "id": "us_cbu_87b",
+              "name": "CBU-87/B Combined Effects Munition",
+              "name_zh": "CBU-87/B Combined Effects Munition",
+              "count": 4
+            }
+          ],
+          "mass_kg": 1725.6,
+          "weight_complete": true,
+          "requires": [],
+          "excludes": [],
+          "required_mods": [],
+          "icon": "bombs_small_high_drag_group_x4",
+          "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/bombs_small_high_drag_group_x4.png"
+        },
+        {
+          "id": "us_gbu_12_slot12",
+          "name": "1 × GBU-12 Paveway II guided bomb",
+          "name_zh": "1 × GBU-12 宝石路 II 制导炸弹",
+          "stores": [
+            {
+              "id": "us_gbu_12_paveway_2",
+              "name": "GBU-12 Paveway II guided bomb",
+              "name_zh": "GBU-12 宝石路 II 制导炸弹",
+              "count": 1
+            }
+          ],
+          "mass_kg": 277.14,
+          "weight_complete": true,
+          "requires": [
+            {
+              "slot": 6,
+              "option": "sniper"
+            }
+          ],
+          "excludes": [
+            {
+              "slot": 11,
+              "option": "aim_9l_slot11"
+            },
+            {
+              "slot": 11,
+              "option": "aim_9m_slot11"
+            },
+            {
+              "slot": 11,
+              "option": "aim_120b_slot11_default"
+            },
+            {
+              "slot": 11,
+              "option": "aim_120c_slot11_default"
+            },
+            {
+              "slot": 13,
+              "option": "aim_9l_default"
+            },
+            {
+              "slot": 13,
+              "option": "aim_9m_slot13"
+            },
+            {
+              "slot": 13,
+              "option": "aim_120b_slot13"
+            },
+            {
+              "slot": 13,
+              "option": "aim_120c_slot13"
+            }
+          ],
+          "required_mods": [
+            "us_gbu_laser"
+          ],
+          "icon": "guided_bomb_middle_laser",
+          "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/guided_bomb_middle_laser.png"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "tier": 0,
+      "order": 2,
+      "not_for_imbalance": false,
+      "options": [
+        {
+          "id": "aim_9l_default",
+          "name": "1 × AIM-9L Sidewinder air-to-air missiles",
+          "name_zh": "1 × AIM-9L 响尾蛇 空对空导弹",
+          "stores": [
+            {
+              "id": "us_aim9l_sidewinder_default",
+              "name": "AIM-9L Sidewinder air-to-air missiles",
+              "name_zh": "AIM-9L 响尾蛇 空对空导弹",
+              "count": 1
+            }
+          ],
+          "mass_kg": 84.46,
+          "weight_complete": true,
+          "requires": [],
+          "excludes": [],
+          "required_mods": [],
+          "icon": "missile_type_b_air_to_air",
+          "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/missile_type_b_air_to_air.png"
+        },
+        {
+          "id": "aim_9m_slot13",
+          "name": "1 × AIM-9M Sidewinder air-to-air missiles",
+          "name_zh": "1 × AIM-9M 响尾蛇 空对空导弹",
+          "stores": [
+            {
+              "id": "us_aim9m_sidewinder_default",
+              "name": "AIM-9M Sidewinder air-to-air missiles",
+              "name_zh": "AIM-9M 响尾蛇 空对空导弹",
+              "count": 1
+            }
+          ],
+          "mass_kg": 84.46,
+          "weight_complete": true,
+          "requires": [],
+          "excludes": [],
+          "required_mods": [],
+          "icon": "missile_type_f_air_to_air",
+          "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/missile_type_f_air_to_air.png"
+        },
+        {
+          "id": "aim_120b_slot13",
+          "name": "1 × AIM-120B AMRAAM air-to-air missiles",
+          "name_zh": "1 × AIM-120B AMRAAM 空对空导弹",
+          "stores": [
+            {
+              "id": "us_aim_120b",
+              "name": "AIM-120B AMRAAM air-to-air missiles",
+              "name_zh": "AIM-120B AMRAAM 空对空导弹",
+              "count": 1
+            }
+          ],
+          "mass_kg": 156.4894,
+          "weight_complete": true,
+          "requires": [],
+          "excludes": [],
+          "required_mods": [
+            "us_aim_120b_c"
+          ],
+          "icon": "missile_type_f_air_to_air_midrange",
+          "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/missile_type_f_air_to_air_midrange.png"
+        },
+        {
+          "id": "aim_120c_slot13",
+          "name": "1 × AIM-120C-5 AMRAAM air-to-air missiles",
+          "name_zh": "1 × AIM-120C-5 AMRAAM 空对空导弹",
+          "stores": [
+            {
+              "id": "us_aim_120c_5",
+              "name": "AIM-120C-5 AMRAAM air-to-air missiles",
+              "name_zh": "AIM-120C-5 AMRAAM 空对空导弹",
+              "count": 1
+            }
+          ],
+          "mass_kg": 161.4789,
+          "weight_complete": true,
+          "requires": [],
+          "excludes": [],
+          "required_mods": [
+            "us_aim_120b_c"
+          ],
+          "icon": "missile_type_s_air_to_air_midrange",
+          "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/missile_type_s_air_to_air_midrange.png"
+        }
+      ]
+    }
+  ]
+}

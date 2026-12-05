@@ -1,0 +1,150 @@
+/* Shared theme tokens: tactical style. Deep steel panels, amber accent, olive for success,
+   thin rules and small radii; the light theme is a field-map variant of the same palette. */
+:root[data-theme] {
+  color-scheme: light;
+  --page: #e9ebe4;
+  --page-grid: rgba(60, 70, 52, 0.07);
+  --text: #1b2128;
+  --text-secondary: #4b5561;
+  --muted: #69727d;
+  --line: rgba(58, 66, 76, 0.22);
+  --line-strong: rgba(58, 66, 76, 0.38);
+  --accent: #a86f00;
+  --accent-hover: #8c5c00;
+  --accent-soft: rgba(201, 138, 10, 0.14);
+  --accent-line: rgba(168, 111, 0, 0.45);
+  --accent-contrast: #fffaf0;
+  --olive: #5b7a37;
+  --olive-soft: rgba(91, 122, 55, 0.14);
+  --danger: #b4372f;
+  --danger-soft: rgba(180, 55, 47, 0.12);
+  --surface: rgba(250, 250, 246, 0.92);
+  --surface-soft: rgba(237, 239, 232, 0.92);
+  --surface-hover: #e3e6dc;
+  --surface-floating: rgba(252, 252, 249, 0.98);
+  --radius-sm: 3px;
+  --radius: 5px;
+  --radius-lg: 7px;
+  --font-mono: 'JetBrains Mono', 'Cascadia Mono', Consolas, 'SFMono-Regular', monospace;
+  --uid-line: var(--line);
+  --uid-muted: var(--muted);
+  --uid-blue: var(--accent);
+  --flight-0: #c98a0a;
+  --flight-1: #b4372f;
+  --flight-2: #2f8f83;
+  --flight-3: #6f5bb5;
+  background-color: var(--page);
+  color: var(--text);
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #0f1318;
+  --page-grid: rgba(150, 165, 180, 0.045);
+  --text: #dde2e8;
+  --text-secondary: #a3adb9;
+  --muted: #7f8a97;
+  --line: rgba(120, 136, 156, 0.24);
+  --line-strong: rgba(120, 136, 156, 0.42);
+  --accent: #e0a526;
+  --accent-hover: #f2bb45;
+  --accent-soft: rgba(224, 165, 38, 0.13);
+  --accent-line: rgba(224, 165, 38, 0.42);
+  --accent-contrast: #15110a;
+  --olive: #8fae66;
+  --olive-soft: rgba(143, 174, 102, 0.14);
+  --danger: #e5634f;
+  --danger-soft: rgba(229, 99, 79, 0.14);
+  --surface: rgba(25, 31, 39, 0.94);
+  --surface-soft: rgba(20, 25, 32, 0.94);
+  --surface-hover: #232b36;
+  --surface-floating: rgba(28, 35, 44, 0.98);
+  --flight-0: #e0a526;
+  --flight-1: #e5634f;
+  --flight-2: #4fc1b2;
+  --flight-3: #a993e8;
+}
+/* Primary actions read as amber plates with dark lettering in both themes. */
+:root[data-theme] .primary-button,
+:root[data-theme] .uid-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+:root[data-theme] .primary-button:hover:not(:disabled),
+:root[data-theme] .uid-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+.theme-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  min-height: 40px;
+  color: var(--text-secondary);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 8px;
+  background: var(--surface);
+}
+.theme-control select {
+  width: auto;
+  min-width: 0;
+  padding: 8px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.theme-control select option {
+  background: var(--page);
+  color: var(--text);
+}
+:root {
+  scroll-padding-top: 16px;
+}
+input,
+select,
+textarea {
+  accent-color: var(--accent);
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+@media (max-width: 800px) {
+  .theme-control {
+    min-height: 44px;
+  }
+  .theme-control select {
+    font-size: 16px;
+    min-height: 42px;
+  }
+  input:not([type='checkbox']):not([type='range']),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+  button,
+  a {
+    touch-action: manipulation;
+  }
+  input[type='range'] {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}

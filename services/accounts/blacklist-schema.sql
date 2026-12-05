@@ -1,0 +1,18 @@
+CREATE TABLE IF NOT EXISTS blacklist_players (
+  uid VARCHAR(20) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+  nickname VARCHAR(128) NOT NULL,
+  reason TEXT NOT NULL,
+  evidence TEXT NOT NULL,
+  updated_at VARCHAR(32) CHARACTER SET ascii NOT NULL,
+  added_by VARCHAR(80) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE IF NOT EXISTS blacklist_overrides (
+  uid VARCHAR(20) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+  nickname VARCHAR(128) NOT NULL,
+  aliases TEXT NOT NULL,
+  reason TEXT NOT NULL,
+  evidence TEXT NOT NULL,
+  updated_at VARCHAR(32) CHARACTER SET ascii NOT NULL,
+  updated_by VARCHAR(80) NOT NULL,
+  deleted TINYINT NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

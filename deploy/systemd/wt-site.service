@@ -1,0 +1,24 @@
+[Unit]
+Description=War Thunder standalone website API
+After=network.target mysqld.service wt-accounts.service
+Requires=mysqld.service wt-accounts.service
+
+[Service]
+Type=simple
+User=wtaccounts
+Group=wtaccounts
+WorkingDirectory=/opt/wt-accounts/app
+EnvironmentFile=/etc/wt-accounts.env
+EnvironmentFile=/etc/wt-site.env
+ExecStart=/usr/bin/node site-server.mjs
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/wt-site
+MemoryMax=384M
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,94 @@
+.missile-telemetry-card {
+  position: fixed;
+  z-index: 100;
+  width: min(292px, calc(100vw - 16px));
+  padding: 15px 16px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  backdrop-filter: blur(16px);
+  box-shadow:
+    0 10px 40px light-dark(#344f8824, rgba(0, 0, 0, 0.23)),
+    0 2px 8px light-dark(#344f8810, rgba(0, 0, 0, 0.1));
+  color: var(--text);
+  font-family: Inter, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  font-size: 12px;
+  line-height: 1.5;
+  pointer-events: none;
+  visibility: hidden;
+  box-sizing: border-box;
+}
+.missile-telemetry-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.missile-telemetry-heading > span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.missile-telemetry-heading strong {
+  font-size: 15px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.missile-telemetry-heading time {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.missile-telemetry-phase {
+  margin: 5px 0 12px 16px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.missile-telemetry-card dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px 14px;
+  margin: 0;
+}
+.missile-telemetry-card dt {
+  color: var(--muted);
+  font-size: 10px;
+}
+.missile-telemetry-card dd {
+  margin: 2px 0 0;
+  font-size: 12px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+.missile-telemetry-locks {
+  display: grid;
+  gap: 3px;
+  margin: 12px 0 0;
+  padding: 9px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  font-size: 11px;
+  color: var(--muted);
+}
+.missile-telemetry-locks li {
+  display: flex;
+  gap: 8px;
+}
+.missile-telemetry-locks li.passed {
+  color: var(--text);
+}
+.missile-telemetry-locks time {
+  flex: 0 0 42px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.missile-telemetry-card p {
+  padding-top: 9px;
+  margin: 12px 0 0;
+  border-top: 1px solid var(--line);
+  font-size: 10px;
+  line-height: 1.6;
+  color: var(--muted);
+}
