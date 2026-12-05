@@ -1,0 +1,13 @@
+.shot-paint-label {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  z-index: 1;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.75rem;
+  pointer-events: none;
+}
+.shot-paint-label:empty { display: none; }

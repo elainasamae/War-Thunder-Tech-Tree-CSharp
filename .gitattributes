@@ -2,8 +2,7 @@
 
 *.json text eol=lf
 *.md text eol=lf
-*.cs text eol=crlf
-*.csproj text eol=crlf
-*.sln text eol=crlf
-*.props text eol=crlf
 
+# Keep frozen model bundle bytes reproducible across checkouts.
+Data/assets/*.js text eol=lf
+src/shot/aircraftGarage.css text eol=lf

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="/legacy-redirect.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f1318" />
+    <meta name="description" content="战雷 UID 黑名单查询：按战争雷霆（War Thunder）玩家 UID、昵称或记录原因检索社区公开名单，查看玩家已知昵称、记录原因与更新时间，提交黑名单添加申请。" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235777ef'/%3E%3Cpath d='M16 6l9 4v7c0 5-9 10-9 10S7 22 7 17v-7z' stroke='white' fill='none' stroke-width='2'/%3E%3C/svg%3E"
+    />
+    <title>战雷 UID 黑名单查询（战争雷霆）| WTWIKI</title>
+    <script>
+      (() => {
+        let preference = 'system';
+        try {
+          preference = localStorage.getItem('wt-theme') || 'dark';
+        } catch {}
+        const theme =
+          preference === 'dark' ||
+          (preference !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+            ? 'dark'
+            : 'light';
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+        document
+          .querySelector('meta[name="theme-color"]')
+          ?.setAttribute('content', theme === 'dark' ? '#0f1318' : '#e9ebe4');
+      })();
+    </script>
+    <link rel="canonical" href="https://wtwiki.pw/blacklist/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="WTWIKI 战雷中文工具站" />
+    <meta property="og:title" content="战雷 UID 黑名单查询（战争雷霆）| WTWIKI" />
+    <meta property="og:description" content="战雷 UID 黑名单查询：按战争雷霆（War Thunder）玩家 UID、昵称或记录原因检索社区公开名单，查看玩家已知昵称、记录原因与更新时间，提交黑名单添加申请。" />
+    <meta property="og:url" content="https://wtwiki.pw/blacklist/" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"战雷 UID 黑名单查询（战争雷霆）| WTWIKI","url":"https://wtwiki.pw/blacklist/","description":"战雷 UID 黑名单查询：按战争雷霆（War Thunder）玩家 UID、昵称或记录原因检索社区公开名单，查看玩家已知昵称、记录原因与更新时间，提交黑名单添加申请。","keywords":["战雷黑名单","战争雷霆 UID 查询","玩家黑名单","UID 黑名单查询","War Thunder UID blacklist"],"inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","@id":"https://wtwiki.pw/#website","name":"WTWIKI 战雷中文工具站","url":"https://wtwiki.pw/"}}</script>
+  </head>
+  <body>
+    <div id="root"><main><h1>战争雷霆 UID 黑名单查询</h1><p>战雷 UID 黑名单查询：按战争雷霆（War Thunder）玩家 UID、昵称或记录原因检索社区公开名单，查看玩家已知昵称、记录原因与更新时间，提交黑名单添加申请。</p><nav aria-label="功能入口"><ul><li><a href="/">战争雷霆中文工具站</a></li><li><a href="/tree/">战争雷霆科技树与研发规划</a></li><li><a href="/replays/">战争雷霆玩家战绩与战斗回放查询</a></li><li><a href="/missiles/">战争雷霆导弹弹道计算与对比</a></li><li><a href="/missiles/3d/">战争雷霆三维导弹弹道模拟</a></li><li><a href="/blacklist/">战争雷霆 UID 黑名单查询</a></li><li><a href="/gamedata/">战争雷霆弹药拆包数据查询</a></li></ul></nav><p>本站为社区工具站，与游戏官方无隶属关系。交互工具需要启用 JavaScript。</p></main></div>
+    <script type="module" src="/src/uid/main.tsx"></script>
+  </body>
+</html>

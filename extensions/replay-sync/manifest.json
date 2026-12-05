@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "战雷授权同步助手",
+  "description": "把当前浏览器的战雷官网登录和市场登录自动同步到你的社区工具网站，免去手动复制 Cookie 和 Token。",
+  "version": "1.1.0",
+  "permissions": [
+    "cookies",
+    "storage",
+    "alarms",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://warthunder.com/*",
+    "https://trade.gaijin.net/*",
+    "https://wtwiki.pw/*"
+  ],
+  "background": {
+    "service_worker": "background.mjs",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "授权同步",
+    "default_icon": {
+      "128": "icon.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://wtwiki.pw/account/*",
+        "https://wtwiki.pw/a/*"
+      ],
+      "js": [
+        "pair.js"
+      ],
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://trade.gaijin.net/*"
+      ],
+      "js": [
+        "market.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'"
+  },
+  "icons": {
+    "128": "icon.png"
+  }
+}

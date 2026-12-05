@@ -1,0 +1,101 @@
+{
+  "description": "Original vehicle class symbols distributed by the official War Thunder Wiki; SVG bytes are unmodified.",
+  "attribution": "War Thunder and original game/UI assets are the property of Gaijin Entertainment / Gaijin Games Kft.",
+  "retrieved_at": "2026-11-10T13:43:02.853Z",
+  "role_source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/6869f5d428002e65ea6bc4965177fd1508e114f6/gui.vromfs.bin_u/scripts/unit/unitinforoles.nut",
+  "mapping": "First enabled basic role in each unit's tag order, then unitRoleFontIcons; official wiki asset aliases below only change the filename, never the vehicle role.",
+  "aliases": {
+    "attack_helicopter": {
+      "icon": "assault",
+      "evidence": "https://wiki.warthunder.com/unit/ah_64a",
+      "fragment": "/static/class_icon/assault.svg#icon"
+    },
+    "utility_helicopter": {
+      "icon": "bomber",
+      "evidence": "https://wiki.warthunder.com/unit/uh_1b",
+      "fragment": "/static/class_icon/bomber.svg#icon"
+    }
+  },
+  "assets": {
+    "fighter": {
+      "source": "https://wiki.warthunder.com/static/class_icon/fighter.svg",
+      "sha256": "8c104f64d7ea13fab22d6f090ef358f64880096337060fd6b0da91f338f6e6e2",
+      "bytes": 352
+    },
+    "assault": {
+      "source": "https://wiki.warthunder.com/static/class_icon/assault.svg",
+      "sha256": "476728d563c6ee373b7edaeba087cb6189f4bb150fc590a7f6ebd380d3ab3e85",
+      "bytes": 354
+    },
+    "bomber": {
+      "source": "https://wiki.warthunder.com/static/class_icon/bomber.svg",
+      "sha256": "30b40c3488bd9bc0ddbf407a05e961d0ec296858f9282c2895b2375f3cff7117",
+      "bytes": 358
+    },
+    "light_tank": {
+      "source": "https://wiki.warthunder.com/static/class_icon/light_tank.svg",
+      "sha256": "6d16feaceb11d1da16938fcc40ccdef13058950a40fac8f408e7e9fd545f99b2",
+      "bytes": 345
+    },
+    "medium_tank": {
+      "source": "https://wiki.warthunder.com/static/class_icon/medium_tank.svg",
+      "sha256": "7ad38a4e3054279f9ad5a16e853fadb2f2278323ca66b2689ab78bae20362aaa",
+      "bytes": 364
+    },
+    "heavy_tank": {
+      "source": "https://wiki.warthunder.com/static/class_icon/heavy_tank.svg",
+      "sha256": "bd179c6f6ad2b825fcba89db896c783f1b5d1a9e3021fbbb293e4ccb54378b21",
+      "bytes": 397
+    },
+    "tank_destroyer": {
+      "source": "https://wiki.warthunder.com/static/class_icon/tank_destroyer.svg",
+      "sha256": "1cdc2b065327bd1f19cb25307637851eaf9ef049e4e8ef7dc415952b43a6ec16",
+      "bytes": 368
+    },
+    "spaa": {
+      "source": "https://wiki.warthunder.com/static/class_icon/spaa.svg",
+      "sha256": "20f461da5cb2e69052e49cf2ca4373303d776464c3457be0f8911238d7903194",
+      "bytes": 380
+    },
+    "gun_boat": {
+      "source": "https://wiki.warthunder.com/static/class_icon/gun_boat.svg",
+      "sha256": "15c10f948a3c6314bd2100fad701e93f12338b444013e390133b0fd68ae6f415",
+      "bytes": 378
+    },
+    "heavy_gun_boat": {
+      "source": "https://wiki.warthunder.com/static/class_icon/heavy_gun_boat.svg",
+      "sha256": "a669c77a38eeb340393cf9b843f90df81f85a4535ea13b9b78f833ec02c7fdb0",
+      "bytes": 353
+    },
+    "naval_ferry_barge": {
+      "source": "https://wiki.warthunder.com/static/class_icon/naval_ferry_barge.svg",
+      "sha256": "4e01fc572e1fb385d968418ecf16ae3d1741ad6b14f41be1791ca412504997f3",
+      "bytes": 380
+    },
+    "destroyer": {
+      "source": "https://wiki.warthunder.com/static/class_icon/destroyer.svg",
+      "sha256": "00f1648fb564a4ada5222c1be3677de8f943c8abf3fe5ffe30c48b33366f9ab3",
+      "bytes": 403
+    },
+    "light_cruiser": {
+      "source": "https://wiki.warthunder.com/static/class_icon/light_cruiser.svg",
+      "sha256": "d129b170a17bab414827b7adea1a019e657eae2cbbce3c93bd259aad94b2d384",
+      "bytes": 431
+    },
+    "cruiser": {
+      "source": "https://wiki.warthunder.com/static/class_icon/cruiser.svg",
+      "sha256": "5400e3a29c7a85d92c68ce82d685c441f784f4886680bead56ffdd716392524a",
+      "bytes": 402
+    },
+    "battlecruiser": {
+      "source": "https://wiki.warthunder.com/static/class_icon/battlecruiser.svg",
+      "sha256": "8f2a7645b2987bb5a50257d967dd0ea76a48451e8a341462a48ad6a39e2af17f",
+      "bytes": 431
+    },
+    "battleship": {
+      "source": "https://wiki.warthunder.com/static/class_icon/battleship.svg",
+      "sha256": "daf68ab7815e303463b0af4c7794e743ec8fccf36a6dc8f9d1442f086e1efb77",
+      "bytes": 450
+    }
+  }
+}

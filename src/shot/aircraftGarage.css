@@ -1,0 +1,48 @@
+.air-kinds { margin: 4px 0 16px; }
+.shot-views.air-kinds button[aria-pressed="true"], .air-layout .shot-views button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.air-layout { display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); align-items: start; gap: 16px; }
+.air-facts { margin: 0; }
+.air-facts div { display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px dashed var(--line); font-size: 13px; }
+.air-facts dt { color: var(--text-secondary); }
+.air-facts dd { margin: 0; font-weight: 600; }
+.air-loadout { margin-top: 12px; min-width: 0; }
+.air-loadout select { min-width: 0; max-width: 100%; text-overflow: ellipsis; }
+.air-loadout-modes { max-width: 100%; }
+.air-mounts { min-width: 0; margin: 14px 0; }
+.air-mount-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-size: 14px; }
+.air-mount-heading button { padding: 4px 8px; font-size: 12px; }
+.air-mount-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 4px; margin-bottom: 12px; }
+.air-mount-grid button { display: grid; gap: 3px; min-width: 0; padding: 6px; text-align: left; }
+.air-mount-grid b { font-size: 12px; }
+.air-mount-grid span { font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.air-mounts .shot-field { margin-bottom: 6px; }
+.air-mount-options { display: grid; gap: 4px; max-height: 13rem; overflow-y: auto; }
+.air-mount-options button { padding: 6px 8px; text-align: left; font-size: 13px; overflow-wrap: anywhere; }
+.air-mounts button[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); border-color: var(--accent); }
+.air-canvas { position: absolute; inset: 0; }
+.inspection-modes { margin: 4px 0 16px 12px; }
+.inspection-modes button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
+.ground-inspection { display: grid; grid-template-columns: minmax(185px, 240px) minmax(0, 1fr) minmax(210px, 280px); align-items: start; gap: 16px; }
+.ground-inspection > * { min-width: 0; }
+.inspection-details select { width: 100%; text-overflow: ellipsis; }
+.inspection-details dd { text-align: right; overflow-wrap: anywhere; min-width: 0; }
+.inspection-details dt { flex-shrink: 0; }
+.inspection-details .air-facts div { gap: 12px; }
+.inspection-details small { display: block; color: var(--text-secondary); font-weight: normal; }
+.inspection-hide-part { margin-top: 10px; }
+@media (max-width: 950px) {
+  .ground-inspection { grid-template-columns: minmax(180px, 220px) minmax(0, 1fr); }
+  .inspection-details { grid-column: 2; }
+}
+@media (max-width: 760px) {
+  .inspection-modes { margin-left: 0; }
+  .ground-inspection { grid-template-columns: minmax(0, 1fr); }
+  .inspection-details { grid-column: auto; }
+  .air-layout { grid-template-columns: minmax(0, 1fr); }
+  .air-mount-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 76px; overflow-x: auto; padding-bottom: 4px; }
+  .air-mount-options { max-height: min(20dvh, 10rem); }
+  .air-layout .shot-scene { min-height: 300px; height: min(60dvh, 560px); }
+}

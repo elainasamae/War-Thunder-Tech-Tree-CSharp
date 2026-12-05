@@ -1,0 +1,78 @@
+:root {
+  color-scheme: light dark;
+  font:
+    14px 'Segoe UI',
+    'Microsoft YaHei',
+    sans-serif;
+  background: light-dark(#f5f8ff, #1b273a);
+  color: light-dark(#263751, #e0e8f5);
+}
+body {
+  width: 320px;
+  margin: 0;
+  padding: 20px;
+  box-sizing: border-box;
+}
+h1 {
+  font-size: 20px;
+  margin: 0 0 14px;
+}
+p {
+  line-height: 1.7;
+  font-size: 12px;
+}
+.notice {
+  background: light-dark(#e8efff, #263751);
+  padding: 12px;
+  border-radius: 10px;
+}
+#state {
+  font-weight: 600;
+  margin: 16px 0 6px;
+}
+small {
+  opacity: 0.75;
+}
+.actions {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+button {
+  padding: 10px;
+  border: 1px solid light-dark(#cdd8f0, #465879);
+  border-radius: 9px;
+  background: light-dark(white, #263751);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+#connect {
+  background: #5375e8;
+  color: white;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+h2 {
+  font-size: 14px;
+  margin: 0 0 4px;
+}
+.item {
+  margin-top: 14px;
+}
+.item #state,
+.item [role='status'] {
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+.flag {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: #d93025;
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+}

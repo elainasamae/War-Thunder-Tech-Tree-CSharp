@@ -40,10 +40,17 @@
       "research_rp": 0,
       "purchase_display": "390,000",
       "purchase_sl": 390000,
-      "battle_rating_ab": "8.7",
-      "battle_rating_rb": "9.0",
+      "battle_rating_ab": "9.7",
+      "battle_rating_rb": "9.7",
       "battle_rating_sb": "8.7",
-      "fetch_status": "OK"
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
     },
     {
       "rank": "V",
@@ -67,10 +74,17 @@
       "research_rp": 150000,
       "purchase_display": "490,000",
       "purchase_sl": 490000,
-      "battle_rating_ab": "8.7",
-      "battle_rating_rb": "9.3",
+      "battle_rating_ab": "9.7",
+      "battle_rating_rb": "9.7",
       "battle_rating_sb": "8.7",
-      "fetch_status": "OK"
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_utility_helicopter",
+        "name": "Utility Helicopter",
+        "name_zh": "通用直升机",
+        "icon": "bomber",
+        "color": "#9bf266"
+      }
     },
     {
       "rank": "VI",
@@ -95,9 +109,16 @@
       "purchase_display": "980,000",
       "purchase_sl": 980000,
       "battle_rating_ab": "9.3",
-      "battle_rating_rb": "10.3",
-      "battle_rating_sb": "9.3",
-      "fetch_status": "OK"
+      "battle_rating_rb": "9.3",
+      "battle_rating_sb": "8.7",
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
     },
     {
       "rank": "VI",
@@ -111,7 +132,7 @@
       "group_position": null,
       "premium_kind": null,
       "unit_id": "oh_58d_china",
-      "vehicle": "OH-58D",
+      "vehicle": "␗OH-58D",
       "requirement_id": "sa_342l_china",
       "requirement_name": "SA.342L Gazelle",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/oh_58d_china.png",
@@ -121,10 +142,17 @@
       "research_rp": 380000,
       "purchase_display": "1,000,000",
       "purchase_sl": 1000000,
-      "battle_rating_ab": "9.7",
-      "battle_rating_rb": "10.3",
+      "battle_rating_ab": "11.0",
+      "battle_rating_rb": "11.0",
       "battle_rating_sb": "10.3",
-      "fetch_status": "OK"
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
     },
     {
       "rank": "VI",
@@ -148,10 +176,17 @@
       "research_rp": 380000,
       "purchase_display": "1,000,000",
       "purchase_sl": 1000000,
-      "battle_rating_ab": "9.7",
-      "battle_rating_rb": "11.0",
+      "battle_rating_ab": "11.3",
+      "battle_rating_rb": "11.3",
       "battle_rating_sb": "9.7",
-      "fetch_status": "OK"
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
     },
     {
       "rank": "VI",
@@ -165,9 +200,9 @@
       "group_position": null,
       "premium_kind": null,
       "unit_id": "ah_1w_china",
-      "vehicle": "AH-1W",
+      "vehicle": "␗AH-1W",
       "requirement_id": "oh_58d_china",
-      "requirement_name": "OH-58D",
+      "requirement_name": "␗OH-58D",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ah_1w_china.png",
       "url": "https://wiki.warthunder.com/unit/ah_1w_china",
       "tree_order": 6,
@@ -175,10 +210,17 @@
       "research_rp": 390000,
       "purchase_display": "1,010,000",
       "purchase_sl": 1010000,
-      "battle_rating_ab": "10.0",
+      "battle_rating_ab": "11.0",
       "battle_rating_rb": "11.0",
       "battle_rating_sb": "10.7",
-      "fetch_status": "OK"
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
     },
     {
       "rank": "VI",
@@ -202,10 +244,17 @@
       "research_rp": 390000,
       "purchase_display": "1,010,000",
       "purchase_sl": 1010000,
-      "battle_rating_ab": "10.3",
-      "battle_rating_rb": "11.7",
+      "battle_rating_ab": "12.3",
+      "battle_rating_rb": "12.3",
       "battle_rating_sb": "10.3",
-      "fetch_status": "OK"
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
     },
     {
       "rank": "VI",
@@ -219,20 +268,27 @@
       "group_position": null,
       "premium_kind": "premium",
       "unit_id": "mi_35m_pakistan",
-      "vehicle": "Mi-35M",
+      "vehicle": "▄Mi-35M",
       "requirement_id": null,
       "requirement_name": null,
       "image_url": "https://static.encyclopedia.warthunder.com/slots/mi_35m_pakistan.png",
       "url": "https://wiki.warthunder.com/unit/mi_35m_pakistan",
       "research_display": "0",
       "research_rp": 0,
-      "battle_rating_ab": "10.7",
-      "battle_rating_rb": "10.7",
+      "battle_rating_ab": "11.0",
+      "battle_rating_rb": "11.0",
       "battle_rating_sb": "10.3",
       "tree_order": 8,
       "purchase_display": "9,090",
       "purchase_sl": 9090,
-      "fetch_status": "Non-researchable vehicle; stored as 0"
+      "fetch_status": "Non-researchable vehicle; stored as 0",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
     },
     {
       "rank": "VI",
@@ -253,13 +309,20 @@
       "url": "https://wiki.warthunder.com/unit/z_19e",
       "research_display": "0",
       "research_rp": 0,
-      "battle_rating_ab": "10.3",
-      "battle_rating_rb": "11.7",
+      "battle_rating_ab": "12.3",
+      "battle_rating_rb": "12.3",
       "battle_rating_sb": "10.3",
       "tree_order": 9,
       "purchase_display": "8,560",
       "purchase_sl": 8560,
-      "fetch_status": "Non-researchable vehicle; stored as 0"
+      "fetch_status": "Non-researchable vehicle; stored as 0",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
     },
     {
       "rank": "VII",
@@ -283,10 +346,17 @@
       "research_rp": 400000,
       "purchase_display": "1,020,000",
       "purchase_sl": 1020000,
-      "battle_rating_ab": "10.7",
-      "battle_rating_rb": "11.7",
+      "battle_rating_ab": "12.3",
+      "battle_rating_rb": "12.3",
       "battle_rating_sb": "10.7",
-      "fetch_status": "OK"
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
     },
     {
       "rank": "VII",
@@ -300,9 +370,9 @@
       "group_position": null,
       "premium_kind": null,
       "unit_id": "ah_64e_china",
-      "vehicle": "AH-64E",
+      "vehicle": "␗AH-64E",
       "requirement_id": "ah_1w_china",
-      "requirement_name": "AH-1W",
+      "requirement_name": "␗AH-1W",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ah_64e_china.png",
       "url": "https://wiki.warthunder.com/unit/ah_64e_china",
       "tree_order": 11,
@@ -310,10 +380,17 @@
       "research_rp": 400000,
       "purchase_display": "1,030,000",
       "purchase_sl": 1030000,
-      "battle_rating_ab": "11.0",
-      "battle_rating_rb": "13.0",
+      "battle_rating_ab": "13.3",
+      "battle_rating_rb": "13.3",
       "battle_rating_sb": "11.0",
-      "fetch_status": "OK"
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
     },
     {
       "rank": "VII",
@@ -337,10 +414,17 @@
       "research_rp": 400000,
       "purchase_display": "1,030,000",
       "purchase_sl": 1030000,
-      "battle_rating_ab": "11.0",
-      "battle_rating_rb": "13.0",
+      "battle_rating_ab": "13.3",
+      "battle_rating_rb": "13.3",
       "battle_rating_sb": "11.0",
-      "fetch_status": "OK"
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
     },
     {
       "rank": "VII",
@@ -361,15 +445,24 @@
       "url": "https://wiki.warthunder.com/unit/z_10a",
       "research_display": "0",
       "research_rp": 0,
-      "battle_rating_ab": "10.7",
-      "battle_rating_rb": "11.7",
+      "battle_rating_ab": "12.3",
+      "battle_rating_rb": "12.3",
       "battle_rating_sb": "10.7",
       "tree_order": 13,
       "purchase_display": "1,070,000",
       "purchase_sl": 1070000,
-      "fetch_status": "Non-researchable vehicle; stored as 0"
+      "fetch_status": "Non-researchable vehicle; stored as 0",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      },
+      "squadron_research_rp": 520000
     }
   ],
-  "game_data_version": "2.59.0.7",
-  "game_data_source": "War Thunder shop.blkx / wpcost.blkx"
+  "game_data_version": "2.60.0.29",
+  "game_data_source": "War Thunder shop.blkx / wpcost.blkx",
+  "game_data_synced_at": "2026-11-04T12:08:03.072Z"
 }

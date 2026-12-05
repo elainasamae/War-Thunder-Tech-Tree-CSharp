@@ -1,0 +1,15 @@
+[Unit]
+Description=WTWIKI datamine (/gamedata/) automatic update
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Shares the release lock with manual deploys, so the two never switch `current` at the same time.
+ExecStart=/usr/bin/flock -w 900 /run/wt-release.lock /usr/bin/node /opt/wt-datamine-update/tools/datamine-auto-update.mjs
+Environment=SITE_ROOT=/var/www/war-thunder-tech-tree
+Environment=WORK_DIR=/var/lib/wt-datamine-update
+Nice=10
+IOSchedulingClass=idle
+MemoryMax=768M
+TimeoutStartSec=2h

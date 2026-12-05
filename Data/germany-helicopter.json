@@ -30,7 +30,7 @@
       "group_position": null,
       "premium_kind": null,
       "unit_id": "sa_313b",
-      "vehicle": "SA 313B Alouette II",
+      "vehicle": "◄SA 313B Alouette II",
       "requirement_id": null,
       "requirement_name": null,
       "image_url": "https://static.encyclopedia.warthunder.com/slots/sa_313b.png",
@@ -40,10 +40,17 @@
       "research_rp": 0,
       "purchase_display": "390,000",
       "purchase_sl": 390000,
-      "battle_rating_ab": "8.7",
-      "battle_rating_rb": "8.3",
+      "battle_rating_ab": "9.0",
+      "battle_rating_rb": "9.0",
       "battle_rating_sb": "8.7",
-      "fetch_status": "OK"
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_utility_helicopter",
+        "name": "Utility Helicopter",
+        "name_zh": "通用直升机",
+        "icon": "bomber",
+        "color": "#9bf266"
+      }
     },
     {
       "rank": "V",
@@ -57,9 +64,9 @@
       "group_position": null,
       "premium_kind": null,
       "unit_id": "uh_1d",
-      "vehicle": "UH-1D",
+      "vehicle": "◄UH-1D",
       "requirement_id": "sa_313b",
-      "requirement_name": "SA 313B Alouette II",
+      "requirement_name": "◄SA 313B Alouette II",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/uh_1d.png",
       "url": "https://wiki.warthunder.com/unit/uh_1d",
       "tree_order": 2,
@@ -68,9 +75,16 @@
       "purchase_display": "490,000",
       "purchase_sl": 490000,
       "battle_rating_ab": "9.0",
-      "battle_rating_rb": "8.3",
+      "battle_rating_rb": "9.0",
       "battle_rating_sb": "8.7",
-      "fetch_status": "OK"
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_utility_helicopter",
+        "name": "Utility Helicopter",
+        "name_zh": "通用直升机",
+        "icon": "bomber",
+        "color": "#9bf266"
+      }
     },
     {
       "rank": "V",
@@ -84,9 +98,9 @@
       "group_position": null,
       "premium_kind": null,
       "unit_id": "mi_8tb",
-      "vehicle": "Mi-8TB",
+      "vehicle": "◊Mi-8TB",
       "requirement_id": "sa_313b",
-      "requirement_name": "SA 313B Alouette II",
+      "requirement_name": "◄SA 313B Alouette II",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/mi_8tb.png",
       "url": "https://wiki.warthunder.com/unit/mi_8tb",
       "tree_order": 3,
@@ -94,10 +108,17 @@
       "research_rp": 150000,
       "purchase_display": "490,000",
       "purchase_sl": 490000,
-      "battle_rating_ab": "9.0",
+      "battle_rating_ab": "8.0",
       "battle_rating_rb": "8.0",
       "battle_rating_sb": "8.7",
-      "fetch_status": "OK"
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
     },
     {
       "rank": "V",
@@ -119,12 +140,19 @@
       "research_display": "0",
       "research_rp": 0,
       "battle_rating_ab": "9.7",
-      "battle_rating_rb": "9.3",
+      "battle_rating_rb": "9.7",
       "battle_rating_sb": "9.7",
       "tree_order": 4,
       "purchase_display": null,
       "purchase_sl": null,
-      "fetch_status": "Non-researchable vehicle; stored as 0"
+      "fetch_status": "Non-researchable vehicle; stored as 0",
+      "classification": {
+        "code": "type_utility_helicopter",
+        "name": "Utility Helicopter",
+        "name_zh": "通用直升机",
+        "icon": "bomber",
+        "color": "#9bf266"
+      }
     },
     {
       "rank": "VI",
@@ -140,7 +168,7 @@
       "unit_id": "bo_105pah1",
       "vehicle": "BO 105 PAH-1",
       "requirement_id": "uh_1d",
-      "requirement_name": "UH-1D",
+      "requirement_name": "◄UH-1D",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/bo_105pah1.png",
       "url": "https://wiki.warthunder.com/unit/bo_105pah1",
       "tree_order": 5,
@@ -149,9 +177,16 @@
       "purchase_display": "980,000",
       "purchase_sl": 980000,
       "battle_rating_ab": "9.7",
-      "battle_rating_rb": "9.3",
+      "battle_rating_rb": "9.7",
       "battle_rating_sb": "9.7",
-      "fetch_status": "OK"
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_utility_helicopter",
+        "name": "Utility Helicopter",
+        "name_zh": "通用直升机",
+        "icon": "bomber",
+        "color": "#9bf266"
+      }
     },
     {
       "rank": "VI",
@@ -165,9 +200,9 @@
       "group_position": null,
       "premium_kind": null,
       "unit_id": "mi_24d_german",
-      "vehicle": "Mi-24D",
+      "vehicle": "◊Mi-24D",
       "requirement_id": "mi_8tb",
-      "requirement_name": "Mi-8TB",
+      "requirement_name": "◊Mi-8TB",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/mi_24d_german.png",
       "url": "https://wiki.warthunder.com/unit/mi_24d_german",
       "tree_order": 6,
@@ -175,10 +210,17 @@
       "research_rp": 360000,
       "purchase_display": "980,000",
       "purchase_sl": 980000,
-      "battle_rating_ab": "9.3",
-      "battle_rating_rb": "8.7",
+      "battle_rating_ab": "9.0",
+      "battle_rating_rb": "9.0",
       "battle_rating_sb": "9.3",
-      "fetch_status": "OK"
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
     },
     {
       "rank": "VI",
@@ -203,9 +245,16 @@
       "purchase_display": "990,000",
       "purchase_sl": 990000,
       "battle_rating_ab": "9.7",
-      "battle_rating_rb": "9.3",
+      "battle_rating_rb": "9.7",
       "battle_rating_sb": "9.7",
-      "fetch_status": "OK"
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_utility_helicopter",
+        "name": "Utility Helicopter",
+        "name_zh": "通用直升机",
+        "icon": "bomber",
+        "color": "#9bf266"
+      }
     },
     {
       "rank": "VI",
@@ -219,9 +268,9 @@
       "group_position": null,
       "premium_kind": null,
       "unit_id": "mi_24p_german",
-      "vehicle": "Mi-24P",
+      "vehicle": "◊Mi-24P",
       "requirement_id": "mi_24d_german",
-      "requirement_name": "Mi-24D",
+      "requirement_name": "◊Mi-24D",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/mi_24p_german.png",
       "url": "https://wiki.warthunder.com/unit/mi_24p_german",
       "tree_order": 8,
@@ -230,9 +279,16 @@
       "purchase_display": "1,000,000",
       "purchase_sl": 1000000,
       "battle_rating_ab": "10.0",
-      "battle_rating_rb": "9.7",
+      "battle_rating_rb": "10.0",
       "battle_rating_sb": "9.7",
-      "fetch_status": "OK"
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
     },
     {
       "rank": "VI",
@@ -246,7 +302,7 @@
       "group_position": null,
       "premium_kind": "premium",
       "unit_id": "mi_24p_german_hfs80",
-      "vehicle": "Mi-24P HFS 80",
+      "vehicle": "◄Mi-24P HFS 80",
       "requirement_id": null,
       "requirement_name": null,
       "image_url": "https://static.encyclopedia.warthunder.com/slots/mi_24p_german_hfs80.png",
@@ -254,12 +310,19 @@
       "research_display": "0",
       "research_rp": 0,
       "battle_rating_ab": "10.0",
-      "battle_rating_rb": "9.7",
+      "battle_rating_rb": "10.0",
       "battle_rating_sb": "9.7",
       "tree_order": 9,
       "purchase_display": "8,730",
       "purchase_sl": 8730,
-      "fetch_status": "Non-researchable vehicle; stored as 0"
+      "fetch_status": "Non-researchable vehicle; stored as 0",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
     },
     {
       "rank": "VII",
@@ -283,10 +346,17 @@
       "research_rp": 400000,
       "purchase_display": "1,020,000",
       "purchase_sl": 1020000,
-      "battle_rating_ab": "10.0",
-      "battle_rating_rb": "12.7",
-      "battle_rating_sb": "10.7",
-      "fetch_status": "OK"
+      "battle_rating_ab": "10.7",
+      "battle_rating_rb": "10.7",
+      "battle_rating_sb": "10.3",
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
     },
     {
       "rank": "VII",
@@ -300,20 +370,27 @@
       "group_position": null,
       "premium_kind": "premium",
       "unit_id": "tiger_had_spain",
-      "vehicle": "Tigre HAD-E",
+      "vehicle": "▄Tigre HAD-E",
       "requirement_id": null,
       "requirement_name": null,
       "image_url": "https://static.encyclopedia.warthunder.com/slots/tiger_had_spain.png",
       "url": "https://wiki.warthunder.com/unit/tiger_had_spain",
       "research_display": "0",
       "research_rp": 0,
-      "battle_rating_ab": "10.7",
-      "battle_rating_rb": "11.0",
+      "battle_rating_ab": "11.3",
+      "battle_rating_rb": "11.3",
       "battle_rating_sb": "10.7",
       "tree_order": 11,
       "purchase_display": null,
       "purchase_sl": null,
-      "fetch_status": "Non-researchable vehicle; stored as 0"
+      "fetch_status": "Non-researchable vehicle; stored as 0",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
     },
     {
       "rank": "VII",
@@ -336,13 +413,21 @@
       "research_rp": 400000,
       "purchase_display": "1,020,000",
       "purchase_sl": 1020000,
-      "battle_rating_ab": "10.0",
-      "battle_rating_rb": "12.7",
+      "battle_rating_ab": "13.0",
+      "battle_rating_rb": "13.0",
       "battle_rating_sb": "12.7",
       "fetch_status": "Game data; official Wiki tree not yet updated",
-      "tree_order": 12
+      "tree_order": 12,
+      "classification": {
+        "code": "type_utility_helicopter",
+        "name": "Utility Helicopter",
+        "name_zh": "通用直升机",
+        "icon": "bomber",
+        "color": "#9bf266"
+      }
     }
   ],
-  "game_data_version": "2.59.0.7",
-  "game_data_source": "War Thunder shop.blkx / wpcost.blkx"
+  "game_data_version": "2.60.0.29",
+  "game_data_source": "War Thunder shop.blkx / wpcost.blkx",
+  "game_data_synced_at": "2026-11-04T12:08:03.072Z"
 }

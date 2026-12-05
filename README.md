@@ -1,75 +1,88 @@
-# War Thunder 科技树查看器（C# 原生 Windows 版）
+# WTWIKI 战争雷霆中文工具站（本地项目）
 
-这是从 Electron/React 版本迁移出的 C#/.NET 8 WinForms 工程，主要面向 Windows x64。界面使用原生窗口和双缓冲自绘科技树，不启动浏览器，也不嵌入 Chromium。
+https://wtwiki.pw 的源码和数据。前端是 Vite + React 多页面网站，后端是部署在自建服务器上的 Node 服务。
 
-本项目是非官方社区项目，与 Gaijin Entertainment 无隶属或认可关系。
+## 获取源码
 
-## 性能设计
+此分支包含网站源码、构建配置和开发用数据索引。完整车辆模型、贴图、地图资源、拆包明细和历史发布文件由网站数据服务保存。本地若需完整的模型与地图功能，请将对应版本的资源放入 `Data/shot/`、`Data/maps/` 和 `Data/datamine/`。
 
-- 启动时只读取国家、中文名称和当前科技树。
-- 弹药、挂载、车辆性能、辅助设备和改装件在右键查看时按需加载，并在内存中缓存。
-- 科技树采用单个双缓冲自绘控件，只绘制当前可视区域，不为每辆载具创建一组 WinForms 子控件。
-- 载具图片异步下载，不阻塞科技树操作；离线时仍可正常使用文字和全部本地数据。
-- 发布版启用 x64、ReadyToRun、自包含和单文件主程序。
+## 启动
 
-## 已迁移功能
+双击根目录的 **启动本地网站.cmd**，等待终端显示地址，再打开 **http://127.0.0.1:5173/**。
 
-- 十个国家、陆军/空军/直升机切换。
-- 街机、历史、全真模式权重切换。
-- 中文/英文载具名称切换。
-- 科技树原生绘制、前置连线、载具组折叠/展开。
-- 点击选择、研发点和银狮汇总。
-- 最快研发路径及等级解锁数量规则。
-- 右键以原生卡片查看车辆资料、辅助设备、性能、弹药穿深表、可筛选挂点和改装件网格。
-- 官网链接、复制载具 ID、异步载具图片。
-
-## 开发
-
-要求 .NET 8 SDK：
+保持启动窗口开启，按 Ctrl+C 停止。也可在当前目录执行：
 
 ```powershell
-dotnet build -c Release
-dotnet run --project src/WarThunderTechTree.Native
+npm.cmd run dev
 ```
 
-运行数据自检：
+需要 Node.js 22.12 或更高版本，缺少依赖时启动脚本自动执行 npm ci。端口占用时使用：
 
 ```powershell
-dotnet run --project src/WarThunderTechTree.Native -c Release -- --self-test
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/start-local.ps1 -Port 5174
 ```
 
-发布 Windows x64 独立运行版：
+科技树、载具资料和弹道参数使用 Data 里的本地数据，计算在浏览器完成。账号、黑名单、回放、战绩和胜率接口由 Vite 代理到 **https://wtwiki.pw**，需要联网，登录状态由本地浏览器保存。项目目录不包含服务器密码、数据库密码或官网 Cookie。
+
+## 页面
+
+`pages/` 里每个文件夹就是同名网址的页面入口，页面代码在 `src/` 的对应文件夹。
+
+所有页面共用 `src/shared/SiteHeader.tsx`。顶部导航按「载具资料」「战绩查询」「作战工具」分组，首页、市场行情和账户保留直接入口。新增功能时，在 `src/shared/SiteNavigation.tsx` 的 `groups` 中加入对应分类的链接、图标和说明，桌面下拉菜单与手机分组面板会同步更新。
+
+| 网址 | 页面 | 代码 |
+| --- | --- | --- |
+| `/` | 首页 | `src/home` |
+| `/tree/` | 科技树与研发规划 | `src/tree` |
+| `/replays/` | 战绩查询与战斗回放 | `src/replays` |
+| `/player/` | 玩家载具数据 | `src/player` |
+| `/winrates/` | 系别胜率 | `src/winrates` |
+| `/missiles/` | 导弹弹道（`?type=agm` 空对地，`?type=sam` 地对空） | `src/missiles` |
+| `/missiles/3d/` | 三维导弹弹道 | `src/missiles3d` |
+| `/models/` | 载具模型 | `src/shot` |
+| `/map/` | 战场地图（`?type=air` 全真空战） | `src/maps` |
+| `/gamedata/` | 拆包数据 | `src/datamine` |
+| `/blacklist/` | UID 黑名单 | `src/uid` |
+| `/account/` | 账户 | `src/accounts` |
+
+以前的一字母网址（`/t/`、`/r/`、`/p/`、`/m/`、`/m/3d/`、`/s/`、`/d/`、`/u/`、`/a/`）在线上由 nginx 301 永久跳转到新网址（`deploy/nginx/wtwiki-domain.conf`），保留 `?` 参数和 `#` 部分；构建时也在旧网址生成跳转页作为备用，开发服务器同样跳转。对应关系在 `vite.config.ts` 的 `movedPages`。
+
+## 目录
+
+```
+pages/        页面入口 HTML，文件夹即网址（Vite 的 root）
+src/          页面代码，每个页面一个文件夹；shared/ 为共用组件和样式
+  self-host/  自建服务器的网站 API（npm run build:self-host 打包）
+Data/         网站数据，原样发布到网站根目录（Vite 的 publicDir）
+tools/        数据更新与构建脚本（update-*、build-*、datamine-*）
+tests/        单元测试；tests/browser/ 为 Playwright 浏览器测试
+docs/         说明文档
+  api/        对外接口文档（机器人查询、科技树图片、胜率等）
+deploy/       服务器配置参考：nginx/ 与 systemd/
+services/     账号服务 wt-accounts（独立 Node 服务）
+extensions/   回放授权同步浏览器扩展
+db/           SQLite 表结构与迁移（本地黑名单预览与测试）
+artifacts/    本地缓存、截图、打包输出和本地凭据（Git 忽略）
+dist/         构建输出（Git 忽略）
+```
+
+## 构建与检查
 
 ```powershell
-dotnet publish src/WarThunderTechTree.Native/WarThunderTechTree.Native.csproj -c Release -r win-x64 --self-contained true -o artifacts/release/win-x64
+npm.cmd run build            # 类型检查 + 前端构建，输出 dist/client
+npm.cmd run preview          # 预览构建结果 http://127.0.0.1:4173/
+npm.cmd test                 # 单元测试
+npm.cmd run test:e2e         # 浏览器测试
+npm.cmd run build:self-host  # 打包网站 API，输出 artifacts/self-host/server.mjs
 ```
 
-## 目录结构
+不要直接双击 HTML，请通过启动脚本或预览命令访问。本地修改需通过网站的发布流程上线。
 
-```text
-War-Thunder-Tech-Tree-CSharp-20260917/
-├─ WarThunder科技树.exe             可直接双击运行的单文件程序
-├─ Data/                            唯一的数据目录
-├─ src/                             C# 源代码
-├─ artifacts/
-│  ├─ build/                        编译中间文件和输出
-│  ├─ release/win-x64/              完整发布副本
-│  ├─ verification/                 界面验证截图
-│  └─ backups/                      结构调整前的必要备份
-├─ WarThunderTechTree.Native.sln    Visual Studio 解决方案
-├─ Directory.Build.props            统一编译输出位置
-└─ README.md                        项目说明
-```
+## 文档
 
-本地交付目录中的 `WarThunder科技树.exe` 可以直接双击运行，只依赖同级 `Data` 目录。GitHub 源码仓库不提交 EXE 和构建产物；执行上面的发布命令后，可在 `artifacts/release/win-x64` 获得完整运行副本。所有编译、发布和验证产物均存放在 `artifacts` 下，不会散落在源码目录或工程根目录。
-
-## 开源许可
-
-项目原创源代码和工程文件采用 [MIT License](LICENSE)。`Data` 中的第三方游戏数据、载具名称、图片链接和商标不因本项目的 MIT 许可而被重新授权，详情见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
-
-欢迎通过 Issue 报告数据或功能问题，也欢迎提交 Pull Request。提交代码前请先运行：
-
-```powershell
-dotnet build WarThunderTechTree.Native.sln -c Release
-dotnet run --project src/WarThunderTechTree.Native -c Release --no-build -- --self-test
-```
+- [docs/api/](docs/api/README.md)：对外接口文档，全部接口的总览和机器人查询、科技树图片接口说明
+- [REPLAYS.md](docs/REPLAYS.md)、[replay-timeline.md](docs/replay-timeline.md)、[REPLAY-AUTO-SORTIES.md](docs/REPLAY-AUTO-SORTIES.md)：回放与战绩
+- [DATAMINE.md](docs/DATAMINE.md)：拆包数据；[MISSILES.md](docs/MISSILES.md)：导弹弹道
+- [ACCOUNTS.md](docs/ACCOUNTS.md)：账户；[UID-WEB.md](docs/UID-WEB.md)：UID 黑名单
+- [CHANGELOG.md](docs/CHANGELOG.md)：10 月 18 日及以前的更新日志，之后的见 https://wtwiki.pw/changelog.md
+- [HISTORY.md](docs/HISTORY.md)：早期版本与验证记录（原 README）

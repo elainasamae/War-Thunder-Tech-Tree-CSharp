@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+if [ "${RENEWED_LINEAGE:-}" = /etc/letsencrypt/live/wtwiki.pw ]; then
+    /usr/sbin/haproxy -c -q -f /etc/haproxy/wtwiki-http3.cfg
+    /usr/bin/systemctl reload haproxy.service
+fi
