@@ -1,7 +1,9 @@
 import publicPages from './public-pages.json';
 import siteTitles from './site-titles.json';
 import {
+  crawlerPattern,
   isChineseLanguage,
+  languageStorageKey,
   isSiteLanguage,
   matchSiteLanguage,
   siteLocale,
@@ -12,7 +14,7 @@ import {
 export { siteLocales, type SiteLanguage } from './site-locales';
 export type LanguagePreference = SiteLanguage | 'auto';
 
-const languageKey = 'wt-site-language';
+const languageKey = languageStorageKey;
 export const vehicleNameLanguageKey = 'wt-vehicle-name-language';
 
 function isPreference(value: string | null): value is LanguagePreference {
@@ -63,8 +65,13 @@ function browserLanguages(): readonly string[] {
   return navigator.languages?.length ? navigator.languages : [navigator.language];
 }
 
+// Crawlers read each address in its own language; visitors on "auto" follow their browser.
 export const siteLanguage: SiteLanguage =
-  typeof window === 'undefined' ? 'zh' : resolveSiteLanguage(readLanguagePreference(), browserLanguages());
+  typeof window === 'undefined'
+    ? 'zh'
+    : crawlerPattern.test(navigator.userAgent) && readLanguagePreference() === 'auto'
+      ? 'zh'
+      : resolveSiteLanguage(readLanguagePreference(), browserLanguages());
 /** True for Simplified and Traditional Chinese, which show the Chinese data names. */
 export const chineseSite = isChineseLanguage(siteLanguage);
 /** Which of the data's two name languages (zh, en) this page shows. */

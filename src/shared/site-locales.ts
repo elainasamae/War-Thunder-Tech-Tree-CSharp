@@ -2,6 +2,11 @@
 // bare address (/tree/); every other language is the same page under its prefix (/en/tree/).
 // Kept free of browser code so the build tools can import it too.
 
+/** localStorage key holding the visitor's language choice ('auto' or a language code). */
+export const languageStorageKey = 'wt-site-language';
+/** Search engine and link-preview crawlers keep the address they asked for. */
+export const crawlerPattern = /bot|crawl|spider|slurp|preview|facebookexternalhit/i;
+
 export const siteLanguageCodes = ['zh', 'zh-TW', 'en', 'ru', 'de', 'fr', 'es', 'pt', 'pl', 'ja', 'ko'] as const;
 export type SiteLanguage = (typeof siteLanguageCodes)[number];
 

@@ -11,7 +11,15 @@ import pages_pt from '../src/shared/public-pages.pt.json';
 import pages_pl from '../src/shared/public-pages.pl.json';
 import pages_ja from '../src/shared/public-pages.ja.json';
 import pages_ko from '../src/shared/public-pages.ko.json';
-import { prefixedLocales, siteLocale, siteLocales, splitLanguagePath, type SiteLanguage } from '../src/shared/site-locales';
+import {
+  crawlerPattern,
+  languageStorageKey,
+  prefixedLocales,
+  siteLocale,
+  siteLocales,
+  splitLanguagePath,
+  type SiteLanguage,
+} from '../src/shared/site-locales';
 
 type PageText = { heading: string; title: string; description: string; intro?: string };
 const site = 'https://wtwiki.pw';
@@ -38,8 +46,37 @@ function alternateLinks(path: string) {
     .join('\n    ');
 }
 
+// Runs in <head> of the Chinese pages, before anything is painted: a visitor whose chosen or browser
+// language is not Simplified Chinese goes straight to that language's address. Search engine
+// crawlers stay, so the Chinese pages remain indexable in Chinese.
+const languageRedirect = `<script>
+      (() => {
+        try {
+          if (${crawlerPattern}.test(navigator.userAgent)) return;
+          const prefixes = ${JSON.stringify(Object.fromEntries(siteLocales.map((locale) => [locale.code, locale.prefix])))};
+          const known = (value) => typeof value === 'string' && Object.hasOwn(prefixes, value);
+          let language = new URL(location.href).searchParams.get('lang');
+          if (!known(language) && language !== 'auto') {
+            try { language = localStorage.getItem('${languageStorageKey}'); } catch { language = null; }
+          }
+          if (!known(language)) {
+            language = 'en';
+            for (const tag of navigator.languages?.length ? navigator.languages : [navigator.language]) {
+              const parts = String(tag).toLowerCase().split(/[-_]/);
+              const match = parts[0] === 'zh'
+                ? (parts.some((part) => ['tw', 'hk', 'mo', 'hant'].includes(part)) ? 'zh-TW' : 'zh')
+                : parts[0];
+              if (known(match)) { language = match; break; }
+            }
+          }
+          if (language !== 'zh') location.replace(prefixes[language] + location.pathname + location.search + location.hash);
+        } catch {}
+      })();
+    </script>`;
+
 function chineseHtml(html: string, path: string) {
   const withAlternates = html.replace(/^\s*<link rel="alternate" hreflang="[^"]*"[^>]*>/gm, '')
+    .replace('<meta charset="UTF-8" />', `<meta charset="UTF-8" />\n    ${languageRedirect}`)
     .replace('</head>', `  ${alternateLinks(path)}\n  </head>`);
   const languageLinks = prefixedLocales
     .filter((locale) => !withAlternates.includes(`href="${locale.prefix + path}"`))

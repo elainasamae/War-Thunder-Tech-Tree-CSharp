@@ -94,3 +94,27 @@ test('every site language has its own address with its own page text', async ({ 
     await context.close();
   }
 });
+
+test('automatic language sends a visitor to their language address before the page paints', async ({ baseURL, browser }) => {
+  const visitor = await browser.newContext({ baseURL, locale: 'de-DE' });
+  try {
+    const page = await visitor.newPage();
+    await page.goto('/winrates/?from=test');
+    await expect(page).toHaveURL(/\/de\/winrates\/\?from=test/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+    await page.getByRole('combobox', { name: 'Sprache der Website' }).selectOption('zh');
+    await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/winrates\/\?from=test/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
+  } finally {
+    await visitor.close();
+  }
+  const crawler = await browser.newContext({ baseURL, locale: 'en-US', userAgent: 'Mozilla/5.0 (compatible; Googlebot/2.1)' });
+  try {
+    const page = await crawler.newPage();
+    await page.goto('/tree/');
+    await expect(page).toHaveURL(/\/tree\/$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
+  } finally {
+    await crawler.close();
+  }
+});
