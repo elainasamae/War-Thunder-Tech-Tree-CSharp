@@ -171,7 +171,10 @@ export function uiText<T>(value: T): T {
       if (!match) continue;
       return keepWhitespace(pattern.english.replace(/\{(\d+)\}/g, (token, slot: string) => {
         const position = pattern.slots.indexOf(slot);
-        return position < 0 ? token : match[position + 1];
+        if (position < 0) return token;
+        // A slot holding a Chinese word (弹药 in 弹药分类) is translated too; numbers pass through.
+        const captured = match[position + 1];
+        return captured === source ? captured : String(uiText(captured));
       }));
     }
   }

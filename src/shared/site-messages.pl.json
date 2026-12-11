@@ -3154,5 +3154,15 @@
   "Y 高度": "Wysokość Y",
   "跳至": "Przejdź do",
   "跳转到页码": "Przejdź do strony",
-  "游戏外观加载失败。": "Nie udało się wczytać wyglądu z gry."
+  "游戏外观加载失败。": "Nie udało się wczytać wyglądu z gry.",
+  "返回{0}目录": "Powrót do katalogu: {0}",
+  "{0} 条{1}记录": "{0} rekordów ({1})",
+  "{0}目录": "Katalog: {0}",
+  "{0}数据块": "Blok danych: {0}",
+  "正在加载{0}索引…": "Wczytywanie indeksu: {0}…",
+  "未找到这条{0}数据，请返回目录重新选择。": "Nie znaleziono tego rekordu ({0}). Wróć do katalogu i wybierz ponownie.",
+  "使用此{0}的武器与弹链（{1} 种武器 · {2} 处）": "Bronie i taśmy, które tego używają ({0}): broni {1} · miejsc {2}",
+  "{0}阵亡": "{0}: poległ",
+  "{0}对局权重": "BR ({0})",
+  "{0} 个{1}文件": "Pliki ({1}): {0}"
 }
