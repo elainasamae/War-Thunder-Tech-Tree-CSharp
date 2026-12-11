@@ -6,6 +6,9 @@ export default defineConfig({
   workers: 1,
   use: {
     baseURL: 'http://127.0.0.1:4173',
+    // The specs check the Chinese pages. Without this the browser takes the computer's language,
+    // and an English system is sent to /en/ before the page shows.
+    locale: 'zh-CN',
     viewport: { width: 1440, height: 960 },
     trace: 'retain-on-failure',
   },
