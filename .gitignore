@@ -1,20 +1,19 @@
-# Build, release, verification, and backup artifacts
+# Local verification and deployment artifacts
 /artifacts/
-**/bin/
-**/obj/
-
-# Local executable delivery copy
-/WarThunder科技树.exe
-
-# Visual Studio and user-specific files
-/.vs/
-*.user
-*.suo
-*.userosscache
-*.sln.docstates
 *.log
 
 # Operating-system files
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Frontend dependencies and generated output
+/node_modules/
+/dist/
+/Data/vehicle-details/
+/test-results/
+/playwright-report/
+
+# Private local API/database settings
+.env*
+!.env.example

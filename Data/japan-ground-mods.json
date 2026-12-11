@@ -187,7 +187,23 @@
               "purchase_display": "9,000",
               "purchase_sl": 9000,
               "ge_display": "or 330",
-              "ge_cost": 330
+              "ge_cost": 330,
+              "ammunition": [
+                {
+                  "weapon": "30 毫米 ZTM-1 机炮",
+                  "belts": [
+                    {
+                      "name": "高爆",
+                      "rounds": [
+                        "HEI",
+                        "HEI",
+                        "HEI",
+                        "3UBR6"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "30mm_2a72_BTR_AP_ammo_pack",
@@ -200,7 +216,23 @@
               "purchase_display": "9,000",
               "purchase_sl": 9000,
               "ge_display": "or 330",
-              "ge_cost": 330
+              "ge_cost": 330,
+              "ammunition": [
+                {
+                  "weapon": "30 毫米 ZTM-1 机炮",
+                  "belts": [
+                    {
+                      "name": "穿甲",
+                      "rounds": [
+                        "3UBR6",
+                        "3UBR6",
+                        "3UBR6",
+                        "HE-T"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_new_gun",
@@ -304,14 +336,32 @@
               "purchase_display": "10,000",
               "purchase_sl": 10000,
               "ge_display": "or 380",
-              "ge_cost": 380
+              "ge_cost": 380,
+              "ammunition": [
+                {
+                  "weapon": "30 毫米 ZTM-1 机炮",
+                  "belts": [
+                    {
+                      "name": "脱壳穿甲",
+                      "rounds": [
+                        "3UBR8",
+                        "3UBR8",
+                        "3UBR8",
+                        "3UBR8",
+                        "HE-T"
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
       ],
       "mod_count": 22,
       "total_research_rp": 134000,
-      "total_purchase_sl": 221400
+      "total_purchase_sl": 221400,
+      "game_version": "2.60.0.29"
     },
     "jp_halftrack_m16": {
       "vehicle": "M16 MGMC",
@@ -458,7 +508,22 @@
               "purchase_display": "470",
               "purchase_sl": 470,
               "ge_display": "or 75",
-              "ge_cost": 75
+              "ge_cost": 75,
+              "ammunition": [
+                {
+                  "weapon": "12.7 毫米 M2HB 勃朗宁 机枪",
+                  "belts": [
+                    {
+                      "name": "穿甲燃烧",
+                      "rounds": [
+                        "12.7 毫米 M20 穿甲燃烧曳光弹",
+                        "12.7 毫米 M8 穿甲燃烧弹",
+                        "12.7 毫米 M20 穿甲燃烧曳光弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_tank_horizontal_aiming",
@@ -484,7 +549,22 @@
               "purchase_display": "430",
               "purchase_sl": 430,
               "ge_display": "or 70",
-              "ge_cost": 70
+              "ge_cost": 70,
+              "ammunition": [
+                {
+                  "weapon": "12.7 毫米 M2HB 勃朗宁 机枪",
+                  "belts": [
+                    {
+                      "name": "穿甲",
+                      "rounds": [
+                        "12.7 毫米 M2 穿甲弹",
+                        "12.7 毫米 M2 穿甲弹",
+                        "12.7 毫米 M20 穿甲燃烧曳光弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "aa_new_gun",
@@ -510,7 +590,20 @@
               "purchase_display": "600",
               "purchase_sl": 600,
               "ge_display": "or 95",
-              "ge_cost": 95
+              "ge_cost": 95,
+              "ammunition": [
+                {
+                  "weapon": "12.7 毫米 M2HB 勃朗宁 机枪",
+                  "belts": [
+                    {
+                      "name": "穿甲燃烧曳光",
+                      "rounds": [
+                        "12.7 毫米 M20 穿甲燃烧曳光弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_tank_vertical_aiming",
@@ -543,7 +636,8 @@
       ],
       "mod_count": 16,
       "total_research_rp": 8430,
-      "total_purchase_sl": 9430
+      "total_purchase_sl": 9430,
+      "game_version": "2.60.0.29"
     },
     "jp_hiro_sha": {
       "vehicle": "Ro-Go Exp.",
@@ -723,7 +817,8 @@
       ],
       "mod_count": 12,
       "total_research_rp": 4450,
-      "total_purchase_sl": 2680
+      "total_purchase_sl": 2680,
+      "game_version": "2.60.0.29"
     },
     "jp_icv_ifv_prototype": {
       "vehicle": "Type 24 ICV (P)",
@@ -896,7 +991,20 @@
               "purchase_display": "17,000",
               "purchase_sl": 17000,
               "ge_display": "or 400",
-              "ge_cost": 400
+              "ge_cost": 400,
+              "ammunition": [
+                {
+                  "weapon": "30 毫米 Mk 44 巨蝮 II 机炮",
+                  "belts": [
+                    {
+                      "name": "高爆燃烧",
+                      "rounds": [
+                        "MK266"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_new_gun",
@@ -987,7 +1095,20 @@
               "purchase_display": "15,000",
               "purchase_sl": 15000,
               "ge_display": "or 340",
-              "ge_cost": 340
+              "ge_cost": 340,
+              "ammunition": [
+                {
+                  "weapon": "30 毫米 Mk 44 巨蝮 II 机炮",
+                  "belts": [
+                    {
+                      "name": "尾翼稳定脱壳穿甲",
+                      "rounds": [
+                        "MK258"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "30mm_173_HE_VT_ammo_pack",
@@ -1000,7 +1121,20 @@
               "purchase_display": "15,000",
               "purchase_sl": 15000,
               "ge_display": "or 340",
-              "ge_cost": 340
+              "ge_cost": 340,
+              "ammunition": [
+                {
+                  "weapon": "30 毫米 Mk 44 巨蝮 II 机炮",
+                  "belts": [
+                    {
+                      "name": "近炸高爆",
+                      "rounds": [
+                        "MK310"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "art_support",
@@ -1033,7 +1167,8 @@
       ],
       "mod_count": 22,
       "total_research_rp": 213700,
-      "total_purchase_sl": 350000
+      "total_purchase_sl": 350000,
+      "game_version": "2.60.0.29"
     },
     "jp_icv_prototype": {
       "vehicle": "Type 25 RCV (P)",
@@ -1206,7 +1341,20 @@
               "purchase_display": "17,000",
               "purchase_sl": 17000,
               "ge_display": "or 400",
-              "ge_cost": 400
+              "ge_cost": 400,
+              "ammunition": [
+                {
+                  "weapon": "30 毫米 Mk 44 巨蝮 II 机炮",
+                  "belts": [
+                    {
+                      "name": "高爆燃烧",
+                      "rounds": [
+                        "MK266"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_new_gun",
@@ -1297,7 +1445,20 @@
               "purchase_display": "15,000",
               "purchase_sl": 15000,
               "ge_display": "or 340",
-              "ge_cost": 340
+              "ge_cost": 340,
+              "ammunition": [
+                {
+                  "weapon": "30 毫米 Mk 44 巨蝮 II 机炮",
+                  "belts": [
+                    {
+                      "name": "尾翼稳定脱壳穿甲",
+                      "rounds": [
+                        "MK258"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "30mm_173_HE_VT_ammo_pack",
@@ -1310,7 +1471,20 @@
               "purchase_display": "15,000",
               "purchase_sl": 15000,
               "ge_display": "or 340",
-              "ge_cost": 340
+              "ge_cost": 340,
+              "ammunition": [
+                {
+                  "weapon": "30 毫米 Mk 44 巨蝮 II 机炮",
+                  "belts": [
+                    {
+                      "name": "近炸高爆",
+                      "rounds": [
+                        "MK310"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "art_support",
@@ -1343,7 +1517,8 @@
       ],
       "mod_count": 22,
       "total_research_rp": 213700,
-      "total_purchase_sl": 350000
+      "total_purchase_sl": 350000,
+      "game_version": "2.60.0.29"
     },
     "jp_leopard_2ri": {
       "vehicle": "Leopard 2RI",
@@ -1516,7 +1691,20 @@
               "purchase_display": "22,000",
               "purchase_sl": 22000,
               "ge_display": "or 310",
-              "ge_cost": 310
+              "ge_cost": 310,
+              "ammunition": [
+                {
+                  "weapon": "120 毫米 Rh120 L/44 坦克炮",
+                  "belts": [
+                    {
+                      "name": "高爆",
+                      "rounds": [
+                        "DM11"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_tank_vertical_aiming",
@@ -1581,7 +1769,20 @@
               "purchase_display": "31,000",
               "purchase_sl": 31000,
               "ge_display": "or 440",
-              "ge_cost": 440
+              "ge_cost": 440,
+              "ammunition": [
+                {
+                  "weapon": "120 毫米 Rh120 L/44 坦克炮",
+                  "belts": [
+                    {
+                      "name": "尾翼稳定脱壳穿甲",
+                      "rounds": [
+                        "DM53"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "modern_tank_laser_rangefinder",
@@ -1601,7 +1802,8 @@
       ],
       "mod_count": 18,
       "total_research_rp": 281200,
-      "total_purchase_sl": 473000
+      "total_purchase_sl": 473000,
+      "game_version": "2.60.0.29"
     },
     "jp_m163_vulcan": {
       "vehicle": "M163",
@@ -1748,7 +1950,23 @@
               "purchase_display": "6,500",
               "purchase_sl": 6500,
               "ge_display": "or 165",
-              "ge_cost": 165
+              "ge_cost": 165,
+              "ammunition": [
+                {
+                  "weapon": "20 毫米 M168 机炮",
+                  "belts": [
+                    {
+                      "name": "高爆燃烧",
+                      "rounds": [
+                        "HEI",
+                        "HEI",
+                        "API",
+                        "HEI"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_tank_horizontal_aiming",
@@ -1774,7 +1992,23 @@
               "purchase_display": "5,800",
               "purchase_sl": 5800,
               "ge_display": "or 150",
-              "ge_cost": 150
+              "ge_cost": 150,
+              "ammunition": [
+                {
+                  "weapon": "20 毫米 M168 机炮",
+                  "belts": [
+                    {
+                      "name": "穿甲燃烧",
+                      "rounds": [
+                        "API",
+                        "API",
+                        "HEI",
+                        "API"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_new_gun",
@@ -1820,7 +2054,8 @@
       ],
       "mod_count": 15,
       "total_research_rp": 77500,
-      "total_purchase_sl": 130000
+      "total_purchase_sl": 130000,
+      "game_version": "2.60.0.29"
     },
     "jp_m19": {
       "vehicle": "M19A1",
@@ -1967,7 +2202,20 @@
               "purchase_display": "1,600",
               "purchase_sl": 1600,
               "ge_display": "or 95",
-              "ge_cost": 95
+              "ge_cost": 95,
+              "ammunition": [
+                {
+                  "weapon": "40 毫米 M2 双联装机炮",
+                  "belts": [
+                    {
+                      "name": "高爆",
+                      "rounds": [
+                        "Mk II"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_tank_horizontal_aiming",
@@ -1993,7 +2241,20 @@
               "purchase_display": "1,500",
               "purchase_sl": 1500,
               "ge_display": "or 85",
-              "ge_cost": 85
+              "ge_cost": 85,
+              "ammunition": [
+                {
+                  "weapon": "40 毫米 M2 双联装机炮",
+                  "belts": [
+                    {
+                      "name": "穿甲",
+                      "rounds": [
+                        "M81A1"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_new_gun",
@@ -2039,7 +2300,8 @@
       ],
       "mod_count": 15,
       "total_research_rp": 19810,
-      "total_purchase_sl": 32500
+      "total_purchase_sl": 32500,
+      "game_version": "2.60.0.29"
     },
     "jp_m24_chaffee": {
       "vehicle": "M24",
@@ -2058,8 +2320,8 @@
               "research_rp": 1300,
               "purchase_display": "2,100",
               "purchase_sl": 2100,
-              "ge_display": "or 145",
-              "ge_cost": 145
+              "ge_display": "or 140",
+              "ge_cost": 140
             },
             {
               "mod_id": "new_tank_suspension",
@@ -2071,8 +2333,8 @@
               "research_rp": 740,
               "purchase_display": "1,200",
               "purchase_sl": 1200,
-              "ge_display": "or 85",
-              "ge_cost": 85
+              "ge_display": "or 80",
+              "ge_cost": 80
             },
             {
               "mod_id": "new_tank_brakes",
@@ -2084,8 +2346,8 @@
               "research_rp": 740,
               "purchase_display": "1,200",
               "purchase_sl": 1200,
-              "ge_display": "or 85",
-              "ge_cost": 85
+              "ge_display": "or 80",
+              "ge_cost": 80
             },
             {
               "mod_id": "new_tank_filter",
@@ -2093,12 +2355,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_filter.png",
               "tier": 3,
               "column": 1,
-              "research_display": "1,200",
-              "research_rp": 1200,
-              "purchase_display": "2,000",
-              "purchase_sl": 2000,
-              "ge_display": "or 135",
-              "ge_cost": 135
+              "research_display": "1,700",
+              "research_rp": 1700,
+              "purchase_display": "2,800",
+              "purchase_sl": 2800,
+              "ge_display": "or 180",
+              "ge_cost": 180
             },
             {
               "mod_id": "new_tank_transmission",
@@ -2110,8 +2372,8 @@
               "research_rp": 1300,
               "purchase_display": "2,100",
               "purchase_sl": 2100,
-              "ge_display": "or 145",
-              "ge_cost": 145
+              "ge_display": "or 140",
+              "ge_cost": 140
             },
             {
               "mod_id": "new_tank_engine",
@@ -2123,8 +2385,8 @@
               "research_rp": 1300,
               "purchase_display": "2,100",
               "purchase_sl": 2100,
-              "ge_display": "or 145",
-              "ge_cost": 145
+              "ge_display": "or 140",
+              "ge_cost": 140
             }
           ]
         },
@@ -2141,8 +2403,8 @@
               "research_rp": 1300,
               "purchase_display": "2,100",
               "purchase_sl": 2100,
-              "ge_display": "or 145",
-              "ge_cost": 145
+              "ge_display": "or 140",
+              "ge_cost": 140
             },
             {
               "mod_id": "manual_extinguisher",
@@ -2154,8 +2416,8 @@
               "research_rp": 740,
               "purchase_display": "1,200",
               "purchase_sl": 1200,
-              "ge_display": "or 85",
-              "ge_cost": 85
+              "ge_display": "or 80",
+              "ge_cost": 80
             },
             {
               "mod_id": "tank_medical_kit",
@@ -2163,12 +2425,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_reinforcement_jp.png",
               "tier": 3,
               "column": 1,
-              "research_display": "1,200",
-              "research_rp": 1200,
-              "purchase_display": "2,000",
-              "purchase_sl": 2000,
-              "ge_display": "or 135",
-              "ge_cost": 135
+              "research_display": "1,700",
+              "research_rp": 1700,
+              "purchase_display": "2,800",
+              "purchase_sl": 2800,
+              "ge_display": "or 180",
+              "ge_cost": 180
             }
           ]
         },
@@ -2185,8 +2447,8 @@
               "research_rp": 1300,
               "purchase_display": "2,100",
               "purchase_sl": 2100,
-              "ge_display": "or 145",
-              "ge_cost": 145
+              "ge_display": "or 140",
+              "ge_cost": 140
             },
             {
               "mod_id": "tank_new_gun",
@@ -2198,8 +2460,8 @@
               "research_rp": 740,
               "purchase_display": "1,200",
               "purchase_sl": 1200,
-              "ge_display": "or 85",
-              "ge_cost": 85
+              "ge_display": "or 80",
+              "ge_cost": 80
             },
             {
               "mod_id": "airstrike",
@@ -2211,8 +2473,8 @@
               "research_rp": 740,
               "purchase_display": "1,200",
               "purchase_sl": 1200,
-              "ge_display": "or 85",
-              "ge_cost": 85
+              "ge_display": "or 80",
+              "ge_cost": 80
             },
             {
               "mod_id": "75mm_usa_APCBC_ammo_pack",
@@ -2224,8 +2486,21 @@
               "research_rp": 740,
               "purchase_display": "1,200",
               "purchase_sl": 1200,
-              "ge_display": "or 85",
-              "ge_cost": 85
+              "ge_display": "or 80",
+              "ge_cost": 80,
+              "ammunition": [
+                {
+                  "weapon": "75 毫米 M6 坦克炮",
+                  "belts": [
+                    {
+                      "name": "被帽风帽穿甲",
+                      "rounds": [
+                        "M61"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_tank_vertical_aiming",
@@ -2233,25 +2508,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_vertical_aiming.png",
               "tier": 3,
               "column": 1,
-              "research_display": "1,200",
-              "research_rp": 1200,
-              "purchase_display": "2,000",
-              "purchase_sl": 2000,
-              "ge_display": "or 135",
-              "ge_cost": 135
-            },
-            {
-              "mod_id": "tank_smoke_screen_system_mod",
-              "name": "Smoke grenade",
-              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/smoke_screen.png",
-              "tier": 3,
-              "column": 2,
-              "research_display": "1,200",
-              "research_rp": 1200,
-              "purchase_display": "2,000",
-              "purchase_sl": 2000,
-              "ge_display": "or 135",
-              "ge_cost": 135
+              "research_display": "1,700",
+              "research_rp": 1700,
+              "purchase_display": "2,800",
+              "purchase_sl": 2800,
+              "ge_display": "or 180",
+              "ge_cost": 180
             },
             {
               "mod_id": "art_support",
@@ -2263,8 +2525,8 @@
               "research_rp": 1300,
               "purchase_display": "2,100",
               "purchase_sl": 2100,
-              "ge_display": "or 145",
-              "ge_cost": 145
+              "ge_display": "or 140",
+              "ge_cost": 140
             },
             {
               "mod_id": "improved_optics",
@@ -2276,8 +2538,8 @@
               "research_rp": 1300,
               "purchase_display": "2,100",
               "purchase_sl": 2100,
-              "ge_display": "or 145",
-              "ge_cost": 145
+              "ge_display": "or 140",
+              "ge_cost": 140
             },
             {
               "mod_id": "75mm_us_M89_Smoke_ammo_pack",
@@ -2289,15 +2551,29 @@
               "research_rp": 1300,
               "purchase_display": "2,100",
               "purchase_sl": 2100,
-              "ge_display": "or 145",
-              "ge_cost": 145
+              "ge_display": "or 140",
+              "ge_cost": 140,
+              "ammunition": [
+                {
+                  "weapon": "75 毫米 M6 坦克炮",
+                  "belts": [
+                    {
+                      "name": "烟雾",
+                      "rounds": [
+                        "M64"
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
       ],
-      "mod_count": 18,
-      "total_research_rp": 19640,
-      "total_purchase_sl": 32000
+      "mod_count": 17,
+      "total_research_rp": 19940,
+      "total_purchase_sl": 32400,
+      "game_version": "2.60.0.29"
     },
     "jp_m36b2_jgsdf": {
       "vehicle": "M36",
@@ -2457,7 +2733,20 @@
               "purchase_display": "3,900",
               "purchase_sl": 3900,
               "ge_display": "or 140",
-              "ge_cost": 140
+              "ge_cost": 140,
+              "ammunition": [
+                {
+                  "weapon": "90 毫米 M3A1 坦克炮",
+                  "belts": [
+                    {
+                      "name": "被帽风帽穿甲",
+                      "rounds": [
+                        "M82"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_new_gun",
@@ -2483,7 +2772,20 @@
               "purchase_display": "3,500",
               "purchase_sl": 3500,
               "ge_display": "or 125",
-              "ge_cost": 125
+              "ge_cost": 125,
+              "ammunition": [
+                {
+                  "weapon": "90 毫米 M3A1 坦克炮",
+                  "belts": [
+                    {
+                      "name": "硬芯穿甲",
+                      "rounds": [
+                        "M304"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_tank_vertical_aiming",
@@ -2509,7 +2811,20 @@
               "purchase_display": "4,800",
               "purchase_sl": 4800,
               "ge_display": "or 175",
-              "ge_cost": 175
+              "ge_cost": 175,
+              "ammunition": [
+                {
+                  "weapon": "90 毫米 M3A1 坦克炮",
+                  "belts": [
+                    {
+                      "name": "硬芯穿甲",
+                      "rounds": [
+                        "M332"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "90mm_us_T108_HEAT_ammo_pack",
@@ -2522,7 +2837,20 @@
               "purchase_display": "6,400",
               "purchase_sl": 6400,
               "ge_display": "or 230",
-              "ge_cost": 230
+              "ge_cost": 230,
+              "ammunition": [
+                {
+                  "weapon": "90 毫米 M3A1 坦克炮",
+                  "belts": [
+                    {
+                      "name": "破甲",
+                      "rounds": [
+                        "M348"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "90mm_us_M313_Smoke_ammo_pack",
@@ -2535,14 +2863,28 @@
               "purchase_display": "6,400",
               "purchase_sl": 6400,
               "ge_display": "or 230",
-              "ge_cost": 230
+              "ge_cost": 230,
+              "ammunition": [
+                {
+                  "weapon": "90 毫米 M3A1 坦克炮",
+                  "belts": [
+                    {
+                      "name": "烟雾",
+                      "rounds": [
+                        "M313"
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
       ],
       "mod_count": 17,
       "total_research_rp": 40200,
-      "total_purchase_sl": 77900
+      "total_purchase_sl": 77900,
+      "game_version": "2.60.0.29"
     },
     "jp_m41_walker_bulldog": {
       "vehicle": "M41A1",
@@ -2728,7 +3070,20 @@
               "purchase_display": "3,300",
               "purchase_sl": 3300,
               "ge_display": "or 120",
-              "ge_cost": 120
+              "ge_cost": 120,
+              "ammunition": [
+                {
+                  "weapon": "76 毫米 M32 坦克炮",
+                  "belts": [
+                    {
+                      "name": "硬芯穿甲",
+                      "rounds": [
+                        "M319"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_tank_vertical_aiming",
@@ -2754,7 +3109,20 @@
               "purchase_display": "5,300",
               "purchase_sl": 5300,
               "ge_display": "or 195",
-              "ge_cost": 195
+              "ge_cost": 195,
+              "ammunition": [
+                {
+                  "weapon": "76 毫米 M32 坦克炮",
+                  "belts": [
+                    {
+                      "name": "脱壳穿甲",
+                      "rounds": [
+                        "M331A2"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "art_support",
@@ -2793,14 +3161,28 @@
               "purchase_display": "5,600",
               "purchase_sl": 5600,
               "ge_display": "or 210",
-              "ge_cost": 210
+              "ge_cost": 210,
+              "ammunition": [
+                {
+                  "weapon": "76 毫米 M32 坦克炮",
+                  "belts": [
+                    {
+                      "name": "烟雾",
+                      "rounds": [
+                        "M361"
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
       ],
       "mod_count": 18,
       "total_research_rp": 47200,
-      "total_purchase_sl": 85800
+      "total_purchase_sl": 85800,
+      "game_version": "2.60.0.29"
     },
     "jp_m42_duster": {
       "vehicle": "M42",
@@ -2947,7 +3329,20 @@
               "purchase_display": "2,200",
               "purchase_sl": 2200,
               "ge_display": "or 100",
-              "ge_cost": 100
+              "ge_cost": 100,
+              "ammunition": [
+                {
+                  "weapon": "40 毫米 M2 双联装机炮",
+                  "belts": [
+                    {
+                      "name": "高爆",
+                      "rounds": [
+                        "Mk II"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_tank_horizontal_aiming",
@@ -2973,7 +3368,20 @@
               "purchase_display": "2,000",
               "purchase_sl": 2000,
               "ge_display": "or 90",
-              "ge_cost": 90
+              "ge_cost": 90,
+              "ammunition": [
+                {
+                  "weapon": "40 毫米 M2 双联装机炮",
+                  "belts": [
+                    {
+                      "name": "穿甲",
+                      "rounds": [
+                        "M81A1"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_new_gun",
@@ -3019,7 +3427,8 @@
       ],
       "mod_count": 15,
       "total_research_rp": 24700,
-      "total_purchase_sl": 44900
+      "total_purchase_sl": 44900,
+      "game_version": "2.60.0.29"
     },
     "jp_m44": {
       "vehicle": "M44",
@@ -3179,7 +3588,20 @@
               "purchase_display": "2,200",
               "purchase_sl": 2200,
               "ge_display": "or 85",
-              "ge_cost": 85
+              "ge_cost": 85,
+              "ammunition": [
+                {
+                  "weapon": "155 毫米 M45 榴弹炮",
+                  "belts": [
+                    {
+                      "name": "烟雾",
+                      "rounds": [
+                        "M110"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_new_gun",
@@ -3212,7 +3634,8 @@
       ],
       "mod_count": 13,
       "total_research_rp": 24700,
-      "total_purchase_sl": 44800
+      "total_purchase_sl": 44800,
+      "game_version": "2.60.0.29"
     },
     "jp_m47_patton_ii": {
       "vehicle": "M47",
@@ -3372,7 +3795,20 @@
               "purchase_display": "6,500",
               "purchase_sl": 6500,
               "ge_display": "or 210",
-              "ge_cost": 210
+              "ge_cost": 210,
+              "ammunition": [
+                {
+                  "weapon": "90 毫米 M36 坦克炮",
+                  "belts": [
+                    {
+                      "name": "被帽风帽穿甲",
+                      "rounds": [
+                        "M82"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_new_gun",
@@ -3398,7 +3834,20 @@
               "purchase_display": "5,800",
               "purchase_sl": 5800,
               "ge_display": "or 185",
-              "ge_cost": 185
+              "ge_cost": 185,
+              "ammunition": [
+                {
+                  "weapon": "90 毫米 M36 坦克炮",
+                  "belts": [
+                    {
+                      "name": "硬芯穿甲",
+                      "rounds": [
+                        "M304"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_tank_vertical_aiming",
@@ -3424,7 +3873,20 @@
               "purchase_display": "6,500",
               "purchase_sl": 6500,
               "ge_display": "or 210",
-              "ge_cost": 210
+              "ge_cost": 210,
+              "ammunition": [
+                {
+                  "weapon": "90 毫米 M36 坦克炮",
+                  "belts": [
+                    {
+                      "name": "硬芯穿甲",
+                      "rounds": [
+                        "M332"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_rangefinder",
@@ -3463,7 +3925,20 @@
               "purchase_display": "8,400",
               "purchase_sl": 8400,
               "ge_display": "or 270",
-              "ge_cost": 270
+              "ge_cost": 270,
+              "ammunition": [
+                {
+                  "weapon": "90 毫米 M36 坦克炮",
+                  "belts": [
+                    {
+                      "name": "破甲",
+                      "rounds": [
+                        "M431"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "90mm_us_M313_Smoke_ammo_pack",
@@ -3476,7 +3951,20 @@
               "purchase_display": "8,400",
               "purchase_sl": 8400,
               "ge_display": "or 270",
-              "ge_cost": 270
+              "ge_cost": 270,
+              "ammunition": [
+                {
+                  "weapon": "90 毫米 M36 坦克炮",
+                  "belts": [
+                    {
+                      "name": "烟雾",
+                      "rounds": [
+                        "M313"
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
@@ -3656,7 +4144,20 @@
               "purchase_display": "3,500",
               "purchase_sl": 3500,
               "ge_display": "or 115",
-              "ge_cost": 115
+              "ge_cost": 115,
+              "ammunition": [
+                {
+                  "weapon": "76 毫米 M1 坦克炮",
+                  "belts": [
+                    {
+                      "name": "被帽风帽穿甲",
+                      "rounds": [
+                        "M62"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_tank_vertical_aiming",
@@ -3682,7 +4183,20 @@
               "purchase_display": "4,800",
               "purchase_sl": 4800,
               "ge_display": "or 165",
-              "ge_cost": 165
+              "ge_cost": 165,
+              "ammunition": [
+                {
+                  "weapon": "76 毫米 M1 坦克炮",
+                  "belts": [
+                    {
+                      "name": "硬芯穿甲",
+                      "rounds": [
+                        "M93"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "art_support",
@@ -3708,14 +4222,28 @@
               "purchase_display": "6,400",
               "purchase_sl": 6400,
               "ge_display": "or 220",
-              "ge_cost": 220
+              "ge_cost": 220,
+              "ammunition": [
+                {
+                  "weapon": "76 毫米 M1 坦克炮",
+                  "belts": [
+                    {
+                      "name": "烟雾",
+                      "rounds": [
+                        "M88"
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
       ],
       "mod_count": 16,
       "total_research_rp": 40300,
-      "total_purchase_sl": 77900
+      "total_purchase_sl": 77900,
+      "game_version": "2.60.0.29"
     },
     "jp_m60a3_tts": {
       "vehicle": "M60A3 TTS",
@@ -3888,7 +4416,20 @@
               "purchase_display": "11,000",
               "purchase_sl": 11000,
               "ge_display": "or 310",
-              "ge_cost": 310
+              "ge_cost": 310,
+              "ammunition": [
+                {
+                  "weapon": "105 毫米 M68 坦克炮",
+                  "belts": [
+                    {
+                      "name": "碎甲",
+                      "rounds": [
+                        "M393A2"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "105mm_usa_M735_APDS_FS_ammo_pack",
@@ -3901,7 +4442,20 @@
               "purchase_display": "11,000",
               "purchase_sl": 11000,
               "ge_display": "or 310",
-              "ge_cost": 310
+              "ge_cost": 310,
+              "ammunition": [
+                {
+                  "weapon": "105 毫米 M68 坦克炮",
+                  "belts": [
+                    {
+                      "name": "尾翼稳定脱壳穿甲",
+                      "rounds": [
+                        "M735"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_new_gun",
@@ -3927,7 +4481,20 @@
               "purchase_display": "9,900",
               "purchase_sl": 9900,
               "ge_display": "or 290",
-              "ge_cost": 290
+              "ge_cost": 290,
+              "ammunition": [
+                {
+                  "weapon": "105 毫米 M68 坦克炮",
+                  "belts": [
+                    {
+                      "name": "烟雾",
+                      "rounds": [
+                        "M416"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "night_vision_system",
@@ -3992,7 +4559,20 @@
               "purchase_display": "14,000",
               "purchase_sl": 14000,
               "ge_display": "or 420",
-              "ge_cost": 420
+              "ge_cost": 420,
+              "ammunition": [
+                {
+                  "weapon": "105 毫米 M68 坦克炮",
+                  "belts": [
+                    {
+                      "name": "尾翼稳定脱壳穿甲",
+                      "rounds": [
+                        "DM33"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "modern_tank_laser_rangefinder",
@@ -4012,7 +4592,8 @@
       ],
       "mod_count": 21,
       "total_research_rp": 160800,
-      "total_purchase_sl": 266400
+      "total_purchase_sl": 266400,
+      "game_version": "2.60.0.29"
     },
     "jp_navy_120mm_spg": {
       "vehicle": "Chi-Ha LG",
@@ -4192,7 +4773,8 @@
       ],
       "mod_count": 12,
       "total_research_rp": 8460,
-      "total_purchase_sl": 9580
+      "total_purchase_sl": 9580,
+      "game_version": "2.60.0.29"
     },
     "jp_oplot_t": {
       "vehicle": "BM Oplot-T",
@@ -4443,7 +5025,20 @@
               "purchase_display": "23,000",
               "purchase_sl": 23000,
               "ge_display": "or 370",
-              "ge_cost": 370
+              "ge_cost": 370,
+              "ammunition": [
+                {
+                  "weapon": "125 毫米 KBA-3 坦克炮",
+                  "belts": [
+                    {
+                      "name": "反坦克导弹",
+                      "rounds": [
+                        "GP125"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "art_support",
@@ -4469,14 +5064,28 @@
               "purchase_display": "31,000",
               "purchase_sl": 31000,
               "ge_display": "or 490",
-              "ge_cost": 490
+              "ge_cost": 490,
+              "ammunition": [
+                {
+                  "weapon": "125 毫米 KBA-3 坦克炮",
+                  "belts": [
+                    {
+                      "name": "尾翼稳定脱壳穿甲",
+                      "rounds": [
+                        "BTA4"
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
       ],
       "mod_count": 20,
       "total_research_rp": 288100,
-      "total_purchase_sl": 470000
+      "total_purchase_sl": 470000,
+      "game_version": "2.60.0.29"
     },
     "jp_pzkpfw_vi_ausf_e_tiger": {
       "vehicle": "Heavy Tank No.6",
@@ -4636,7 +5245,20 @@
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null
+              "ge_cost": null,
+              "ammunition": [
+                {
+                  "weapon": "88 毫米 KwK 36 L/56 坦克炮",
+                  "belts": [
+                    {
+                      "name": "被帽风帽穿甲",
+                      "rounds": [
+                        "PzGr."
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_new_gun",
@@ -4662,7 +5284,20 @@
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null
+              "ge_cost": null,
+              "ammunition": [
+                {
+                  "weapon": "88 毫米 KwK 36 L/56 坦克炮",
+                  "belts": [
+                    {
+                      "name": "破甲",
+                      "rounds": [
+                        "Gr. 39 Hl"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_tank_vertical_aiming",
@@ -4842,7 +5477,20 @@
               "purchase_display": "4,400",
               "purchase_sl": 4400,
               "ge_display": "or 160",
-              "ge_cost": 160
+              "ge_cost": 160,
+              "ammunition": [
+                {
+                  "weapon": "90 毫米 M3A1 坦克炮",
+                  "belts": [
+                    {
+                      "name": "被帽风帽穿甲",
+                      "rounds": [
+                        "M82"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_new_gun",
@@ -4868,7 +5516,20 @@
               "purchase_display": "3,800",
               "purchase_sl": 3800,
               "ge_display": "or 140",
-              "ge_cost": 140
+              "ge_cost": 140,
+              "ammunition": [
+                {
+                  "weapon": "90 毫米 M3A1 坦克炮",
+                  "belts": [
+                    {
+                      "name": "硬芯穿甲",
+                      "rounds": [
+                        "M304"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_tank_vertical_aiming",
@@ -4894,7 +5555,20 @@
               "purchase_display": "5,300",
               "purchase_sl": 5300,
               "ge_display": "or 195",
-              "ge_cost": 195
+              "ge_cost": 195,
+              "ammunition": [
+                {
+                  "weapon": "90 毫米 M3A1 坦克炮",
+                  "belts": [
+                    {
+                      "name": "硬芯穿甲",
+                      "rounds": [
+                        "M332"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "art_support",
@@ -4920,7 +5594,20 @@
               "purchase_display": "5,600",
               "purchase_sl": 5600,
               "ge_display": "or 210",
-              "ge_cost": 210
+              "ge_cost": 210,
+              "ammunition": [
+                {
+                  "weapon": "90 毫米 M3A1 坦克炮",
+                  "belts": [
+                    {
+                      "name": "破甲",
+                      "rounds": [
+                        "M348"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "90mm_us_M313_Smoke_ammo_pack",
@@ -4933,14 +5620,28 @@
               "purchase_display": "5,600",
               "purchase_sl": 5600,
               "ge_display": "or 210",
-              "ge_cost": 210
+              "ge_cost": 210,
+              "ammunition": [
+                {
+                  "weapon": "90 毫米 M3A1 坦克炮",
+                  "belts": [
+                    {
+                      "name": "烟雾",
+                      "rounds": [
+                        "M313"
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
       ],
       "mod_count": 18,
       "total_research_rp": 47200,
-      "total_purchase_sl": 85800
+      "total_purchase_sl": 85800,
+      "game_version": "2.60.0.29"
     },
     "jp_st_a2": {
       "vehicle": "ST-A2",
@@ -5100,7 +5801,20 @@
               "purchase_display": "4,500",
               "purchase_sl": 4500,
               "ge_display": "or 165",
-              "ge_cost": 165
+              "ge_cost": 165,
+              "ammunition": [
+                {
+                  "weapon": "90 毫米 M3A1 坦克炮",
+                  "belts": [
+                    {
+                      "name": "被帽风帽穿甲",
+                      "rounds": [
+                        "M82"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_new_gun",
@@ -5126,7 +5840,20 @@
               "purchase_display": "4,100",
               "purchase_sl": 4100,
               "ge_display": "or 150",
-              "ge_cost": 150
+              "ge_cost": 150,
+              "ammunition": [
+                {
+                  "weapon": "90 毫米 M3A1 坦克炮",
+                  "belts": [
+                    {
+                      "name": "硬芯穿甲",
+                      "rounds": [
+                        "M304"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_tank_vertical_aiming",
@@ -5152,7 +5879,20 @@
               "purchase_display": "5,700",
               "purchase_sl": 5700,
               "ge_display": "or 210",
-              "ge_cost": 210
+              "ge_cost": 210,
+              "ammunition": [
+                {
+                  "weapon": "90 毫米 M3A1 坦克炮",
+                  "belts": [
+                    {
+                      "name": "硬芯穿甲",
+                      "rounds": [
+                        "M332"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "art_support",
@@ -5178,7 +5918,20 @@
               "purchase_display": "5,900",
               "purchase_sl": 5900,
               "ge_display": "or 220",
-              "ge_cost": 220
+              "ge_cost": 220,
+              "ammunition": [
+                {
+                  "weapon": "90 毫米 M3A1 坦克炮",
+                  "belts": [
+                    {
+                      "name": "破甲",
+                      "rounds": [
+                        "M348"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "90mm_us_M313_Smoke_ammo_pack",
@@ -5191,14 +5944,28 @@
               "purchase_display": "5,900",
               "purchase_sl": 5900,
               "ge_display": "or 220",
-              "ge_cost": 220
+              "ge_cost": 220,
+              "ammunition": [
+                {
+                  "weapon": "90 毫米 M3A1 坦克炮",
+                  "belts": [
+                    {
+                      "name": "烟雾",
+                      "rounds": [
+                        "M313"
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
       ],
       "mod_count": 18,
       "total_research_rp": 52600,
-      "total_purchase_sl": 90800
+      "total_purchase_sl": 90800,
+      "game_version": "2.60.0.29"
     },
     "jp_st_a3": {
       "vehicle": "ST-A3",
@@ -5358,7 +6125,20 @@
               "purchase_display": "5,200",
               "purchase_sl": 5200,
               "ge_display": "or 170",
-              "ge_cost": 170
+              "ge_cost": 170,
+              "ammunition": [
+                {
+                  "weapon": "90 毫米 61 式坦克炮",
+                  "belts": [
+                    {
+                      "name": "被帽风帽穿甲",
+                      "rounds": [
+                        "M82"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_new_gun",
@@ -5384,7 +6164,20 @@
               "purchase_display": "4,700",
               "purchase_sl": 4700,
               "ge_display": "or 155",
-              "ge_cost": 155
+              "ge_cost": 155,
+              "ammunition": [
+                {
+                  "weapon": "90 毫米 61 式坦克炮",
+                  "belts": [
+                    {
+                      "name": "破甲",
+                      "rounds": [
+                        "M431"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_tank_vertical_aiming",
@@ -5436,14 +6229,28 @@
               "purchase_display": "8,300",
               "purchase_sl": 8300,
               "ge_display": "or 270",
-              "ge_cost": 270
+              "ge_cost": 270,
+              "ammunition": [
+                {
+                  "weapon": "90 毫米 61 式坦克炮",
+                  "belts": [
+                    {
+                      "name": "烟雾",
+                      "rounds": [
+                        "M313"
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
       ],
       "mod_count": 17,
       "total_research_rp": 61600,
-      "total_purchase_sl": 102700
+      "total_purchase_sl": 102700,
+      "game_version": "2.60.0.29"
     },
     "jp_st_b1": {
       "vehicle": "STB-2",
@@ -5603,7 +6410,20 @@
               "purchase_display": "7,400",
               "purchase_sl": 7400,
               "ge_display": "or 185",
-              "ge_cost": 185
+              "ge_cost": 185,
+              "ammunition": [
+                {
+                  "weapon": "105 毫米 L7A3 坦克炮",
+                  "belts": [
+                    {
+                      "name": "烟雾",
+                      "rounds": [
+                        "M416"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_new_gun",
@@ -5675,7 +6495,8 @@
       ],
       "mod_count": 16,
       "total_research_rp": 87800,
-      "total_purchase_sl": 147200
+      "total_purchase_sl": 147200,
+      "game_version": "2.60.0.29"
     },
     "jp_stingray": {
       "vehicle": "Stingray",
@@ -5835,7 +6656,20 @@
               "purchase_display": "12,000",
               "purchase_sl": 12000,
               "ge_display": "or 310",
-              "ge_cost": 310
+              "ge_cost": 310,
+              "ammunition": [
+                {
+                  "weapon": "105 毫米低后坐力坦克炮",
+                  "belts": [
+                    {
+                      "name": "碎甲",
+                      "rounds": [
+                        "M393A2"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "105mm_NATO_APDS_FS_ammo_pack",
@@ -5848,7 +6682,20 @@
               "purchase_display": "12,000",
               "purchase_sl": 12000,
               "ge_display": "or 310",
-              "ge_cost": 310
+              "ge_cost": 310,
+              "ammunition": [
+                {
+                  "weapon": "105 毫米低后坐力坦克炮",
+                  "belts": [
+                    {
+                      "name": "尾翼稳定脱壳穿甲",
+                      "rounds": [
+                        "C76A1"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_new_gun",
@@ -5965,14 +6812,28 @@
               "purchase_display": "20,000",
               "purchase_sl": 20000,
               "ge_display": "or 520",
-              "ge_cost": 520
+              "ge_cost": 520,
+              "ammunition": [
+                {
+                  "weapon": "105 毫米低后坐力坦克炮",
+                  "belts": [
+                    {
+                      "name": "尾翼稳定脱壳穿甲",
+                      "rounds": [
+                        "DM33"
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
       ],
       "mod_count": 21,
       "total_research_rp": 184900,
-      "total_purchase_sl": 308000
+      "total_purchase_sl": 308000,
+      "game_version": "2.60.0.29"
     },
     "jp_sub_i_ii_20mm": {
       "vehicle": "SUB-I-II",
@@ -6145,7 +7006,23 @@
               "purchase_display": "3,900",
               "purchase_sl": 3900,
               "ge_display": "or 130",
-              "ge_cost": 130
+              "ge_cost": 130,
+              "ammunition": [
+                {
+                  "weapon": "20 毫米 Rh202 机炮",
+                  "belts": [
+                    {
+                      "name": "穿甲",
+                      "rounds": [
+                        "DM43",
+                        "DM43",
+                        "DM43",
+                        "DM51A1"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_new_gun",
@@ -6197,14 +7074,31 @@
               "purchase_display": "5,000",
               "purchase_sl": 5000,
               "ge_display": "or 170",
-              "ge_cost": 170
+              "ge_cost": 170,
+              "ammunition": [
+                {
+                  "weapon": "20 毫米 Rh202 机炮",
+                  "belts": [
+                    {
+                      "name": "脱壳穿甲",
+                      "rounds": [
+                        "DM63",
+                        "DM63",
+                        "DM63",
+                        "DM51A1"
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
       ],
       "mod_count": 16,
       "total_research_rp": 40400,
-      "total_purchase_sl": 78000
+      "total_purchase_sl": 78000,
+      "game_version": "2.60.0.29"
     },
     "jp_tkx_prot": {
       "vehicle": "TKX",
@@ -6455,14 +7349,28 @@
               "purchase_display": "31,000",
               "purchase_sl": 31000,
               "ge_display": "or 440",
-              "ge_cost": 440
+              "ge_cost": 440,
+              "ammunition": [
+                {
+                  "weapon": "120 毫米坦克炮",
+                  "belts": [
+                    {
+                      "name": "尾翼稳定脱壳穿甲",
+                      "rounds": [
+                        "120 毫米 10 式"
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
       ],
       "mod_count": 18,
       "total_research_rp": 293000,
-      "total_purchase_sl": 480000
+      "total_purchase_sl": 480000,
+      "game_version": "2.60.0.29"
     },
     "jp_type_03_chusam_fcs": {
       "vehicle": "Type 03 (TADS)",
@@ -6642,7 +7550,8 @@
       ],
       "mod_count": 12,
       "total_research_rp": 281700,
-      "total_purchase_sl": 486000
+      "total_purchase_sl": 486000,
+      "game_version": "2.60.0.29"
     },
     "jp_type_1_chi_he": {
       "vehicle": "Chi-He",
@@ -6835,7 +7744,8 @@
       ],
       "mod_count": 13,
       "total_research_rp": 8390,
-      "total_purchase_sl": 9380
+      "total_purchase_sl": 9380,
+      "game_version": "2.60.0.29"
     },
     "jp_type_1_chi_he_5th_regiment": {
       "vehicle": "Chi-He (5th Regiment)",
@@ -7028,7 +7938,8 @@
       ],
       "mod_count": 13,
       "total_research_rp": 0,
-      "total_purchase_sl": 0
+      "total_purchase_sl": 0,
+      "game_version": "2.60.0.29"
     },
     "jp_type_10": {
       "vehicle": "Type 10",
@@ -7266,14 +8177,28 @@
               "purchase_display": "31,000",
               "purchase_sl": 31000,
               "ge_display": "or 420",
-              "ge_cost": 420
+              "ge_cost": 420,
+              "ammunition": [
+                {
+                  "weapon": "120 毫米坦克炮",
+                  "belts": [
+                    {
+                      "name": "尾翼稳定脱壳穿甲",
+                      "rounds": [
+                        "120 毫米 10 式"
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
       ],
       "mod_count": 17,
       "total_research_rp": 282200,
-      "total_purchase_sl": 474000
+      "total_purchase_sl": 474000,
+      "game_version": "2.60.0.29"
     },
     "jp_type_10_prototype": {
       "vehicle": "TKX (P)",
@@ -7472,7 +8397,20 @@
               "purchase_display": "19,000",
               "purchase_sl": 19000,
               "ge_display": "or 310",
-              "ge_cost": 310
+              "ge_cost": 310,
+              "ammunition": [
+                {
+                  "weapon": "120 毫米坦克炮",
+                  "belts": [
+                    {
+                      "name": "尾翼稳定脱壳穿甲",
+                      "rounds": [
+                        "JM33"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_tank_vertical_aiming",
@@ -7531,7 +8469,8 @@
       ],
       "mod_count": 18,
       "total_research_rp": 243500,
-      "total_purchase_sl": 407000
+      "total_purchase_sl": 407000,
+      "game_version": "2.60.0.29"
     },
     "jp_type_16": {
       "vehicle": "Type 16",
@@ -7704,7 +8643,20 @@
               "purchase_display": "14,000",
               "purchase_sl": 14000,
               "ge_display": "or 330",
-              "ge_cost": 330
+              "ge_cost": 330,
+              "ammunition": [
+                {
+                  "weapon": "105 毫米 52 倍径低后坐力炮",
+                  "belts": [
+                    {
+                      "name": "尾翼稳定脱壳穿甲",
+                      "rounds": [
+                        "M735"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "105mm_us_M416_Smoke_ammo_pack",
@@ -7717,7 +8669,20 @@
               "purchase_display": "14,000",
               "purchase_sl": 14000,
               "ge_display": "or 330",
-              "ge_cost": 330
+              "ge_cost": 330,
+              "ammunition": [
+                {
+                  "weapon": "105 毫米 52 倍径低后坐力炮",
+                  "belts": [
+                    {
+                      "name": "烟雾",
+                      "rounds": [
+                        "M416"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_new_gun",
@@ -7821,7 +8786,20 @@
               "purchase_display": "19,000",
               "purchase_sl": 19000,
               "ge_display": "or 440",
-              "ge_cost": 440
+              "ge_cost": 440,
+              "ammunition": [
+                {
+                  "weapon": "105 毫米 52 倍径低后坐力炮",
+                  "belts": [
+                    {
+                      "name": "尾翼稳定脱壳穿甲",
+                      "rounds": [
+                        "105 毫米 93 式"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_support_ucav",
@@ -7841,7 +8819,8 @@
       ],
       "mod_count": 22,
       "total_research_rp": 211200,
-      "total_purchase_sl": 347000
+      "total_purchase_sl": 347000,
+      "game_version": "2.60.0.29"
     },
     "jp_type_16_mcv_prot": {
       "vehicle": "Type 16 (P)",
@@ -8014,7 +8993,20 @@
               "purchase_display": "11,000",
               "purchase_sl": 11000,
               "ge_display": "or 330",
-              "ge_cost": 330
+              "ge_cost": 330,
+              "ammunition": [
+                {
+                  "weapon": "105 毫米 52 倍径低后坐力炮",
+                  "belts": [
+                    {
+                      "name": "尾翼稳定脱壳穿甲",
+                      "rounds": [
+                        "M735"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "105mm_us_M416_Smoke_ammo_pack",
@@ -8027,7 +9019,20 @@
               "purchase_display": "11,000",
               "purchase_sl": 11000,
               "ge_display": "or 330",
-              "ge_cost": 330
+              "ge_cost": 330,
+              "ammunition": [
+                {
+                  "weapon": "105 毫米 52 倍径低后坐力炮",
+                  "belts": [
+                    {
+                      "name": "烟雾",
+                      "rounds": [
+                        "M416"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_new_gun",
@@ -8131,7 +9136,20 @@
               "purchase_display": "12,000",
               "purchase_sl": 12000,
               "ge_display": "or 380",
-              "ge_cost": 380
+              "ge_cost": 380,
+              "ammunition": [
+                {
+                  "weapon": "105 毫米 52 倍径低后坐力炮",
+                  "belts": [
+                    {
+                      "name": "尾翼稳定脱壳穿甲",
+                      "rounds": [
+                        "DM23"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_support_ucav",
@@ -8151,7 +9169,8 @@
       ],
       "mod_count": 22,
       "total_research_rp": 160800,
-      "total_purchase_sl": 266400
+      "total_purchase_sl": 266400,
+      "game_version": "2.60.0.29"
     },
     "jp_type_16_mod": {
       "vehicle": "Type 16 (FPS)",
@@ -8324,7 +9343,20 @@
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null
+              "ge_cost": null,
+              "ammunition": [
+                {
+                  "weapon": "105 毫米 52 倍径低后坐力炮",
+                  "belts": [
+                    {
+                      "name": "尾翼稳定脱壳穿甲",
+                      "rounds": [
+                        "M735"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "105mm_us_M416_Smoke_ammo_pack",
@@ -8337,7 +9369,20 @@
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null
+              "ge_cost": null,
+              "ammunition": [
+                {
+                  "weapon": "105 毫米 52 倍径低后坐力炮",
+                  "belts": [
+                    {
+                      "name": "烟雾",
+                      "rounds": [
+                        "M416"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_new_gun",
@@ -8441,7 +9486,20 @@
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null
+              "ge_cost": null,
+              "ammunition": [
+                {
+                  "weapon": "105 毫米 52 倍径低后坐力炮",
+                  "belts": [
+                    {
+                      "name": "尾翼稳定脱壳穿甲",
+                      "rounds": [
+                        "DM23"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_support_ucav",
@@ -8461,7 +9519,8 @@
       ],
       "mod_count": 22,
       "total_research_rp": 0,
-      "total_purchase_sl": 0
+      "total_purchase_sl": 0,
+      "game_version": "2.60.0.29"
     },
     "jp_type_2_ho_i": {
       "vehicle": "Ho-I",
@@ -8621,7 +9680,20 @@
               "purchase_display": "230",
               "purchase_sl": 230,
               "ge_display": "or 55",
-              "ge_cost": 55
+              "ge_cost": 55,
+              "ammunition": [
+                {
+                  "weapon": "75 毫米 九九式坦克炮",
+                  "belts": [
+                    {
+                      "name": "破甲",
+                      "rounds": [
+                        "75 毫米 二式穿甲榴弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_new_gun",
@@ -8673,14 +9745,28 @@
               "purchase_display": "360",
               "purchase_sl": 360,
               "ge_display": "or 90",
-              "ge_cost": 90
+              "ge_cost": 90,
+              "ammunition": [
+                {
+                  "weapon": "75 毫米 九九式坦克炮",
+                  "belts": [
+                    {
+                      "name": "烟雾",
+                      "rounds": [
+                        "75 毫米 90 式发烟弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
       ],
       "mod_count": 15,
       "total_research_rp": 5940,
-      "total_purchase_sl": 4500
+      "total_purchase_sl": 4500,
+      "game_version": "2.60.0.29"
     },
     "jp_type_2_ho_ni_2": {
       "vehicle": "Ho-Ni II",
@@ -8866,14 +9952,28 @@
               "purchase_display": "280",
               "purchase_sl": 280,
               "ge_display": "or 60",
-              "ge_cost": 60
+              "ge_cost": 60,
+              "ammunition": [
+                {
+                  "weapon": "105 毫米 九一式榴弹炮",
+                  "belts": [
+                    {
+                      "name": "破甲",
+                      "rounds": [
+                        "105 毫米 三式破甲弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
       ],
       "mod_count": 13,
       "total_research_rp": 5940,
-      "total_purchase_sl": 4480
+      "total_purchase_sl": 4480,
+      "game_version": "2.60.0.29"
     },
     "jp_type_2_ka_mi": {
       "vehicle": "Ka-Mi",
@@ -9046,7 +10146,20 @@
               "purchase_display": "40",
               "purchase_sl": 40,
               "ge_display": "or 35",
-              "ge_cost": 35
+              "ge_cost": 35,
+              "ammunition": [
+                {
+                  "weapon": "37 毫米 一式坦克炮",
+                  "belts": [
+                    {
+                      "name": "穿甲榴弹",
+                      "rounds": [
+                        "37 毫米 一式穿甲榴弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_tank_vertical_aiming",
@@ -9079,7 +10192,8 @@
       ],
       "mod_count": 14,
       "total_research_rp": 2985,
-      "total_purchase_sl": 890
+      "total_purchase_sl": 890,
+      "game_version": "2.60.0.29"
     },
     "jp_type_3_chi_nu": {
       "vehicle": "Chi-Nu",
@@ -9278,14 +10392,28 @@
               "purchase_display": "2,600",
               "purchase_sl": 2600,
               "ge_display": "or 140",
-              "ge_cost": 140
+              "ge_cost": 140,
+              "ammunition": [
+                {
+                  "weapon": "75 毫米 三式坦克炮",
+                  "belts": [
+                    {
+                      "name": "烟雾",
+                      "rounds": [
+                        "75 毫米 90 式发烟弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
       ],
       "mod_count": 14,
       "total_research_rp": 19800,
-      "total_purchase_sl": 32300
+      "total_purchase_sl": 32300,
+      "game_version": "2.60.0.29"
     },
     "jp_type_3_chi_nu_75cm_type_5": {
       "vehicle": "Chi-Nu II",
@@ -9458,7 +10586,20 @@
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null
+              "ge_cost": null,
+              "ammunition": [
+                {
+                  "weapon": "75 毫米 试制七厘半坦克炮 (长) II 型",
+                  "belts": [
+                    {
+                      "name": "穿甲榴弹",
+                      "rounds": [
+                        "75 毫米 四式穿甲弹甲型"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_tank_vertical_aiming",
@@ -9491,7 +10632,8 @@
       ],
       "mod_count": 14,
       "total_research_rp": 0,
-      "total_purchase_sl": 0
+      "total_purchase_sl": 0,
+      "game_version": "2.60.0.29"
     },
     "jp_type_3_ho_ni_i": {
       "vehicle": "Ho-Ni I",
@@ -9677,7 +10819,20 @@
               "purchase_display": "730",
               "purchase_sl": 730,
               "ge_display": "or 120",
-              "ge_cost": 120
+              "ge_cost": 120,
+              "ammunition": [
+                {
+                  "weapon": "75 毫米 九〇式野炮",
+                  "belts": [
+                    {
+                      "name": "烟雾",
+                      "rounds": [
+                        "75 毫米 90 式发烟弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
@@ -9870,7 +11025,20 @@
               "purchase_display": "1,000",
               "purchase_sl": 1000,
               "ge_display": "or 130",
-              "ge_cost": 130
+              "ge_cost": 130,
+              "ammunition": [
+                {
+                  "weapon": "75 毫米 三式坦克炮",
+                  "belts": [
+                    {
+                      "name": "烟雾",
+                      "rounds": [
+                        "75 毫米 90 式发烟弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
@@ -10083,7 +11251,8 @@
       ],
       "mod_count": 14,
       "total_research_rp": 0,
-      "total_purchase_sl": 0
+      "total_purchase_sl": 0,
+      "game_version": "2.60.0.29"
     },
     "jp_type_4_chi_to": {
       "vehicle": "Chi-To",
@@ -10256,7 +11425,20 @@
               "purchase_display": "2,500",
               "purchase_sl": 2500,
               "ge_display": "or 90",
-              "ge_cost": 90
+              "ge_cost": 90,
+              "ammunition": [
+                {
+                  "weapon": "75 毫米 试制七厘半坦克炮 (长) II 型",
+                  "belts": [
+                    {
+                      "name": "穿甲榴弹",
+                      "rounds": [
+                        "75 毫米 四式穿甲弹甲型"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_tank_vertical_aiming",
@@ -10289,7 +11471,8 @@
       ],
       "mod_count": 14,
       "total_research_rp": 29600,
-      "total_purchase_sl": 57800
+      "total_purchase_sl": 57800,
+      "game_version": "2.60.0.29"
     },
     "jp_type_4_chi_to_late": {
       "vehicle": "Chi-To Late",
@@ -10462,7 +11645,20 @@
               "purchase_display": "3,100",
               "purchase_sl": 3100,
               "ge_display": "or 100",
-              "ge_cost": 100
+              "ge_cost": 100,
+              "ammunition": [
+                {
+                  "weapon": "75 毫米 试制七厘半坦克炮 (长) II 型",
+                  "belts": [
+                    {
+                      "name": "穿甲榴弹",
+                      "rounds": [
+                        "75 毫米 四式穿甲弹甲型"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_tank_vertical_aiming",
@@ -10495,7 +11691,8 @@
       ],
       "mod_count": 14,
       "total_research_rp": 35000,
-      "total_purchase_sl": 68000
+      "total_purchase_sl": 68000,
+      "game_version": "2.60.0.29"
     },
     "jp_type_4_ho_ro": {
       "vehicle": "Ho-Ro",
@@ -10675,7 +11872,8 @@
       ],
       "mod_count": 12,
       "total_research_rp": 2970,
-      "total_purchase_sl": 895
+      "total_purchase_sl": 895,
+      "game_version": "2.60.0.29"
     },
     "jp_type_5_chi_ri": {
       "vehicle": "Chi-Ri",
@@ -10848,7 +12046,20 @@
               "purchase_display": "3,500",
               "purchase_sl": 3500,
               "ge_display": "or 105",
-              "ge_cost": 105
+              "ge_cost": 105,
+              "ammunition": [
+                {
+                  "weapon": "75 毫米 试制七厘半坦克炮 (长) I 型",
+                  "belts": [
+                    {
+                      "name": "穿甲榴弹",
+                      "rounds": [
+                        "75 毫米 四式穿甲弹甲型"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_tank_vertical_aiming",
@@ -10881,7 +12092,8 @@
       ],
       "mod_count": 14,
       "total_research_rp": 40500,
-      "total_purchase_sl": 78400
+      "total_purchase_sl": 78400,
+      "game_version": "2.60.0.29"
     },
     "jp_type_5_ho_ri_production": {
       "vehicle": "Ho-Ri Production",
@@ -11061,7 +12273,8 @@
       ],
       "mod_count": 12,
       "total_research_rp": 76500,
-      "total_purchase_sl": 130000
+      "total_purchase_sl": 130000,
+      "game_version": "2.60.0.29"
     },
     "jp_type_5_ho_ri_prototype": {
       "vehicle": "Ho-Ri Prototype",
@@ -11241,7 +12454,8 @@
       ],
       "mod_count": 12,
       "total_research_rp": 0,
-      "total_purchase_sl": 0
+      "total_purchase_sl": 0,
+      "game_version": "2.60.0.29"
     },
     "jp_type_5_na_to": {
       "vehicle": "Na-To",
@@ -11414,7 +12628,20 @@
               "purchase_display": "1,500",
               "purchase_sl": 1500,
               "ge_display": "or 70",
-              "ge_cost": 70
+              "ge_cost": 70,
+              "ammunition": [
+                {
+                  "weapon": "75 毫米 试制七厘半反坦克炮一型改二",
+                  "belts": [
+                    {
+                      "name": "硬芯穿甲",
+                      "rounds": [
+                        "75 毫米 硬芯穿甲弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_tank_vertical_aiming",
@@ -11434,7 +12661,8 @@
       ],
       "mod_count": 13,
       "total_research_rp": 19850,
-      "total_purchase_sl": 32800
+      "total_purchase_sl": 32800,
+      "game_version": "2.60.0.29"
     },
     "jp_type_60_atm": {
       "vehicle": "Type 60 ATM",
@@ -11601,7 +12829,8 @@
       ],
       "mod_count": 11,
       "total_research_rp": 61400,
-      "total_purchase_sl": 102200
+      "total_purchase_sl": 102200,
+      "game_version": "2.60.0.29"
     },
     "jp_type_60_sprg": {
       "vehicle": "Type 60 SPRG (C)",
@@ -11807,7 +13036,8 @@
       ],
       "mod_count": 14,
       "total_research_rp": 52800,
-      "total_purchase_sl": 90700
+      "total_purchase_sl": 90700,
+      "game_version": "2.60.0.29"
     },
     "jp_type_61": {
       "vehicle": "Type 61",
@@ -11967,7 +13197,20 @@
               "purchase_display": "4,500",
               "purchase_sl": 4500,
               "ge_display": "or 165",
-              "ge_cost": 165
+              "ge_cost": 165,
+              "ammunition": [
+                {
+                  "weapon": "90 毫米 61 式坦克炮",
+                  "belts": [
+                    {
+                      "name": "被帽风帽穿甲",
+                      "rounds": [
+                        "M82"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_new_gun",
@@ -11993,7 +13236,20 @@
               "purchase_display": "4,100",
               "purchase_sl": 4100,
               "ge_display": "or 150",
-              "ge_cost": 150
+              "ge_cost": 150,
+              "ammunition": [
+                {
+                  "weapon": "90 毫米 61 式坦克炮",
+                  "belts": [
+                    {
+                      "name": "破甲",
+                      "rounds": [
+                        "M431"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_tank_vertical_aiming",
@@ -12045,7 +13301,20 @@
               "purchase_display": "5,900",
               "purchase_sl": 5900,
               "ge_display": "or 220",
-              "ge_cost": 220
+              "ge_cost": 220,
+              "ammunition": [
+                {
+                  "weapon": "90 毫米 61 式坦克炮",
+                  "belts": [
+                    {
+                      "name": "烟雾",
+                      "rounds": [
+                        "M313"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_rangefinder",
@@ -12065,7 +13334,8 @@
       ],
       "mod_count": 18,
       "total_research_rp": 52600,
-      "total_purchase_sl": 90800
+      "total_purchase_sl": 90800,
+      "game_version": "2.60.0.29"
     },
     "jp_type_61_mod": {
       "vehicle": "Type 61 (B)",
@@ -12225,7 +13495,20 @@
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null
+              "ge_cost": null,
+              "ammunition": [
+                {
+                  "weapon": "90 毫米 61 式坦克炮",
+                  "belts": [
+                    {
+                      "name": "被帽风帽穿甲",
+                      "rounds": [
+                        "M82"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_new_gun",
@@ -12251,7 +13534,20 @@
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null
+              "ge_cost": null,
+              "ammunition": [
+                {
+                  "weapon": "90 毫米 61 式坦克炮",
+                  "belts": [
+                    {
+                      "name": "破甲",
+                      "rounds": [
+                        "M431"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_tank_vertical_aiming",
@@ -12303,7 +13599,20 @@
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null
+              "ge_cost": null,
+              "ammunition": [
+                {
+                  "weapon": "90 毫米 61 式坦克炮",
+                  "belts": [
+                    {
+                      "name": "烟雾",
+                      "rounds": [
+                        "M313"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_rangefinder",
@@ -12323,7 +13632,8 @@
       ],
       "mod_count": 18,
       "total_research_rp": 0,
-      "total_purchase_sl": 0
+      "total_purchase_sl": 0,
+      "game_version": "2.60.0.29"
     },
     "jp_type_74": {
       "vehicle": "Type 74 (E)",
@@ -12496,7 +13806,20 @@
               "purchase_display": "13,000",
               "purchase_sl": 13000,
               "ge_display": "or 350",
-              "ge_cost": 350
+              "ge_cost": 350,
+              "ammunition": [
+                {
+                  "weapon": "105 毫米 L7A3 坦克炮",
+                  "belts": [
+                    {
+                      "name": "尾翼稳定脱壳穿甲",
+                      "rounds": [
+                        "M735"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_new_gun",
@@ -12548,7 +13871,20 @@
               "purchase_display": "13,000",
               "purchase_sl": 13000,
               "ge_display": "or 350",
-              "ge_cost": 350
+              "ge_cost": 350,
+              "ammunition": [
+                {
+                  "weapon": "105 毫米 L7A3 坦克炮",
+                  "belts": [
+                    {
+                      "name": "烟雾",
+                      "rounds": [
+                        "M416"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_smoke_screen_system_mod",
@@ -12587,14 +13923,28 @@
               "purchase_display": "17,000",
               "purchase_sl": 17000,
               "ge_display": "or 460",
-              "ge_cost": 460
+              "ge_cost": 460,
+              "ammunition": [
+                {
+                  "weapon": "105 毫米 L7A3 坦克炮",
+                  "belts": [
+                    {
+                      "name": "尾翼稳定脱壳穿甲",
+                      "rounds": [
+                        "105 毫米 93 式"
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
       ],
       "mod_count": 19,
       "total_research_rp": 157400,
-      "total_purchase_sl": 262000
+      "total_purchase_sl": 262000,
+      "game_version": "2.60.0.29"
     },
     "jp_type_74_c": {
       "vehicle": "Type 74 (C)",
@@ -12754,7 +14104,20 @@
               "purchase_display": "8,200",
               "purchase_sl": 8200,
               "ge_display": "or 210",
-              "ge_cost": 210
+              "ge_cost": 210,
+              "ammunition": [
+                {
+                  "weapon": "105 毫米 L7A3 坦克炮",
+                  "belts": [
+                    {
+                      "name": "碎甲",
+                      "rounds": [
+                        "105 毫米 75 式"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_new_gun",
@@ -12806,7 +14169,20 @@
               "purchase_display": "8,200",
               "purchase_sl": 8200,
               "ge_display": "or 210",
-              "ge_cost": 210
+              "ge_cost": 210,
+              "ammunition": [
+                {
+                  "weapon": "105 毫米 L7A3 坦克炮",
+                  "belts": [
+                    {
+                      "name": "尾翼稳定破甲",
+                      "rounds": [
+                        "M456"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_smoke_screen_system_mod",
@@ -12839,7 +14215,8 @@
       ],
       "mod_count": 17,
       "total_research_rp": 98500,
-      "total_purchase_sl": 164800
+      "total_purchase_sl": 164800,
+      "game_version": "2.60.0.29"
     },
     "jp_type_74_f": {
       "vehicle": "Type 74 (F)",
@@ -13012,7 +14389,20 @@
               "purchase_display": "15,000",
               "purchase_sl": 15000,
               "ge_display": "or 340",
-              "ge_cost": 340
+              "ge_cost": 340,
+              "ammunition": [
+                {
+                  "weapon": "105 毫米 L7A3 坦克炮",
+                  "belts": [
+                    {
+                      "name": "尾翼稳定脱壳穿甲",
+                      "rounds": [
+                        "M735"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_new_gun",
@@ -13064,7 +14454,20 @@
               "purchase_display": "19,000",
               "purchase_sl": 19000,
               "ge_display": "or 410",
-              "ge_cost": 410
+              "ge_cost": 410,
+              "ammunition": [
+                {
+                  "weapon": "105 毫米 L7A3 坦克炮",
+                  "belts": [
+                    {
+                      "name": "烟雾",
+                      "rounds": [
+                        "M416"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "art_support",
@@ -13090,14 +14493,28 @@
               "purchase_display": "20,000",
               "purchase_sl": 20000,
               "ge_display": "or 450",
-              "ge_cost": 450
+              "ge_cost": 450,
+              "ammunition": [
+                {
+                  "weapon": "105 毫米 L7A3 坦克炮",
+                  "belts": [
+                    {
+                      "name": "尾翼稳定脱壳穿甲",
+                      "rounds": [
+                        "105 毫米 93 式"
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
       ],
       "mod_count": 18,
       "total_research_rp": 183100,
-      "total_purchase_sl": 306000
+      "total_purchase_sl": 306000,
+      "game_version": "2.60.0.29"
     },
     "jp_type_74_mod_g_kai": {
       "vehicle": "Type 74 (G)",
@@ -13270,7 +14687,20 @@
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null
+              "ge_cost": null,
+              "ammunition": [
+                {
+                  "weapon": "105 毫米 L7A3 坦克炮",
+                  "belts": [
+                    {
+                      "name": "尾翼稳定脱壳穿甲",
+                      "rounds": [
+                        "M735"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_new_gun",
@@ -13322,7 +14752,20 @@
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null
+              "ge_cost": null,
+              "ammunition": [
+                {
+                  "weapon": "105 毫米 L7A3 坦克炮",
+                  "belts": [
+                    {
+                      "name": "烟雾",
+                      "rounds": [
+                        "M416"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "art_support",
@@ -13348,7 +14791,20 @@
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null
+              "ge_cost": null,
+              "ammunition": [
+                {
+                  "weapon": "105 毫米 L7A3 坦克炮",
+                  "belts": [
+                    {
+                      "name": "尾翼稳定脱壳穿甲",
+                      "rounds": [
+                        "105 毫米 93 式"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "night_vision_system",
@@ -13368,7 +14824,8 @@
       ],
       "mod_count": 19,
       "total_research_rp": 0,
-      "total_purchase_sl": 0
+      "total_purchase_sl": 0,
+      "game_version": "2.60.0.29"
     },
     "jp_type_74_red_star": {
       "vehicle": "Type 74 Red Star",
@@ -13541,7 +14998,20 @@
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null
+              "ge_cost": null,
+              "ammunition": [
+                {
+                  "weapon": "105 毫米 L7A3 坦克炮",
+                  "belts": [
+                    {
+                      "name": "碎甲",
+                      "rounds": [
+                        "105 毫米 75 式"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_new_gun",
@@ -13593,7 +15063,20 @@
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null
+              "ge_cost": null,
+              "ammunition": [
+                {
+                  "weapon": "105 毫米 L7A3 坦克炮",
+                  "belts": [
+                    {
+                      "name": "尾翼稳定破甲",
+                      "rounds": [
+                        "M456"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "art_support",
@@ -13613,7 +15096,8 @@
       ],
       "mod_count": 17,
       "total_research_rp": 0,
-      "total_purchase_sl": 0
+      "total_purchase_sl": 0,
+      "game_version": "2.60.0.29"
     },
     "jp_type_75": {
       "vehicle": "Type 75 SPH",
@@ -13773,7 +15257,20 @@
               "purchase_display": "4,500",
               "purchase_sl": 4500,
               "ge_display": "or 135",
-              "ge_cost": 135
+              "ge_cost": 135,
+              "ammunition": [
+                {
+                  "weapon": "155 毫米 NSJ L/30 榴弹炮",
+                  "belts": [
+                    {
+                      "name": "烟雾",
+                      "rounds": [
+                        "M110"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_new_gun",
@@ -13799,7 +15296,20 @@
               "purchase_display": "4,100",
               "purchase_sl": 4100,
               "ge_display": "or 125",
-              "ge_cost": 125
+              "ge_cost": 125,
+              "ammunition": [
+                {
+                  "weapon": "155 毫米 NSJ L/30 榴弹炮",
+                  "belts": [
+                    {
+                      "name": "高爆",
+                      "rounds": [
+                        "155 毫米 M107 (近炸)"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_tank_vertical_aiming",
@@ -13825,14 +15335,28 @@
               "purchase_display": "5,700",
               "purchase_sl": 5700,
               "ge_display": "or 175",
-              "ge_cost": 175
+              "ge_cost": 175,
+              "ammunition": [
+                {
+                  "weapon": "155 毫米 NSJ L/30 榴弹炮",
+                  "belts": [
+                    {
+                      "name": "高爆",
+                      "rounds": [
+                        "155 毫米 75 式"
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
       ],
       "mod_count": 15,
       "total_research_rp": 52800,
-      "total_purchase_sl": 91300
+      "total_purchase_sl": 91300,
+      "game_version": "2.60.0.29"
     },
     "jp_type_75_mlrs": {
       "vehicle": "Type 75 MLRS",
@@ -14012,7 +15536,8 @@
       ],
       "mod_count": 12,
       "total_research_rp": 0,
-      "total_purchase_sl": 0
+      "total_purchase_sl": 0,
+      "game_version": "2.60.0.29"
     },
     "jp_type_81_tansam": {
       "vehicle": "Type 81 (C)",
@@ -14244,7 +15769,8 @@
       ],
       "mod_count": 16,
       "total_research_rp": 244000,
-      "total_purchase_sl": 411000
+      "total_purchase_sl": 411000,
+      "game_version": "2.60.0.29"
     },
     "jp_type_81_tansam_fcs": {
       "vehicle": "Tan-SAM Kai (TADS)",
@@ -14476,7 +16002,8 @@
       ],
       "mod_count": 16,
       "total_research_rp": 284200,
-      "total_purchase_sl": 478000
+      "total_purchase_sl": 478000,
+      "game_version": "2.60.0.29"
     },
     "jp_type_87": {
       "vehicle": "Type 87",
@@ -14649,7 +16176,23 @@
               "purchase_display": "9,600",
               "purchase_sl": 9600,
               "ge_display": "or 230",
-              "ge_cost": 230
+              "ge_cost": 230,
+              "ammunition": [
+                {
+                  "weapon": "35 毫米 厄利孔 KDA 机炮",
+                  "belts": [
+                    {
+                      "name": "高爆",
+                      "rounds": [
+                        "DM11A1",
+                        "DM11A1",
+                        "DM11A1",
+                        "DM13"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "35mm_kda_APHEI_ammo_pack",
@@ -14662,7 +16205,23 @@
               "purchase_display": "7,200",
               "purchase_sl": 7200,
               "ge_display": "or 170",
-              "ge_cost": 170
+              "ge_cost": 170,
+              "ammunition": [
+                {
+                  "weapon": "35 毫米 厄利孔 KDA 机炮",
+                  "belts": [
+                    {
+                      "name": "穿甲高爆燃烧",
+                      "rounds": [
+                        "DM13",
+                        "DM13",
+                        "DM13",
+                        "DM11A1"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_new_gun",
@@ -14714,7 +16273,20 @@
               "purchase_display": "13,000",
               "purchase_sl": 13000,
               "ge_display": "or 300",
-              "ge_cost": 300
+              "ge_cost": 300,
+              "ammunition": [
+                {
+                  "weapon": "35 毫米 厄利孔 KDA 机炮",
+                  "belts": [
+                    {
+                      "name": "脱壳穿甲",
+                      "rounds": [
+                        "DM23"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "art_support",
@@ -14734,7 +16306,8 @@
       ],
       "mod_count": 18,
       "total_research_rp": 113200,
-      "total_purchase_sl": 194600
+      "total_purchase_sl": 194600,
+      "game_version": "2.60.0.29"
     },
     "jp_type_87_rcv": {
       "vehicle": "Type 87 RCV",
@@ -14907,7 +16480,22 @@
               "purchase_display": "11,000",
               "purchase_sl": 11000,
               "ge_display": "or 370",
-              "ge_cost": 370
+              "ge_cost": 370,
+              "ammunition": [
+                {
+                  "weapon": "25 毫米 厄利孔 KBA-B02 机炮",
+                  "belts": [
+                    {
+                      "name": "高爆",
+                      "rounds": [
+                        "M792",
+                        "M792",
+                        "M792"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_new_gun",
@@ -14959,7 +16547,22 @@
               "purchase_display": "11,000",
               "purchase_sl": 11000,
               "ge_display": "or 370",
-              "ge_cost": 370
+              "ge_cost": 370,
+              "ammunition": [
+                {
+                  "weapon": "25 毫米 厄利孔 KBA-B02 机炮",
+                  "belts": [
+                    {
+                      "name": "脱壳穿甲",
+                      "rounds": [
+                        "M791",
+                        "M791",
+                        "M791"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_support_ucav",
@@ -15011,14 +16614,28 @@
               "purchase_display": "12,000",
               "purchase_sl": 12000,
               "ge_display": "or 400",
-              "ge_cost": 400
+              "ge_cost": 400,
+              "ammunition": [
+                {
+                  "weapon": "25 毫米 厄利孔 KBA-B02 机炮",
+                  "belts": [
+                    {
+                      "name": "尾翼稳定脱壳穿甲",
+                      "rounds": [
+                        "PMB 090"
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
       ],
       "mod_count": 20,
       "total_research_rp": 132600,
-      "total_purchase_sl": 221000
+      "total_purchase_sl": 221000,
+      "game_version": "2.60.0.29"
     },
     "jp_type_87_rcv_prot": {
       "vehicle": "Type 87 RCV (P)",
@@ -15191,7 +16808,23 @@
               "purchase_display": "7,400",
               "purchase_sl": 7400,
               "ge_display": "or 210",
-              "ge_cost": 210
+              "ge_cost": 210,
+              "ammunition": [
+                {
+                  "weapon": "20 毫米 Rh202 机炮",
+                  "belts": [
+                    {
+                      "name": "穿甲",
+                      "rounds": [
+                        "DM43",
+                        "DM43",
+                        "DM43",
+                        "DM51A1"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_new_gun",
@@ -15269,14 +16902,31 @@
               "purchase_display": "7,900",
               "purchase_sl": 7900,
               "ge_display": "or 220",
-              "ge_cost": 220
+              "ge_cost": 220,
+              "ammunition": [
+                {
+                  "weapon": "20 毫米 Rh202 机炮",
+                  "belts": [
+                    {
+                      "name": "脱壳穿甲",
+                      "rounds": [
+                        "DM63",
+                        "DM63",
+                        "DM63",
+                        "DM51A1"
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
       ],
       "mod_count": 18,
       "total_research_rp": 88100,
-      "total_purchase_sl": 146000
+      "total_purchase_sl": 146000,
+      "game_version": "2.60.0.29"
     },
     "jp_type_89": {
       "vehicle": "Type 89",
@@ -15553,14 +17203,28 @@
               "purchase_display": "14,000",
               "purchase_sl": 14000,
               "ge_display": "or 400",
-              "ge_cost": 400
+              "ge_cost": 400,
+              "ammunition": [
+                {
+                  "weapon": "79 式对战车诱导弹",
+                  "belts": [
+                    {
+                      "name": "弹种",
+                      "rounds": [
+                        "152 毫米 79 式 (对船舰)"
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
       ],
       "mod_count": 20,
       "total_research_rp": 155300,
-      "total_purchase_sl": 259400
+      "total_purchase_sl": 259400,
+      "game_version": "2.60.0.29"
     },
     "jp_type_89b_i_go_otsu": {
       "vehicle": "I-Go Ko",
@@ -15753,7 +17417,8 @@
       ],
       "mod_count": 13,
       "total_research_rp": 3620,
-      "total_purchase_sl": 167
+      "total_purchase_sl": 167,
+      "game_version": "2.60.0.29"
     },
     "jp_type_90": {
       "vehicle": "Type 90",
@@ -15952,7 +17617,20 @@
               "purchase_display": "19,000",
               "purchase_sl": 19000,
               "ge_display": "or 310",
-              "ge_cost": 310
+              "ge_cost": 310,
+              "ammunition": [
+                {
+                  "weapon": "120 毫米 90 式战车用 L/44 坦克炮",
+                  "belts": [
+                    {
+                      "name": "尾翼稳定脱壳穿甲",
+                      "rounds": [
+                        "JM33"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_tank_vertical_aiming",
@@ -16011,7 +17689,8 @@
       ],
       "mod_count": 18,
       "total_research_rp": 243500,
-      "total_purchase_sl": 407000
+      "total_purchase_sl": 407000,
+      "game_version": "2.60.0.29"
     },
     "jp_type_90b": {
       "vehicle": "Type 90 (B)",
@@ -16197,7 +17876,20 @@
               "purchase_display": "20,000",
               "purchase_sl": 20000,
               "ge_display": "or 280",
-              "ge_cost": 280
+              "ge_cost": 280,
+              "ammunition": [
+                {
+                  "weapon": "120 毫米 90 式战车用 L/44 坦克炮",
+                  "belts": [
+                    {
+                      "name": "尾翼稳定脱壳穿甲",
+                      "rounds": [
+                        "JM33"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_tank_vertical_aiming",
@@ -16256,7 +17948,8 @@
       ],
       "mod_count": 17,
       "total_research_rp": 272900,
-      "total_purchase_sl": 456000
+      "total_purchase_sl": 456000,
+      "game_version": "2.60.0.29"
     },
     "jp_type_90b_camo": {
       "vehicle": "Type 90 (B) \"Fuji\"",
@@ -16455,7 +18148,20 @@
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null
+              "ge_cost": null,
+              "ammunition": [
+                {
+                  "weapon": "120 毫米 90 式战车用 L/44 坦克炮",
+                  "belts": [
+                    {
+                      "name": "尾翼稳定脱壳穿甲",
+                      "rounds": [
+                        "JM33"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_tank_vertical_aiming",
@@ -16514,7 +18220,8 @@
       ],
       "mod_count": 18,
       "total_research_rp": 0,
-      "total_purchase_sl": 0
+      "total_purchase_sl": 0,
+      "game_version": "2.60.0.29"
     },
     "jp_type_90b_sm": {
       "vehicle": "Type 90 (B)",
@@ -16700,7 +18407,20 @@
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null
+              "ge_cost": null,
+              "ammunition": [
+                {
+                  "weapon": "120 毫米 90 式战车用 L/44 坦克炮",
+                  "belts": [
+                    {
+                      "name": "尾翼稳定脱壳穿甲",
+                      "rounds": [
+                        "JM33"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_tank_vertical_aiming",
@@ -16759,7 +18479,8 @@
       ],
       "mod_count": 17,
       "total_research_rp": 0,
-      "total_purchase_sl": 0
+      "total_purchase_sl": 0,
+      "game_version": "2.60.0.29"
     },
     "jp_type_93": {
       "vehicle": "Type 93",
@@ -16991,7 +18712,8 @@
       ],
       "mod_count": 16,
       "total_research_rp": 211200,
-      "total_purchase_sl": 353000
+      "total_purchase_sl": 353000,
+      "game_version": "2.60.0.29"
     },
     "jp_type_94": {
       "vehicle": "Type 94",
@@ -17151,7 +18873,20 @@
               "purchase_display": "45",
               "purchase_sl": 45,
               "ge_display": "or 45",
-              "ge_cost": 45
+              "ge_cost": 45,
+              "ammunition": [
+                {
+                  "weapon": "20 毫米 九八式高射机炮",
+                  "belts": [
+                    {
+                      "name": "高爆",
+                      "rounds": [
+                        "20 毫米 一〇〇式曳光榴弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "aa_new_gun",
@@ -17177,7 +18912,20 @@
               "purchase_display": "40",
               "purchase_sl": 40,
               "ge_display": "or 40",
-              "ge_cost": 40
+              "ge_cost": 40,
+              "ammunition": [
+                {
+                  "weapon": "20 毫米 九八式高射机炮",
+                  "belts": [
+                    {
+                      "name": "穿甲",
+                      "rounds": [
+                        "20 毫米 一〇〇式曳光穿甲弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_tank_vertical_aiming",
@@ -17210,7 +18958,8 @@
       ],
       "mod_count": 15,
       "total_research_rp": 2985,
-      "total_purchase_sl": 890
+      "total_purchase_sl": 890,
+      "game_version": "2.60.0.29"
     },
     "jp_type_95_ha_go": {
       "vehicle": "Ha-Go",
@@ -17403,7 +19152,8 @@
       ],
       "mod_count": 13,
       "total_research_rp": 2970,
-      "total_purchase_sl": 890
+      "total_purchase_sl": 890,
+      "game_version": "2.60.0.29"
     },
     "jp_type_95_ha_go_commander": {
       "vehicle": "Ha-Go Commander",
@@ -17609,7 +19359,8 @@
       ],
       "mod_count": 14,
       "total_research_rp": 5240,
-      "total_purchase_sl": 520
+      "total_purchase_sl": 520,
+      "game_version": "2.60.0.29"
     },
     "jp_type_95_heavy": {
       "vehicle": "Ro-Go",
@@ -17789,7 +19540,8 @@
       ],
       "mod_count": 12,
       "total_research_rp": 0,
-      "total_purchase_sl": 0
+      "total_purchase_sl": 0,
+      "game_version": "2.60.0.29"
     },
     "jp_type_95_so_ki": {
       "vehicle": "So-Ki",
@@ -17949,7 +19701,20 @@
               "purchase_display": "1,000",
               "purchase_sl": 1000,
               "ge_display": "or 85",
-              "ge_cost": 85
+              "ge_cost": 85,
+              "ammunition": [
+                {
+                  "weapon": "20 毫米 九八式高射机炮",
+                  "belts": [
+                    {
+                      "name": "高爆",
+                      "rounds": [
+                        "20 毫米 一〇〇式曳光榴弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "aa_new_gun",
@@ -17975,7 +19740,20 @@
               "purchase_display": "890",
               "purchase_sl": 890,
               "ge_display": "or 75",
-              "ge_cost": 75
+              "ge_cost": 75,
+              "ammunition": [
+                {
+                  "weapon": "20 毫米 九八式高射机炮",
+                  "belts": [
+                    {
+                      "name": "穿甲",
+                      "rounds": [
+                        "20 毫米 一〇〇式曳光穿甲弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_tank_vertical_aiming",
@@ -18008,7 +19786,8 @@
       ],
       "mod_count": 15,
       "total_research_rp": 13960,
-      "total_purchase_sl": 20150
+      "total_purchase_sl": 20150,
+      "game_version": "2.60.0.29"
     },
     "jp_type_97_chi_ha": {
       "vehicle": "Chi-Ha",
@@ -18201,7 +19980,8 @@
       ],
       "mod_count": 13,
       "total_research_rp": 2970,
-      "total_purchase_sl": 890
+      "total_purchase_sl": 890,
+      "game_version": "2.60.0.29"
     },
     "jp_type_97_chi_ha_12cm": {
       "vehicle": "Chi-Ha Short Gun",
@@ -18394,7 +20174,8 @@
       ],
       "mod_count": 13,
       "total_research_rp": 0,
-      "total_purchase_sl": 0
+      "total_purchase_sl": 0,
+      "game_version": "2.60.0.29"
     },
     "jp_type_97_kai": {
       "vehicle": "Chi-Ha Kai",
@@ -18587,7 +20368,8 @@
       ],
       "mod_count": 13,
       "total_research_rp": 6930,
-      "total_purchase_sl": 6740
+      "total_purchase_sl": 6740,
+      "game_version": "2.60.0.29"
     },
     "jp_type_97_kai_td": {
       "vehicle": "Chi-Ha Kai TD",
@@ -18780,7 +20562,8 @@
       ],
       "mod_count": 13,
       "total_research_rp": 6930,
-      "total_purchase_sl": 6740
+      "total_purchase_sl": 6740,
+      "game_version": "2.60.0.29"
     },
     "jp_type_98_ke_ni": {
       "vehicle": "Ke-Ni",
@@ -18973,7 +20756,8 @@
       ],
       "mod_count": 13,
       "total_research_rp": 3620,
-      "total_purchase_sl": 167
+      "total_purchase_sl": 167,
+      "game_version": "2.60.0.29"
     },
     "jp_type_98_ta_se": {
       "vehicle": "Ta-Se",
@@ -19133,7 +20917,20 @@
               "purchase_display": "135",
               "purchase_sl": 135,
               "ge_display": "or 50",
-              "ge_cost": 50
+              "ge_cost": 50,
+              "ammunition": [
+                {
+                  "weapon": "20 毫米 九八式高射机炮",
+                  "belts": [
+                    {
+                      "name": "高爆",
+                      "rounds": [
+                        "20 毫米 一〇〇式曳光榴弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "aa_new_gun",
@@ -19159,7 +20956,20 @@
               "purchase_display": "120",
               "purchase_sl": 120,
               "ge_display": "or 45",
-              "ge_cost": 45
+              "ge_cost": 45,
+              "ammunition": [
+                {
+                  "weapon": "20 毫米 九八式高射机炮",
+                  "belts": [
+                    {
+                      "name": "穿甲",
+                      "rounds": [
+                        "20 毫米 一〇〇式曳光穿甲弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_tank_vertical_aiming",
@@ -19192,7 +21002,8 @@
       ],
       "mod_count": 15,
       "total_research_rp": 4430,
-      "total_purchase_sl": 2670
+      "total_purchase_sl": 2670,
+      "game_version": "2.60.0.29"
     },
     "jp_type_99": {
       "vehicle": "Type 99",
@@ -19352,7 +21163,20 @@
               "purchase_display": "5,900",
               "purchase_sl": 5900,
               "ge_display": "or 160",
-              "ge_cost": 160
+              "ge_cost": 160,
+              "ammunition": [
+                {
+                  "weapon": "155 毫米 JSW L/52 榴弹炮",
+                  "belts": [
+                    {
+                      "name": "烟雾",
+                      "rounds": [
+                        "M110"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_new_gun",
@@ -19378,7 +21202,20 @@
               "purchase_display": "5,200",
               "purchase_sl": 5200,
               "ge_display": "or 140",
-              "ge_cost": 140
+              "ge_cost": 140,
+              "ammunition": [
+                {
+                  "weapon": "155 毫米 JSW L/52 榴弹炮",
+                  "belts": [
+                    {
+                      "name": "高爆",
+                      "rounds": [
+                        "155 毫米 M107 (近炸)"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_tank_vertical_aiming",
@@ -19404,14 +21241,1112 @@
               "purchase_display": "7,300",
               "purchase_sl": 7300,
               "ge_display": "or 195",
-              "ge_cost": 195
+              "ge_cost": 195,
+              "ammunition": [
+                {
+                  "weapon": "155 毫米 JSW L/52 榴弹炮",
+                  "belts": [
+                    {
+                      "name": "高爆",
+                      "rounds": [
+                        "L15A2"
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
       ],
       "mod_count": 15,
       "total_research_rp": 70000,
-      "total_purchase_sl": 118800
+      "total_purchase_sl": 118800,
+      "game_version": "2.60.0.29"
+    },
+    "jp_harimau": {
+      "vehicle": "Harimau",
+      "source_url": "https://wiki.warthunder.com/unit/jp_harimau",
+      "categories": [
+        {
+          "name": "Mobility",
+          "mods": [
+            {
+              "mod_id": "new_tank_tracks",
+              "name": "Tracks",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_traks.png",
+              "tier": 1,
+              "column": 1,
+              "research_display": "11,000",
+              "research_rp": 11000,
+              "purchase_display": "17,000",
+              "purchase_sl": 17000,
+              "ge_display": "or 350",
+              "ge_cost": 350
+            },
+            {
+              "mod_id": "new_tank_suspension",
+              "name": "Suspension",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_suspension.png",
+              "tier": 2,
+              "column": 1,
+              "research_display": "12,000",
+              "research_rp": 12000,
+              "purchase_display": "19,000",
+              "purchase_sl": 19000,
+              "ge_display": "or 380",
+              "ge_cost": 380
+            },
+            {
+              "mod_id": "new_tank_brakes",
+              "name": "Brake System",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_break.png",
+              "tier": 2,
+              "column": 2,
+              "research_display": "12,000",
+              "research_rp": 12000,
+              "purchase_display": "19,000",
+              "purchase_sl": 19000,
+              "ge_display": "or 380",
+              "ge_cost": 380
+            },
+            {
+              "mod_id": "new_tank_filter",
+              "name": "Filters",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_filter.png",
+              "tier": 3,
+              "column": 1,
+              "research_display": "11,000",
+              "research_rp": 11000,
+              "purchase_display": "17,000",
+              "purchase_sl": 17000,
+              "ge_display": "or 350",
+              "ge_cost": 350
+            },
+            {
+              "mod_id": "new_tank_transmission",
+              "name": "Transmission",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_transmission.png",
+              "tier": 4,
+              "column": 1,
+              "research_display": "14,000",
+              "research_rp": 14000,
+              "purchase_display": "22,000",
+              "purchase_sl": 22000,
+              "ge_display": "or 440",
+              "ge_cost": 440
+            },
+            {
+              "mod_id": "new_tank_engine",
+              "name": "Engine",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_engine.png",
+              "tier": 4,
+              "column": 2,
+              "research_display": "14,000",
+              "research_rp": 14000,
+              "purchase_display": "22,000",
+              "purchase_sl": 22000,
+              "ge_display": "or 440",
+              "ge_cost": 440
+            }
+          ]
+        },
+        {
+          "name": "Protection",
+          "mods": [
+            {
+              "mod_id": "tank_tool_kit",
+              "name": "Improved Parts",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_tool_kit.png",
+              "tier": 1,
+              "column": 1,
+              "research_display": "3,300",
+              "research_rp": 3300,
+              "purchase_display": "17,000",
+              "purchase_sl": 17000,
+              "ge_display": "or 350",
+              "ge_cost": 350
+            },
+            {
+              "mod_id": "manual_extinguisher",
+              "name": "Improved FPE",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/extinguisher.png",
+              "tier": 2,
+              "column": 1,
+              "research_display": "3,600",
+              "research_rp": 3600,
+              "purchase_display": "19,000",
+              "purchase_sl": 19000,
+              "ge_display": "or 380",
+              "ge_cost": 380
+            },
+            {
+              "mod_id": "tank_medical_kit",
+              "name": "Crew Replenishment",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_reinforcement_jp.png",
+              "tier": 3,
+              "column": 1,
+              "research_display": "11,000",
+              "research_rp": 11000,
+              "purchase_display": "17,000",
+              "purchase_sl": 17000,
+              "ge_display": "or 350",
+              "ge_cost": 350
+            },
+            {
+              "mod_id": "tank_smoke_screen_system_mod",
+              "name": "Smoke grenade",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/smoke_screen.png",
+              "tier": 4,
+              "column": 1,
+              "research_display": "14,000",
+              "research_rp": 14000,
+              "purchase_display": "22,000",
+              "purchase_sl": 22000,
+              "ge_display": "or 440",
+              "ge_cost": 440
+            }
+          ]
+        },
+        {
+          "name": "Firepower",
+          "mods": [
+            {
+              "mod_id": "new_tank_horizontal_aiming",
+              "name": "Horizontal Drive",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_horizontal_aiming.png",
+              "tier": 1,
+              "column": 1,
+              "research_display": "11,000",
+              "research_rp": 11000,
+              "purchase_display": "17,000",
+              "purchase_sl": 17000,
+              "ge_display": "or 350",
+              "ge_cost": 350
+            },
+            {
+              "mod_id": "105mm_usa_HESH_ammo_pack",
+              "name": "DM512",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_ammo.png",
+              "tier": 1,
+              "column": 2,
+              "research_display": "11,000",
+              "research_rp": 11000,
+              "purchase_display": "17,000",
+              "purchase_sl": 17000,
+              "ge_display": "or 350",
+              "ge_cost": 350,
+              "ammunition": [
+                {
+                  "weapon": "105 毫米 科克里尔 HP 坦克炮",
+                  "belts": [
+                    {
+                      "name": "碎甲",
+                      "rounds": [
+                        "DM512"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mod_id": "105mm_NATO_APDS_FS_ammo_pack",
+              "name": "DM33",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_ammo.png",
+              "tier": 1,
+              "column": 3,
+              "research_display": "11,000",
+              "research_rp": 11000,
+              "purchase_display": "17,000",
+              "purchase_sl": 17000,
+              "ge_display": "or 350",
+              "ge_cost": 350,
+              "ammunition": [
+                {
+                  "weapon": "105 毫米 科克里尔 HP 坦克炮",
+                  "belts": [
+                    {
+                      "name": "尾翼稳定脱壳穿甲",
+                      "rounds": [
+                        "DM33"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mod_id": "tank_new_gun",
+              "name": "Adjustment of Fire",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_cannon.png",
+              "tier": 2,
+              "column": 1,
+              "research_display": "12,000",
+              "research_rp": 12000,
+              "purchase_display": "19,000",
+              "purchase_sl": 19000,
+              "ge_display": "or 380",
+              "ge_cost": 380
+            },
+            {
+              "mod_id": "airstrike",
+              "name": "Airstrike",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/airstrike.png",
+              "tier": 2,
+              "column": 2,
+              "research_display": "12,000",
+              "research_rp": 12000,
+              "purchase_display": "19,000",
+              "purchase_sl": 19000,
+              "ge_display": "or 380",
+              "ge_cost": 380
+            },
+            {
+              "mod_id": "new_tank_vertical_aiming",
+              "name": "Elevation Mechanism",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_vertical_aiming.png",
+              "tier": 3,
+              "column": 1,
+              "research_display": "11,000",
+              "research_rp": 11000,
+              "purchase_display": "17,000",
+              "purchase_sl": 17000,
+              "ge_display": "or 350",
+              "ge_cost": 350
+            },
+            {
+              "mod_id": "improved_optics",
+              "name": "Improved optics",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/scouting.png",
+              "tier": 3,
+              "column": 2,
+              "research_display": "11,000",
+              "research_rp": 11000,
+              "purchase_display": "17,000",
+              "purchase_sl": 17000,
+              "ge_display": "or 350",
+              "ge_cost": 350
+            },
+            {
+              "mod_id": "laser_rangefinder_lws",
+              "name": "LWS/LR",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/countermeasures.png",
+              "tier": 3,
+              "column": 3,
+              "research_display": "11,000",
+              "research_rp": 11000,
+              "purchase_display": "17,000",
+              "purchase_sl": 17000,
+              "ge_display": "or 350",
+              "ge_cost": 350
+            },
+            {
+              "mod_id": "night_vision_system",
+              "name": "NVD",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/thermal_sight.png",
+              "tier": 3,
+              "column": 4,
+              "research_display": "11,000",
+              "research_rp": 11000,
+              "purchase_display": "17,000",
+              "purchase_sl": 17000,
+              "ge_display": "or 350",
+              "ge_cost": 350
+            },
+            {
+              "mod_id": "art_support",
+              "name": "Artillery Support",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/art_support.png",
+              "tier": 4,
+              "column": 1,
+              "research_display": "14,000",
+              "research_rp": 14000,
+              "purchase_display": "22,000",
+              "purchase_sl": 22000,
+              "ge_display": "or 440",
+              "ge_cost": 440
+            },
+            {
+              "mod_id": "105mm_DM33_APDS_FS_ammo_pack",
+              "name": "DM63",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_ammo.png",
+              "tier": 4,
+              "column": 2,
+              "research_display": "14,000",
+              "research_rp": 14000,
+              "purchase_display": "22,000",
+              "purchase_sl": 22000,
+              "ge_display": "or 440",
+              "ge_cost": 440,
+              "ammunition": [
+                {
+                  "weapon": "105 毫米 科克里尔 HP 坦克炮",
+                  "belts": [
+                    {
+                      "name": "尾翼稳定脱壳穿甲",
+                      "rounds": [
+                        "DM63"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mod_id": "tank_support_ucav",
+              "name": "Scout UAV",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/scout_streak.png",
+              "tier": 4,
+              "column": 3,
+              "research_display": "14,000",
+              "research_rp": 14000,
+              "purchase_display": "22,000",
+              "purchase_sl": 22000,
+              "ge_display": "or 440",
+              "ge_cost": 440
+            }
+          ]
+        }
+      ],
+      "mod_count": 22,
+      "total_research_rp": 248900,
+      "total_purchase_sl": 414000,
+      "game_version": "2.60.0.29"
+    },
+    "jp_bmp_3f": {
+      "vehicle": "BMP-3F",
+      "source_url": "https://wiki.warthunder.com/unit/jp_bmp_3f",
+      "source": "datamine",
+      "categories": [
+        {
+          "name": "Mobility",
+          "mods": [
+            {
+              "mod_id": "new_tank_tracks",
+              "name": "Tracks",
+              "name_zh": "履带",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_traks.png",
+              "tier": 1,
+              "research_display": "8,400",
+              "research_rp": 8400,
+              "purchase_display": "13,000",
+              "purchase_sl": 13000,
+              "ge_display": "or 390",
+              "ge_cost": 390,
+              "column": 1
+            },
+            {
+              "mod_id": "new_tank_suspension",
+              "name": "Suspension",
+              "name_zh": "悬挂系统",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_suspension.png",
+              "tier": 2,
+              "research_display": "7,600",
+              "research_rp": 7600,
+              "purchase_display": "12,000",
+              "purchase_sl": 12000,
+              "ge_display": "or 350",
+              "ge_cost": 350,
+              "column": 1
+            },
+            {
+              "mod_id": "new_tank_brakes",
+              "name": "Brake System",
+              "name_zh": "刹车装置",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_break.png",
+              "tier": 2,
+              "research_display": "7,600",
+              "research_rp": 7600,
+              "purchase_display": "12,000",
+              "purchase_sl": 12000,
+              "ge_display": "or 350",
+              "ge_cost": 350,
+              "column": 2
+            },
+            {
+              "mod_id": "new_tank_filter",
+              "name": "Filters",
+              "name_zh": "滤清器",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_filter.png",
+              "tier": 3,
+              "research_display": "8,400",
+              "research_rp": 8400,
+              "purchase_display": "13,000",
+              "purchase_sl": 13000,
+              "ge_display": "or 390",
+              "ge_cost": 390,
+              "column": 1
+            },
+            {
+              "mod_id": "new_tank_transmission",
+              "name": "Transmission",
+              "name_zh": "传动装置",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_transmission.png",
+              "tier": 4,
+              "research_display": "7,800",
+              "research_rp": 7800,
+              "purchase_display": "12,000",
+              "purchase_sl": 12000,
+              "ge_display": "or 360",
+              "ge_cost": 360,
+              "column": 1
+            },
+            {
+              "mod_id": "new_tank_engine",
+              "name": "Engine",
+              "name_zh": "发动机",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_engine.png",
+              "tier": 4,
+              "research_display": "7,800",
+              "research_rp": 7800,
+              "purchase_display": "12,000",
+              "purchase_sl": 12000,
+              "ge_display": "or 360",
+              "ge_cost": 360,
+              "column": 2
+            }
+          ]
+        },
+        {
+          "name": "Protection",
+          "mods": [
+            {
+              "mod_id": "tank_tool_kit",
+              "name": "Improved Parts",
+              "name_zh": "进阶维修套件",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_tool_kit.png",
+              "tier": 1,
+              "research_display": "2,500",
+              "research_rp": 2500,
+              "purchase_display": "13,000",
+              "purchase_sl": 13000,
+              "ge_display": "or 390",
+              "ge_cost": 390,
+              "column": 1
+            },
+            {
+              "mod_id": "manual_extinguisher",
+              "name": "Improved FPE",
+              "name_zh": "进阶灭火套件",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/extinguisher.png",
+              "tier": 2,
+              "research_display": "2,300",
+              "research_rp": 2300,
+              "purchase_display": "12,000",
+              "purchase_sl": 12000,
+              "ge_display": "or 350",
+              "ge_cost": 350,
+              "column": 1
+            },
+            {
+              "mod_id": "tank_medical_kit",
+              "name": "Crew Replenishment",
+              "name_zh": "补充乘员",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_reinforcement_jp.png",
+              "tier": 3,
+              "research_display": "8,400",
+              "research_rp": 8400,
+              "purchase_display": "13,000",
+              "purchase_sl": 13000,
+              "ge_display": "or 390",
+              "ge_cost": 390,
+              "column": 1
+            },
+            {
+              "mod_id": "tank_engine_smoke_screen_system",
+              "name": "ESS",
+              "name_zh": "引擎烟雾系统",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/engine_smoke_screen_system.png",
+              "tier": 4,
+              "research_display": "7,800",
+              "research_rp": 7800,
+              "purchase_display": "12,000",
+              "purchase_sl": 12000,
+              "ge_display": "or 360",
+              "ge_cost": 360,
+              "column": 1
+            },
+            {
+              "mod_id": "tank_smoke_screen_system_mod",
+              "name": "Smoke grenade",
+              "name_zh": "烟雾弹",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/smoke_screen.png",
+              "tier": 4,
+              "research_display": "7,800",
+              "research_rp": 7800,
+              "purchase_display": "12,000",
+              "purchase_sl": 12000,
+              "ge_display": "or 360",
+              "ge_cost": 360,
+              "column": 2
+            }
+          ]
+        },
+        {
+          "name": "Firepower",
+          "mods": [
+            {
+              "mod_id": "new_tank_horizontal_aiming",
+              "name": "Horizontal Drive",
+              "name_zh": "方向机",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_horizontal_aiming.png",
+              "tier": 1,
+              "research_display": "8,400",
+              "research_rp": 8400,
+              "purchase_display": "13,000",
+              "purchase_sl": 13000,
+              "ge_display": "or 390",
+              "ge_cost": 390,
+              "column": 1
+            },
+            {
+              "mod_id": "modern_tank_laser_rangefinder",
+              "name": "Laser rangefinder",
+              "name_zh": "激光测距仪",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_laser_rangefinder.png",
+              "tier": 1,
+              "research_display": "8,400",
+              "research_rp": 8400,
+              "purchase_display": "13,000",
+              "purchase_sl": 13000,
+              "ge_display": "or 390",
+              "ge_cost": 390,
+              "column": 2
+            },
+            {
+              "mod_id": "tank_new_gun",
+              "name": "Adjustment of Fire",
+              "name_zh": "校准主炮",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_cannon.png",
+              "tier": 2,
+              "research_display": "7,600",
+              "research_rp": 7600,
+              "purchase_display": "12,000",
+              "purchase_sl": 12000,
+              "ge_display": "or 350",
+              "ge_cost": 350,
+              "column": 1
+            },
+            {
+              "mod_id": "airstrike",
+              "name": "Airstrike",
+              "name_zh": "空中支援",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/airstrike.png",
+              "tier": 2,
+              "research_display": "7,600",
+              "research_rp": 7600,
+              "purchase_display": "12,000",
+              "purchase_sl": 12000,
+              "ge_display": "or 350",
+              "ge_cost": 350,
+              "column": 2
+            },
+            {
+              "mod_id": "new_tank_vertical_aiming",
+              "name": "Elevation Mechanism",
+              "name_zh": "高低机",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_vertical_aiming.png",
+              "tier": 3,
+              "research_display": "8,400",
+              "research_rp": 8400,
+              "purchase_display": "13,000",
+              "purchase_sl": 13000,
+              "ge_display": "or 390",
+              "ge_cost": 390,
+              "column": 1
+            },
+            {
+              "mod_id": "100mm_9m117m1_ammo_pack",
+              "name": "100mm_9m117m1_ammo_pack",
+              "name_zh": "100mm_9m117m1_ammo_pack",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_ammo.png",
+              "tier": 3,
+              "research_display": "8,400",
+              "research_rp": 8400,
+              "purchase_display": "13,000",
+              "purchase_sl": 13000,
+              "ge_display": "or 390",
+              "ge_cost": 390,
+              "column": 2
+            },
+            {
+              "mod_id": "tank_support_ucav",
+              "name": "Scout UAV",
+              "name_zh": "侦察无人机",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/scout_streak.png",
+              "tier": 3,
+              "research_display": "8,400",
+              "research_rp": 8400,
+              "purchase_display": "13,000",
+              "purchase_sl": 13000,
+              "ge_display": "or 390",
+              "ge_cost": 390,
+              "column": 3
+            },
+            {
+              "mod_id": "art_support",
+              "name": "Artillery Support",
+              "name_zh": "火炮支援",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/art_support.png",
+              "tier": 4,
+              "research_display": "7,800",
+              "research_rp": 7800,
+              "purchase_display": "12,000",
+              "purchase_sl": 12000,
+              "ge_display": "or 360",
+              "ge_cost": 360,
+              "column": 1
+            },
+            {
+              "mod_id": "improved_optics",
+              "name": "Improved optics",
+              "name_zh": "改进观瞄设备",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/scouting.png",
+              "tier": 4,
+              "research_display": "7,800",
+              "research_rp": 7800,
+              "purchase_display": "12,000",
+              "purchase_sl": 12000,
+              "ge_display": "or 360",
+              "ge_cost": 360,
+              "column": 2
+            },
+            {
+              "mod_id": "30mm_2a42_APDS_ammo_pack",
+              "name": "30mm_2a42_APDS_ammo_pack",
+              "name_zh": "30mm_2a42_APDS_ammo_pack",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_ammo.png",
+              "tier": 4,
+              "research_display": "7,800",
+              "research_rp": 7800,
+              "purchase_display": "12,000",
+              "purchase_sl": 12000,
+              "ge_display": "or 360",
+              "ge_cost": 360,
+              "column": 3
+            }
+          ]
+        }
+      ],
+      "mod_count": 21,
+      "total_research_rp": 157000,
+      "total_purchase_sl": 261000,
+      "game_version": "2.60.0.29"
+    },
+    "jp_type_81_tansam_launcher": {
+      "vehicle": "Tan-SAM Kai (TADS)",
+      "source_url": "https://wiki.warthunder.com/unit/jp_type_81_tansam_fcs",
+      "categories": [
+        {
+          "name": "Mobility",
+          "mods": [
+            {
+              "mod_id": "new_wheels",
+              "name": "Tires",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_wheels.png",
+              "tier": 1,
+              "column": 1,
+              "research_display": "20,000",
+              "research_rp": 20000,
+              "purchase_display": "31,000",
+              "purchase_sl": 31000,
+              "ge_display": "or 400",
+              "ge_cost": 400
+            },
+            {
+              "mod_id": "new_car_suspension",
+              "name": "Suspension",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_car_suspension.png",
+              "tier": 2,
+              "column": 1,
+              "research_display": "14,000",
+              "research_rp": 14000,
+              "purchase_display": "22,000",
+              "purchase_sl": 22000,
+              "ge_display": "or 280",
+              "ge_cost": 280
+            },
+            {
+              "mod_id": "new_tank_brakes",
+              "name": "Brake System",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_break.png",
+              "tier": 2,
+              "column": 2,
+              "research_display": "14,000",
+              "research_rp": 14000,
+              "purchase_display": "22,000",
+              "purchase_sl": 22000,
+              "ge_display": "or 280",
+              "ge_cost": 280
+            },
+            {
+              "mod_id": "new_tank_filter",
+              "name": "Filters",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_filter.png",
+              "tier": 3,
+              "column": 1,
+              "research_display": "26,000",
+              "research_rp": 26000,
+              "purchase_display": "40,000",
+              "purchase_sl": 40000,
+              "ge_display": "or 510",
+              "ge_cost": 510
+            },
+            {
+              "mod_id": "new_tank_transmission",
+              "name": "Transmission",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_transmission.png",
+              "tier": 4,
+              "column": 1,
+              "research_display": "20,000",
+              "research_rp": 20000,
+              "purchase_display": "31,000",
+              "purchase_sl": 31000,
+              "ge_display": "or 400",
+              "ge_cost": 400
+            },
+            {
+              "mod_id": "new_tank_engine",
+              "name": "Engine",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_engine.png",
+              "tier": 4,
+              "column": 2,
+              "research_display": "20,000",
+              "research_rp": 20000,
+              "purchase_display": "31,000",
+              "purchase_sl": 31000,
+              "ge_display": "or 400",
+              "ge_cost": 400
+            }
+          ]
+        },
+        {
+          "name": "Protection",
+          "mods": [
+            {
+              "mod_id": "tank_tool_kit",
+              "name": "Improved Parts",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_tool_kit.png",
+              "tier": 1,
+              "column": 1,
+              "research_display": "6,000",
+              "research_rp": 6000,
+              "purchase_display": "31,000",
+              "purchase_sl": 31000,
+              "ge_display": "or 400",
+              "ge_cost": 400
+            },
+            {
+              "mod_id": "manual_extinguisher",
+              "name": "Improved FPE",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/extinguisher.png",
+              "tier": 2,
+              "column": 1,
+              "research_display": "4,200",
+              "research_rp": 4200,
+              "purchase_display": "22,000",
+              "purchase_sl": 22000,
+              "ge_display": "or 280",
+              "ge_cost": 280
+            },
+            {
+              "mod_id": "tank_medical_kit",
+              "name": "Crew Replenishment",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_reinforcement_jp.png",
+              "tier": 3,
+              "column": 1,
+              "research_display": "26,000",
+              "research_rp": 26000,
+              "purchase_display": "40,000",
+              "purchase_sl": 40000,
+              "ge_display": "or 510",
+              "ge_cost": 510
+            }
+          ]
+        },
+        {
+          "name": "Firepower",
+          "mods": [
+            {
+              "mod_id": "new_tank_horizontal_aiming",
+              "name": "Horizontal Drive",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_horizontal_aiming.png",
+              "tier": 1,
+              "column": 1,
+              "research_display": "20,000",
+              "research_rp": 20000,
+              "purchase_display": "31,000",
+              "purchase_sl": 31000,
+              "ge_display": "or 400",
+              "ge_cost": 400
+            },
+            {
+              "mod_id": "airstrike",
+              "name": "Airstrike",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/airstrike.png",
+              "tier": 2,
+              "column": 1,
+              "research_display": "14,000",
+              "research_rp": 14000,
+              "purchase_display": "22,000",
+              "purchase_sl": 22000,
+              "ge_display": "or 280",
+              "ge_cost": 280
+            },
+            {
+              "mod_id": "night_vision_system",
+              "name": "NVD",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/thermal_sight.png",
+              "tier": 2,
+              "column": 2,
+              "research_display": "14,000",
+              "research_rp": 14000,
+              "purchase_display": "22,000",
+              "purchase_sl": 22000,
+              "ge_display": "or 280",
+              "ge_cost": 280
+            },
+            {
+              "mod_id": "new_tank_vertical_aiming",
+              "name": "Elevation Mechanism",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_vertical_aiming.png",
+              "tier": 3,
+              "column": 1,
+              "research_display": "26,000",
+              "research_rp": 26000,
+              "purchase_display": "40,000",
+              "purchase_sl": 40000,
+              "ge_display": "or 510",
+              "ge_cost": 510
+            },
+            {
+              "mod_id": "art_support",
+              "name": "Artillery Support",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/art_support.png",
+              "tier": 4,
+              "column": 1,
+              "research_display": "20,000",
+              "research_rp": 20000,
+              "purchase_display": "31,000",
+              "purchase_sl": 31000,
+              "ge_display": "or 400",
+              "ge_cost": 400
+            },
+            {
+              "mod_id": "improved_optics",
+              "name": "Improved optics",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/scouting.png",
+              "tier": 4,
+              "column": 2,
+              "research_display": "20,000",
+              "research_rp": 20000,
+              "purchase_display": "31,000",
+              "purchase_sl": 31000,
+              "ge_display": "or 400",
+              "ge_cost": 400
+            },
+            {
+              "mod_id": "modern_tank_laser_rangefinder",
+              "name": "Laser rangefinder",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_laser_rangefinder.png",
+              "tier": 4,
+              "column": 3,
+              "research_display": "20,000",
+              "research_rp": 20000,
+              "purchase_display": "31,000",
+              "purchase_sl": 31000,
+              "ge_display": "or 400",
+              "ge_cost": 400
+            }
+          ]
+        }
+      ],
+      "mod_count": 16,
+      "total_research_rp": 284200,
+      "total_purchase_sl": 478000,
+      "game_version": "2.60.0.29"
+    },
+    "jp_type_03_chusam_launcher": {
+      "vehicle": "Type 03 (TADS)",
+      "source_url": "https://wiki.warthunder.com/unit/jp_type_03_chusam_fcs",
+      "categories": [
+        {
+          "name": "Mobility",
+          "mods": [
+            {
+              "mod_id": "new_wheels",
+              "name": "Tires",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_wheels.png",
+              "tier": 1,
+              "column": 1,
+              "research_display": "31,000",
+              "research_rp": 31000,
+              "purchase_display": "47,000",
+              "purchase_sl": 47000,
+              "ge_display": "or 450",
+              "ge_cost": 450
+            },
+            {
+              "mod_id": "new_car_suspension",
+              "name": "Suspension",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_car_suspension.png",
+              "tier": 2,
+              "column": 1,
+              "research_display": "18,000",
+              "research_rp": 18000,
+              "purchase_display": "28,000",
+              "purchase_sl": 28000,
+              "ge_display": "or 260",
+              "ge_cost": 260
+            },
+            {
+              "mod_id": "new_tank_brakes",
+              "name": "Brake System",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_break.png",
+              "tier": 2,
+              "column": 2,
+              "research_display": "18,000",
+              "research_rp": 18000,
+              "purchase_display": "28,000",
+              "purchase_sl": 28000,
+              "ge_display": "or 260",
+              "ge_cost": 260
+            },
+            {
+              "mod_id": "new_tank_filter",
+              "name": "Filters",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_filter.png",
+              "tier": 3,
+              "column": 1,
+              "research_display": "39,000",
+              "research_rp": 39000,
+              "purchase_display": "60,000",
+              "purchase_sl": 60000,
+              "ge_display": "or 570",
+              "ge_cost": 570
+            },
+            {
+              "mod_id": "new_tank_transmission",
+              "name": "Transmission",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_transmission.png",
+              "tier": 4,
+              "column": 1,
+              "research_display": "26,000",
+              "research_rp": 26000,
+              "purchase_display": "40,000",
+              "purchase_sl": 40000,
+              "ge_display": "or 380",
+              "ge_cost": 380
+            },
+            {
+              "mod_id": "new_tank_engine",
+              "name": "Engine",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_engine.png",
+              "tier": 4,
+              "column": 2,
+              "research_display": "26,000",
+              "research_rp": 26000,
+              "purchase_display": "40,000",
+              "purchase_sl": 40000,
+              "ge_display": "or 380",
+              "ge_cost": 380
+            }
+          ]
+        },
+        {
+          "name": "Protection",
+          "mods": [
+            {
+              "mod_id": "tank_tool_kit",
+              "name": "Improved Parts",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_tool_kit.png",
+              "tier": 1,
+              "column": 1,
+              "research_display": "9,300",
+              "research_rp": 9300,
+              "purchase_display": "47,000",
+              "purchase_sl": 47000,
+              "ge_display": "or 450",
+              "ge_cost": 450
+            },
+            {
+              "mod_id": "manual_extinguisher",
+              "name": "Improved FPE",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/extinguisher.png",
+              "tier": 2,
+              "column": 1,
+              "research_display": "5,400",
+              "research_rp": 5400,
+              "purchase_display": "28,000",
+              "purchase_sl": 28000,
+              "ge_display": "or 260",
+              "ge_cost": 260
+            },
+            {
+              "mod_id": "tank_medical_kit",
+              "name": "Crew Replenishment",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_reinforcement_jp.png",
+              "tier": 3,
+              "column": 1,
+              "research_display": "39,000",
+              "research_rp": 39000,
+              "purchase_display": "60,000",
+              "purchase_sl": 60000,
+              "ge_display": "or 570",
+              "ge_cost": 570
+            }
+          ]
+        },
+        {
+          "name": "Firepower",
+          "mods": [
+            {
+              "mod_id": "airstrike",
+              "name": "Airstrike",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/airstrike.png",
+              "tier": 2,
+              "column": 1,
+              "research_display": "18,000",
+              "research_rp": 18000,
+              "purchase_display": "28,000",
+              "purchase_sl": 28000,
+              "ge_display": "or 260",
+              "ge_cost": 260
+            },
+            {
+              "mod_id": "art_support",
+              "name": "Artillery Support",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/art_support.png",
+              "tier": 4,
+              "column": 1,
+              "research_display": "26,000",
+              "research_rp": 26000,
+              "purchase_display": "40,000",
+              "purchase_sl": 40000,
+              "ge_display": "or 380",
+              "ge_cost": 380
+            },
+            {
+              "mod_id": "improved_optics",
+              "name": "Improved optics",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/scouting.png",
+              "tier": 4,
+              "column": 2,
+              "research_display": "26,000",
+              "research_rp": 26000,
+              "purchase_display": "40,000",
+              "purchase_sl": 40000,
+              "ge_display": "or 380",
+              "ge_cost": 380
+            }
+          ]
+        }
+      ],
+      "mod_count": 12,
+      "total_research_rp": 281700,
+      "total_purchase_sl": 486000,
+      "game_version": "2.60.0.29"
     }
   }
 }

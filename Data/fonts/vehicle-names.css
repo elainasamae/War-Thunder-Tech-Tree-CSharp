@@ -1,0 +1,52 @@
+@font-face {
+  font-family: wt_symbol;
+  src: url('./wt-symbol.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 100 900;
+  /* Game insignia used in unit names. Other text uses the site's normal fonts. */
+  unicode-range: U+22C4-22F1, U+2409-2422, U+2509-25EE, U+2622, U+F059;
+}
+
+:root {
+  --vehicle-name-font: wt_symbol, Inter, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+}
+
+.vehicle-card .vehicle-name,
+.detail-heading #vehicle-dialog-title,
+.detail-heading .detail-meta > .detail-english-name,
+.detail-content[aria-labelledby="tab-basic"] .detail-rows > :is(:nth-child(-n+2), :last-child) dd,
+.quick-research-form select,
+.quick-research-form select option,
+.quick-target-list li,
+.replay-sortie-vehicle,
+.replay-filters input[list="replay-vehicle-options"],
+#replay-vehicle-options option,
+.wt-vehicle-name,
+.replay-aggregate-filter-tag,
+.replay-aggregate-detail tbody th[scope="row"],
+.player-vehicle b,
+.winrate-tank b,
+.maps-lives li b,
+.maps-lives .is-death,
+.maps-kills li b,
+.maps-missile-detail dd,
+.maps-ground-marker .maps-symbol-label,
+#launch-aircraft,
+#launch-aircraft option,
+.aim-limit.blocked,
+.telemetry .result strong,
+.shot-stage .shot-empty,
+.shot-stage .shot-scene-error,
+.shot-picker-box input,
+.shot-picker-list [role="option"] b,
+.shot-facts > :first-child dd,
+.shot-result summary,
+.market-name,
+.market-detail-head h2,
+.datamine-table-scroll td:first-child b,
+.datamine-table-scroll td:first-child small,
+.datamine-detail-heading p,
+.datamine-detail-nav span,
+.datamine-detail-heading h1 {
+  font-family: var(--vehicle-name-font);
+}

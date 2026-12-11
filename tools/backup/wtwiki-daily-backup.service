@@ -1,0 +1,18 @@
+[Unit]
+Description=Capture and verify the WTWIKI daily backup
+Wants=network-online.target
+After=network-online.target
+RequiresMountsFor=/srv/model-data/wtwiki-backups
+AssertPathIsMountPoint=/srv/model-data
+StartLimitIntervalSec=1h
+StartLimitBurst=3
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -Es /usr/local/libexec/wtwiki-daily/daily-functions.py
+UMask=0077
+PrivateTmp=yes
+NoNewPrivileges=yes
+TimeoutStartSec=2h
+Restart=on-failure
+RestartSec=5min

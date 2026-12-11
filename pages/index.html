@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="msvalidate.01" content="1223D1C1E0DD4B7878260AC54950059D" />
+    <script src="/legacy-redirect.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f1318" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235777ef'/%3E%3Cpath d='M16 9v7M8 16h16M8 16v7M24 16v7' fill='none' stroke='white' stroke-width='2'/%3E%3Cg fill='white'%3E%3Crect x='12' y='5' width='8' height='6' rx='2'/%3E%3Crect x='4' y='22' width='8' height='6' rx='2'/%3E%3Crect x='20' y='22' width='8' height='6' rx='2'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <meta name="description" content="WTWIKI 战雷中文工具站，为战争雷霆（War Thunder）玩家提供科技树研发计算器、玩家战绩查询、载具数据统计、导弹弹道模拟、载具模型、陆战地图、弹药与载具拆包数据、爆反参数及 UID 黑名单查询。" />
+    <title>战雷中文工具站（战争雷霆）| WTWIKI</title>
+    <script>
+      (() => {
+        let preference = 'system';
+        try {
+          preference = localStorage.getItem('wt-theme') || 'dark';
+        } catch {}
+        const theme =
+          preference === 'dark' ||
+          (preference !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+            ? 'dark'
+            : 'light';
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+        document
+          .querySelector('meta[name="theme-color"]')
+          ?.setAttribute('content', theme === 'dark' ? '#0f1318' : '#e9ebe4');
+      })();
+    </script>
+    <link rel="canonical" href="https://wtwiki.pw/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="WTWIKI 战雷中文工具站" />
+    <meta property="og:title" content="战雷中文工具站（战争雷霆）| WTWIKI" />
+    <meta property="og:description" content="WTWIKI 战雷中文工具站，为战争雷霆（War Thunder）玩家提供科技树研发计算器、玩家战绩查询、载具数据统计、导弹弹道模拟、载具模型、陆战地图、弹药与载具拆包数据、爆反参数及 UID 黑名单查询。" />
+    <meta property="og:url" content="https://wtwiki.pw/" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"WTWIKI 战雷中文工具站","alternateName":["战雷中文工具站","战雷中文工具","战雷工具站","战争雷霆中文工具站","战争雷霆工具站","War Thunder 中文工具站","WTWIKI"],"url":"https://wtwiki.pw/","description":"WTWIKI 战雷中文工具站，为战争雷霆（War Thunder）玩家提供科技树研发计算器、玩家战绩查询、载具数据统计、导弹弹道模拟、载具模型、陆战地图、弹药与载具拆包数据、爆反参数及 UID 黑名单查询。","inLanguage":"zh-CN","@id":"https://wtwiki.pw/#website"}</script>
+  </head>
+  <body>
+    <div id="root"><main><h1>战雷中文工具站</h1><p>WTWIKI 战雷中文工具站，为战争雷霆（War Thunder）玩家提供科技树研发计算器、玩家战绩查询、载具数据统计、导弹弹道模拟、载具模型、陆战地图、弹药与载具拆包数据、爆反参数及 UID 黑名单查询。</p><p><a href="https://github.com/elainasamae/War-Thunder-Tech-Tree-CSharp" target="_blank" rel="noopener noreferrer">GitHub 开源代码</a></p><nav aria-label="功能入口"><ul><li><a href="/">战争雷霆中文工具站</a></li><li><a href="/tree/">战争雷霆科技树与研发规划</a></li><li><a href="/replays/">战争雷霆玩家战绩与战斗回放查询</a></li><li><a href="/missiles/">战争雷霆导弹弹道计算与对比</a></li><li><a href="/missiles/3d/">战争雷霆三维导弹弹道模拟</a></li><li><a href="/models/">战争雷霆载具模型</a></li><li><a href="/blacklist/">战争雷霆 UID 黑名单查询</a></li><li><a href="/gamedata/">战争雷霆弹药拆包数据查询</a></li></ul></nav><p>本站为社区工具站，与游戏官方无隶属关系。交互工具需要启用 JavaScript。</p></main></div>
+    <script type="module" src="/src/home/main.tsx"></script>
+  </body>
+</html>

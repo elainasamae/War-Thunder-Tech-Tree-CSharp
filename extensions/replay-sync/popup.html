@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>授权同步</title>
+  </head>
+  <body>
+    <h1>授权同步</h1>
+    <p>保持官网专用小号和市场的登录，助手会自动把回放授权和市场 Token 同步到你的网站，并在快到期前自动更新。</p>
+    <p class="notice">
+      仅发送至 wtwiki.pw。连接需要网站 admin 登录；不读取、不保存密码，验证码和双重验证需要你自己完成。
+    </p>
+    <section class="item">
+      <h2>回放授权 <span id="replay-flag" class="flag" hidden>需要登录</span></h2>
+      <div id="state" role="status">正在读取状态…</div>
+      <small id="time"></small>
+    </section>
+    <section class="item">
+      <h2>市场 Token <span id="market-flag" class="flag" hidden>需要登录</span></h2>
+      <div id="market-state" role="status"></div>
+      <small id="market-time"></small>
+    </section>
+    <div class="actions">
+      <button id="connect">连接网站并自动同步</button><button id="sync">立即同步</button
+      ><button id="official">打开官网登录</button><button id="market">打开市场登录</button
+      ><button id="disconnect">断开连接</button>
+    </div>
+    <p>
+      浏览器关闭时助手不运行。需要重新登录时图标会显示红色“!”并弹出通知。要彻底撤销权限，也可在网站账户页点击“撤销同步助手”。
+    </p>
+    <script type="module" src="popup.mjs"></script>
+  </body>
+</html>

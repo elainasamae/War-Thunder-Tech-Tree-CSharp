@@ -1,0 +1,73 @@
+import { expect, test } from '@playwright/test';
+import publicPages from '../../src/shared/public-pages.json';
+
+test('public pages are discoverable without JavaScript and use distinct canonical URLs', async ({ browser, request }) => {
+  const robots = await request.get('/robots.txt');
+  expect(robots.status()).toBe(200);
+  expect(await robots.text()).toContain('Sitemap: https://wtwiki.pw/sitemap.xml');
+  const sitemap = await request.get('/sitemap.xml');
+  expect(sitemap.status()).toBe(200);
+  const xml = await sitemap.text();
+  expect(xml.match(/<loc>/g)).toHaveLength(Object.keys(publicPages).length * 2);
+  for (const path of Object.keys(publicPages)) {
+    expect(xml).toContain(`<loc>https://wtwiki.pw${path}</loc>`);
+    expect(xml).toContain(`<loc>https://wtwiki.pw/en${path}</loc>`);
+  }
+  expect(xml).not.toContain('https://wtwiki.pw/account/');
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  const titles = new Set<string>();
+  for (const path of ['/', '/tree/', '/replays/', '/player/', '/winrates/', '/missiles/', '/missiles/3d/', '/blacklist/', '/account/', '/gamedata/']) {
+    const response = await page.goto('http://127.0.0.1:4173' + path);
+    expect(response?.status()).toBe(200);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://wtwiki.pw' + path);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', path === '/account/' ? 'noindex, follow' : 'index, follow, max-image-preview:large');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.getByRole('navigation', { name: '功能入口' }).getByRole('link')).toHaveCount(7);
+    titles.add(await page.title());
+  }
+  expect(titles.size).toBe(10);
+  await context.close();
+});
+
+test('React replaces the initial page introduction without duplicate content', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: '战雷中文工具站', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+  await expect(page.locator('.home-card')).toHaveCount(10);
+});
+
+test('public tools have English search metadata and reciprocal alternate URLs', async ({ request }) => {
+  await Promise.all(Object.entries(publicPages).map(async ([path, meta]) => {
+    const [english, chinese] = await Promise.all([request.get('/en' + path), request.get(path)]);
+    expect(english.ok() && chinese.ok()).toBe(true);
+    expect(await english.text()).toContain(`<link rel="canonical" href="https://wtwiki.pw/en${path}"`);
+    expect(await english.text()).toContain(`hreflang="zh-CN" href="https://wtwiki.pw${path}"`);
+    expect(await english.text()).toContain(`<h1>${meta.heading}</h1>`);
+    expect(await chinese.text()).toContain(`hreflang="en" href="https://wtwiki.pw/en${path}"`);
+  }));
+});
+
+test('the English battle map has its own searchable address and opens the map in English', async ({ baseURL, browser, request }) => {
+  const englishUrl = 'https://wtwiki.pw/en/map/';
+  const chineseUrl = 'https://wtwiki.pw/map/';
+  const title = 'War Thunder Ground & Air Maps and Battle Replays | WTWIKI';
+  const [english, chinese] = await Promise.all([request.get('/en/map/'), request.get('/map/')]);
+  expect(english.ok() && chinese.ok()).toBe(true);
+  expect(await english.text()).toContain('<html lang="en">');
+  expect(await chinese.text()).toContain(`hreflang="en" href="${englishUrl}"`);
+  const context = await browser.newContext({ baseURL, locale: 'zh-CN' });
+  try {
+    const page = await context.newPage();
+    await page.goto('/en/map/?type=air-replay', { waitUntil: 'domcontentloaded' });
+    await expect(page).toHaveTitle(title);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', englishUrl);
+    await expect(page.locator('link[hreflang="zh-CN"]')).toHaveAttribute('href', chineseUrl);
+    await expect(page.getByRole('button', { name: 'Air Maps & Replays' })).toHaveAttribute('aria-pressed', 'true');
+    await page.getByRole('combobox', { name: 'Website language' }).selectOption('zh');
+    await expect(page).toHaveURL(/\/map\/\?type=air-replay$/);
+    await expect(page.getByRole('button', { name: '空战回放', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  } finally {
+    await context.close();
+  }
+});

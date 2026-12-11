@@ -1,0 +1,56 @@
+/* Tactical base layer shared by every page: a faint map grid, tabular figures, amber focus
+   and selection, slim scrollbars. Page stylesheets keep their own layout. */
+:root[data-theme] body {
+  background-color: var(--page);
+  background-image:
+    linear-gradient(var(--page-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--page-grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-attachment: fixed;
+  font-variant-numeric: tabular-nums;
+}
+:root[data-theme] ::selection {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+:root[data-theme] :focus-visible {
+  outline-color: var(--accent);
+}
+/* Search boxes draw the frame around a borderless input: show focus on the frame, like the
+   header's theme control, so keyboard users can see where they are typing. */
+:root[data-theme] :is(.search-field, .maps-search, .maps-replay, .datamine-search):has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+:root[data-theme] h1,
+:root[data-theme] h2,
+:root[data-theme] h3 {
+  letter-spacing: 0.02em;
+}
+/* Eyebrow captions across pages read as stencilled section labels. */
+:root[data-theme] [class$='-eyebrow'],
+:root[data-theme] .eyebrow {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+}
+:root[data-theme] code,
+:root[data-theme] kbd,
+:root[data-theme] pre {
+  font-family: var(--font-mono);
+}
+:root[data-theme] * {
+  scrollbar-color: var(--line-strong) transparent;
+  scrollbar-width: thin;
+}
+:root[data-theme] input[type='range'] {
+  accent-color: var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme] a,
+  :root[data-theme] button {
+    transition-property: color, background-color, border-color, box-shadow;
+    transition-duration: 0.12s;
+  }
+}

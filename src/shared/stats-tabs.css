@@ -1,0 +1,32 @@
+.stats-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  /* overflow-x alone makes overflow-y auto too, and the tabs' -1px margin then shows a scrollbar. */
+  overflow-y: hidden;
+}
+.stats-tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 16px;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.stats-tabs a:hover {
+  color: var(--accent);
+}
+.stats-tabs a[aria-current='page'] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+.stats-tabs a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}

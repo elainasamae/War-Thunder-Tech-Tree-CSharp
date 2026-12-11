@@ -1,0 +1,325 @@
+.account-main {
+  padding-bottom: 48px;
+}
+.account-page .uid-heading {
+  margin-bottom: 24px;
+}
+.account-main > .uid-form-error,
+.account-main > .uid-admin-success {
+  max-width: 480px;
+  margin: 0 0 20px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+.account-page .uid-apply-jump {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.account-login {
+  max-width: 480px;
+}
+.account-login > .uid-apply-jump {
+  margin-bottom: 16px;
+}
+.account-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  padding: 4px;
+  border-radius: var(--radius-lg);
+  margin-bottom: 24px;
+}
+.account-tabs button {
+  flex: 1;
+  min-height: 44px;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--text-secondary);
+  font: inherit;
+  cursor: pointer;
+}
+.account-tabs button[aria-pressed='true'] {
+  background: var(--surface-floating);
+  color: var(--accent);
+  box-shadow: 0 2px 7px #26375110;
+}
+.account-form {
+  display: grid;
+  gap: 20px;
+}
+.account-form label {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+}
+.account-form input,
+.account-search input,
+.account-user-row select {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  background: var(--surface-floating);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 16px;
+}
+.account-form small,
+.account-form p {
+  color: var(--text-secondary);
+  line-height: 1.7;
+  font-size: 14px;
+  margin: 0;
+}
+.account-profile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.account-profile h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.account-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.account-users .uid-panel-heading {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.account-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0;
+}
+.account-search input {
+  max-width: 300px;
+}
+.account-user-list {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.account-user-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) minmax(150px, 200px) minmax(110px, 230px);
+  gap: 16px;
+  align-items: center;
+  padding: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.account-user-row:last-child {
+  border-bottom: 0;
+}
+.account-row-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.account-protected {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+.account-page .account-delete {
+  color: light-dark(#b23748, #ff9bac);
+}
+.account-delete-dialog {
+  width: min(480px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-floating);
+  color: var(--text);
+  box-shadow: 0 16px 60px #0003;
+}
+.account-delete-dialog::backdrop {
+  background: #10182770;
+  backdrop-filter: blur(4px);
+}
+.account-delete-dialog h2 {
+  margin-top: 0;
+  overflow-wrap: anywhere;
+}
+.account-delete-dialog p {
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin: 16px 0 24px;
+}
+.account-user-row strong {
+  overflow-wrap: anywhere;
+}
+.account-user-row small {
+  display: block;
+  color: var(--text-secondary);
+  margin-top: 6px;
+  font-size: 13px;
+}
+.account-pagination {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.account-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.account-page button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.account-page input:focus-visible,
+.account-page select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (max-width: 600px) {
+  .account-profile {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .account-user-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .account-user-row > div {
+    grid-column: auto;
+  }
+  .account-user-row button {
+    justify-self: start;
+  }
+  .account-search {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .account-search label {
+    flex-basis: 100%;
+  }
+  .account-search input {
+    flex: 1;
+    width: 0;
+  }
+  .account-pagination {
+    gap: 8px;
+  }
+}
+.replay-session-panel {
+  scroll-margin-top: 24px;
+}
+.replay-session-panel p,
+.replay-session-panel small {
+  overflow-wrap: anywhere;
+}
+.replay-session-status {
+  display: grid;
+  gap: 6px;
+  margin: 18px 0;
+}
+.replay-session-panel .account-actions {
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.replay-session-panel textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  resize: vertical;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  color: var(--text);
+  background: var(--surface);
+  font: inherit;
+  overflow-wrap: anywhere;
+}
+.replay-sync-help {
+  margin: 24px 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-soft);
+}
+.replay-sync-help h3 {
+  margin-top: 0;
+}
+.replay-sync-help li {
+  margin: 10px 0;
+  line-height: 1.6;
+}
+.replay-sync-help summary {
+  cursor: pointer;
+}
+.replay-sync-help .uid-primary {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+.account-binding h2 {
+  margin: 0 0 8px;
+}
+.account-binding-help,
+.account-binding-message {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.account-binding-message {
+  margin: 12px 0 0;
+  color: var(--text-secondary);
+}
+.account-binding-current {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.account-binding-current b {
+  display: block;
+  font-size: 18px;
+}
+.account-binding-current small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.account-binding-current .account-actions a,
+.account-binding-current .account-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+/* The raw result of the player profile test (admin only). */
+.player-profile-test {
+  max-height: 320px;
+  margin: 12px 0 0;
+  padding: 12px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-soft);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}

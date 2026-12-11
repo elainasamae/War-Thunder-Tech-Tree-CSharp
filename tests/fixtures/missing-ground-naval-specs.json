@@ -1,0 +1,1208 @@
+{
+  "provenance": {
+    "repository": "gszabi99/War-Thunder-Datamine",
+    "commit": "7897e5c17bfb66ed6582772f4bba3ab1db1de9f3",
+    "version": "2.61.0.9",
+    "note": "Selected fields copied verbatim from the committed vehicle JSON; unrelated fields omitted."
+  },
+  "jp_cruiser_agano": {
+    "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/aces.vromfs.bin_u/gamedata/units/ships/jp_cruiser_agano.blkx",
+    "doc": {
+      "tank_crew": {
+        "minCrewMemberRepairCount": 244,
+        "minCrewMemberAliveCount": 210,
+        "sailor1": {
+          "dmPart": "bridge_dm",
+          "role": "sailor",
+          "crew": 11
+        },
+        "sailor2": {
+          "dmPart": "compartment_01_dm",
+          "role": "sailor",
+          "crew": 56
+        },
+        "sailor3": {
+          "dmPart": "compartment_02_dm",
+          "role": "sailor",
+          "crew": 42
+        },
+        "sailor4": {
+          "dmPart": "compartment_03_dm",
+          "role": "sailor",
+          "crew": 42
+        },
+        "sailor5": {
+          "dmPart": "compartment_04_dm",
+          "role": "sailor",
+          "crew": 42
+        },
+        "sailor6": {
+          "dmPart": "compartment_05_dm",
+          "role": "sailor",
+          "crew": 42
+        },
+        "sailor11": {
+          "dmPart": "main_caliber_turret_01_dm",
+          "role": "sailor",
+          "crew": 9
+        },
+        "sailor12": {
+          "dmPart": "main_caliber_turret_02_dm",
+          "role": "sailor",
+          "crew": 9
+        },
+        "sailor13": {
+          "dmPart": "main_caliber_turret_03_dm",
+          "role": "sailor",
+          "crew": 9
+        },
+        "sailor14": {
+          "dmPart": "tt_01_dm",
+          "role": "sailor",
+          "crew": 15
+        },
+        "sailor15": {
+          "dmPart": "tt_02_dm",
+          "role": "sailor",
+          "crew": 15
+        },
+        "sailor16": {
+          "dmPart": "radio_station_dm",
+          "role": "sailor",
+          "crew": 7
+        },
+        "sailor17": {
+          "dmPart": "auxiliary_caliber_turret_01_dm",
+          "role": "sailor",
+          "crew": 10
+        },
+        "sailor18": {
+          "dmPart": "auxiliary_caliber_turret_02_dm",
+          "role": "sailor",
+          "crew": 10
+        },
+        "sailor19": {
+          "dmPart": "ammunition_storage_aux_01_dm",
+          "role": "sailor",
+          "crew": 8
+        },
+        "sailor20": {
+          "dmPart": "ammunition_storage_aux_02_dm",
+          "role": "sailor",
+          "crew": 8
+        },
+        "sailor21": [
+          {
+            "dmPart": "ammunition_storage_shells_01_dm",
+            "role": "sailor",
+            "crew": 10
+          },
+          {
+            "dmPart": "fire_control_room_01_dm",
+            "role": "sailor",
+            "crew": 10
+          }
+        ],
+        "sailor22": [
+          {
+            "dmPart": "ammunition_storage_shells_02_dm",
+            "role": "sailor",
+            "crew": 10
+          },
+          {
+            "dmPart": "fire_director_01_dm",
+            "role": "sailor",
+            "crew": 5
+          }
+        ],
+        "sailor23": [
+          {
+            "dmPart": "ammunition_storage_shells_03_dm",
+            "role": "sailor",
+            "crew": 10
+          },
+          {
+            "dmPart": "fire_director_02_dm",
+            "role": "sailor",
+            "crew": 5
+          }
+        ],
+        "sailor24": [
+          {
+            "dmPart": "engine_room_01_dm",
+            "role": "sailor",
+            "crew": 39
+          },
+          {
+            "dmPart": "fire_director_03_dm",
+            "role": "sailor",
+            "crew": 5
+          }
+        ],
+        "sailor25": [
+          {
+            "dmPart": "engine_room_02_dm",
+            "role": "sailor",
+            "crew": 39
+          },
+          {
+            "dmPart": "fire_director_04_dm",
+            "role": "sailor",
+            "crew": 5
+          }
+        ],
+        "sailor26": [
+          {
+            "dmPart": "engine_room_03_dm",
+            "role": "sailor",
+            "crew": 39
+          },
+          {
+            "dmPart": "fire_director_05_dm",
+            "role": "sailor",
+            "crew": 5
+          }
+        ],
+        "sailor27": [
+          {
+            "dmPart": "transmission_01_dm",
+            "role": "sailor",
+            "crew": 49
+          },
+          {
+            "dmPart": "fire_director_06_dm",
+            "role": "sailor",
+            "crew": 5
+          }
+        ],
+        "sailor28": [
+          {
+            "dmPart": "transmission_02_dm",
+            "role": "sailor",
+            "crew": 39
+          },
+          {
+            "dmPart": "fire_director_07_dm",
+            "role": "sailor",
+            "crew": 2
+          }
+        ],
+        "sailor29": {
+          "dmPart": "transmission_03_dm",
+          "role": "sailor",
+          "crew": 39
+        },
+        "sailor30": {
+          "dmPart": "transmission_04_dm",
+          "role": "sailor",
+          "crew": 49
+        }
+      },
+      "ShipPhys": {
+        "mass": {
+          "Empty": 6600000,
+          "momentOfInertia": [
+            55,
+            1350,
+            850
+          ],
+          "CenterOfGravity": [
+            -2.1,
+            1,
+            0
+          ]
+        },
+        "engines": {
+          "maxReverseSpeed": 5.5
+        }
+      },
+      "shipCover": {
+        "cover": [
+          {
+            "part": "cover_01_dm"
+          },
+          {
+            "part": "cover_02_dm"
+          },
+          {
+            "part": "cover_03_dm"
+          },
+          {
+            "part": "cover_04_dm"
+          },
+          {
+            "part": "cover_05_dm"
+          },
+          {
+            "part": "cover_06_dm"
+          },
+          {
+            "part": "cover_07_dm"
+          },
+          {
+            "part": "cover_08_dm"
+          }
+        ]
+      },
+      "supportPlane": {
+        "supportPlaneClass": "aichi_e13a",
+        "planeStartSpeed": 150,
+        "count": 1,
+        "startFx": "start_torpedo",
+        "catapult": {
+          "visualNode": "aircraft_01",
+          "head": "catapult_mount_01"
+        }
+      },
+      "DamageParts": {
+        "cover": {
+          "armorClass": "ship_structural_steel",
+          "armorThickness": 25.4,
+          "hydroShockArmorQuality": 0.1,
+          "hidableInViewer": true,
+          "genericDamageMult": 0.035,
+          "explosionDamageMult": 0.35,
+          "shatterDamageMult": 0,
+          "hydroShockDamageMult": 8,
+          "pressureDamageMult": 0,
+          "splashPenetrationToArmorThreshold": 0.05,
+          "kineticPenetrationToArmorThreshold": 0.05,
+          "cover_01_dm": {
+            "hp": 7080
+          },
+          "cover_02_dm": {
+            "hp": 6816
+          },
+          "cover_03_dm": {
+            "hp": 6000
+          },
+          "cover_04_dm": {
+            "hp": 7458
+          },
+          "cover_05_dm": {
+            "hp": 6000
+          },
+          "cover_06_dm": {
+            "hp": 6000
+          },
+          "cover_07_dm": {
+            "hp": 6000
+          },
+          "cover_08_dm": {
+            "hp": 6000
+          }
+        },
+        "superstructures": {
+          "armorClass": "ship_structural_steel",
+          "armorThickness": 12,
+          "genericDamageMult": 0.5,
+          "superstructure_back_dm": {
+            "hp": 5000
+          },
+          "superstructure_front_dm": {
+            "hp": 6567
+          },
+          "superstructure_bottom_dm": {
+            "hp": 5475
+          },
+          "superstructure_side_dm": {
+            "hp": 5000
+          },
+          "superstructure_top_dm": {
+            "hp": 6195
+          },
+          "superstructure_dm": {
+            "hp": 5000
+          }
+        }
+      }
+    }
+  },
+  "jp_cruiser_takao": {
+    "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/aces.vromfs.bin_u/gamedata/units/ships/jp_cruiser_takao.blkx",
+    "doc": {
+      "tank_crew": {
+        "minCrewMemberRepairCount": 346,
+        "minCrewMemberAliveCount": 297,
+        "sailor1": {
+          "dmPart": "bridge_dm",
+          "role": "sailor",
+          "crew": 10
+        },
+        "sailor2": {
+          "dmPart": "radio_station_01_dm",
+          "role": "sailor",
+          "crew": 12
+        },
+        "sailor3": {
+          "dmPart": "compartment_01_dm",
+          "role": "sailor",
+          "crew": 93
+        },
+        "sailor4": {
+          "dmPart": "compartment_02_dm",
+          "role": "sailor",
+          "crew": 90
+        },
+        "sailor5": {
+          "dmPart": "compartment_03_dm",
+          "role": "sailor",
+          "crew": 90
+        },
+        "sailor6": {
+          "dmPart": "compartment_04_dm",
+          "role": "sailor",
+          "crew": 90
+        },
+        "sailor7": {
+          "dmPart": "compartment_05_dm",
+          "role": "sailor",
+          "crew": 90
+        },
+        "sailor8": {
+          "dmPart": "main_caliber_turret_01_dm",
+          "role": "sailor",
+          "crew": 9
+        },
+        "sailor9": {
+          "dmPart": "main_caliber_turret_02_dm",
+          "role": "sailor",
+          "crew": 9
+        },
+        "sailor10": {
+          "dmPart": "main_caliber_turret_03_dm",
+          "role": "sailor",
+          "crew": 8
+        },
+        "sailor11": {
+          "dmPart": "main_caliber_turret_04_dm",
+          "role": "sailor",
+          "crew": 9
+        },
+        "sailor12": {
+          "dmPart": "main_caliber_turret_05_dm",
+          "role": "sailor",
+          "crew": 8
+        },
+        "sailor13": {
+          "dmPart": "auxiliary_caliber_turret_01_dm",
+          "role": "sailor",
+          "crew": 4
+        },
+        "sailor14": {
+          "dmPart": "auxiliary_caliber_turret_02_dm",
+          "role": "sailor",
+          "crew": 4
+        },
+        "sailor15": {
+          "dmPart": "auxiliary_caliber_turret_03_dm",
+          "role": "sailor",
+          "crew": 4
+        },
+        "sailor16": {
+          "dmPart": "auxiliary_caliber_turret_04_dm",
+          "role": "sailor",
+          "crew": 4
+        },
+        "sailor17": {
+          "dmPart": "ammunition_storage_aux_01_dm",
+          "role": "sailor",
+          "crew": 8
+        },
+        "sailor18": {
+          "dmPart": "ammunition_storage_aux_02_dm",
+          "role": "sailor",
+          "crew": 8
+        },
+        "sailor19": {
+          "dmPart": "ammunition_storage_aux_03_dm",
+          "role": "sailor",
+          "crew": 8
+        },
+        "sailor20": {
+          "dmPart": "ammunition_storage_aux_04_dm",
+          "role": "sailor",
+          "crew": 8
+        },
+        "sailor21": {
+          "dmPart": "ammunition_storage_aux_05_dm",
+          "role": "sailor",
+          "crew": 8
+        },
+        "sailor22": {
+          "dmPart": "ammunition_storage_shells_01_dm",
+          "role": "sailor",
+          "crew": 10
+        },
+        "sailor23": {
+          "dmPart": "ammunition_storage_shells_02_dm",
+          "role": "sailor",
+          "crew": 10
+        },
+        "sailor24": {
+          "dmPart": "ammunition_storage_shells_03_dm",
+          "role": "sailor",
+          "crew": 10
+        },
+        "sailor25": {
+          "dmPart": "ammunition_storage_shells_04_dm",
+          "role": "sailor",
+          "crew": 10
+        },
+        "sailor26": {
+          "dmPart": "ammunition_storage_shells_05_dm",
+          "role": "sailor",
+          "crew": 10
+        },
+        "sailor27": {
+          "dmPart": "elevator_01_dm",
+          "role": "sailor",
+          "crew": 15
+        },
+        "sailor28": {
+          "dmPart": "elevator_02_dm",
+          "role": "sailor",
+          "crew": 15
+        },
+        "sailor29": {
+          "dmPart": "elevator_03_dm",
+          "role": "sailor",
+          "crew": 15
+        },
+        "sailor30": {
+          "dmPart": "elevator_04_dm",
+          "role": "sailor",
+          "crew": 15
+        },
+        "sailor31": {
+          "dmPart": "elevator_05_dm",
+          "role": "sailor",
+          "crew": 15
+        },
+        "sailor32": {
+          "dmPart": "engine_room_01_dm",
+          "role": "sailor",
+          "crew": 50
+        },
+        "sailor33": {
+          "dmPart": "engine_room_02_dm",
+          "role": "sailor",
+          "crew": 50
+        },
+        "sailor34": {
+          "dmPart": "engine_room_03_dm",
+          "role": "sailor",
+          "crew": 50
+        },
+        "sailor35": {
+          "dmPart": "transmission_01_dm",
+          "role": "sailor",
+          "crew": 15
+        },
+        "sailor36": {
+          "dmPart": "transmission_02_dm",
+          "role": "sailor",
+          "crew": 15
+        },
+        "sailor37": {
+          "dmPart": "transmission_03_dm",
+          "role": "sailor",
+          "crew": 15
+        },
+        "sailor38": {
+          "dmPart": "transmission_04_dm",
+          "role": "sailor",
+          "crew": 15
+        },
+        "sailor39": {
+          "dmPart": "tt_01_dm",
+          "role": "sailor",
+          "crew": 5
+        },
+        "sailor40": {
+          "dmPart": "tt_02_dm",
+          "role": "sailor",
+          "crew": 5
+        },
+        "sailor41": {
+          "dmPart": "tt_03_dm",
+          "role": "sailor",
+          "crew": 5
+        },
+        "sailor42": {
+          "dmPart": "tt_04_dm",
+          "role": "sailor",
+          "crew": 5
+        },
+        "sailor43": {
+          "dmPart": "fire_control_room_01_dm",
+          "role": "sailor",
+          "crew": 6
+        },
+        "sailor44": {
+          "dmPart": "fire_director_01_dm",
+          "role": "sailor",
+          "crew": 5
+        },
+        "sailor45": {
+          "dmPart": "fire_director_02_dm",
+          "role": "sailor",
+          "crew": 5
+        },
+        "sailor46": {
+          "dmPart": "fire_director_03_dm",
+          "role": "sailor",
+          "crew": 5
+        },
+        "sailor47": {
+          "dmPart": "fire_director_04_dm",
+          "role": "sailor",
+          "crew": 5
+        },
+        "sailor48": {
+          "dmPart": "fire_director_05_dm",
+          "role": "sailor",
+          "crew": 5
+        },
+        "sailor49": {
+          "dmPart": "fire_director_06_dm",
+          "role": "sailor",
+          "crew": 5
+        },
+        "sailor50": {
+          "dmPart": "fire_director_07_dm",
+          "role": "sailor",
+          "crew": 3
+        },
+        "sailor51": {
+          "dmPart": "fire_director_08_dm",
+          "role": "sailor",
+          "crew": 3
+        },
+        "sailor52": {
+          "dmPart": "fire_director_09_dm",
+          "role": "sailor",
+          "crew": 2
+        },
+        "sailor53": {
+          "dmPart": "fire_director_10_dm",
+          "role": "sailor",
+          "crew": 2
+        },
+        "sailor54": {
+          "dmPart": "fire_director_11_dm",
+          "role": "sailor",
+          "crew": 3
+        },
+        "sailor55": {
+          "dmPart": "radio_station_02_dm",
+          "role": "sailor",
+          "crew": 12
+        }
+      },
+      "ShipPhys": {
+        "mass": {
+          "Empty": 15244854,
+          "momentOfInertia": [
+            83,
+            1940,
+            1210
+          ],
+          "CenterOfGravity": [
+            0,
+            -0.1,
+            0
+          ]
+        },
+        "engines": {
+          "maxReverseSpeed": 5.5
+        }
+      },
+      "shipCover": {
+        "cover": [
+          {
+            "part": "cover_01_dm"
+          },
+          {
+            "part": "cover_02_dm"
+          },
+          {
+            "part": "cover_03_dm"
+          },
+          {
+            "part": "cover_04_dm"
+          },
+          {
+            "part": "cover_05_dm"
+          },
+          {
+            "part": "cover_06_dm"
+          },
+          {
+            "part": "cover_07_dm"
+          },
+          {
+            "part": "cover_08_dm"
+          },
+          {
+            "part": "cover_09_dm"
+          }
+        ]
+      },
+      "supportPlane": {
+        "supportPlaneClass": "aichi_e13a",
+        "planeStartSpeed": 150,
+        "count": 2,
+        "startFx": "start_torpedo",
+        "catapult": [
+          {
+            "visualNode": "aircraft_01",
+            "head": "catapult_mount_01"
+          },
+          {
+            "visualNode": "aircraft_02",
+            "head": "catapult_mount_02"
+          }
+        ]
+      },
+      "DamageParts": {
+        "cover": {
+          "armorClass": "ship_structural_steel",
+          "armorThickness": 25.4,
+          "hydroShockArmorQuality": 0.2,
+          "hidableInViewer": true,
+          "genericDamageMult": 0.04,
+          "explosionDamageMult": 0.65,
+          "shatterDamageMult": 0,
+          "hydroShockDamageMult": 8,
+          "pressureDamageMult": 0,
+          "splashPenetrationToArmorThreshold": 0.07,
+          "kineticPenetrationToArmorThreshold": 0.05,
+          "cover_01_dm": {
+            "hp": 8700
+          },
+          "cover_02_dm": {
+            "hp": 8700
+          },
+          "cover_03_dm": {
+            "hp": 6700
+          },
+          "cover_04_dm": {
+            "hp": 6700
+          },
+          "cover_05_dm": {
+            "hp": 6700
+          },
+          "cover_06_dm": {
+            "hp": 6700
+          },
+          "cover_07_dm": {
+            "hp": 6700
+          },
+          "cover_08_dm": {
+            "hp": 6700
+          },
+          "cover_09_dm": {
+            "hp": 8700
+          }
+        },
+        "superstructures": {
+          "armorClass": "ship_structural_steel",
+          "armorThickness": 8,
+          "genericDamageMult": 0.5,
+          "superstructure_back_dm": {
+            "hp": 6613
+          },
+          "superstructure_bottom_dm": {
+            "hp": 10000
+          },
+          "superstructure_top_dm": {
+            "hp": 5675
+          },
+          "superstructure_dm": {
+            "hp": 10000
+          }
+        }
+      }
+    }
+  },
+  "fr_vc1": {
+    "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/aces.vromfs.bin_u/gamedata/units/ships/fr_vc1.blkx",
+    "doc": {
+      "tank_crew": {
+        "minCrewMemberRepairCount": 0,
+        "minCrewMemberAliveCount": 4,
+        "sailor1": {
+          "dmPart": "bridge_dm",
+          "role": "sailor",
+          "crew": 2
+        },
+        "sailor2": {
+          "dmPart": "compartment_01_dm",
+          "role": "sailor",
+          "crew": 3
+        },
+        "sailor3": {
+          "dmPart": "compartment_02_dm",
+          "role": "sailor",
+          "crew": 3
+        },
+        "sailor4": {
+          "dmPart": "compartment_03_dm",
+          "role": "sailor",
+          "crew": 4
+        },
+        "sailor5": {
+          "dmPart": "compartment_04_dm",
+          "role": "sailor",
+          "crew": 3
+        }
+      },
+      "ShipPhys": {
+        "mass": {
+          "Empty": 64300,
+          "momentOfInertia": [
+            8,
+            39.5,
+            24.6
+          ],
+          "CenterOfGravity": [
+            0,
+            0.4,
+            0
+          ],
+          "AdvancedMass": false
+        },
+        "engines": {
+          "maxReverseSpeed": 7.5
+        }
+      },
+      "shipCover": {
+        "cover": [
+          {
+            "part": "compartment_01_dm"
+          },
+          {
+            "part": "compartment_02_dm"
+          },
+          {
+            "part": "compartment_03_dm"
+          },
+          {
+            "part": "compartment_04_dm"
+          }
+        ]
+      },
+      "DamageParts": {
+        "compartments": {
+          "fireParamsPreset": "ship_cover_boats",
+          "armorClass": "ship_wood",
+          "armorThickness": 40,
+          "fireProtectionHp": 3,
+          "napalmDamageMult": 1,
+          "pressureDamageMult": 2,
+          "compartment_01_dm": {
+            "hp": 890
+          },
+          "compartment_02_dm": {
+            "hp": 1071
+          },
+          "compartment_03_dm": {
+            "hp": 1160
+          },
+          "compartment_04_dm": {
+            "hp": 1049
+          }
+        },
+        "superstructures": {
+          "fireParamsPreset": "ship_superstructure_boat",
+          "armorClass": "ship_wood",
+          "armorThickness": 15,
+          "fireProtectionHp": 3,
+          "superstructure_dm": {
+            "armorClass": "ship_structural_steel",
+            "armorThickness": 4,
+            "hp": 350
+          }
+        }
+      }
+    }
+  },
+  "fr_l990_monitor": {
+    "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/aces.vromfs.bin_u/gamedata/units/ships/fr_l990_monitor.blkx",
+    "doc": {
+      "tank_crew": {
+        "minCrewMemberRepairCount": 0,
+        "minCrewMemberAliveCount": 2,
+        "sailor1": {
+          "dmPart": "bridge_dm",
+          "role": "sailor",
+          "crew": 3
+        },
+        "sailor2": {
+          "dmPart": "radio_station_dm",
+          "role": "sailor",
+          "crew": 1
+        },
+        "sailor3": {
+          "dmPart": "auxiliary_caliber_turret_01_dm",
+          "role": "sailor",
+          "crew": 1
+        },
+        "sailor4": {
+          "dmPart": "main_caliber_turret_01_dm",
+          "role": "sailor",
+          "crew": 2
+        },
+        "sailor5": {
+          "dmPart": "transmission_01_dm",
+          "role": "sailor",
+          "crew": 1
+        }
+      },
+      "ShipPhys": {
+        "mass": {
+          "Empty": 70000,
+          "momentOfInertia": [
+            14,
+            35,
+            20
+          ],
+          "CenterOfGravity": [
+            -0.5,
+            0.2,
+            0
+          ]
+        },
+        "engines": {
+          "maxReverseSpeed": 3.3
+        }
+      },
+      "shipCover": {
+        "cover": [
+          {
+            "part": "compartment_01_dm"
+          },
+          {
+            "part": "compartment_02_dm"
+          },
+          {
+            "part": "compartment_03_dm"
+          }
+        ]
+      },
+      "DamageParts": {
+        "compartments": {
+          "fireParamsPreset": "ship_cover_boats",
+          "armorClass": "ship_structural_steel",
+          "armorThickness": 6,
+          "hidableInViewer": true,
+          "fireProtectionHp": 3,
+          "napalmDamageMult": 1,
+          "pressureDamageMult": 2,
+          "compartment_01_dm": {
+            "hp": 730
+          },
+          "compartment_02_dm": {
+            "hp": 730
+          },
+          "compartment_03_dm": {
+            "hp": 730
+          }
+        },
+        "superstructures": {
+          "fireParamsPreset": "ship_superstructure_boat",
+          "armorClass": "ship_structural_steel",
+          "armorThickness": 4,
+          "fireProtectionHp": 3,
+          "superstructure_back_dm": {
+            "armorClass": "ship_RHA",
+            "armorThickness": 25.4,
+            "hp": 500
+          },
+          "superstructure_side_dm": {
+            "armorClass": "ship_RHA",
+            "armorThickness": 38.1,
+            "hp": 500
+          },
+          "superstructure_front_dm": {
+            "armorClass": "ship_RHA",
+            "armorThickness": 63.5,
+            "hp": 500
+          },
+          "superstructure_bottom_dm": {
+            "armorClass": "ship_RHA",
+            "armorThickness": 9.5,
+            "hp": 500
+          },
+          "superstructure_top_dm": {
+            "armorClass": "ship_RHA",
+            "armorThickness": 19.5,
+            "hp": 500
+          },
+          "superstructure_dm": {
+            "armorClass": "RHA_tank",
+            "armorThickness": 50.8,
+            "hp": 500
+          },
+          "superstructure_01_dm": {
+            "armorClass": "RHA_tank",
+            "armorThickness": 107.95,
+            "hp": 500
+          }
+        }
+      }
+    }
+  },
+  "germ_leopard_2a8": {
+    "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/aces.vromfs.bin_u/gamedata/units/tankmodels/germ_leopard_2a8.blkx",
+    "doc": {
+      "modifications": {
+        "new_tank_tracks": {},
+        "new_tank_suspension": {},
+        "new_tank_filter": {},
+        "new_tank_brakes": {},
+        "new_tank_transmission": {},
+        "new_tank_engine": {},
+        "manual_extinguisher": {},
+        "tank_tool_kit": {},
+        "new_tank_horizontal_aiming": {},
+        "new_tank_vertical_aiming": {},
+        "art_support": {},
+        "tank_new_gun": {},
+        "tank_medical_kit": {},
+        "tank_medical_kit_expendable": {},
+        "NATO_APDS_FS": {},
+        "120mm_DM_HE_FS": {},
+        "120mm_DM_APDS_FS": {},
+        "120mm_DM_HE_FS_ammo_pack": {},
+        "120mm_DM_APDS_FS_ammo_pack": {},
+        "modern_tank_laser_rangefinder": {},
+        "tank_smoke_screen_system_mod": {},
+        "night_vision_system": {
+          "effects": {
+            "nightVision": {
+              "gunnerThermal": {
+                "resolution": [
+                  1200,
+                  800
+                ],
+                "noiseFactor": 0.04
+              },
+              "commanderViewThermal": {
+                "resolution": [
+                  1200,
+                  800
+                ],
+                "noiseFactor": 0.04
+              },
+              "driverThermal": {
+                "resolution": [
+                  500,
+                  300
+                ],
+                "noiseFactor": 0.05
+              }
+            }
+          }
+        },
+        "mine_protection_improvement": {}
+      },
+      "nightVision": {}
+    },
+    "equipment": {
+      "vehicle": "Leopard 2A8",
+      "source_url": "https://wiki.warthunder.com/unit/germ_leopard_2a8",
+      "platform": "ground",
+      "equipment": [
+        {
+          "id": "stabilizer",
+          "label": "双向稳定器",
+          "present": true
+        },
+        {
+          "id": "laser-rangefinder",
+          "label": "激光测距仪",
+          "present": true
+        },
+        {
+          "id": "smoke-grenades",
+          "label": "烟雾弹",
+          "present": true,
+          "quantity": {
+            "perSalvo": 2,
+            "total": 12
+          }
+        },
+        {
+          "id": "ess",
+          "label": "引擎烟幕系统（ESS）",
+          "present": false
+        },
+        {
+          "id": "commander-weapon-control",
+          "label": "车长超越控制武器",
+          "present": true
+        },
+        {
+          "id": "active-protection-system",
+          "label": "主动防御系统",
+          "present": true
+        },
+        {
+          "id": "laser-warning-system",
+          "label": "激光告警系统",
+          "present": false
+        }
+      ],
+      "thermal_imaging": [
+        {
+          "station": "gunner",
+          "label": "炮长",
+          "quality": "high",
+          "generation": "第三代",
+          "resolution": "1200×800"
+        },
+        {
+          "station": "commander",
+          "label": "车长",
+          "quality": "high",
+          "generation": "第三代",
+          "resolution": "1200×800"
+        }
+      ]
+    }
+  },
+  "cn_zbd_04": {
+    "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/aces.vromfs.bin_u/gamedata/units/tankmodels/cn_zbd_04.blkx",
+    "doc": {
+      "modifications": {
+        "new_tank_tracks": {},
+        "new_tank_suspension": {},
+        "new_tank_filter": {},
+        "new_tank_brakes": {},
+        "new_tank_transmission": {},
+        "new_tank_engine": {},
+        "manual_extinguisher": {},
+        "tank_tool_kit": {},
+        "new_tank_horizontal_aiming": {},
+        "new_tank_vertical_aiming": {},
+        "art_support": {},
+        "tank_new_gun": {},
+        "tank_medical_kit": {},
+        "tank_medical_kit_expendable": {},
+        "30mm_2a42_HE": {},
+        "30mm_2a42_APDS": {},
+        "30mm_2a42_APDS_ammo_pack": {},
+        "100mm_3of_32": {},
+        "100mm_3of70": {},
+        "100mm_9m117": {},
+        "laser_rangefinder_lws": {},
+        "tank_smoke_screen_system_mod": {},
+        "airstrike": {},
+        "improved_optics": {},
+        "tank_support_ucav": {}
+      },
+      "nightVision": {
+        "nightVisionDmPart": "fire_control_system_dm",
+        "gunnerIr": {
+          "resolution": [
+            800,
+            600
+          ],
+          "lightMult": 8,
+          "ghosting": 0.75,
+          "noiseFactor": 0.2
+        },
+        "commanderViewIr": {
+          "resolution": [
+            800,
+            600
+          ],
+          "lightMult": 8,
+          "ghosting": 0.75,
+          "noiseFactor": 0.2
+        },
+        "driverIr": {
+          "resolution": [
+            800,
+            600
+          ],
+          "lightMult": 5,
+          "ghosting": 0.7,
+          "noiseFactor": 0.2
+        }
+      }
+    },
+    "equipment": {
+      "vehicle": "ZBD04",
+      "source_url": "https://wiki.warthunder.com/unit/cn_zbd_04",
+      "platform": "ground",
+      "equipment": [
+        {
+          "id": "stabilizer",
+          "label": "双向稳定器",
+          "present": true
+        },
+        {
+          "id": "laser-rangefinder",
+          "label": "激光测距仪",
+          "present": true
+        },
+        {
+          "id": "smoke-grenades",
+          "label": "烟雾弹",
+          "present": true,
+          "quantity": {
+            "perSalvo": 2,
+            "total": 6
+          }
+        },
+        {
+          "id": "ess",
+          "label": "引擎烟幕系统（ESS）",
+          "present": false
+        },
+        {
+          "id": "commander-weapon-control",
+          "label": "车长超越控制武器",
+          "present": true
+        },
+        {
+          "id": "active-protection-system",
+          "label": "主动防御系统",
+          "present": false
+        },
+        {
+          "id": "laser-warning-system",
+          "label": "激光告警系统",
+          "present": true,
+          "specs": [
+            {
+              "name": "",
+              "rows": [
+                [
+                  "探测距离",
+                  "15 公里（激光照射源距离）"
+                ],
+                [
+                  "告警条件",
+                  "激光光斑落在本车 24 米以内"
+                ],
+                [
+                  "覆盖范围",
+                  "水平 360°，俯仰 ±45°"
+                ],
+                [
+                  "测向",
+                  "按 8 个扇区指示方向（每个 45°）"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "thermal_imaging": []
+    }
+  }
+}

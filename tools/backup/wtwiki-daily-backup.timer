@@ -1,0 +1,10 @@
+[Unit]
+Description=Back up WTWIKI at Paris midnight
+
+[Timer]
+OnCalendar=*-*-* 00:00:00 Europe/Paris
+AccuracySec=1s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

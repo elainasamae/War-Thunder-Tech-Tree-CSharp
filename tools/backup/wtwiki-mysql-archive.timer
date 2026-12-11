@@ -1,0 +1,9 @@
+[Unit]
+Description=Create the daily WTWIKI SQL dump
+
+[Timer]
+OnCalendar=*-*-* 00:00:00 Europe/Berlin
+Persistent=true
+
+[Install]
+WantedBy=timers.target

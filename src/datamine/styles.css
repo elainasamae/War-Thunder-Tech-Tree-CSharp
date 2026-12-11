@@ -1,0 +1,89 @@
+:root { font-family: Inter, 'Segoe UI', 'Microsoft YaHei', sans-serif; font-synthesis: none; --header-gutter: 32px; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text); }
+button, input, select { font: inherit; color: inherit; }
+button, select, input { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+button { cursor: pointer; padding: 9px 12px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+button:hover:not(:disabled) { background: var(--accent-soft); color: var(--accent); }
+button:disabled { opacity: .45; cursor: default; }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+a { color: var(--accent); text-decoration: none; }
+.datamine-main { max-width: 1800px; margin: auto; padding: 36px 32px 64px; }
+.datamine-eyebrow { color: var(--muted); letter-spacing: .15em; font-size: 12px; }
+.datamine-heading h1 { margin: 10px 0; font-size: 32px; }
+.datamine-heading p { color: var(--text-secondary); margin: 0 0 24px; }
+.datamine-tabs { display: flex; gap: 20px; align-items: center; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+.datamine-tabs span { border-bottom: 2px solid var(--accent); padding: 12px 3px; color: var(--accent); font-weight: 600; }
+.datamine-tabs small { color: var(--muted); }
+.datamine-tabs a { padding: 10px 4px; color: var(--muted); border-bottom: 2px solid transparent; }
+.datamine-tabs a[aria-current='page'] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+.datamine-detail-tabs button[aria-pressed='true'] { color: var(--accent); background: var(--accent-soft); border-color: var(--accent-line); }
+.datamine-summary b { overflow-wrap: anywhere; }
+.datamine-meta { display: flex; gap: 10px 24px; flex-wrap: wrap; font-size: 13px; color: var(--text-secondary); }
+.datamine-meta a, .datamine-file a { display: inline-flex; align-items: center; gap: 5px; }
+.datamine-note { font-size: 13px; color: var(--muted); margin: 14px 0 24px; line-height: 1.8; }
+.datamine-filters { display: grid; grid-template-columns: minmax(0, 1fr) 200px 360px; align-items: end; gap: 16px; margin-bottom: 20px; }
+.datamine-filters > label:not(.datamine-search) { color: var(--text-secondary); font-size: 12px; display: grid; gap: 8px; min-width: 0; }
+.datamine-filters select { min-height: 44px; padding: 8px 12px; min-width: 0; width: 100%; font-size: 14px; }
+.datamine-search { display: flex; align-items: center; min-width: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 0 12px; gap: 8px; min-height: 44px; }
+.datamine-search input { border: 0; outline: 0; background: transparent; flex: 1; min-width: 0; padding: 10px 0; font-size: 14px; }
+.datamine-search button { padding: 4px; border: 0; }
+.datamine-detail-nav { display: flex; gap: 16px; align-items: center; margin-bottom: 24px; }
+.datamine-detail-nav span { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.datamine-detail-nav button { flex-shrink: 0; }
+.datamine-list, .datamine-detail { border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); min-width: 0; overflow: hidden; }
+.datamine-list-heading { display: flex; justify-content: space-between; align-items: center; padding: 20px; gap: 10px; }
+h2 { font-size: 18px; margin: 0; }
+.datamine-list-heading span { font-size: 12px; color: var(--muted); }
+.datamine-table-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th { font-weight: 500; text-align: left; background: var(--surface-soft); color: var(--text-secondary); }
+th, td { padding: 13px 16px; border-top: 1px solid var(--line); }
+.datamine-list td:first-child { min-width: 235px; max-width: 350px; }
+.datamine-list td:first-child b { overflow-wrap: anywhere; }
+.datamine-list td small, .datamine-list td code { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
+.datamine-list td code { max-width: 300px; }
+.datamine-list td:not(:first-child) { white-space: nowrap; }
+.datamine-type { color: var(--accent); background: var(--accent-soft); padding: 3px 6px; border-radius: 5px; font-size: 11px; }
+.datamine-list td button { font-size: 12px; padding: 7px 10px; }
+.datamine-pagination { display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 16px; border-top: 1px solid var(--line); font-size: 12px; }
+.datamine-pagination span { margin-right: auto; color: var(--muted); }
+.datamine-detail { padding: 28px; max-width: 1200px; margin: 0 auto; }
+.datamine-detail:focus, #ammo-catalogue:focus { outline: none; }
+.datamine-detail-heading { display: flex; justify-content: space-between; gap: 12px; }
+.datamine-detail-heading small { color: var(--muted); font-size: 12px; }
+.datamine-detail h1 { margin: 8px 0; font-size: 28px; overflow-wrap: anywhere; }
+.datamine-detail-heading p { font-size: 12px; color: var(--text-secondary); margin: 0 0 14px; }
+.datamine-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.datamine-summary span { background: var(--surface-soft); border-radius: var(--radius); padding: 12px; font-size: 11px; color: var(--muted); }
+.datamine-mitl { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; margin: 12px 0 0; padding: 10px 12px; border-radius: var(--radius); background: var(--accent-soft); color: var(--text-secondary); font-size: 13px; line-height: 1.7; }
+.datamine-mitl b { color: var(--accent); }
+.datamine-summary b { display: block; margin-top: 6px; color: var(--text); font-size: 15px; }
+.datamine-file { display: grid; gap: 5px; font-size: 11px; margin: 18px 0; color: var(--muted); }
+.datamine-file code { overflow-wrap: anywhere; }
+.datamine-file a { margin-top: 6px; }
+.datamine-detail-tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.datamine-detail-tabs button { font-size: 13px; }
+.datamine-detail-tabs button[aria-selected='true'] { border-color: var(--accent-line); color: var(--accent); background: var(--accent-soft); }
+.datamine-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 14px 0; font-size: 12px; }
+.datamine-actions span { color: var(--muted); font-size: 11px; }
+.datamine-field-search { width: 100%; padding: 10px; font-size: 12px; margin-bottom: 14px; }
+.datamine-field-scroll, .datamine-json { max-height: 55vh; overflow: auto; overscroll-behavior: contain; }
+.datamine-fields { table-layout: fixed; font-size: 12px; }
+.datamine-fields th:first-child { width: 55%; }
+.datamine-fields td { vertical-align: top; padding: 10px; }
+.datamine-fields code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.datamine-fields strong { display: block; font-weight: 500; margin-bottom: 6px; }
+.datamine-fields code { color: var(--muted); font-size: 11px; }
+.datamine-json { background: var(--surface-soft); padding: 16px; border-radius: var(--radius); font-size: 12px; line-height: 1.6; }
+.datamine-empty { color: var(--muted); padding: 28px; display: flex; gap: 12px; align-items: center; justify-content: center; font-size: 14px; }
+@media (max-width: 1200px) { .datamine-main { padding-inline: 20px; } }
+@media (max-width: 800px) { .datamine-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } .datamine-detail-nav { flex-wrap: wrap; } }
+@media (max-width: 800px) { .datamine-header { display: none; } .datamine-main { padding: 20px 12px 40px; } .datamine-heading h1 { font-size: 27px; } .datamine-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .datamine-search { grid-column: 1 / -1; } .datamine-filters select { width: 100%; min-width: 0; } .datamine-search input, .datamine-filters select, .datamine-field-search { font-size: 16px; } .datamine-list-heading { padding: 16px; } .datamine-detail { padding: 16px; } .datamine-meta { gap: 8px 16px; } }
+.datamine-uses { margin: 0 0 18px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
+.datamine-uses summary { padding: 12px 16px; cursor: pointer; color: var(--text); font-weight: 600; }
+.datamine-uses ul { list-style: none; margin: 0; padding: 0 16px 12px; max-height: 320px; overflow: auto; display: grid; gap: 6px; }
+.datamine-uses li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 8px 10px; border-radius: var(--radius); background: var(--surface-soft); }
+.datamine-uses li span { color: var(--accent); font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); }
+.datamine-uses li em { margin-left: auto; color: var(--muted); font-size: 12px; font-style: normal; }
+.datamine-uses li code { flex-basis: 100%; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
