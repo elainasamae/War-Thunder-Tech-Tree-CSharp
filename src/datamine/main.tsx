@@ -1,4 +1,4 @@
-import { localizedSiteHref, siteLanguage, uiText } from '../shared/site-language';
+import { chineseSite, localizedSiteHref, siteLanguageTag, uiText } from '../shared/site-language';
 import { StrictMode, useEffect, useMemo, useState } from 'react';
 import { renderSite } from '../shared/render-site';
 import { ArrowLeft, Copy, Download, ExternalLink, Search, X } from 'lucide-react';
@@ -12,7 +12,7 @@ import { catalogues, readDataset, entryName, summary } from './catalogues';
 const PAGE_SIZE = 40;
 function displayedType(type: string) {
   const label = typeLabel(type);
-  if (siteLanguage === 'zh') return label;
+  if (chineseSite) return uiText(label);
   const translated = uiText(label);
   return /\p{Script=Han}/u.test(translated) ? uiText(typeLabel(type, false)) : translated;
 }
@@ -104,7 +104,7 @@ function AmmunitionPage() {
   const types = useMemo(() => new Map((index?.entries ?? [])
     .filter(entry => group === 'all' || (entry.groups ?? [entry.group]).includes(group))
     .map(entry => [typeLabel(entry.type), displayedType(entry.type)] as const)
-    .sort((a, b) => a[1].localeCompare(b[1], siteLanguage))), [index, group]);
+    .sort((a, b) => a[1].localeCompare(b[1], siteLanguageTag))), [index, group]);
   const fields = useMemo(() => raw ? flattenFields(raw).filter(field => `${field.path} ${fieldLabel(field.path)} ${valueLabel(field.path, field.value)} ${JSON.stringify(field.value)}`.toLowerCase().includes(fieldSearch.toLowerCase())) : [], [raw, fieldSearch]);
   const pageCount = Math.max(1, Math.ceil(entries.length / PAGE_SIZE));
   function choose(entry: AmmoEntry) {

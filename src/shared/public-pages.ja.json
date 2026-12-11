@@ -1,0 +1,68 @@
+{
+  "/": {
+    "heading": "War Thunder ツール",
+    "title": "War Thunder ツール、ツリー＆戦闘データ",
+    "description": "WTWIKI の War Thunder ツールで、兵器の研究計画、戦闘マップやリプレイの閲覧、勝率の確認、ミサイル弾道のシミュレーション、ゲームデータの調査ができます。"
+  },
+  "/tree/": {
+    "heading": "War Thunder 研究ツリーと研究プランナー",
+    "title": "War Thunder 研究ツリー＆研究ポイント計算機",
+    "description": "国家・兵器種別ごとに War Thunder の研究ツリーを閲覧。研究ルートを計画し、兵器と改良に必要な研究ポイントとシルバーライオンを計算できます。"
+  },
+  "/replays/": {
+    "heading": "War Thunder 戦闘リプレイ検索",
+    "title": "War Thunder 戦闘リプレイ＆対戦履歴",
+    "description": "プレイヤー名で War Thunder の戦闘リプレイを検索。スコア、使用兵器、撃破数・被撃破数を確認し、リプレイのタイムラインやマップを開けます。"
+  },
+  "/player/": {
+    "heading": "War Thunder プレイヤー統計",
+    "title": "War Thunder プレイヤー統計＆兵器別成績",
+    "description": "プレイヤー名で War Thunder のプレイヤーを検索し、取得できた戦闘リプレイの記録から兵器ごとの戦闘数・勝利数・撃破数・被撃破数を比較できます。"
+  },
+  "/winrates/": {
+    "heading": "War Thunder 勝率",
+    "title": "War Thunder 国家別・主力戦車別勝率",
+    "description": "陸軍・空軍リアリスティックバトルの月間勝率を国家とバトルレーティング別に比較。サンプルリプレイによる主力戦車の勝率も確認できます。"
+  },
+  "/market/": {
+    "heading": "War Thunder マーケットトラッカー",
+    "title": "War Thunder マーケット価格＆Gaijin Market トラッカー",
+    "description": "War Thunder の兵器クーポン、迷彩などの Gaijin Market アイテムを追跡。価格チャート、売買注文、値上がり・値下がりランキングを確認できます。"
+  },
+  "/missiles/": {
+    "heading": "War Thunder ミサイル弾道",
+    "title": "War Thunder ミサイル弾道＆飛翔比較",
+    "description": "War Thunder のミサイルの飛翔を比較し、発射条件によって射程・速度・高度がどう変わるかを確認できます。"
+  },
+  "/missiles/3d/": {
+    "heading": "War Thunder 3D ミサイル弾道シミュレーター",
+    "title": "War Thunder 3D ミサイル弾道シミュレーター",
+    "description": "War Thunder のミサイル軌道を 3D で可視化。発射機と目標の位置、発射条件、航空機を設定して、シミュレーションした飛翔経路を比較できます。"
+  },
+  "/models/": {
+    "heading": "War Thunder 兵器モデル",
+    "title": "War Thunder 3D 兵器モデル＆装甲ビューアー",
+    "description": "War Thunder の戦車・航空機・ヘリコプターのモデルを閲覧。対応する地上兵器の装甲や内部モジュールを確認したり、航空機の武装をプレビューしたりできます。"
+  },
+  "/map/": {
+    "heading": "War Thunder 戦闘マップとリプレイ",
+    "title": "War Thunder 陸戦・空戦マップ＆戦闘リプレイ",
+    "description": "スポーン地点、占領ポイント、飛行場を含む War Thunder の陸戦・空戦マップを閲覧。戦闘リプレイを開いて兵器やミサイルの軌跡を 2D で確認できます。",
+    "intro": "ミッションと難易度ごとに陸戦マップを閲覧したり、空戦の飛行場、地上目標、爆撃目標の基地を確認したりできます。リプレイのリンクまたは ID を貼り付けると、プレイヤーの移動経路、航空機の航跡、ミサイルの発射を表示します。"
+  },
+  "/gamedata/": {
+    "heading": "War Thunder ゲームデータとデータマイン",
+    "title": "War Thunder データマイン、弾薬＆兵器ゲームデータ",
+    "description": "War Thunder のゲームファイルから弾薬、兵器構成、フライトモデル、爆発反応装甲のデータを検索。各フィールドを確認し、生の JSON をダウンロードできます。"
+  },
+  "/blacklist/": {
+    "heading": "War Thunder UID ブラックリスト",
+    "title": "War Thunder UID ブラックリスト検索",
+    "description": "WTWIKI コミュニティが管理する War Thunder ブラックリストを、プレイヤー名または UID で検索できます。"
+  },
+  "/feedback/": {
+    "heading": "WTWIKI フィードバック",
+    "title": "WTWIKI フィードバック＆War Thunder ツールの不具合報告",
+    "description": "WTWIKI へのフィードバック送信、War Thunder ツールの誤ったデータの報告、改善の提案ができます。"
+  }
+}

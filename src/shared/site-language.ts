@@ -1,20 +1,29 @@
 import publicPages from './public-pages.json';
+import siteTitles from './site-titles.json';
+import {
+  isChineseLanguage,
+  isSiteLanguage,
+  matchSiteLanguage,
+  siteLocale,
+  splitLanguagePath,
+  type SiteLanguage,
+} from './site-locales';
 
-export type SiteLanguage = 'zh' | 'en';
+export { siteLocales, type SiteLanguage } from './site-locales';
 export type LanguagePreference = SiteLanguage | 'auto';
 
 const languageKey = 'wt-site-language';
 export const vehicleNameLanguageKey = 'wt-vehicle-name-language';
 
 function isPreference(value: string | null): value is LanguagePreference {
-  return value === 'auto' || value === 'en' || value === 'zh';
+  return value === 'auto' || isSiteLanguage(value);
 }
 
 export function resolveSiteLanguage(preference: LanguagePreference, languages: readonly string[]): SiteLanguage {
   if (preference !== 'auto') return preference;
   for (const language of languages) {
-    const base = language.toLowerCase().split(/[-_]/, 1)[0];
-    if (base === 'zh' || base === 'en') return base;
+    const match = matchSiteLanguage(language);
+    if (match) return match;
   }
   return 'en';
 }
@@ -24,20 +33,21 @@ function pagePath(url: URL) {
 }
 
 function chinesePath(path: string) {
-  return path.startsWith('/en/') ? path.slice(3) : path;
+  return splitLanguagePath(path).path;
 }
 
 function localizedPath(path: string, language: SiteLanguage) {
   const canonical = chinesePath(path);
   if (!Object.hasOwn(publicPages, canonical)) return path;
-  return language === 'en' ? '/en' + canonical : canonical;
+  return siteLocale(language).prefix + canonical;
 }
 
 export function readLanguagePreference(): LanguagePreference {
   if (typeof window === 'undefined') return 'auto';
   const url = new URL(window.location.href);
   const path = pagePath(url);
-  if (path.startsWith('/en/') && Object.hasOwn(publicPages, chinesePath(path))) return 'en';
+  const addressed = splitLanguagePath(path);
+  if (addressed.language !== 'zh' && Object.hasOwn(publicPages, addressed.path)) return addressed.language;
   const requested = url.searchParams.get('lang');
   if (isPreference(requested)) return requested;
   try {
@@ -53,7 +63,14 @@ function browserLanguages(): readonly string[] {
   return navigator.languages?.length ? navigator.languages : [navigator.language];
 }
 
-export const siteLanguage = typeof window === 'undefined' ? 'zh' : resolveSiteLanguage(readLanguagePreference(), browserLanguages());
+export const siteLanguage: SiteLanguage =
+  typeof window === 'undefined' ? 'zh' : resolveSiteLanguage(readLanguagePreference(), browserLanguages());
+/** True for Simplified and Traditional Chinese, which show the Chinese data names. */
+export const chineseSite = isChineseLanguage(siteLanguage);
+/** Which of the data's two name languages (zh, en) this page shows. */
+export const dataLanguage: 'zh' | 'en' = chineseSite ? 'zh' : 'en';
+/** BCP 47 tag of the page language, for Intl formatting and sorting. */
+export const siteLanguageTag = siteLocale(siteLanguage).tag;
 
 export function localizedSiteHref(href: string) {
   const separator = href.search(/[?#]/);
@@ -62,7 +79,7 @@ export function localizedSiteHref(href: string) {
 }
 
 export function localizedName(name: { zh: string; en: string }) {
-  return siteLanguage === 'en' ? name.en || name.zh : name.zh || name.en;
+  return chineseSite ? name.zh || name.en : name.en || name.zh;
 }
 
 export function chineseVehicleNames() {
@@ -76,7 +93,7 @@ export function chineseVehicleNames() {
   } catch {
     // Without a separate preference, vehicle names follow the site language.
   }
-  return siteLanguage === 'zh';
+  return chineseSite;
 }
 
 export function saveVehicleNameLanguage(chinese: boolean) {
@@ -98,7 +115,8 @@ export function saveLanguagePreference(preference: LanguagePreference) {
   } catch {
     url.searchParams.set('lang', preference);
   }
-  const destination = localizedPath(path, preference === 'en' ? 'en' : 'zh');
+  // Automatic goes to the Chinese address, where the browser language then picks the text.
+  const destination = localizedPath(path, preference === 'auto' ? 'zh' : preference);
   if (destination !== path) {
     url.pathname = destination;
     window.location.assign(url);
@@ -108,25 +126,10 @@ export function saveLanguagePreference(preference: LanguagePreference) {
   if (language !== siteLanguage) window.location.reload();
 }
 
-const englishTitles: Readonly<Record<string, string>> = {
-  '/': 'WTWIKI · War Thunder Tools',
-  '/tree/': 'Tech Tree & Research Planner',
-  '/replays/': 'Battle Replays',
-  '/player/': 'Player Statistics',
-  '/winrates/': 'Win Rates',
-  '/market/': 'Market Tracker',
-  '/missiles/': 'Missile Ballistics',
-  '/missiles/3d/': '3D Missile Ballistics',
-  '/models/': 'Vehicle Models',
-  '/map/': 'Battle Maps',
-  '/gamedata/': 'Game Data',
-  '/blacklist/': 'UID Blacklist',
-  '/account/': 'Account',
-  '/feedback/': 'Feedback',
-};
+const pageTitles: Readonly<Record<string, Readonly<Record<string, string>>>> = siteTitles;
 
 type MessagePattern = { expression: RegExp; slots: string[]; english: string; literalLength: number };
-let englishMessages: Readonly<Record<string, string>> = {};
+let messages: Readonly<Record<string, string>> = {};
 const patternsByFirstCharacter = new Map<string, MessagePattern[]>();
 
 function escapeRegExp(text: string) {
@@ -134,7 +137,7 @@ function escapeRegExp(text: string) {
 }
 
 function preparePatterns() {
-  for (const [chinese, english] of Object.entries(englishMessages)) {
+  for (const [chinese, english] of Object.entries(messages)) {
     const slots = [...chinese.matchAll(/\{(\d+)\}/g)].map((match) => match[1]);
     if (!slots.length) continue;
     const chunks = chinese.split(/\{\d+\}/g);
@@ -149,12 +152,12 @@ function preparePatterns() {
 }
 
 export function uiText<T>(value: T): T {
-  if (siteLanguage !== 'en' || typeof value !== 'string' || value.length > 1500 || !/\p{Script=Han}/u.test(value)) return value;
+  if (siteLanguage === 'zh' || typeof value !== 'string' || value.length > 1500 || !/\p{Script=Han}/u.test(value)) return value;
   const source = value.trim();
   const offset = value.indexOf(source);
   const keepWhitespace = (translated: string) =>
     (value.slice(0, offset) + translated + value.slice(offset + source.length)) as T;
-  if (Object.hasOwn(englishMessages, source)) return keepWhitespace(englishMessages[source]);
+  if (Object.hasOwn(messages, source)) return keepWhitespace(messages[source]);
   for (const group of [patternsByFirstCharacter.get(source[0]), patternsByFirstCharacter.get('')]) {
     for (const pattern of group ?? []) {
       const match = pattern.expression.exec(source);
@@ -169,12 +172,16 @@ export function uiText<T>(value: T): T {
 }
 
 export async function prepareSiteLanguage() {
-  document.documentElement.lang = siteLanguage === 'en' ? 'en' : 'zh-CN';
-  if (siteLanguage === 'en') {
-    const path = pagePath(new URL(window.location.href));
-    const title = englishTitles[path];
-    const { default: messages } = await import('./site-messages.en.json');
-    englishMessages = messages;
+  document.documentElement.lang = siteLanguageTag;
+  if (siteLanguage !== 'zh') {
+    const path = chinesePath(pagePath(new URL(window.location.href)));
+    const title = pageTitles[siteLanguage]?.[path] ?? pageTitles.en[path];
+    // Each language's strings load only on its own pages. Inside the function so Node tests can import this file.
+    const messageFiles = import.meta.glob<{ default: Record<string, string> }>('./site-messages.*.json');
+    const load = (code: string) => messageFiles[`./site-messages.${code}.json`]?.().then((file) => file.default) ?? {};
+    // A string missing from a newer language falls back to English rather than Chinese.
+    const [english, own] = await Promise.all([chineseSite ? {} : load('en'), load(siteLanguage)]);
+    messages = { ...english, ...own };
     preparePatterns();
     if (title) document.title = path === '/' ? title : `${title} | WTWIKI`;
   }

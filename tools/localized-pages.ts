@@ -2,43 +2,75 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import type { Plugin } from 'vite';
 import catalogue from '../src/shared/public-pages.json';
+import pages_zh_TW from '../src/shared/public-pages.zh-TW.json';
+import pages_ru from '../src/shared/public-pages.ru.json';
+import pages_de from '../src/shared/public-pages.de.json';
+import pages_fr from '../src/shared/public-pages.fr.json';
+import pages_es from '../src/shared/public-pages.es.json';
+import pages_pt from '../src/shared/public-pages.pt.json';
+import pages_pl from '../src/shared/public-pages.pl.json';
+import pages_ja from '../src/shared/public-pages.ja.json';
+import pages_ko from '../src/shared/public-pages.ko.json';
+import { prefixedLocales, siteLocale, siteLocales, splitLanguagePath, type SiteLanguage } from '../src/shared/site-locales';
 
+type PageText = { heading: string; title: string; description: string; intro?: string };
 const site = 'https://wtwiki.pw';
-const pages: Record<string, { heading: string; title: string; description: string; intro?: string }> = catalogue;
+const pages: Record<string, PageText> = catalogue;
+// Page titles and descriptions per language; English is the fallback for a missing entry.
+const catalogues: Partial<Record<SiteLanguage, Record<string, PageText>>> = {
+  'zh-TW': pages_zh_TW,
+  ru: pages_ru,
+  de: pages_de,
+  fr: pages_fr,
+  es: pages_es,
+  pt: pages_pt,
+  pl: pages_pl,
+  ja: pages_ja,
+  ko: pages_ko,
+};
+const pageText = (language: SiteLanguage, path: string) => catalogues[language]?.[path] ?? pages[path];
 const indexName = (path: string) => path.slice(1) + 'index.html';
 const escapeHtml = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 
 function alternateLinks(path: string) {
-  return `<link rel="alternate" hreflang="zh-CN" href="${site + path}" />
-    <link rel="alternate" hreflang="en" href="${site}/en${path}" />`;
+  return siteLocales
+    .map((locale) => `<link rel="alternate" hreflang="${locale.tag}" href="${site + locale.prefix + path}" />`)
+    .join('\n    ');
 }
 
 function chineseHtml(html: string, path: string) {
-  const withAlternates = html.replace(/^\s*<link rel="alternate" hreflang="(?:zh-CN|en)"[^>]*>/gm, '')
+  const withAlternates = html.replace(/^\s*<link rel="alternate" hreflang="[^"]*"[^>]*>/gm, '')
     .replace('</head>', `  ${alternateLinks(path)}\n  </head>`);
-  const englishLink = `<a href="/en${path}" lang="en">English</a>`;
-  if (withAlternates.includes(`href="/en${path}"`)) return withAlternates;
-  if (withAlternates.includes('</ul>')) return withAlternates.replace('</ul>', `<li>${englishLink}</li></ul>`);
+  const languageLinks = prefixedLocales
+    .filter((locale) => !withAlternates.includes(`href="${locale.prefix + path}"`))
+    .map((locale) => `<a href="${locale.prefix + path}" lang="${locale.tag}">${locale.name}</a>`);
+  if (!languageLinks.length) return withAlternates;
+  if (withAlternates.includes('</ul>')) {
+    return withAlternates.replace('</ul>', `${languageLinks.map((link) => `<li>${link}</li>`).join('')}</ul>`);
+  }
   // Inside #root, like the other pages' link lists: crawlers see it, React replaces it on mount.
-  const languageNav = `<nav aria-label="网站语言">${englishLink}</nav>`;
+  const languageNav = `<nav aria-label="网站语言">${languageLinks.join(' ')}</nav>`;
   return withAlternates.includes('<div id="root">')
     ? withAlternates.replace('<div id="root">', `<div id="root">${languageNav}`)
     : withAlternates.replace('</body>', `  ${languageNav}\n  </body>`);
 }
 
-function englishHtml(html: string, path: string) {
-  const page = pages[path];
-  const url = site + '/en' + path;
+function localizedHtml(html: string, path: string, language: SiteLanguage) {
+  const locale = siteLocale(language);
+  const page = pageText(language, path);
+  const url = site + locale.prefix + path;
   const title = page.title + ' | WTWIKI';
-  const links = Object.entries(pages).filter(([href]) => href !== path).map(([href, entry]) =>
-    `<li><a href="/en${href}">${escapeHtml(entry.heading)}</a></li>`);
+  const links = Object.keys(pages).filter((href) => href !== path).map((href) =>
+    `<li><a href="${locale.prefix + href}">${escapeHtml(pageText(language, href).heading)}</a></li>`);
+  const otherLanguages = siteLocales.filter((other) => other.code !== language).map((other) =>
+    `<li><a href="${other.prefix + path}" lang="${other.tag}">${other.name}</a></li>`);
   const structured = {
     '@context': 'https://schema.org',
     '@type': path === '/' ? 'WebSite' : 'WebPage',
     name: title,
     description: page.description,
     url,
-    inLanguage: 'en',
+    inLanguage: locale.tag,
   };
   const metadata = `<title>${escapeHtml(title)}</title>
     <meta name="description" content="${escapeHtml(page.description)}" />
@@ -46,7 +78,7 @@ function englishHtml(html: string, path: string) {
     <link rel="canonical" href="${url}" />
     ${alternateLinks(path)}
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content="${locale.og}" />
     <meta property="og:site_name" content="WTWIKI War Thunder Tools" />
     <meta property="og:title" content="${escapeHtml(title)}" />
     <meta property="og:description" content="${escapeHtml(page.description)}" />
@@ -57,15 +89,15 @@ function englishHtml(html: string, path: string) {
         <h1>${escapeHtml(page.heading)}</h1>
         <p>${escapeHtml(page.description)}</p>
         ${page.intro ? `<p>${escapeHtml(page.intro)}</p>` : ''}
-        <nav aria-label="WTWIKI tools"><ul>${links.join('')}<li><a href="${path}" lang="zh-CN">简体中文</a></li></ul></nav>
-        <p>WTWIKI is a community project. Enable JavaScript to use the interactive tool.</p>
+        <nav aria-label="WTWIKI tools"><ul>${links.join('')}${otherLanguages.join('')}</ul></nav>
+        <p lang="en">WTWIKI is a community project. Enable JavaScript to use the interactive tool.</p>
       </main>
     </div>`;
 
   const root = /<div id="root">[\s\S]*?<\/div>/;
   if (!root.test(html)) throw new Error(`Missing app root for ${path}`);
   return html
-    .replace('<html lang="zh-CN">', '<html lang="en">')
+    .replace('<html lang="zh-CN">', `<html lang="${locale.tag}">`)
     .replace(/^\s*<(?:link rel="(?:canonical|alternate)"|meta (?:name="(?:description|robots|msvalidate\.01)"|property="og:))[^>]*>/gm, '')
     .replace(/\s*<title>[^<]*<\/title>/, '')
     .replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/, '')
@@ -81,12 +113,11 @@ export function localizedPages(): Plugin {
       server.middlewares.use(async (request, response, next) => {
         const url = new URL(request.url ?? '/', 'http://localhost');
         const path = url.pathname.replace(/\/index\.html$/, '/').replace(/\/?$/, '/');
-        const english = path.startsWith('/en/');
-        const source = english ? path.slice(3) : path;
+        const { language, path: source } = splitLanguagePath(path);
         if (!Object.hasOwn(pages, source)) return next();
         try {
           const html = await readFile(resolve(server.config.root, indexName(source)), 'utf8');
-          const page = english ? englishHtml(html, source) : chineseHtml(html, source);
+          const page = language === 'zh' ? chineseHtml(html, source) : localizedHtml(html, source, language);
           response.setHeader('Content-Type', 'text/html; charset=utf-8');
           response.end(await server.transformIndexHtml(url.pathname, page));
         } catch (error) {
@@ -105,7 +136,9 @@ export function localizedPages(): Plugin {
           }
           const html = entry.source;
           entry.source = chineseHtml(html, path);
-          this.emitFile({ type: 'asset', fileName: 'en/' + indexName(path), source: englishHtml(html, path) });
+          for (const locale of prefixedLocales) {
+            this.emitFile({ type: 'asset', fileName: locale.prefix.slice(1) + '/' + indexName(path), source: localizedHtml(html, path, locale.code) });
+          }
         }
       },
     },

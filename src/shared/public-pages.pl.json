@@ -1,0 +1,68 @@
+{
+  "/": {
+    "heading": "Narzędzia War Thunder",
+    "title": "Narzędzia War Thunder, drzewko badań i dane bitew",
+    "description": "Korzystaj z narzędzi WTWIKI do War Thunder: planuj badanie pojazdów, przeglądaj mapy bitew i powtórki, sprawdzaj współczynniki zwycięstw, modeluj lot pocisków rakietowych i przeglądaj dane gry."
+  },
+  "/tree/": {
+    "heading": "Drzewko badań War Thunder i planer badań",
+    "title": "Drzewko badań War Thunder i kalkulator punktów badań",
+    "description": "Przeglądaj drzewka badań War Thunder według nacji i typu pojazdu. Zaplanuj ścieżkę badań i oblicz punkty badań oraz Srebrne Lwy potrzebne na pojazdy i modyfikacje."
+  },
+  "/replays/": {
+    "heading": "Wyszukiwarka powtórek bitew War Thunder",
+    "title": "Powtórki bitew i historia meczów War Thunder",
+    "description": "Wyszukuj powtórki bitew War Thunder według nicku gracza. Sprawdzaj wyniki meczów, pojazdy, zestrzelenia i śmierci oraz otwieraj oś czasu lub mapę powtórki."
+  },
+  "/player/": {
+    "heading": "Statystyki graczy War Thunder",
+    "title": "Statystyki graczy i wyniki pojazdów War Thunder",
+    "description": "Wyszukaj gracza War Thunder po nicku i porównaj bitwy, zwycięstwa, zestrzelenia i śmierci według pojazdu na podstawie dostępnych zapisów powtórek bitew."
+  },
+  "/winrates/": {
+    "heading": "Współczynniki zwycięstw War Thunder",
+    "title": "Współczynniki zwycięstw War Thunder według nacji i czołgów podstawowych",
+    "description": "Porównuj miesięczne współczynniki zwycięstw w realistycznych bitwach lądowych i powietrznych War Thunder według nacji i oceny bojowej, a także współczynniki zwycięstw czołgów podstawowych na podstawie próbki powtórek."
+  },
+  "/market/": {
+    "heading": "Śledzenie rynku War Thunder",
+    "title": "Ceny na rynku War Thunder i śledzenie Gaijin Market",
+    "description": "Śledź kupony na pojazdy, kamuflaże i inne przedmioty z Gaijin Market. Przeglądaj wykresy cen, oferty kupna i sprzedaży oraz największe wzrosty i spadki."
+  },
+  "/missiles/": {
+    "heading": "Balistyka pocisków rakietowych War Thunder",
+    "title": "Balistyka i porównanie lotu pocisków rakietowych War Thunder",
+    "description": "Porównuj lot pocisków rakietowych w War Thunder i sprawdzaj, jak zasięg, prędkość i wysokość zmieniają się w różnych warunkach odpalenia."
+  },
+  "/missiles/3d/": {
+    "heading": "Symulator balistyki pocisków rakietowych 3D War Thunder",
+    "title": "Symulator balistyki pocisków rakietowych 3D War Thunder",
+    "description": "Wizualizuj trajektorie pocisków rakietowych War Thunder w 3D. Ustaw pozycje wyrzutni i celu, warunki odpalenia i samoloty, aby porównać symulowane tory lotu."
+  },
+  "/models/": {
+    "heading": "Modele pojazdów War Thunder",
+    "title": "Modele 3D pojazdów i przeglądarka pancerza War Thunder",
+    "description": "Przeglądaj modele czołgów, samolotów i śmigłowców War Thunder. Sprawdzaj pancerz i moduły wewnętrzne obsługiwanych pojazdów naziemnych lub podglądaj uzbrojenie podwieszane samolotów."
+  },
+  "/map/": {
+    "heading": "Mapy bitew i powtórki War Thunder",
+    "title": "Mapy lądowe i powietrzne oraz powtórki bitew War Thunder",
+    "description": "Przeglądaj mapy bitew lądowych i powietrznych War Thunder z punktami odrodzenia, strefami przejęcia i lotniskami. Otwórz powtórkę bitwy, aby zobaczyć trasy pojazdów i pocisków rakietowych w 2D.",
+    "intro": "Przeglądaj mapy lądowe według misji i poziomu trudności lub sprawdzaj lotniska, cele naziemne i bazy do bombardowania w bitwach powietrznych. Wklej link lub ID powtórki, aby zobaczyć trasy graczy, tory lotu samolotów i odpalenia pocisków rakietowych."
+  },
+  "/gamedata/": {
+    "heading": "Dane gry i datamine War Thunder",
+    "title": "Datamine War Thunder: amunicja i dane pojazdów",
+    "description": "Przeszukuj pliki gry War Thunder w poszukiwaniu danych o amunicji, konfiguracji pojazdów, modelach lotu i pancerzu reaktywnym. Sprawdzaj pola i pobieraj surowe pliki JSON."
+  },
+  "/blacklist/": {
+    "heading": "Czarna lista UID War Thunder",
+    "title": "Wyszukiwarka czarnej listy UID War Thunder",
+    "description": "Przeszukaj prowadzoną przez społeczność WTWIKI czarną listę War Thunder według nicku gracza lub UID."
+  },
+  "/feedback/": {
+    "heading": "Opinie o WTWIKI",
+    "title": "Opinie o WTWIKI i zgłaszanie błędów w narzędziach War Thunder",
+    "description": "Prześlij opinię o WTWIKI, zgłoś błędne dane w narzędziach War Thunder lub zaproponuj ulepszenia."
+  }
+}

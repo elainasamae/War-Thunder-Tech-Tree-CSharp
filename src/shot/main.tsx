@@ -1,4 +1,4 @@
-import { siteLanguage, uiText } from '../shared/site-language';
+import { chineseSite, uiText } from '../shared/site-language';
 import { createElement, StrictMode, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { renderSite } from '../shared/render-site';
 import { Eye, EyeOff, Play, RotateCcw, Repeat, ShieldCheck } from 'lucide-react';
@@ -196,7 +196,7 @@ function ShotPage({ switcher }: { switcher: ReactNode }) {
                 }
                 setTargetId(id);
               }} />
-              <p className="shot-crew-line">{siteLanguage === 'en' ? `Crew (${target.crew.length}): ` : `乘员 ${target.crew.length} 人：`}{target.crew.map((r) => uiText(ROLE_LABELS[r] ?? r)).join(siteLanguage === 'en' ? ', ' : '、')}
+              <p className="shot-crew-line">{chineseSite ? `${uiText('乘员')} ${target.crew.length} 人：` : `${uiText('乘员')} (${target.crew.length}): `}{target.crew.map((r) => uiText(ROLE_LABELS[r] ?? r)).join(chineseSite ? '、' : ', ')}
                 {uiText(measured ? ' · 装甲与内部布局：游戏损伤模型实测' : target.armor.turretFront?.volumetric ? ' · 炮塔正面数值可能偏低' : '')}{uiText(target.autoloader ? ' · 自动装弹机' : '')}{uiText(target.bustle ? (target.blowout ? ' · 尾舱弹药带泄压板' : ' · 尾舱弹药') : '')}</p>
               {measured?.hullProfile ? <div className="shot-slopes">
                 <p className="shot-muted">{uiText("车体外形为游戏损伤模型实测：首上倾角 ")}<b>{slope.upper}°</b>{uiText("、首下倾角 ")}<b>{slope.lower}°</b>{uiText("（与竖直方向夹角）。")}</p>
