@@ -1,0 +1,68 @@
+{
+  "/": {
+    "heading": "War Thunder 도구",
+    "title": "War Thunder 도구, 테크 트리 및 전투 데이터",
+    "description": "WTWIKI의 War Thunder 도구로 차량 연구를 계획하고, 전투 지도와 리플레이를 살펴보고, 승률을 확인하고, 미사일 비행을 시뮬레이션하고, 게임 데이터를 탐색하세요."
+  },
+  "/tree/": {
+    "heading": "War Thunder 테크 트리 및 연구 계획",
+    "title": "War Thunder 테크 트리 및 연구 포인트 계산기",
+    "description": "국가와 차량 유형별로 War Thunder 테크 트리를 둘러보세요. 연구 경로를 계획하고 차량과 개조에 필요한 연구 포인트와 실버 라이온을 계산합니다."
+  },
+  "/replays/": {
+    "heading": "War Thunder 전투 리플레이 검색",
+    "title": "War Thunder 전투 리플레이 및 전투 기록",
+    "description": "플레이어 닉네임으로 War Thunder 전투 리플레이를 검색하세요. 전투 점수, 차량, 격파 및 사망을 확인하고 리플레이 타임라인이나 지도를 열 수 있습니다."
+  },
+  "/player/": {
+    "heading": "War Thunder 플레이어 통계",
+    "title": "War Thunder 플레이어 통계 및 차량 성적",
+    "description": "닉네임으로 War Thunder 플레이어를 조회하고, 확보된 전투 리플레이 기록을 바탕으로 차량별 전투 수, 승리, 격파 및 사망을 비교하세요."
+  },
+  "/winrates/": {
+    "heading": "War Thunder 승률",
+    "title": "War Thunder 국가별 및 주력 전차 승률",
+    "description": "War Thunder 지상 및 공중 리얼리스틱 전투의 월별 국가·전투 등급별 승률과 표본 리플레이 기반 주력 전차 승률을 비교하세요."
+  },
+  "/market/": {
+    "heading": "War Thunder 마켓 트래커",
+    "title": "War Thunder 마켓 가격 및 Gaijin 마켓 트래커",
+    "description": "War Thunder 차량 쿠폰, 스킨 및 기타 Gaijin 마켓 상품을 추적하세요. 가격 차트, 매수·매도 주문, 상승 및 하락 순위를 확인할 수 있습니다."
+  },
+  "/missiles/": {
+    "heading": "War Thunder 미사일 탄도",
+    "title": "War Thunder 미사일 탄도 및 비행 비교",
+    "description": "War Thunder의 미사일 비행을 비교하고 발사 조건에 따라 사거리, 속도, 고도가 어떻게 달라지는지 확인하세요."
+  },
+  "/missiles/3d/": {
+    "heading": "War Thunder 3D 미사일 탄도 시뮬레이터",
+    "title": "War Thunder 3D 미사일 탄도 시뮬레이터",
+    "description": "War Thunder 미사일 궤적을 3D로 시각화하세요. 발사체와 목표의 위치, 발사 조건 및 항공기를 설정해 시뮬레이션된 비행 경로를 비교할 수 있습니다."
+  },
+  "/models/": {
+    "heading": "War Thunder 차량 모델",
+    "title": "War Thunder 3D 차량 모델 및 장갑 뷰어",
+    "description": "War Thunder 전차, 항공기, 헬리콥터 모델을 살펴보세요. 지원되는 지상 차량의 장갑과 내부 부품을 확인하거나 항공기 무장을 미리 볼 수 있습니다."
+  },
+  "/map/": {
+    "heading": "War Thunder 전투 지도 및 리플레이",
+    "title": "War Thunder 지상·공중 지도 및 전투 리플레이",
+    "description": "스폰 지점, 점령 구역, 비행장이 표시된 War Thunder 지상전 및 공중전 지도를 살펴보세요. 전투 리플레이를 열어 차량과 미사일의 2D 항적을 볼 수 있습니다.",
+    "intro": "임무와 난이도별로 지상전 지도를 둘러보거나 공중전의 비행장, 지상 목표, 폭격 기지를 확인하세요. 리플레이 링크나 ID를 붙여 넣으면 플레이어 경로, 항공기 항적, 미사일 발사를 볼 수 있습니다."
+  },
+  "/gamedata/": {
+    "heading": "War Thunder 게임 데이터 및 데이터마이닝",
+    "title": "War Thunder 데이터마이닝, 탄약 및 차량 게임 데이터",
+    "description": "War Thunder 게임 파일에서 탄약, 차량 설정, 비행 모델 및 폭발 반응 장갑 데이터를 검색하세요. 필드를 확인하고 원본 JSON을 다운로드할 수 있습니다."
+  },
+  "/blacklist/": {
+    "heading": "War Thunder UID 블랙리스트",
+    "title": "War Thunder UID 블랙리스트 조회",
+    "description": "WTWIKI 커뮤니티가 관리하는 War Thunder 블랙리스트를 플레이어 닉네임이나 UID로 검색하세요."
+  },
+  "/feedback/": {
+    "heading": "WTWIKI 피드백",
+    "title": "WTWIKI 피드백 및 War Thunder 도구 버그 신고",
+    "description": "WTWIKI에 대한 피드백을 보내거나, 잘못된 War Thunder 도구 데이터를 신고하거나, 개선 사항을 제안하세요."
+  }
+}

@@ -1,4 +1,4 @@
-import { localizedName, siteLanguage, uiText } from '../shared/site-language';
+import { chineseSite, localizedName, uiText } from '../shared/site-language';
 import { useEffect, useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
 import { MapView } from './MapView';
@@ -176,7 +176,7 @@ export function AirMaps({ data, ratings }: { data: AirSimData; ratings?: AirRati
 
       <section className="maps-panel" aria-label={uiText("地图信息")}>
         <h2>{localizedName(map.name)}</h2>
-        <p className="maps-sub">{siteLanguage === 'zh' && map.name.en}{uiText(" · 全真空战 · 无间断作战 · 对局权重 ")}{uiText(formatBr(br))}</p>
+        <p className="maps-sub">{chineseSite && map.name.en}{uiText(" · 全真空战 · 无间断作战 · 对局权重 ")}{uiText(formatBr(br))}</p>
         <dl className="maps-facts">
           <div><dt>{uiText("地图范围")}</dt><dd>{uiText(km(map.map[2] - map.map[0]))}{uiText(" 见方")}</dd></div>
           <div><dt>{uiText("网格")}</dt><dd>{uiText("10 × 10 格 · 每格 ")}{uiText(km(map.grid.step[0]))}</dd></div>

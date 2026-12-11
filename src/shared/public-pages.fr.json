@@ -1,0 +1,68 @@
+{
+  "/": {
+    "heading": "Outils War Thunder",
+    "title": "Outils War Thunder, arbre technologique et données de bataille",
+    "description": "Utilisez les outils War Thunder de WTWIKI pour planifier la recherche de véhicules, parcourir les cartes et replays de bataille, consulter les taux de victoire, modéliser le vol des missiles et explorer les données du jeu."
+  },
+  "/tree/": {
+    "heading": "Arbre technologique et planificateur de recherche War Thunder",
+    "title": "Arbre technologique War Thunder et calculateur de points de recherche",
+    "description": "Parcourez les arbres technologiques de War Thunder par nation et type de véhicule. Planifiez un parcours de recherche et calculez les points de recherche et Lions d'argent des véhicules et modifications."
+  },
+  "/replays/": {
+    "heading": "Recherche de replays de bataille War Thunder",
+    "title": "Replays de bataille et historique des parties War Thunder",
+    "description": "Recherchez des replays de bataille War Thunder par pseudo de joueur. Consultez les scores, véhicules, éliminations et morts, et ouvrez la chronologie ou la carte du replay."
+  },
+  "/player/": {
+    "heading": "Statistiques des joueurs War Thunder",
+    "title": "Statistiques des joueurs et performances des véhicules War Thunder",
+    "description": "Recherchez un joueur War Thunder par pseudo et comparez batailles, victoires, éliminations et morts par véhicule à partir des replays de bataille disponibles."
+  },
+  "/winrates/": {
+    "heading": "Taux de victoire War Thunder",
+    "title": "Taux de victoire War Thunder par nation et char de combat principal",
+    "description": "Comparez les taux de victoire mensuels de War Thunder en batailles réalistes terrestres et aériennes par nation et classement de bataille, ainsi que ceux des chars de combat principaux à partir d'un échantillon de replays."
+  },
+  "/market/": {
+    "heading": "Suivi du marché War Thunder",
+    "title": "Prix du marché War Thunder et suivi du Gaijin Market",
+    "description": "Suivez les coupons de véhicules, camouflages et autres objets du Gaijin Market pour War Thunder. Consultez les graphiques de prix, les offres d'achat et de vente, les hausses et les baisses."
+  },
+  "/missiles/": {
+    "heading": "Balistique des missiles War Thunder",
+    "title": "Balistique des missiles War Thunder et comparaison de vol",
+    "description": "Comparez le vol des missiles dans War Thunder et voyez comment la portée, la vitesse et l'altitude évoluent selon les conditions de tir."
+  },
+  "/missiles/3d/": {
+    "heading": "Simulateur 3D de balistique des missiles War Thunder",
+    "title": "Simulateur 3D de balistique des missiles War Thunder",
+    "description": "Visualisez en 3D les trajectoires des missiles de War Thunder. Définissez les positions du lanceur et de la cible, les conditions de tir et l'avion pour comparer les trajectoires simulées."
+  },
+  "/models/": {
+    "heading": "Modèles de véhicules War Thunder",
+    "title": "Modèles 3D de véhicules War Thunder et visionneuse de blindage",
+    "description": "Explorez les modèles de chars, d'avions et d'hélicoptères de War Thunder. Inspectez le blindage et les composants internes des véhicules terrestres pris en charge ou prévisualisez l'armement des avions."
+  },
+  "/map/": {
+    "heading": "Cartes et replays de bataille War Thunder",
+    "title": "Cartes terrestres et aériennes et replays de bataille War Thunder",
+    "description": "Explorez les cartes de batailles terrestres et aériennes de War Thunder avec points d'apparition, zones de capture et aérodromes. Ouvrez un replay pour afficher en 2D les trajectoires des véhicules et des missiles.",
+    "intro": "Parcourez les cartes terrestres par mission et difficulté, ou inspectez les aérodromes, cibles terrestres et bases à bombarder des batailles aériennes. Collez un lien ou un identifiant de replay pour afficher les itinéraires des joueurs, les trajectoires des avions et les tirs de missiles."
+  },
+  "/gamedata/": {
+    "heading": "Données du jeu et datamine War Thunder",
+    "title": "Datamine War Thunder : munitions et données des véhicules",
+    "description": "Recherchez dans les fichiers de War Thunder les données de munitions, configurations de véhicules, modèles de vol et blindage réactif explosif. Inspectez les champs et téléchargez le JSON brut."
+  },
+  "/blacklist/": {
+    "heading": "Liste noire UID War Thunder",
+    "title": "Recherche dans la liste noire UID War Thunder",
+    "description": "Recherchez dans la liste noire War Thunder maintenue par la communauté WTWIKI par pseudo de joueur ou UID."
+  },
+  "/feedback/": {
+    "heading": "Retours sur WTWIKI",
+    "title": "Retours WTWIKI et signalement de bugs des outils War Thunder",
+    "description": "Envoyez vos retours sur WTWIKI, signalez des données incorrectes dans les outils War Thunder ou suggérez des améliorations."
+  }
+}

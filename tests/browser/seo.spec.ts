@@ -1,5 +1,10 @@
 import { expect, test } from '@playwright/test';
-import publicPages from '../../src/shared/public-pages.json';
+import { siteLocales } from '../../src/shared/site-locales';
+import fs from 'node:fs';
+
+// Read as a file: Playwright loads this spec as an ES module, where a bare JSON import fails on Node 22+.
+const publicPages: Record<string, { heading: string; title: string; description: string }> =
+  JSON.parse(fs.readFileSync('src/shared/public-pages.json', 'utf8'));
 
 test('public pages are discoverable without JavaScript and use distinct canonical URLs', async ({ browser, request }) => {
   const robots = await request.get('/robots.txt');
@@ -8,10 +13,9 @@ test('public pages are discoverable without JavaScript and use distinct canonica
   const sitemap = await request.get('/sitemap.xml');
   expect(sitemap.status()).toBe(200);
   const xml = await sitemap.text();
-  expect(xml.match(/<loc>/g)).toHaveLength(Object.keys(publicPages).length * 2);
+  expect(xml.match(/<loc>/g)).toHaveLength(Object.keys(publicPages).length * siteLocales.length);
   for (const path of Object.keys(publicPages)) {
-    expect(xml).toContain(`<loc>https://wtwiki.pw${path}</loc>`);
-    expect(xml).toContain(`<loc>https://wtwiki.pw/en${path}</loc>`);
+    for (const locale of siteLocales) expect(xml).toContain(`<loc>https://wtwiki.pw${locale.prefix}${path}</loc>`);
   }
   expect(xml).not.toContain('https://wtwiki.pw/account/');
   const context = await browser.newContext({ javaScriptEnabled: false });
@@ -69,5 +73,52 @@ test('the English battle map has its own searchable address and opens the map in
     await expect(page.getByRole('button', { name: '空战回放', exact: true })).toHaveAttribute('aria-pressed', 'true');
   } finally {
     await context.close();
+  }
+});
+
+test('every site language has its own address with its own page text', async ({ baseURL, browser, request }) => {
+  for (const locale of siteLocales.filter((entry) => entry.prefix)) {
+    const response = await request.get(locale.prefix + '/tree/');
+    expect(response.ok()).toBe(true);
+    const html = await response.text();
+    expect(html).toContain(`<html lang="${locale.tag}">`);
+    expect(html).toContain(`<link rel="canonical" href="https://wtwiki.pw${locale.prefix}/tree/"`);
+    expect(html).toContain(`<meta property="og:locale" content="${locale.og}" />`);
+    expect(html).toContain('hreflang="zh-CN" href="https://wtwiki.pw/tree/"');
+  }
+  const context = await browser.newContext({ baseURL, locale: 'zh-CN' });
+  try {
+    const page = await context.newPage();
+    await page.goto('/ru/tree/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
+    await page.getByRole('combobox', { name: 'Язык сайта' }).selectOption('de');
+    await expect(page).toHaveURL(/\/de\/tree\/$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+  } finally {
+    await context.close();
+  }
+});
+
+test('automatic language sends a visitor to their language address before the page paints', async ({ baseURL, browser }) => {
+  const visitor = await browser.newContext({ baseURL, locale: 'de-DE' });
+  try {
+    const page = await visitor.newPage();
+    await page.goto('/winrates/?from=test');
+    await expect(page).toHaveURL(/\/de\/winrates\/\?from=test/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+    await page.getByRole('combobox', { name: 'Sprache der Website' }).selectOption('zh');
+    await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/winrates\/\?from=test/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
+  } finally {
+    await visitor.close();
+  }
+  const crawler = await browser.newContext({ baseURL, locale: 'en-US', userAgent: 'Mozilla/5.0 (compatible; Googlebot/2.1)' });
+  try {
+    const page = await crawler.newPage();
+    await page.goto('/tree/');
+    await expect(page).toHaveURL(/\/tree\/$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
+  } finally {
+    await crawler.close();
   }
 });

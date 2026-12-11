@@ -1,6 +1,6 @@
 import { groups, numberValue, type AmmoEntry } from './core';
 import { eraLabel, moduleLabel, typeLabel } from './translations';
-import { siteLanguage, uiText } from '../shared/site-language';
+import { chineseSite, uiText } from '../shared/site-language';
 
 export const catalogues = {
   ammunition: { label: '弹药数据', noun: '弹药', files: '武器', groups, placeholder: '搜索弹药名称、武器或文件，如 M829、FB-10A…', note: '数据完全相同的弹药已合并为一条，并列出使用它的全部武器与弹链；参数不同的同名弹药仍分别保留。原始射程等参数不等同于实战表现。' },
@@ -10,7 +10,7 @@ export const catalogues = {
 export type Dataset = keyof typeof catalogues;
 export function readDataset() { const value = new URLSearchParams(location.search).get('dataset'); return value && Object.hasOwn(catalogues, value) ? value as Dataset : 'ammunition'; }
 export function entryName(entry: AmmoEntry, dataset: Dataset) {
-  if (dataset !== 'era') return siteLanguage === 'en' ? entry.nameEn || uiText(entry.name) : entry.name;
+  if (dataset !== 'era') return chineseSite ? uiText(entry.name) : entry.nameEn || uiText(entry.name);
   return entry.group === 'material' ? uiText(eraLabel(entry.type)) : `${entry.weapon} · ${uiText(moduleLabel(entry.path.slice(1).join('.')))}`;
 }
 export function summary(entry: AmmoEntry, dataset: Dataset): [string, string][] {
