@@ -432,7 +432,7 @@ function MapsPage() {
               <h2>{localizedName(map.name)}</h2>
               <p className="maps-sub">{chineseSite && <>{map.name.en} · </>}{uiText(labels[map.missions.indexOf(mission)])} · {uiText(DIFFICULTY_LABELS[difficulty])}</p>
               <dl className="maps-facts">
-                <div><dt>{uiText(DIFFICULTY_LABELS[difficulty])}{uiText("对局权重")}</dt><dd>{uiText(selectedRange?.label)}{uiText(selectedRange && ' · ')}{uiText(rangeDetail)}</dd></div>
+                <div><dt>{uiText(`${DIFFICULTY_LABELS[difficulty]}对局权重`)}</dt><dd>{uiText(selectedRange?.label)}{uiText(selectedRange && ' · ')}{uiText(rangeDetail)}</dd></div>
                 <div><dt>{uiText("战场范围")}</dt><dd>{Math.round(variant.area.w)} × {Math.round(variant.area.h)}{uiText(" 米")}</dd></div>
                 <div><dt>{uiText("网格边长")}</dt><dd>{Math.round(variant.area.w / 10)}{uiText(" 米")}</dd></div>
                 {spawnGap !== undefined && <div><dt>{uiText("双方出生点最近")}</dt><dd>{uiText((spawnGap / 1000).toFixed(2))}{uiText(" 公里")}</dd></div>}

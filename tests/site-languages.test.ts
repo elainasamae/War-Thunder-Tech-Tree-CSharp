@@ -40,7 +40,8 @@ test('every language translates every interface string and keeps its placeholder
     // A language may already carry strings that reach the English file on another branch.
     for (const source of Object.keys(english)) assert.ok(Object.hasOwn(translated, source), `${code}: missing ${source}`);
     for (const [source, text] of Object.entries(translated)) {
-      assert.ok(text.trim(), `${code}: empty translation for ${source}`);
+      // A few English entries are empty on purpose (个 is a counter word English leaves out).
+      if (english[source] !== '') assert.ok(text.trim(), `${code}: empty translation for ${source}`);
       assert.equal(placeholders(text), placeholders(source), `${code}: placeholders in ${source}`);
       if (code !== 'zh-TW' && code !== 'ja') assert.doesNotMatch(text, /\p{Script=Han}/u, `${code}: Chinese left in ${source}`);
     }

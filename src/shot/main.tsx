@@ -279,7 +279,7 @@ function ShotPage({ switcher }: { switcher: ReactNode }) {
                   <div><dt>{uiText("击穿")}</dt><dd>{stats.pen}%</dd></div><div><dt>{uiText("跳弹")}</dt><dd>{stats.ricochet}%</dd></div>
                   <div><dt>{uiText("弹药殉爆摧毁")}</dt><dd>{stats.destroyed}%</dd></div><div><dt>{uiText("失去战斗力")}</dt><dd>{stats.knockedOut}%</dd></div>
                   <div><dt>{uiText("起火")}</dt><dd>{stats.fire}%</dd></div><div><dt>{uiText("平均阵亡")}</dt><dd>{uiText((stats.crewKilled / stats.runs).toFixed(2))}{uiText(" 人")}</dd></div>
-                  {crew.map((m) => <div key={m.id}><dt>{uiText(m.label)}{uiText("阵亡")}</dt><dd>{stats.crew[m.id] ?? 0}%</dd></div>)}
+                  {crew.map((m) => <div key={m.id}><dt>{uiText(`${m.label}阵亡`)}</dt><dd>{stats.crew[m.id] ?? 0}%</dd></div>)}
                 </dl>}
               </>}
               {!showProtection && <details className="shot-armor">
