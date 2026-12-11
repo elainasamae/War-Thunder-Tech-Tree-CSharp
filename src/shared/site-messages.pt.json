@@ -3151,5 +3151,8 @@
   "WTWIKI 战雷中文工具，为战争雷霆（War Thunder）玩家提供科技树研发计算器、玩家战绩查询、导弹弹道模拟、载具模型、陆战地图，以及弹药、载具和爆反拆包数据。": "WTWIKI, ferramentas de War Thunder: calculadora de pesquisa da árvore tecnológica, consulta de resultados de jogadores, simulação balística de mísseis, modelos de veículos, mapas terrestres e dados extraídos de munições, veículos e blindagem reativa.",
   "WTWIKI 战争雷霆中文工具站 · wtwiki.pw/tree/": "WTWIKI · Ferramentas de War Thunder · wtwiki.pw/tree/",
   "X、Z 坐标需在 ±100,000 米之间": "As coordenadas X e Z devem estar entre ±100.000 m",
-  "Y 高度": "Altitude Y"
+  "Y 高度": "Altitude Y",
+  "跳至": "Ir para",
+  "跳转到页码": "Ir para a página",
+  "游戏外观加载失败。": "Não foi possível carregar a aparência do jogo."
 }
