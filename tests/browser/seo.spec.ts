@@ -1,6 +1,10 @@
 import { expect, test } from '@playwright/test';
-import publicPages from '../../src/shared/public-pages.json';
 import { siteLocales } from '../../src/shared/site-locales';
+import fs from 'node:fs';
+
+// Read as a file: Playwright loads this spec as an ES module, where a bare JSON import fails on Node 22+.
+const publicPages: Record<string, { heading: string; title: string; description: string }> =
+  JSON.parse(fs.readFileSync('src/shared/public-pages.json', 'utf8'));
 
 test('public pages are discoverable without JavaScript and use distinct canonical URLs', async ({ browser, request }) => {
   const robots = await request.get('/robots.txt');
