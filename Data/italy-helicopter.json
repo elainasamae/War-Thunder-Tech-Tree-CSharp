@@ -8,12 +8,12 @@
   "vehicle_type_name": "直升机",
   "scope": "Researchable and premium/special vehicles",
   "summary": {
-    "vehicle_count": 9,
-    "researchable_vehicle_count": 6,
+    "vehicle_count": 10,
+    "researchable_vehicle_count": 7,
     "premium_vehicle_count": 3,
     "group_count": 0,
-    "total_research_rp": 1720000,
-    "total_purchase_sl": 4958000,
+    "total_research_rp": 2130000,
+    "total_purchase_sl": 5998000,
     "missing_research_count": 0
   },
   "groups": {},
@@ -43,7 +43,14 @@
       "battle_rating_ab": "7.7",
       "battle_rating_rb": "7.7",
       "battle_rating_sb": "8.0",
-      "fetch_status": "OK"
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_utility_helicopter",
+        "name": "Utility Helicopter",
+        "name_zh": "通用直升机",
+        "icon": "bomber",
+        "color": "#9bf266"
+      }
     },
     {
       "rank": "V",
@@ -57,7 +64,7 @@
       "group_position": null,
       "premium_kind": null,
       "unit_id": "mi_24d_hungary",
-      "vehicle": "Mi-24D",
+      "vehicle": "◔Mi-24D",
       "requirement_id": "ab_205a_1",
       "requirement_name": "AB 205 A-1",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/mi_24d_hungary.png",
@@ -67,10 +74,17 @@
       "research_rp": 150000,
       "purchase_display": "490,000",
       "purchase_sl": 490000,
-      "battle_rating_ab": "9.3",
-      "battle_rating_rb": "8.7",
+      "battle_rating_ab": "9.0",
+      "battle_rating_rb": "9.0",
       "battle_rating_sb": "9.3",
-      "fetch_status": "OK"
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
     },
     {
       "rank": "VI",
@@ -86,7 +100,7 @@
       "unit_id": "a_109_eoa2",
       "vehicle": "A.109EOA-2",
       "requirement_id": "mi_24d_hungary",
-      "requirement_name": "Mi-24D",
+      "requirement_name": "◔Mi-24D",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/a_109_eoa2.png",
       "url": "https://wiki.warthunder.com/unit/a_109_eoa2",
       "tree_order": 3,
@@ -94,10 +108,17 @@
       "research_rp": 380000,
       "purchase_display": "1,000,000",
       "purchase_sl": 1000000,
-      "battle_rating_ab": "8.7",
-      "battle_rating_rb": "8.7",
+      "battle_rating_ab": "9.0",
+      "battle_rating_rb": "9.0",
       "battle_rating_sb": "9.3",
-      "fetch_status": "OK"
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_utility_helicopter",
+        "name": "Utility Helicopter",
+        "name_zh": "通用直升机",
+        "icon": "bomber",
+        "color": "#9bf266"
+      }
     },
     {
       "rank": "VI",
@@ -111,7 +132,7 @@
       "group_position": null,
       "premium_kind": null,
       "unit_id": "mi_24v_hungary",
-      "vehicle": "Mi-24V",
+      "vehicle": "◔Mi-24V",
       "requirement_id": "a_109_eoa2",
       "requirement_name": "A.109EOA-2",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/mi_24v_hungary.png",
@@ -122,9 +143,16 @@
       "purchase_display": "1,010,000",
       "purchase_sl": 1010000,
       "battle_rating_ab": "10.0",
-      "battle_rating_rb": "9.7",
+      "battle_rating_rb": "10.0",
       "battle_rating_sb": "9.7",
-      "fetch_status": "OK"
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
     },
     {
       "rank": "VI",
@@ -145,13 +173,20 @@
       "url": "https://wiki.warthunder.com/unit/t_129_atak",
       "research_display": "0",
       "research_rp": 0,
-      "battle_rating_ab": "9.7",
-      "battle_rating_rb": "10.7",
+      "battle_rating_ab": "11.0",
+      "battle_rating_rb": "11.0",
       "battle_rating_sb": "9.7",
       "tree_order": 5,
       "purchase_display": "9,270",
       "purchase_sl": 9270,
-      "fetch_status": "Non-researchable vehicle; stored as 0"
+      "fetch_status": "Non-researchable vehicle; stored as 0",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
     },
     {
       "rank": "VI",
@@ -165,7 +200,7 @@
       "group_position": null,
       "premium_kind": "premium",
       "unit_id": "mi_24p_hungary",
-      "vehicle": "Mi-24P",
+      "vehicle": "◔Mi-24P",
       "requirement_id": null,
       "requirement_name": null,
       "image_url": "https://static.encyclopedia.warthunder.com/slots/mi_24p_hungary.png",
@@ -173,12 +208,19 @@
       "research_display": "0",
       "research_rp": 0,
       "battle_rating_ab": "10.0",
-      "battle_rating_rb": "9.7",
+      "battle_rating_rb": "10.0",
       "battle_rating_sb": "9.7",
       "tree_order": 6,
       "purchase_display": "8,730",
       "purchase_sl": 8730,
-      "fetch_status": "Non-researchable vehicle; stored as 0"
+      "fetch_status": "Non-researchable vehicle; stored as 0",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
     },
     {
       "rank": "VI",
@@ -199,13 +241,20 @@
       "url": "https://wiki.warthunder.com/unit/a_129_a",
       "research_display": "0",
       "research_rp": 0,
-      "battle_rating_ab": "9.7",
+      "battle_rating_ab": "11.0",
       "battle_rating_rb": "11.0",
       "battle_rating_sb": "9.7",
       "tree_order": 7,
       "purchase_display": null,
       "purchase_sl": null,
-      "fetch_status": "Non-researchable vehicle; stored as 0"
+      "fetch_status": "Non-researchable vehicle; stored as 0",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
     },
     {
       "rank": "VII",
@@ -221,7 +270,7 @@
       "unit_id": "a_129_cbt",
       "vehicle": "A129CBT",
       "requirement_id": "mi_24v_hungary",
-      "requirement_name": "Mi-24V",
+      "requirement_name": "◔Mi-24V",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/a_129_cbt.png",
       "url": "https://wiki.warthunder.com/unit/a_129_cbt",
       "tree_order": 8,
@@ -229,10 +278,17 @@
       "research_rp": 400000,
       "purchase_display": "1,020,000",
       "purchase_sl": 1020000,
-      "battle_rating_ab": "9.7",
-      "battle_rating_rb": "11.0",
+      "battle_rating_ab": "11.3",
+      "battle_rating_rb": "11.3",
       "battle_rating_sb": "9.7",
-      "fetch_status": "OK"
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
     },
     {
       "rank": "VII",
@@ -256,12 +312,56 @@
       "research_rp": 400000,
       "purchase_display": "1,030,000",
       "purchase_sl": 1030000,
-      "battle_rating_ab": "11.0",
-      "battle_rating_rb": "12.7",
+      "battle_rating_ab": "13.0",
+      "battle_rating_rb": "13.0",
       "battle_rating_sb": "11.7",
-      "fetch_status": "OK"
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
+    },
+    {
+      "rank": "VII",
+      "rank_number": 7,
+      "tree_section": "researchable",
+      "tree_row": 3,
+      "tree_column": 1,
+      "group_id": null,
+      "group_name": null,
+      "group_image_url": null,
+      "group_position": null,
+      "unit_id": "aw_249_pre_serie",
+      "vehicle": "AW249 Fenice",
+      "requirement_id": "a_129_d",
+      "requirement_name": "AH-129D",
+      "image_url": "https://static.encyclopedia.warthunder.com/slots/aw_249_pre_serie.png",
+      "url": "https://wiki.warthunder.com/unit/aw_249_pre_serie",
+      "premium_kind": null,
+      "research_rp": 410000,
+      "research_display": "410,000",
+      "purchase_sl": 1040000,
+      "purchase_display": "1,040,000",
+      "battle_rating_ab": "13.3",
+      "battle_rating_rb": "13.3",
+      "battle_rating_sb": "11.7",
+      "fetch_status": "OK",
+      "tree_order": 10,
+      "added_from_game": "2.60.0.21",
+      "in_development": true,
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
     }
   ],
-  "game_data_version": "2.59.0.7",
-  "game_data_source": "War Thunder shop.blkx / wpcost.blkx"
+  "game_data_version": "2.60.0.29",
+  "game_data_source": "War Thunder shop.blkx / wpcost.blkx",
+  "game_data_synced_at": "2026-11-04T12:08:03.072Z"
 }

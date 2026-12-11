@@ -1,0 +1,15 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, 'Segoe UI', 'Microsoft YaHei', sans-serif; }
+.feedback-page { max-width: 720px; margin: 0 auto; padding: clamp(28px, 6vw, 64px) 16px; color: var(--text); }
+.feedback-page h1 { font-size: clamp(25px, 4vw, 32px); margin: 0 0 20px; }
+.feedback-panel { padding: clamp(18px, 4vw, 32px); border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius-lg); }
+.feedback-panel label { font-size: 18px; font-weight: 600; }
+.feedback-panel p { margin: 8px 0 18px; font-size: 14px; line-height: 1.6; color: var(--text-secondary); }
+.feedback-panel textarea { display: block; width: 100%; min-height: 176px; padding: 12px; resize: vertical; font: inherit; line-height: 1.6; background: var(--surface-soft); color: var(--text); border: 1px solid var(--line-strong); border-radius: var(--radius); }
+.feedback-panel textarea::placeholder { color: var(--muted); }
+.feedback-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; gap: 12px; }
+.feedback-actions span { font-size: 13px; color: var(--muted); }
+.feedback-panel button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface-soft); color: var(--text); font: inherit; cursor: pointer; }
+.feedback-panel button:disabled { opacity: .7; cursor: wait; }
+.feedback-panel [role="alert"] { color: var(--danger); margin-bottom: 0; }
+.feedback-panel [role="status"] { display: flex; align-items: center; gap: 8px; color: var(--olive); font-size: 16px; }

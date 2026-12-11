@@ -122,7 +122,32 @@
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null
+              "ge_cost": null,
+              "ammunition": [
+                {
+                  "weapon": "20 毫米 GI 2 机炮",
+                  "belts": [
+                    {
+                      "name": "对空",
+                      "rounds": [
+                        "20 毫米 高爆燃烧曳光弹",
+                        "20 毫米 高爆燃烧曳光弹",
+                        "20 毫米 高爆燃烧曳光弹",
+                        "20 毫米 高速穿甲曳光弹"
+                      ]
+                    },
+                    {
+                      "name": "穿甲",
+                      "rounds": [
+                        "20 毫米 高速穿甲曳光弹",
+                        "20 毫米 高速穿甲曳光弹",
+                        "20 毫米 高速穿甲曳光弹",
+                        "20 毫米 高爆燃烧曳光弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "MAW_system_heli_false_thermal_targets_large",
@@ -135,7 +160,20 @@
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null
+              "ge_cost": null,
+              "ammunition": [
+                {
+                  "weapon": "干扰弹",
+                  "belts": [
+                    {
+                      "name": "箔条",
+                      "rounds": [
+                        "26 毫米 干扰箔"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "atgm_mokopa",
@@ -148,7 +186,12 @@
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null
+              "ge_cost": null,
+              "stores": {
+                "options": [
+                  "ZT-6 黑曼巴 空对地导弹"
+                ]
+              }
             },
             {
               "mod_id": "GI_2_new_gun",
@@ -161,7 +204,21 @@
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null
+              "ge_cost": null,
+              "ammunition": [
+                {
+                  "weapon": "20 毫米 GI 2 机炮",
+                  "belts": [
+                    {
+                      "name": "武器默认",
+                      "rounds": [
+                        "20 毫米 高速穿甲曳光弹",
+                        "20 毫米 高爆燃烧曳光弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "heli_night_vision_system",
@@ -187,14 +244,20 @@
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null
+              "ge_cost": null,
+              "stores": {
+                "options": [
+                  "西北风 空对空导弹"
+                ]
+              }
             }
           ]
         }
       ],
       "mod_count": 13,
       "total_research_rp": 0,
-      "total_purchase_sl": 0
+      "total_purchase_sl": 0,
+      "game_version": "2.60.0.29"
     },
     "ah_64e_britain": {
       "vehicle": "AH Mk.2 Apache",
@@ -213,8 +276,8 @@
               "research_rp": 15000,
               "purchase_display": "22,000",
               "purchase_sl": 22000,
-              "ge_display": "or 350",
-              "ge_cost": 350
+              "ge_display": "or 370",
+              "ge_cost": 370
             },
             {
               "mod_id": "cd_98_main_rotor",
@@ -222,12 +285,25 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/cd_98_main_rotor.png",
               "tier": 2,
               "column": 1,
-              "research_display": "17,000",
-              "research_rp": 17000,
-              "purchase_display": "25,000",
-              "purchase_sl": 25000,
-              "ge_display": "or 390",
-              "ge_cost": 390
+              "research_display": "14,000",
+              "research_rp": 14000,
+              "purchase_display": "21,000",
+              "purchase_sl": 21000,
+              "ge_display": "or 350",
+              "ge_cost": 350
+            },
+            {
+              "mod_id": "heli_structure",
+              "name": "Helicopter frame",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/heli_structure.png",
+              "tier": 2,
+              "column": 2,
+              "research_display": "14,000",
+              "research_rp": 14000,
+              "purchase_display": "21,000",
+              "purchase_sl": 21000,
+              "ge_display": "or 350",
+              "ge_cost": 350
             },
             {
               "mod_id": "hp_105_jet",
@@ -239,78 +315,8 @@
               "research_rp": 15000,
               "purchase_display": "22,000",
               "purchase_sl": 22000,
-              "ge_display": "or 350",
-              "ge_cost": 350
-            }
-          ]
-        },
-        {
-          "name": "Survivability",
-          "mods": [
-            {
-              "mod_id": "heli_flak_jacket",
-              "name": "Flak jacket",
-              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/heli_flak_jacket.png",
-              "tier": 1,
-              "column": 1,
-              "research_display": "15,000",
-              "research_rp": 15000,
-              "purchase_display": "22,000",
-              "purchase_sl": 22000,
-              "ge_display": "or 350",
-              "ge_cost": 350
-            },
-            {
-              "mod_id": "MAW_system_heli_false_thermal_targets_large",
-              "name": "MAW",
-              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/heli_false_thermal_targets.png",
-              "tier": 1,
-              "column": 2,
-              "research_display": "15,000",
-              "research_rp": 15000,
-              "purchase_display": "22,000",
-              "purchase_sl": 22000,
-              "ge_display": "or 350",
-              "ge_cost": 350
-            },
-            {
-              "mod_id": "heli_structure",
-              "name": "Helicopter frame",
-              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/heli_structure.png",
-              "tier": 2,
-              "column": 1,
-              "research_display": "17,000",
-              "research_rp": 17000,
-              "purchase_display": "25,000",
-              "purchase_sl": 25000,
-              "ge_display": "or 390",
-              "ge_cost": 390
-            },
-            {
-              "mod_id": "air_extinguisher",
-              "name": "EFS",
-              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/jet_engine_extinguisher.png",
-              "tier": 3,
-              "column": 1,
-              "research_display": "15,000",
-              "research_rp": 15000,
-              "purchase_display": "22,000",
-              "purchase_sl": 22000,
-              "ge_display": "or 350",
-              "ge_cost": 350
-            },
-            {
-              "mod_id": "heli_night_vision_system",
-              "name": "NVD",
-              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/thermal_sight.png",
-              "tier": 3,
-              "column": 2,
-              "research_display": "15,000",
-              "research_rp": 15000,
-              "purchase_display": "22,000",
-              "purchase_sl": 22000,
-              "ge_display": "or 350",
-              "ge_cost": 350
+              "ge_display": "or 370",
+              "ge_cost": 370
             },
             {
               "mod_id": "new_heli_cover",
@@ -322,8 +328,53 @@
               "research_rp": 49000,
               "purchase_display": "72,000",
               "purchase_sl": 72000,
-              "ge_display": "or 1,100",
-              "ge_cost": 1100
+              "ge_display": "or 1,200",
+              "ge_cost": 1200
+            }
+          ]
+        },
+        {
+          "name": "Survivability",
+          "mods": [
+            {
+              "mod_id": "MAW_system_heli_false_thermal_targets_large_dircm",
+              "name": "MAWS/DIRCM",
+              "name_zh": "MAWS/DIRCM",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/heli_false_thermal_targets.png",
+              "tier": 1,
+              "research_display": "15,000",
+              "research_rp": 15000,
+              "purchase_display": "22,000",
+              "purchase_sl": 22000,
+              "ge_display": "or 370",
+              "ge_cost": 370,
+              "column": 1
+            },
+            {
+              "mod_id": "heli_flak_jacket",
+              "name": "Flak jacket",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/heli_flak_jacket.png",
+              "tier": 2,
+              "column": 1,
+              "research_display": "14,000",
+              "research_rp": 14000,
+              "purchase_display": "21,000",
+              "purchase_sl": 21000,
+              "ge_display": "or 350",
+              "ge_cost": 350
+            },
+            {
+              "mod_id": "air_extinguisher",
+              "name": "EFS",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/jet_engine_extinguisher.png",
+              "tier": 3,
+              "column": 1,
+              "research_display": "15,000",
+              "research_rp": 15000,
+              "purchase_display": "22,000",
+              "purchase_sl": 22000,
+              "ge_display": "or 370",
+              "ge_cost": 370
             }
           ]
         },
@@ -340,80 +391,152 @@
               "research_rp": 15000,
               "purchase_display": "22,000",
               "purchase_sl": 22000,
-              "ge_display": "or 350",
-              "ge_cost": 350
+              "ge_display": "or 370",
+              "ge_cost": 370,
+              "ammunition": [
+                {
+                  "weapon": "30 毫米 M230E1 机炮",
+                  "belts": [
+                    {
+                      "name": "武器默认",
+                      "rounds": [
+                        "30 毫米 多用途榴弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "ah_1_AGM_114_16",
               "name": "AGM-114 2",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/atgm_heli_preset.png",
+              "tier": 1,
+              "column": 2,
+              "research_display": "15,000",
+              "research_rp": 15000,
+              "purchase_display": "22,000",
+              "purchase_sl": 22000,
+              "ge_display": "or 370",
+              "ge_cost": 370,
+              "stores": {
+                "options": [
+                  "AGM-114K 地狱火 II 空对地导弹"
+                ]
+              }
+            },
+            {
+              "mod_id": "us_agm_179",
+              "name": "AGM-179 (SAL)",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/atgm_heli_preset.png",
               "tier": 2,
-              "column": 1,
-              "research_display": "17,000",
-              "research_rp": 17000,
-              "purchase_display": "25,000",
-              "purchase_sl": 25000,
-              "ge_display": "or 390",
-              "ge_cost": 390
+              "column": 2,
+              "research_display": "14,000",
+              "research_rp": 14000,
+              "purchase_display": "21,000",
+              "purchase_sl": 21000,
+              "ge_display": "or 350",
+              "ge_cost": 350,
+              "stores": {
+                "options": [
+                  "AGM-179 JAGM-MR (半主动激光) 空对地导弹"
+                ]
+              }
             },
             {
               "mod_id": "us_apkws",
               "name": "APKWS II",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/pilon_block_rocket.png",
               "tier": 2,
-              "column": 2,
-              "research_display": "17,000",
-              "research_rp": 17000,
-              "purchase_display": "25,000",
-              "purchase_sl": 25000,
-              "ge_display": "or 390",
-              "ge_cost": 390
+              "column": 3,
+              "research_display": "14,000",
+              "research_rp": 14000,
+              "purchase_display": "21,000",
+              "purchase_sl": 21000,
+              "ge_display": "or 350",
+              "ge_cost": 350,
+              "stores": {
+                "options": [
+                  "AGR-20A (APKWS II M151) 制导火箭弹",
+                  "AGR-20B (APKWS II M282) 制导火箭弹"
+                ]
+              }
             },
             {
-              "mod_id": "us_agm_179",
-              "name": "AGM-179 (SAL)",
-              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/atgm_heli_preset.png",
+              "mod_id": "heli_night_vision_system",
+              "name": "NVD",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/thermal_sight.png",
               "tier": 3,
               "column": 1,
               "research_display": "15,000",
               "research_rp": 15000,
               "purchase_display": "22,000",
               "purchase_sl": 22000,
-              "ge_display": "or 350",
-              "ge_cost": 350
+              "ge_display": "or 370",
+              "ge_cost": 370
+            },
+            {
+              "mod_id": "us_agm_179_ir",
+              "name": "AGM-179 (IR)",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/atgm_heli_preset.png",
+              "tier": 3,
+              "column": 2,
+              "research_display": "15,000",
+              "research_rp": 15000,
+              "purchase_display": "22,000",
+              "purchase_sl": 22000,
+              "ge_display": "or 370",
+              "ge_cost": 370,
+              "stores": {
+                "options": [
+                  "AGM-179 JAGM-MR (红外) 空对地导弹"
+                ]
+              }
             },
             {
               "mod_id": "stinger_aam",
               "name": "AIM-92 Stinger",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/air_to_air_missile.png",
               "tier": 3,
-              "column": 2,
+              "column": 3,
               "research_display": "15,000",
               "research_rp": 15000,
               "purchase_display": "22,000",
               "purchase_sl": 22000,
-              "ge_display": "or 350",
-              "ge_cost": 350
+              "ge_display": "or 370",
+              "ge_cost": 370,
+              "stores": {
+                "options": [
+                  "空对空毒刺 (AIM-92) 空对空导弹"
+                ]
+              }
             },
             {
-              "mod_id": "us_agm_179_ir",
-              "name": "AGM-179 (IR)",
+              "mod_id": "atgm_spike_nlos",
+              "name": "Spike NLOS",
+              "name_zh": "长钉 NLOS",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/atgm_heli_preset.png",
               "tier": 4,
-              "column": 1,
               "research_display": "49,000",
               "research_rp": 49000,
               "purchase_display": "72,000",
               "purchase_sl": 72000,
-              "ge_display": "or 1,100",
-              "ge_cost": 1100
+              "ge_display": "or 1,200",
+              "ge_cost": 1200,
+              "column": 2,
+              "stores": {
+                "options": [
+                  "长钉 NLOS 空对地导弹"
+                ]
+              }
             }
           ]
         }
       ],
-      "mod_count": 15,
-      "total_research_rp": 301000,
-      "total_purchase_sl": 442000
+      "mod_count": 16,
+      "total_research_rp": 303000,
+      "total_purchase_sl": 447000,
+      "game_version": "2.60.0.29"
     },
     "ah_mk1": {
       "vehicle": "AH Mk.1 Apache",
@@ -534,7 +657,20 @@
               "purchase_display": "22,000",
               "purchase_sl": 22000,
               "ge_display": "or 310",
-              "ge_cost": 310
+              "ge_cost": 310,
+              "ammunition": [
+                {
+                  "weapon": "30 毫米 M230E1 机炮",
+                  "belts": [
+                    {
+                      "name": "武器默认",
+                      "rounds": [
+                        "30 毫米 多用途榴弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "MAW_system_heli_false_thermal_targets_large",
@@ -547,7 +683,31 @@
               "purchase_display": "22,000",
               "purchase_sl": 22000,
               "ge_display": "or 310",
-              "ge_cost": 310
+              "ge_cost": 310,
+              "ammunition": [
+                {
+                  "weapon": "干扰弹",
+                  "belts": [
+                    {
+                      "name": "箔条",
+                      "rounds": [
+                        "26 毫米 干扰箔"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "weapon": "大口径干扰弹",
+                  "belts": [
+                    {
+                      "name": "箔条",
+                      "rounds": [
+                        "50 毫米 干扰箔"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "ah_1_AGM_114_8",
@@ -560,7 +720,12 @@
               "purchase_display": "25,000",
               "purchase_sl": 25000,
               "ge_display": "or 350",
-              "ge_cost": 350
+              "ge_cost": 350,
+              "stores": {
+                "options": [
+                  "AGM-114K 地狱火 II 空对地导弹"
+                ]
+              }
             },
             {
               "mod_id": "AMASE_heli_false_thermal_targets",
@@ -573,7 +738,12 @@
               "purchase_display": "25,000",
               "purchase_sl": 25000,
               "ge_display": "or 350",
-              "ge_cost": 350
+              "ge_cost": 350,
+              "stores": {
+                "options": [
+                  "热焰弹"
+                ]
+              }
             },
             {
               "mod_id": "heli_night_vision_system",
@@ -599,7 +769,12 @@
               "purchase_display": "48,000",
               "purchase_sl": 48000,
               "ge_display": "or 690",
-              "ge_cost": 690
+              "ge_cost": 690,
+              "stores": {
+                "options": [
+                  "AGM-114K 地狱火 II 空对地导弹"
+                ]
+              }
             },
             {
               "mod_id": "ah_mk1_starstreak",
@@ -612,14 +787,20 @@
               "purchase_display": "48,000",
               "purchase_sl": 48000,
               "ge_display": "or 690",
-              "ge_cost": 690
+              "ge_cost": 690,
+              "stores": {
+                "options": [
+                  "星痕 空对空导弹"
+                ]
+              }
             }
           ]
         }
       ],
       "mod_count": 14,
       "total_research_rp": 302000,
-      "total_purchase_sl": 443000
+      "total_purchase_sl": 443000,
+      "game_version": "2.60.0.29"
     },
     "g_lynx": {
       "vehicle": "G-LYNX",
@@ -740,7 +921,30 @@
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null
+              "ge_cost": null,
+              "ammunition": [
+                {
+                  "weapon": "20 毫米 厄利孔 KAD-B 机炮",
+                  "belts": [
+                    {
+                      "name": "对空",
+                      "rounds": [
+                        "20 毫米 高爆燃烧曳光弹",
+                        "20 毫米 高爆燃烧曳光弹",
+                        "20 毫米 高速穿甲曳光弹"
+                      ]
+                    },
+                    {
+                      "name": "穿甲",
+                      "rounds": [
+                        "20 毫米 高速穿甲曳光弹",
+                        "20 毫米 高速穿甲曳光弹",
+                        "20 毫米 高爆燃烧曳光弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "ah_1_TOW2",
@@ -753,7 +957,12 @@
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null
+              "ge_cost": null,
+              "stores": {
+                "options": [
+                  "BGM-71D TOW-2 反坦克导弹"
+                ]
+              }
             },
             {
               "mod_id": "countermeasures_belt_pack",
@@ -766,7 +975,20 @@
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null
+              "ge_cost": null,
+              "ammunition": [
+                {
+                  "weapon": "干扰弹",
+                  "belts": [
+                    {
+                      "name": "箔条",
+                      "rounds": [
+                        "26 毫米 干扰箔"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "stinger_aam",
@@ -779,7 +1001,12 @@
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null
+              "ge_cost": null,
+              "stores": {
+                "options": [
+                  "空对空毒刺 (AIM-92) 空对空导弹"
+                ]
+              }
             },
             {
               "mod_id": "Oerlikon_KAD_new_gun",
@@ -792,7 +1019,21 @@
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null
+              "ge_cost": null,
+              "ammunition": [
+                {
+                  "weapon": "20 毫米 厄利孔 KAD-B 机炮",
+                  "belts": [
+                    {
+                      "name": "武器默认",
+                      "rounds": [
+                        "20 毫米 高速穿甲曳光弹",
+                        "20 毫米 高爆燃烧曳光弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "ah_1_AGM_114_8",
@@ -805,7 +1046,12 @@
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null
+              "ge_cost": null,
+              "stores": {
+                "options": [
+                  "AGM-114B 地狱火 空对地导弹"
+                ]
+              }
             },
             {
               "mod_id": "heli_night_vision_system",
@@ -825,7 +1071,8 @@
       ],
       "mod_count": 14,
       "total_research_rp": 0,
-      "total_purchase_sl": 0
+      "total_purchase_sl": 0,
+      "game_version": "2.60.0.29"
     },
     "lynx_ah_mk1": {
       "vehicle": "Lynx AH.Mk.1",
@@ -946,7 +1193,30 @@
               "purchase_display": "22,000",
               "purchase_sl": 22000,
               "ge_display": "or 310",
-              "ge_cost": 310
+              "ge_cost": 310,
+              "ammunition": [
+                {
+                  "weapon": "20 毫米 厄利孔 KAD-B 机炮",
+                  "belts": [
+                    {
+                      "name": "对空",
+                      "rounds": [
+                        "20 毫米 高爆燃烧曳光弹",
+                        "20 毫米 高爆燃烧曳光弹",
+                        "20 毫米 高速穿甲曳光弹"
+                      ]
+                    },
+                    {
+                      "name": "穿甲",
+                      "rounds": [
+                        "20 毫米 高速穿甲曳光弹",
+                        "20 毫米 高速穿甲曳光弹",
+                        "20 毫米 高爆燃烧曳光弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "countermeasures_belt_pack",
@@ -959,7 +1229,20 @@
               "purchase_display": "22,000",
               "purchase_sl": 22000,
               "ge_display": "or 310",
-              "ge_cost": 310
+              "ge_cost": 310,
+              "ammunition": [
+                {
+                  "weapon": "干扰弹",
+                  "belts": [
+                    {
+                      "name": "箔条",
+                      "rounds": [
+                        "26 毫米 干扰箔"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "ah_1_TOW2",
@@ -972,7 +1255,12 @@
               "purchase_display": "25,000",
               "purchase_sl": 25000,
               "ge_display": "or 350",
-              "ge_cost": 350
+              "ge_cost": 350,
+              "stores": {
+                "options": [
+                  "BGM-71D TOW-2 反坦克导弹"
+                ]
+              }
             },
             {
               "mod_id": "stinger_aam",
@@ -985,7 +1273,12 @@
               "purchase_display": "25,000",
               "purchase_sl": 25000,
               "ge_display": "or 350",
-              "ge_cost": 350
+              "ge_cost": 350,
+              "stores": {
+                "options": [
+                  "空对空毒刺 (AIM-92) 空对空导弹"
+                ]
+              }
             },
             {
               "mod_id": "Oerlikon_KAD_new_gun",
@@ -998,7 +1291,21 @@
               "purchase_display": "22,000",
               "purchase_sl": 22000,
               "ge_display": "or 310",
-              "ge_cost": 310
+              "ge_cost": 310,
+              "ammunition": [
+                {
+                  "weapon": "20 毫米 厄利孔 KAD-B 机炮",
+                  "belts": [
+                    {
+                      "name": "武器默认",
+                      "rounds": [
+                        "20 毫米 高速穿甲曳光弹",
+                        "20 毫米 高爆燃烧曳光弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "ah_1_AGM_114_8",
@@ -1011,7 +1318,12 @@
               "purchase_display": "22,000",
               "purchase_sl": 22000,
               "ge_display": "or 310",
-              "ge_cost": 310
+              "ge_cost": 310,
+              "stores": {
+                "options": [
+                  "AGM-114B 地狱火 空对地导弹"
+                ]
+              }
             },
             {
               "mod_id": "heli_night_vision_system",
@@ -1037,14 +1349,20 @@
               "purchase_display": "71,000",
               "purchase_sl": 71000,
               "ge_display": "or 990",
-              "ge_cost": 990
+              "ge_cost": 990,
+              "stores": {
+                "options": [
+                  "AGM-114B 地狱火 空对地导弹"
+                ]
+              }
             }
           ]
         }
       ],
       "mod_count": 15,
       "total_research_rp": 299000,
-      "total_purchase_sl": 440000
+      "total_purchase_sl": 440000,
+      "game_version": "2.60.0.29"
     },
     "scout_ah_mk1": {
       "vehicle": "Scout AH.Mk.1",
@@ -1152,14 +1470,30 @@
               "purchase_display": "14,000",
               "purchase_sl": 14000,
               "ge_display": "or 155",
-              "ge_cost": 155
+              "ge_cost": 155,
+              "ammunition": [
+                {
+                  "weapon": "7.62 毫米 L8A1 机枪",
+                  "belts": [
+                    {
+                      "name": "武器默认",
+                      "rounds": [
+                        "7.6 毫米 穿甲弹",
+                        "7.6 毫米 穿甲弹",
+                        "7.6 毫米 曳光弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
       ],
       "mod_count": 7,
       "total_research_rp": 113800,
-      "total_purchase_sl": 210000
+      "total_purchase_sl": 210000,
+      "game_version": "2.60.0.29"
     },
     "super_hind_mk3": {
       "vehicle": "Superhind",
@@ -1280,7 +1614,32 @@
               "purchase_display": "14,000",
               "purchase_sl": 14000,
               "ge_display": "or 220",
-              "ge_cost": 220
+              "ge_cost": 220,
+              "ammunition": [
+                {
+                  "weapon": "20 毫米 GI 2 机炮",
+                  "belts": [
+                    {
+                      "name": "对空",
+                      "rounds": [
+                        "20 毫米 高爆燃烧曳光弹",
+                        "20 毫米 高爆燃烧曳光弹",
+                        "20 毫米 高爆燃烧曳光弹",
+                        "20 毫米 高速穿甲曳光弹"
+                      ]
+                    },
+                    {
+                      "name": "穿甲",
+                      "rounds": [
+                        "20 毫米 高速穿甲曳光弹",
+                        "20 毫米 高速穿甲曳光弹",
+                        "20 毫米 高速穿甲曳光弹",
+                        "20 毫米 高爆燃烧曳光弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "il_28sh_s24",
@@ -1293,7 +1652,12 @@
               "purchase_display": "14,000",
               "purchase_sl": 14000,
               "ge_display": "or 220",
-              "ge_cost": 220
+              "ge_cost": 220,
+              "stores": {
+                "options": [
+                  "S-24 火箭弹"
+                ]
+              }
             },
             {
               "mod_id": "zb_500",
@@ -1306,7 +1670,12 @@
               "purchase_display": "14,000",
               "purchase_sl": 14000,
               "ge_display": "or 220",
-              "ge_cost": 220
+              "ge_cost": 220,
+              "stores": {
+                "options": [
+                  "ZB-500 燃烧弹"
+                ]
+              }
             },
             {
               "mod_id": "heli_screen_exhaust_device",
@@ -1332,7 +1701,13 @@
               "purchase_display": "25,000",
               "purchase_sl": 25000,
               "ge_display": "or 380",
-              "ge_cost": 380
+              "ge_cost": 380,
+              "stores": {
+                "options": [
+                  "250 千克 OFAB-250sv 炸弹",
+                  "500 磅 LDGP Mk 82 炸弹"
+                ]
+              }
             },
             {
               "mod_id": "countermeasures_belt_pack",
@@ -1345,7 +1720,20 @@
               "purchase_display": "25,000",
               "purchase_sl": 25000,
               "ge_display": "or 380",
-              "ge_cost": 380
+              "ge_cost": 380,
+              "ammunition": [
+                {
+                  "weapon": "干扰弹",
+                  "belts": [
+                    {
+                      "name": "箔条",
+                      "rounds": [
+                        "26 毫米 干扰箔"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "GI_2_new_gun",
@@ -1358,7 +1746,21 @@
               "purchase_display": "18,000",
               "purchase_sl": 18000,
               "ge_display": "or 290",
-              "ge_cost": 290
+              "ge_cost": 290,
+              "ammunition": [
+                {
+                  "weapon": "20 毫米 GI 2 机炮",
+                  "belts": [
+                    {
+                      "name": "武器默认",
+                      "rounds": [
+                        "20 毫米 高速穿甲曳光弹",
+                        "20 毫米 高爆燃烧曳光弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "sa_zt_35_ingwe",
@@ -1371,7 +1773,12 @@
               "purchase_display": "18,000",
               "purchase_sl": 18000,
               "ge_display": "or 290",
-              "ge_cost": 290
+              "ge_cost": 290,
+              "stores": {
+                "options": [
+                  "ZT3A2 豹 空对地导弹"
+                ]
+              }
             },
             {
               "mod_id": "mi_24_fab_500",
@@ -1384,7 +1791,12 @@
               "purchase_display": "18,000",
               "purchase_sl": 18000,
               "ge_display": "or 290",
-              "ge_cost": 290
+              "ge_cost": 290,
+              "stores": {
+                "options": [
+                  "500 千克 FAB-500 M-54 炸弹"
+                ]
+              }
             },
             {
               "mod_id": "heli_counterMeasures",
@@ -1417,7 +1829,8 @@
       ],
       "mod_count": 18,
       "total_research_rp": 281200,
-      "total_purchase_sl": 430000
+      "total_purchase_sl": 430000,
+      "game_version": "2.60.0.29"
     },
     "wasp_has_mk1": {
       "vehicle": "Wasp HAS.Mk.1",
@@ -1514,7 +1927,8 @@
       ],
       "mod_count": 6,
       "total_research_rp": 268000,
-      "total_purchase_sl": 418000
+      "total_purchase_sl": 418000,
+      "game_version": "2.60.0.29"
     },
     "wessex_mk5": {
       "vehicle": "Wessex HU Mk.5",
@@ -1622,7 +2036,39 @@
               "purchase_display": "28,000",
               "purchase_sl": 28000,
               "ge_display": "or 210",
-              "ge_cost": 210
+              "ge_cost": 210,
+              "ammunition": [
+                {
+                  "weapon": "7.7 毫米 勃朗宁 机枪",
+                  "belts": [
+                    {
+                      "name": "通用",
+                      "rounds": [
+                        "7.7 毫米 曳光弹",
+                        "7.7 毫米 穿甲弹",
+                        "7.7 毫米 穿甲燃烧弹",
+                        "7.7 毫米 穿甲燃烧弹",
+                        "7.7 毫米 燃烧弹"
+                      ]
+                    },
+                    {
+                      "name": "曳光",
+                      "rounds": [
+                        "7.7 毫米 燃烧曳光弹",
+                        "7.7 毫米 穿甲燃烧弹"
+                      ]
+                    },
+                    {
+                      "name": "匿踪",
+                      "rounds": [
+                        "7.7 毫米 穿甲燃烧弹",
+                        "7.7 毫米 穿甲燃烧弹",
+                        "7.7 毫米 燃烧弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "as_12_atgm",
@@ -1635,7 +2081,12 @@
               "purchase_display": "32,000",
               "purchase_sl": 32000,
               "ge_display": "or 250",
-              "ge_cost": 250
+              "ge_cost": 250,
+              "stores": {
+                "options": [
+                  "AS.12 反坦克导弹"
+                ]
+              }
             },
             {
               "mod_id": "bmg303_new_gun",
@@ -1648,14 +2099,225 @@
               "purchase_display": "54,000",
               "purchase_sl": 54000,
               "ge_display": "or 420",
-              "ge_cost": 420
+              "ge_cost": 420,
+              "ammunition": [
+                {
+                  "weapon": "7.7 毫米 勃朗宁 机枪",
+                  "belts": [
+                    {
+                      "name": "武器默认",
+                      "rounds": [
+                        "7.7 毫米 曳光弹",
+                        "7.7 毫米 穿甲弹",
+                        "7.7 毫米 穿甲燃烧弹",
+                        "7.7 毫米 通用弹",
+                        "7.7 毫米 通用弹",
+                        "7.7 毫米 燃烧弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
       ],
       "mod_count": 9,
       "total_research_rp": 277000,
-      "total_purchase_sl": 428000
+      "total_purchase_sl": 428000,
+      "game_version": "2.60.0.29"
+    },
+    "aw_159": {
+      "vehicle": "Wildcat HMA2",
+      "source_url": "https://wiki.warthunder.com/unit/aw_159",
+      "categories": [
+        {
+          "name": "Flight performance",
+          "mods": [
+            {
+              "mod_id": "new_compressor_heli",
+              "name": "Compressor",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/jet_compressor.png",
+              "tier": 1,
+              "column": 1,
+              "research_display": "30,000",
+              "research_rp": 30000,
+              "purchase_display": "44,000",
+              "purchase_sl": 44000,
+              "ge_display": "or 490",
+              "ge_cost": 490
+            },
+            {
+              "mod_id": "cd_98_main_rotor",
+              "name": "Replacing helicopter blades",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/cd_98_main_rotor.png",
+              "tier": 2,
+              "column": 1,
+              "research_display": "17,000",
+              "research_rp": 17000,
+              "purchase_display": "25,000",
+              "purchase_sl": 25000,
+              "ge_display": "or 280",
+              "ge_cost": 280
+            },
+            {
+              "mod_id": "heli_structure",
+              "name": "Helicopter frame",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/heli_structure.png",
+              "tier": 2,
+              "column": 2,
+              "research_display": "17,000",
+              "research_rp": 17000,
+              "purchase_display": "25,000",
+              "purchase_sl": 25000,
+              "ge_display": "or 280",
+              "ge_cost": 280
+            },
+            {
+              "mod_id": "hp_105_jet",
+              "name": "Engine",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/jet_engine.png",
+              "tier": 3,
+              "column": 1,
+              "research_display": "25,000",
+              "research_rp": 25000,
+              "purchase_display": "37,000",
+              "purchase_sl": 37000,
+              "ge_display": "or 410",
+              "ge_cost": 410
+            },
+            {
+              "mod_id": "new_heli_cover",
+              "name": "Cover",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/armor_cover.png",
+              "tier": 4,
+              "column": 1,
+              "research_display": "49,000",
+              "research_rp": 49000,
+              "purchase_display": "72,000",
+              "purchase_sl": 72000,
+              "ge_display": "or 800",
+              "ge_cost": 800
+            }
+          ]
+        },
+        {
+          "name": "Survivability",
+          "mods": [
+            {
+              "mod_id": "MAW_system_heli_false_thermal_targets_large",
+              "name": "MAW",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/heli_false_thermal_targets.png",
+              "tier": 1,
+              "column": 1,
+              "research_display": "30,000",
+              "research_rp": 30000,
+              "purchase_display": "44,000",
+              "purchase_sl": 44000,
+              "ge_display": "or 490",
+              "ge_cost": 490,
+              "ammunition": [
+                {
+                  "weapon": "干扰弹",
+                  "belts": [
+                    {
+                      "name": "箔条",
+                      "rounds": [
+                        "26 毫米 干扰箔"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mod_id": "heli_flak_jacket",
+              "name": "Flak jacket",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/heli_flak_jacket.png",
+              "tier": 2,
+              "column": 1,
+              "research_display": "17,000",
+              "research_rp": 17000,
+              "purchase_display": "25,000",
+              "purchase_sl": 25000,
+              "ge_display": "or 280",
+              "ge_cost": 280
+            },
+            {
+              "mod_id": "air_extinguisher",
+              "name": "EFS",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/jet_engine_extinguisher.png",
+              "tier": 3,
+              "column": 1,
+              "research_display": "25,000",
+              "research_rp": 25000,
+              "purchase_display": "37,000",
+              "purchase_sl": 37000,
+              "ge_display": "or 410",
+              "ge_cost": 410
+            }
+          ]
+        },
+        {
+          "name": "Weaponry",
+          "mods": [
+            {
+              "mod_id": "uk_martlet",
+              "name": "Martlet",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/atgm_heli_preset.png",
+              "tier": 2,
+              "column": 1,
+              "research_display": "17,000",
+              "research_rp": 17000,
+              "purchase_display": "25,000",
+              "purchase_sl": 25000,
+              "ge_display": "or 280",
+              "ge_cost": 280,
+              "stores": {
+                "options": [
+                  "岩燕 轻型多用途空对地导弹"
+                ]
+              }
+            },
+            {
+              "mod_id": "heli_night_vision_system",
+              "name": "NVD",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/thermal_sight.png",
+              "tier": 3,
+              "column": 2,
+              "research_display": "25,000",
+              "research_rp": 25000,
+              "purchase_display": "37,000",
+              "purchase_sl": 37000,
+              "ge_display": "or 410",
+              "ge_cost": 410
+            },
+            {
+              "mod_id": "atgm_spike_nlos",
+              "name": "Spike NLOS",
+              "name_zh": "长钉 NLOS",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/atgm_heli_preset.png",
+              "tier": 4,
+              "research_display": "49,000",
+              "research_rp": 49000,
+              "purchase_display": "72,000",
+              "purchase_sl": 72000,
+              "ge_display": "or 800",
+              "ge_cost": 800,
+              "column": 1,
+              "stores": {
+                "options": [
+                  "长钉 NLOS 空对地导弹"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "mod_count": 11,
+      "total_research_rp": 301000,
+      "total_purchase_sl": 443000,
+      "game_version": "2.60.0.29"
     }
   }
 }

@@ -35,7 +35,7 @@
       "group_position": null,
       "premium_kind": null,
       "unit_id": "h_34_france",
-      "vehicle": "H-34",
+      "vehicle": "▄H-34",
       "requirement_id": null,
       "requirement_name": null,
       "image_url": "https://static.encyclopedia.warthunder.com/slots/h_34_france.png",
@@ -45,10 +45,17 @@
       "research_rp": 0,
       "purchase_display": "390,000",
       "purchase_sl": 390000,
-      "battle_rating_ab": "8.3",
+      "battle_rating_ab": "8.0",
       "battle_rating_rb": "8.0",
       "battle_rating_sb": "8.3",
-      "fetch_status": "OK"
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
     },
     {
       "rank": "V",
@@ -64,7 +71,7 @@
       "unit_id": "sa_313b_france",
       "vehicle": "SA 313B Alouette II",
       "requirement_id": "h_34_france",
-      "requirement_name": "H-34",
+      "requirement_name": "▄H-34",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/sa_313b_france.png",
       "url": "https://wiki.warthunder.com/unit/sa_313b_france",
       "tree_order": 2,
@@ -72,10 +79,17 @@
       "research_rp": 150000,
       "purchase_display": "490,000",
       "purchase_sl": 490000,
-      "battle_rating_ab": "8.7",
-      "battle_rating_rb": "8.3",
+      "battle_rating_ab": "9.0",
+      "battle_rating_rb": "9.0",
       "battle_rating_sb": "8.7",
-      "fetch_status": "OK"
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_utility_helicopter",
+        "name": "Utility Helicopter",
+        "name_zh": "通用直升机",
+        "icon": "bomber",
+        "color": "#9bf266"
+      }
     },
     {
       "rank": "V",
@@ -91,7 +105,7 @@
       "unit_id": "sa_316b",
       "vehicle": "SA 316B Alouette III",
       "requirement_id": "h_34_france",
-      "requirement_name": "H-34",
+      "requirement_name": "▄H-34",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/sa_316b.png",
       "url": "https://wiki.warthunder.com/unit/sa_316b",
       "tree_order": 3,
@@ -99,10 +113,17 @@
       "research_rp": 150000,
       "purchase_display": "490,000",
       "purchase_sl": 490000,
-      "battle_rating_ab": "8.7",
-      "battle_rating_rb": "8.3",
+      "battle_rating_ab": "9.0",
+      "battle_rating_rb": "9.0",
       "battle_rating_sb": "9.0",
-      "fetch_status": "OK"
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_utility_helicopter",
+        "name": "Utility Helicopter",
+        "name_zh": "通用直升机",
+        "icon": "bomber",
+        "color": "#9bf266"
+      }
     },
     {
       "rank": "V",
@@ -123,13 +144,20 @@
       "url": "https://wiki.warthunder.com/unit/iar_316b",
       "research_display": "0",
       "research_rp": 0,
-      "battle_rating_ab": "8.7",
-      "battle_rating_rb": "8.3",
+      "battle_rating_ab": "9.0",
+      "battle_rating_rb": "9.0",
       "battle_rating_sb": "9.3",
       "tree_order": 4,
       "purchase_display": null,
       "purchase_sl": null,
-      "fetch_status": "Non-researchable vehicle; stored as 0"
+      "fetch_status": "Non-researchable vehicle; stored as 0",
+      "classification": {
+        "code": "type_utility_helicopter",
+        "name": "Utility Helicopter",
+        "name_zh": "通用直升机",
+        "icon": "bomber",
+        "color": "#9bf266"
+      }
     },
     {
       "rank": "VI",
@@ -153,10 +181,17 @@
       "research_rp": 370000,
       "purchase_display": "990,000",
       "purchase_sl": 990000,
-      "battle_rating_ab": "9.0",
-      "battle_rating_rb": "9.0",
+      "battle_rating_ab": "9.3",
+      "battle_rating_rb": "9.3",
       "battle_rating_sb": "9.7",
-      "fetch_status": "OK"
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_utility_helicopter",
+        "name": "Utility Helicopter",
+        "name_zh": "通用直升机",
+        "icon": "bomber",
+        "color": "#9bf266"
+      }
     },
     {
       "rank": "VI",
@@ -180,10 +215,17 @@
       "research_rp": 380000,
       "purchase_display": "1,000,000",
       "purchase_sl": 1000000,
-      "battle_rating_ab": "9.3",
-      "battle_rating_rb": "9.7",
+      "battle_rating_ab": "10.0",
+      "battle_rating_rb": "10.0",
       "battle_rating_sb": "9.7",
-      "fetch_status": "OK"
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_utility_helicopter",
+        "name": "Utility Helicopter",
+        "name_zh": "通用直升机",
+        "icon": "bomber",
+        "color": "#9bf266"
+      }
     },
     {
       "rank": "VI",
@@ -204,13 +246,20 @@
       "url": "https://wiki.warthunder.com/unit/tiger_hap_france",
       "research_display": "0",
       "research_rp": 0,
-      "battle_rating_ab": "10.0",
-      "battle_rating_rb": "10.0",
+      "battle_rating_ab": "10.7",
+      "battle_rating_rb": "10.7",
       "battle_rating_sb": "10.3",
       "tree_order": 7,
       "purchase_display": "7,270",
       "purchase_sl": 7270,
-      "fetch_status": "Non-researchable vehicle; stored as 0"
+      "fetch_status": "Non-researchable vehicle; stored as 0",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
     },
     {
       "rank": "VII",
@@ -234,10 +283,17 @@
       "research_rp": 400000,
       "purchase_display": "1,020,000",
       "purchase_sl": 1020000,
-      "battle_rating_ab": "10.7",
-      "battle_rating_rb": "11.0",
+      "battle_rating_ab": "11.3",
+      "battle_rating_rb": "11.3",
       "battle_rating_sb": "10.7",
-      "fetch_status": "OK"
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
     },
     {
       "rank": "VII",
@@ -261,10 +317,17 @@
       "research_rp": 200000,
       "purchase_display": "1,030,000",
       "purchase_sl": 1030000,
-      "battle_rating_ab": "11.0",
-      "battle_rating_rb": "12.7",
+      "battle_rating_ab": "13.0",
+      "battle_rating_rb": "13.0",
       "battle_rating_sb": "11.7",
-      "fetch_status": "OK"
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
     },
     {
       "rank": "VII",
@@ -278,7 +341,7 @@
       "group_position": null,
       "premium_kind": null,
       "unit_id": "ah_64e_netherlands",
-      "vehicle": "AH-64E",
+      "vehicle": "◘AH-64E",
       "requirement_id": "tiger_had_france",
       "requirement_name": "EC-665 Tiger HAD",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ah_64e_netherlands.png",
@@ -288,10 +351,17 @@
       "research_rp": 400000,
       "purchase_display": "1,030,000",
       "purchase_sl": 1030000,
-      "battle_rating_ab": "11.0",
-      "battle_rating_rb": "13.0",
+      "battle_rating_ab": "13.3",
+      "battle_rating_rb": "13.3",
       "battle_rating_sb": "11.0",
-      "fetch_status": "OK"
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
     },
     {
       "rank": "VII",
@@ -315,10 +385,17 @@
       "research_rp": 400000,
       "purchase_display": "1,030,000",
       "purchase_sl": 1030000,
-      "battle_rating_ab": "11.0",
-      "battle_rating_rb": "12.7",
+      "battle_rating_ab": "13.0",
+      "battle_rating_rb": "13.0",
       "battle_rating_sb": "11.7",
-      "fetch_status": "OK"
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
     },
     {
       "rank": "VII",
@@ -332,22 +409,30 @@
       "group_position": null,
       "premium_kind": "premium",
       "unit_id": "ah_64d_netherlands",
-      "vehicle": "AH-64D",
+      "vehicle": "◘AH-64D",
       "requirement_id": null,
       "requirement_name": null,
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ah_64d_netherlands.png",
       "url": "https://wiki.warthunder.com/unit/ah_64d_netherlands",
       "research_display": "0",
       "research_rp": 0,
-      "battle_rating_ab": "10.7",
-      "battle_rating_rb": "11.3",
+      "battle_rating_ab": "11.7",
+      "battle_rating_rb": "11.7",
       "battle_rating_sb": "10.7",
       "tree_order": 12,
       "purchase_display": "9,270",
       "purchase_sl": 9270,
-      "fetch_status": "Non-researchable vehicle; stored as 0"
+      "fetch_status": "Non-researchable vehicle; stored as 0",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
     }
   ],
-  "game_data_version": "2.59.0.7",
-  "game_data_source": "War Thunder shop.blkx / wpcost.blkx"
+  "game_data_version": "2.60.0.29",
+  "game_data_source": "War Thunder shop.blkx / wpcost.blkx",
+  "game_data_synced_at": "2026-11-04T12:08:03.072Z"
 }

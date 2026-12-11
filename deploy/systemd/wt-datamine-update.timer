@@ -1,0 +1,10 @@
+[Unit]
+Description=Check War Thunder game-file revisions every 30 minutes
+
+[Timer]
+OnCalendar=*-*-* *:00,30:00 Europe/Berlin
+RandomizedDelaySec=2min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

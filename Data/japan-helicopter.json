@@ -30,7 +30,7 @@
       "group_position": null,
       "premium_kind": null,
       "unit_id": "uh_1b_japan",
-      "vehicle": "UH-1B",
+      "vehicle": "▅UH-1B",
       "requirement_id": null,
       "requirement_name": null,
       "image_url": "https://static.encyclopedia.warthunder.com/slots/uh_1b_japan.png",
@@ -40,10 +40,17 @@
       "research_rp": 0,
       "purchase_display": "390,000",
       "purchase_sl": 390000,
-      "battle_rating_ab": "8.3",
+      "battle_rating_ab": "7.7",
       "battle_rating_rb": "7.7",
       "battle_rating_sb": "8.0",
-      "fetch_status": "OK"
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_utility_helicopter",
+        "name": "Utility Helicopter",
+        "name_zh": "通用直升机",
+        "icon": "bomber",
+        "color": "#9bf266"
+      }
     },
     {
       "rank": "VI",
@@ -57,9 +64,9 @@
       "group_position": null,
       "premium_kind": null,
       "unit_id": "ah_1s_early",
-      "vehicle": "AH-1E",
+      "vehicle": "▅AH-1E",
       "requirement_id": "uh_1b_japan",
-      "requirement_name": "UH-1B",
+      "requirement_name": "▅UH-1B",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ah_1s_early.png",
       "url": "https://wiki.warthunder.com/unit/ah_1s_early",
       "tree_order": 2,
@@ -68,9 +75,16 @@
       "purchase_display": "980,000",
       "purchase_sl": 980000,
       "battle_rating_ab": "9.7",
-      "battle_rating_rb": "9.3",
+      "battle_rating_rb": "9.7",
       "battle_rating_sb": "9.3",
-      "fetch_status": "OK"
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
     },
     {
       "rank": "VI",
@@ -86,7 +100,7 @@
       "unit_id": "ah_1s_late",
       "vehicle": "AH-1S",
       "requirement_id": "ah_1s_early",
-      "requirement_name": "AH-1E",
+      "requirement_name": "▅AH-1E",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ah_1s_late.png",
       "url": "https://wiki.warthunder.com/unit/ah_1s_late",
       "tree_order": 3,
@@ -94,10 +108,17 @@
       "research_rp": 380000,
       "purchase_display": "1,000,000",
       "purchase_sl": 1000000,
-      "battle_rating_ab": "9.7",
-      "battle_rating_rb": "9.7",
+      "battle_rating_ab": "10.0",
+      "battle_rating_rb": "10.0",
       "battle_rating_sb": "9.7",
-      "fetch_status": "OK"
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
     },
     {
       "rank": "VI",
@@ -111,9 +132,9 @@
       "group_position": null,
       "premium_kind": null,
       "unit_id": "mi_35p_indonesia",
-      "vehicle": "Mi-35",
+      "vehicle": "◥Mi-35",
       "requirement_id": "ah_1s_early",
-      "requirement_name": "AH-1E",
+      "requirement_name": "▅AH-1E",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/mi_35p_indonesia.png",
       "url": "https://wiki.warthunder.com/unit/mi_35p_indonesia",
       "tree_order": 4,
@@ -122,9 +143,16 @@
       "purchase_display": "990,000",
       "purchase_sl": 990000,
       "battle_rating_ab": "10.0",
-      "battle_rating_rb": "9.7",
+      "battle_rating_rb": "10.0",
       "battle_rating_sb": "9.7",
-      "fetch_status": "OK"
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
     },
     {
       "rank": "VI",
@@ -145,13 +173,20 @@
       "url": "https://wiki.warthunder.com/unit/ah_1s",
       "research_display": "0",
       "research_rp": 0,
-      "battle_rating_ab": "9.7",
-      "battle_rating_rb": "9.7",
+      "battle_rating_ab": "10.0",
+      "battle_rating_rb": "10.0",
       "battle_rating_sb": "9.7",
       "tree_order": 5,
       "purchase_display": null,
       "purchase_sl": null,
-      "fetch_status": "Non-researchable vehicle; stored as 0"
+      "fetch_status": "Non-researchable vehicle; stored as 0",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
     },
     {
       "rank": "VII",
@@ -175,10 +210,17 @@
       "research_rp": 400000,
       "purchase_display": "1,020,000",
       "purchase_sl": 1020000,
-      "battle_rating_ab": "10.7",
-      "battle_rating_rb": "11.3",
+      "battle_rating_ab": "11.7",
+      "battle_rating_rb": "11.7",
       "battle_rating_sb": "10.3",
-      "fetch_status": "OK"
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
     },
     {
       "rank": "VII",
@@ -192,7 +234,7 @@
       "group_position": null,
       "premium_kind": null,
       "unit_id": "ah_64e_indonesia",
-      "vehicle": "AH-64E",
+      "vehicle": "◥AH-64E",
       "requirement_id": "ah_64d_japan",
       "requirement_name": "AH-64DJP",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ah_64e_indonesia.png",
@@ -202,10 +244,17 @@
       "research_rp": 400000,
       "purchase_display": "1,030,000",
       "purchase_sl": 1030000,
-      "battle_rating_ab": "11.0",
-      "battle_rating_rb": "13.0",
+      "battle_rating_ab": "13.3",
+      "battle_rating_rb": "13.3",
       "battle_rating_sb": "11.0",
-      "fetch_status": "OK"
+      "fetch_status": "OK",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
     },
     {
       "rank": "VII",
@@ -226,15 +275,23 @@
       "url": "https://wiki.warthunder.com/unit/ah_64d_lightweight_japan",
       "research_display": "0",
       "research_rp": 0,
-      "battle_rating_ab": "10.7",
-      "battle_rating_rb": "11.3",
+      "battle_rating_ab": "11.7",
+      "battle_rating_rb": "11.7",
       "battle_rating_sb": "10.3",
       "tree_order": 8,
       "purchase_display": null,
       "purchase_sl": null,
-      "fetch_status": "Non-researchable vehicle; stored as 0"
+      "fetch_status": "Non-researchable vehicle; stored as 0",
+      "classification": {
+        "code": "type_attack_helicopter",
+        "name": "Attack Helicopter",
+        "name_zh": "攻击直升机",
+        "icon": "assault",
+        "color": "#f2f266"
+      }
     }
   ],
-  "game_data_version": "2.59.0.7",
-  "game_data_source": "War Thunder shop.blkx / wpcost.blkx"
+  "game_data_version": "2.60.0.29",
+  "game_data_source": "War Thunder shop.blkx / wpcost.blkx",
+  "game_data_synced_at": "2026-11-04T12:08:03.072Z"
 }

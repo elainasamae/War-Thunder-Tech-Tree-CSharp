@@ -1,0 +1,113 @@
+import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync, writeFileSync, utimesSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import test from 'node:test';
+import { createRankedTankCatalog, type RankedTank } from '../src/self-host/winrate-vehicles';
+import { battleTotals, dateOf, summarize } from '../src/self-host/nation-winrates';
+
+const nations = ['usa', 'germany', 'ussr', 'britain', 'japan', 'china', 'italy', 'france', 'sweden', 'israel'];
+const tank = (id: string, br: number): RankedTank => ({
+  id, name: id === 'germ_leopard_2a8' ? '豹 2A8' : id, nation: 'germany', br,
+  image: `https://static.encyclopedia.warthunder.com/slots/${id}.png`,
+});
+test('new eligible tanks are visible at zero samples without inventing a win rate or battle', () => {
+  const now = Date.UTC(2026, 10, 11);
+  const catalog = [tank('germ_leopard_2a8', 13.3), tank('sw_leopard_2a8no', 13.3)];
+  const result = summarize([], '2026-11', [], now, catalog);
+  assert.equal(result.tanks.battles, 0);
+  assert.equal(result.brackets[0].battles, 0);
+  assert.deepEqual(result.tanks.pending?.map((v) => [v.id, v.games, v.wins, v.winRate, v.br]), [
+    ['germ_leopard_2a8', 0, 0, null, 13.3], ['sw_leopard_2a8no', 0, 0, null, 13.3],
+  ]);
+  assert.equal(result.tanks.vehicles.length, 0, 'older clients keep their sampled-only array');
+  assert.equal(summarize([], '2026-10', [], now, catalog).tanks.pending, undefined, 'no future catalogue in past months');
+});
+test('an actual sample replaces the pending row once and retains the observed battle rating', () => {
+  const summary = summarize([{ kind: 'tank', item: 'germ_leopard_2a8', bracket: 0, wins: 1, games: 2, rank: 36 }],
+    '2026-11', [], Date.UTC(2026, 10, 11), [tank('germ_leopard_2a8', 13.3)]);
+  assert.equal(summary.tanks.vehicles.length, 1);
+  assert.equal(summary.tanks.pending, undefined);
+  assert.deepEqual(summary.tanks.vehicles[0], { ...tank('germ_leopard_2a8', 13), wins: 1, games: 2, winRate: 0.5 });
+});
+test('live catalogue reloads new MBTs and RB changes, excludes light/low-BR/tournament placeholders', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'winrate-catalog-'));
+  try {
+    const index = join(dir, 'index.json');
+    for (const nation of nations) writeFileSync(join(dir, nation + '-ground.json'), JSON.stringify({ country_code: nation, vehicles: [] }));
+    writeFileSync(join(dir, 'vehicle-names-zh.json'), JSON.stringify({ vehicles: { germ_leopard_2a8: '豹 2A8' } }));
+    const entries = [
+      { id: 'germ_leopard_2a8', type: 'typeMediumTank' }, { id: 'light', type: 'typeLightTank' },
+      { id: 'low', type: 'typeMediumTank' }, { id: 'us_m1a1_abrams_yt_cup_2019', type: 'typeMediumTank' },
+    ];
+    const write = (extra = false) => {
+      writeFileSync(index, JSON.stringify({ entries: [...entries, ...(extra ? [{ id: 'new', type: 'typeHeavyTank' }] : [])] }));
+      writeFileSync(join(dir, 'germany-ground.json'), JSON.stringify({ country_code: 'germany', vehicles: [
+        ...entries.map((e) => ({ unit_id: e.id, vehicle: e.id, battle_rating_rb: e.id === 'low' ? '11.7' : '13.3' })),
+        ...(extra ? [{ unit_id: 'new', vehicle: '新增重坦', battle_rating_rb: '12.0' }] : []),
+      ] }));
+    };
+    write();
+    const read = createRankedTankCatalog(index, dir);
+    assert.deepEqual(read().vehicles, [tank('germ_leopard_2a8', 13.3)]);
+    assert.ok(read().ids.has('low'), 'sampling classification is independent of present-day BR');
+    assert.ok(!read().ids.has('light'));
+    write(true);
+    assert.deepEqual(read().vehicles.map((v) => v.id), ['germ_leopard_2a8', 'new']);
+    writeFileSync(index, '{broken');
+    assert.equal(read().vehicles.length, 2, 'broken refresh retains last good snapshot');
+    write(true);
+    const german = join(dir, 'germany-ground.json');
+    writeFileSync(german, JSON.stringify({ vehicles: [{ unit_id: 'germ_leopard_2a8', battle_rating_rb: '11.7' }] }));
+    utimesSync(german, new Date(), new Date(Date.now() + 2000));
+    assert.equal(read().vehicles.length, 0, 'RB changes refresh eligibility');
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+test('new vehicle IDs from the live index count genuine sorties with the same thresholds', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'winrate-new-sortie-'));
+  try {
+    const index = join(dir, 'index.json');
+    writeFileSync(index, JSON.stringify({ entries: [
+      { id: 'germ_leopard_2a8', type: 'typeMediumTank' }, { id: 'sw_leopard_2a8no', type: 'typeMediumTank' },
+    ] }));
+    const ids = createRankedTankCatalog(index)().ids;
+    const result = battleTotals({
+      gameMode: 'realistic', statisticGroup: 'tank', startTime: Date.now() / 1000, roomBattleRating: 13.3,
+      outcome: { 1: 'victory', 2: 'defeat' },
+      players: [{ userId: '1', team: 1, nation: 'germany', ranks: { germ_leopard_2a8: 37 } },
+        { userId: '2', team: 2, nation: 'sweden', ranks: { sw_leopard_2a8no: 37 } }],
+      sorties: { '1': ['germ_leopard_2a8'], '2': ['sw_leopard_2a8no'] },
+    }, (id) => ids.has(id))!;
+    assert.equal(result.month, dateOf(Date.now()).slice(0, 7));
+    assert.deepEqual(result.totals.filter((t) => t.kind === 'tank').map((t) => [t.item, t.wins, t.games]),
+      [['germ_leopard_2a8', 1, 1], ['sw_leopard_2a8no', 0, 1]]);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+
+test('a valid index keeps sampling even when display metadata is missing, and names refresh independently', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'winrate-catalog-partial-'));
+  try {
+    const index = join(dir, 'index.json');
+    writeFileSync(index, JSON.stringify({ entries: [{ id: 'germ_leopard_2a8', type: 'typeMediumTank' }] }));
+    const read = createRankedTankCatalog(index, dir);
+    assert.ok(read().ids.has('germ_leopard_2a8'), 'missing trees cannot suppress sampling');
+    assert.deepEqual(read().vehicles, []);
+    for (const nation of nations) writeFileSync(join(dir, nation + '-ground.json'), JSON.stringify({ vehicles: nation === 'germany' ? [{ unit_id: 'germ_leopard_2a8', battle_rating_rb: '13.3' }] : [] }));
+    assert.equal(read().vehicles.length, 1);
+    writeFileSync(join(dir, 'vehicle-names-zh.json'), JSON.stringify({ vehicles: { germ_leopard_2a8: '豹 2A8' } }));
+    assert.equal(read().vehicles[0].name, '豹 2A8', 'names-only updates refresh the catalogue');
+    writeFileSync(join(dir, 'usa-ground.json'), '{broken');
+    writeFileSync(index, JSON.stringify({ entries: [{ id: 'germ_leopard_2a8', type: 'typeMediumTank' }, { id: 'new_tank', type: 'typeHeavyTank' }] }));
+    assert.ok(read().ids.has('new_tank'), 'malformed tree cannot suppress new ID classification');
+    assert.equal(read().vehicles.length, 1, 'retain last-good display snapshot');
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+test('a sampled legacy row without observed rank never borrows the current catalogue BR', () => {
+  for (const month of ['2026-10', '2026-11']) {
+    const result = summarize([{ kind: 'tank', item: 'germ_leopard_2a8', bracket: 0, wins: 2, games: 4 }],
+      month, [], Date.UTC(2026, 10, 11), [tank('germ_leopard_2a8', 13.3)]);
+    assert.equal(result.tanks.vehicles[0].br, null);
+    assert.equal(result.tanks.vehicles[0].winRate, 0.5);
+  }
+});

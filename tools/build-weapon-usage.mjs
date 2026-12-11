@@ -1,0 +1,127 @@
+// Which vehicles use each weapon of the datamine index, and (for tank shells) the penetration
+// table the site shows for it (naval shells too), so a bot can answer "DM53 穿深" or "哪些车用 DM53" without a vehicle.
+//   Data/weapon-usage.json: { version, commit, weapons: { <ammo entry id>: { vehicles: [unit_id],
+//     penetration?: { vehicle, muzzle_velocity, projectile_mass, penetration_profiles, … } } } }
+// Ground vehicles, ships and aircraft are matched through the weapon files their game data refers to
+// (weapon presets included); aircraft loadouts also by the store's English name.
+import fs from 'node:fs/promises';
+
+const commit = process.env.DATAMINE_COMMIT || '277035c4005078f5d142ec6717e416bbb2300fd4';
+const raw = `https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/${commit}/`;
+const cacheDir = `artifacts/datamine-expanded/cache/${commit}/presets`;
+const list = (x) => (x == null ? [] : Array.isArray(x) ? x : [x]);
+const filePath = (blk) => `aces.vromfs.bin_u/${blk.toLowerCase().replace(/\.blk$/, '.blkx')}`;
+const key = (s = '') =>
+  String(s).normalize('NFKC').replaceAll('М', 'M').toLowerCase().replace(/^\d+\s*[×x]\s*/, '').replace(/[^\p{L}\p{N}]/gu, '');
+
+async function cached(path) {
+  const file = `${cacheDir}/${path.replace(/[\\/]/g, '__')}`;
+  try {
+    return JSON.parse(await fs.readFile(file, 'utf8'));
+  } catch {}
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const response = await fetch(raw + path, { signal: AbortSignal.timeout(30000) });
+      if (response.status === 404) return null;
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const text = await response.text();
+      await fs.writeFile(file, text);
+      return JSON.parse(text);
+    } catch (error) {
+      if (attempt >= 3) throw new Error(`${path}: ${error.message}`);
+      await new Promise((resolve) => setTimeout(resolve, 1500 * (attempt + 1)));
+    }
+  }
+}
+
+/** The shell's penetration as one vehicle's ammunition tab shows it. */
+export function penetrationOf(round, vehicle) {
+  if (!Array.isArray(round?.penetration_profiles) || !round.penetration_profiles.length) return null;
+  return {
+    vehicle,
+    muzzle_velocity: round.muzzle_velocity ?? null,
+    projectile_mass: round.projectile_mass ?? null,
+    fragmentation_penetration_mm: round.fragmentation_penetration_mm ?? null,
+    penetration_profiles: round.penetration_profiles,
+  };
+}
+
+if (process.argv[1]?.endsWith('build-weapon-usage.mjs')) {
+  await fs.mkdir(cacheDir, { recursive: true });
+  const ammoIndex = JSON.parse(await fs.readFile('Data/datamine/ammunition/index.json', 'utf8'));
+  const vehicleIndex = JSON.parse(await fs.readFile('Data/datamine/vehicles/index.json', 'utf8'));
+  const countries = JSON.parse(await fs.readFile('Data/countries.json', 'utf8')).countries;
+  const inTree = new Set();
+  for (const country of countries)
+    // Fleets (ship, boat) only for the nations countries.json lists them for.
+    for (const type of new Set(['ground', 'aviation', 'helicopter', ...Object.keys(country.types ?? {})]))
+      for (const v of JSON.parse(await fs.readFile(`Data/${country.code}-${type}.json`, 'utf8')).vehicles) inTree.add(v.unit_id);
+
+  // Weapon file → ammo entries.
+  const byFile = new Map();
+  for (const entry of ammoIndex.entries)
+    for (const file of new Set([entry.file, ...list(entry.usedBy).map((u) => u.file)].map((f) => f.toLowerCase())))
+      byFile.set(file, [...(byFile.get(file) ?? []), entry]);
+  const usage = new Map(ammoIndex.entries.map((e) => [e.id, new Set()]));
+
+  // Vehicle game data → weapon files (presets fetched once and cached).
+  const docs = vehicleIndex.entries.filter((e) => ['ground', 'aircraft', 'naval'].includes(e.group) && inTree.has(e.id));
+  let cursor = 0;
+  await Promise.all(
+    Array.from({ length: 8 }, async () => {
+      while (cursor < docs.length) {
+        const doc = docs[cursor++];
+        const text = await fs.readFile('Data' + doc.detailUrl, 'utf8');
+        const files = new Set();
+        for (const [, blk] of text.matchAll(/"blk":"([^"]+)"/g)) {
+          if (/weaponpresets/i.test(blk)) {
+            const preset = await cached(filePath(blk)).catch(() => null);
+            for (const [, inner] of JSON.stringify(preset ?? {}).matchAll(/"blk":"([^"]+)"/g)) files.add(filePath(inner));
+          } else files.add(filePath(blk));
+        }
+        for (const file of files) for (const entry of byFile.get(file) ?? []) usage.get(entry.id).add(doc.id);
+      }
+    }),
+  );
+
+  // Aircraft loadouts by name ("2 × AIM-9L Sidewinder air-to-air missiles" → its entry).
+  const byName = new Map();
+  for (const entry of ammoIndex.entries)
+    if (['rocket', 'bomb', 'torpedo', 'aircraft'].includes(entry.group))
+      byName.set(key(entry.nameEn), [...(byName.get(key(entry.nameEn)) ?? []), entry]);
+  const loadouts = JSON.parse(await fs.readFile('Data/aircraft-loadouts.json', 'utf8')).vehicles;
+  for (const [id, vehicle] of Object.entries(loadouts))
+    for (const weapon of vehicle.weapons ?? [])
+      for (const entry of byName.get(key(weapon.name)) ?? []) usage.get(entry.id).add(id);
+
+  // Tank and ship shells: the penetration table of the first vehicle (by id) that has the round by name.
+  const ammunition = JSON.parse(await fs.readFile('Data/vehicle-ammunition.json', 'utf8')).vehicles;
+  const weapons = {};
+  let withVehicles = 0, withPenetration = 0;
+  for (const entry of ammoIndex.entries) {
+    const vehicles = [...usage.get(entry.id)].sort();
+    if (!vehicles.length) continue;
+    const record = { vehicles };
+    if ((entry.group === 'ground' || entry.group === 'naval') && !entry.guidanceType)
+      for (const id of vehicles) {
+        // Ships list their shells per gun.
+        const rounds = ammunition[id]?.naval
+          ? (ammunition[id].weapons ?? []).flatMap((w) => w.ammunition ?? [])
+          : (ammunition[id]?.ammunition ?? []);
+        const round = rounds.find((r) => key(r.name) === key(entry.nameEn));
+        const penetration = penetrationOf(round, id);
+        if (penetration) {
+          record.penetration = penetration;
+          withPenetration++;
+          break;
+        }
+      }
+    weapons[entry.id] = record;
+    withVehicles++;
+  }
+  await fs.writeFile(
+    'Data/weapon-usage.json',
+    JSON.stringify({ version: ammoIndex.version, commit: ammoIndex.commit, generated_at: new Date().toISOString(), weapons }),
+  );
+  console.log(JSON.stringify({ entries: ammoIndex.entries.length, withVehicles, withPenetration }));
+}

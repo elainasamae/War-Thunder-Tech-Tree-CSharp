@@ -1,0 +1,433 @@
+/* Keep wide trees and data tables inside their own scroll areas on phones. */
+.mobile-scene-help,
+.mobile-hint {
+  display: none;
+}
+@media (max-width: 800px) {
+
+  .app-shell .main {
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+  .app-shell .header-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 8px;
+    justify-content: flex-start;
+  }
+  .app-shell .language-button {
+    order: 1;
+    min-height: 44px;
+    font-size: 13px;
+    padding: 10px;
+  }
+  .app-shell .uidguard-mobile-link {
+    order: 2;
+    font-size: 13px;
+    min-height: 44px;
+    padding: 8px;
+  }
+  .app-shell .mode-control {
+    order: 3;
+    grid-column: 1 / -1;
+    align-items: stretch;
+  }
+  .app-shell .mode-control > span {
+    font-size: 12px;
+  }
+  .app-shell .mode-tabs button {
+    flex: 1;
+    min-height: 44px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .app-shell .mode-tabs small {
+    font-size: 12px;
+  }
+  .app-shell .workspace {
+    height: 65dvh;
+    min-height: 480px;
+  }
+
+  .app-shell .filters > select {
+    min-height: 44px;
+    max-width: 100%;
+  }
+  .app-shell .search-field {
+    min-width: min(180px, 100%);
+    min-height: 44px;
+  }
+  .app-shell .search-field button {
+    min-width: 40px;
+    min-height: 42px;
+  }
+  .app-shell .special-filter {
+    font-size: 13px;
+    min-height: 44px;
+  }
+  .app-shell .tree-bottom {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .app-shell .legend {
+    font-size: 11px;
+    gap: 10px;
+  }
+  .app-shell .zoom-controls {
+    margin-left: auto;
+  }
+  .app-shell .zoom-controls button {
+    width: 44px;
+    height: 44px;
+  }
+  .app-shell .card-info {
+    top: 24px;
+    bottom: auto;
+    right: 0;
+    width: 44px;
+    height: 44px;
+    opacity: 0.8;
+  }
+  .app-shell .card-info svg {
+    width: 17px;
+    height: 17px;
+  }
+  .app-shell .group-toggle {
+    height: 30px;
+    font-size: 11px;
+  }
+  .app-shell .plan-bar {
+    gap: 14px;
+  }
+  .app-shell .plan-bar button {
+    min-height: 44px;
+    font-size: 13px;
+  }
+  .app-shell .plan-stat > span {
+    font-size: 12px;
+  }
+  .app-shell .plan-label b {
+    font-size: 14px;
+  }
+  .app-shell .plan-panel {
+    bottom: max(8px, env(safe-area-inset-bottom));
+    max-height: 80dvh;
+    padding: 14px;
+  }
+  .app-shell .plan-panel-header {
+    flex-wrap: wrap;
+  }
+  .app-shell .plan-panel-header button {
+    min-height: 44px;
+    font-size: 12px;
+  }
+  .app-shell .quick-research-form > button {
+    min-height: 44px;
+  }
+  .vehicle-dialog .dialog-inner {
+    height: 92dvh;
+  }
+  .vehicle-dialog {
+    width: calc(100vw - 12px);
+    max-height: calc(100dvh - 12px);
+  }
+  .vehicle-dialog .dialog-header {
+    padding: 14px 12px;
+    min-height: 104px;
+  }
+  .vehicle-dialog .detail-hero-art {
+    width: 65px;
+    height: 60px;
+  }
+  .vehicle-dialog .detail-heading {
+    min-width: 0;
+  }
+  .vehicle-dialog .detail-heading h2 {
+    font-size: 19px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  .vehicle-dialog .detail-heading p {
+    font-size: 12px;
+  }
+  .vehicle-dialog .dialog-close {
+    width: 44px;
+    height: 44px;
+    top: 2px;
+    right: 2px;
+  }
+  .vehicle-dialog .detail-tabs {
+    overscroll-behavior-x: contain;
+  }
+  .vehicle-dialog .detail-tabs button {
+    min-height: 48px;
+    font-size: 13px;
+    padding: 12px;
+  }
+  .vehicle-dialog .detail-content {
+    padding: 18px 12px;
+  }
+  .vehicle-dialog .detail-rows dt,
+  .vehicle-dialog .detail-rows dd {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  .vehicle-dialog .detail-rows dt {
+    min-width: 80px;
+  }
+  .vehicle-dialog .dialog-footer {
+    gap: 10px;
+    padding: 10px 12px max(10px, env(safe-area-inset-bottom));
+  }
+  .vehicle-dialog .dialog-footer button,
+  .vehicle-dialog .detail-links a {
+    min-height: 44px;
+    font-size: 13px;
+  }
+  .vehicle-dialog .dialog-footer .primary-button {
+    width: 100%;
+    justify-content: center;
+  }
+  .vehicle-dialog .mods-header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .vehicle-dialog .mod-grid button {
+    min-height: 58px;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .vehicle-dialog .mod-grid b {
+    font-size: 13px;
+    line-height: 18px;
+  }
+  .vehicle-dialog .mod-tier-progress b,
+  .vehicle-dialog .mod-tier-progress small,
+  .vehicle-dialog .mod-tier-progress span {
+    font-size: 11px;
+  }
+  .vehicle-dialog .mod-order-note {
+    font-size: 12px;
+    margin-left: 0;
+  }
+  .vehicle-dialog .mod-order-note .mobile-hint {
+    display: inline;
+  }
+  .vehicle-dialog .mod-resource-summary p {
+    font-size: 12px;
+  }
+  .detail-popover header > button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .detail-popover .detail-rows dt,
+  .detail-popover .detail-rows dd {
+    font-size: 13px;
+  }
+  .detail-popover .mod-description {
+    font-size: 14px;
+  }
+
+  .uid-page .uid-heading {
+    flex-wrap: wrap;
+  }
+  .uid-page .uid-apply-jump {
+    margin-top: 0;
+    min-height: 44px;
+    font-size: 14px;
+  }
+  .uid-page .uid-icon-button,
+  .uid-page .uid-id button,
+  .uid-page .uid-search button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .uid-page .uid-official {
+    min-height: 44px;
+    min-width: 36px;
+    display: grid;
+    place-items: center;
+  }
+  .uid-page .uid-application input,
+  .uid-page .uid-application textarea {
+    font-size: 16px;
+  }
+  .uid-page .uid-footer {
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
+  }
+  .uid-page .uid-record-top {
+    gap: 9px;
+  }
+  .uid-page .uid-id {
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+
+  .missile-app .selected-missile button {
+    width: 44px;
+    height: 44px;
+  }
+  .missile-app .missile-option {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .missile-app .missile-option > span:last-child {
+    min-width: 0;
+  }
+  .missile-app .view-tabs button,
+  .missile-app .legend button,
+  .missile-app .text-button {
+    min-height: 44px;
+  }
+  .missile-app .playback button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .missile-app .playback {
+    gap: 8px;
+  }
+  .missile-app .playback select {
+    min-height: 44px;
+    max-width: 84px;
+  }
+  .missile-app .loft {
+    min-height: 44px;
+  }
+  .missile-app .panel-heading {
+    flex-wrap: wrap;
+  }
+  .missile-app .missile-list {
+    overscroll-behavior: contain;
+  }
+
+  .app .topbar {
+    flex-wrap: wrap;
+  }
+  .app .topbar .reset {
+    min-height: 44px;
+    font-size: 13px;
+  }
+  .app .coord-field {
+    grid-template-columns: 45px minmax(0, 1fr) 44px;
+  }
+  .app .coord-input input {
+    height: 44px;
+  }
+  .app .coord-input > span {
+    top: 14px;
+  }
+  .app .axis-lock {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .app .point-heading {
+    min-height: 44px;
+  }
+  .app .check-row {
+    min-height: 44px;
+    font-size: 14px;
+  }
+  .app .field-label,
+  .app .flight-fields label {
+    font-size: 13px;
+  }
+  .app .section-heading h2 {
+    font-size: 17px;
+  }
+  .app .ground-button,
+  .app .distance-edit button {
+    min-height: 44px;
+    font-size: 13px;
+  }
+  .app .scene-missile-hotspot {
+    width: 44px;
+    height: 44px;
+  }
+  .app .playback .play,
+  .app .playback .replay {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .app .playback select {
+    width: 80px;
+  }
+  .app .scene-summary,
+  .app .telemetry {
+    flex-wrap: wrap;
+  }
+  .app .scene-summary small,
+  .app .telemetry small {
+    font-size: 12px;
+  }
+  .app .scene-summary strong,
+  .app .telemetry strong {
+    font-size: 14px;
+  }
+  .app .message-area {
+    font-size: 12px;
+  }
+  :root[data-theme] .missile-telemetry-card dt,
+  :root[data-theme] .missile-telemetry-card p {
+    font-size: 12px;
+  }
+  :root[data-theme] .missile-telemetry-card dd {
+    font-size: 14px;
+  }
+}
+@media (max-width: 720px) {
+  .app .stage-toolbar {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 10px;
+  }
+  .app .stage-title {
+    flex-basis: 100%;
+    font-size: 13px;
+  }
+  .app .view-controls {
+    flex: 1;
+  }
+  .app .view-controls button {
+    flex: 1;
+    min-height: 44px;
+    padding: 8px 6px;
+    font-size: 12px;
+  }
+  .app .stage-toolbar > button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .app .scene {
+    height: clamp(320px, 58svh, 450px);
+  }
+  .app .scene-help {
+    max-width: calc(100% - 28px);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .desktop-scene-help {
+    display: none;
+  }
+  .mobile-scene-help {
+    display: inline;
+  }
+  .app .scene-label {
+    padding: 10px;
+    min-height: 44px;
+    font-size: 13px;
+  }
+  .app .axis-legend small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 360px) {
+  .missile-app main {
+    padding: 18px 10px;
+  }
+  .missile-app .conditions,
+  .missile-app .plot-panel,
+  .missile-app .telemetry {
+    padding: 12px;
+  }
+}

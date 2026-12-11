@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /server/
+Disallow: /.openai/
+
+Sitemap: https://wtwiki.pw/sitemap.xml

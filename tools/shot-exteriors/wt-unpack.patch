@@ -1,0 +1,123 @@
+diff --git a/src/gltf.rs b/src/gltf.rs
+index 22dc0ea..5875e91 100644
+--- a/src/gltf.rs
++++ b/src/gltf.rs
+@@ -59,8 +59,15 @@ pub fn write(vehicle: &Vehicle, out_dir: &Path) -> Result<()> {
+         accessors.push(json!({"bufferView": nrm_view, "componentType": 5126, "count": n, "type": "VEC3"}));
+         accessors.push(json!({"bufferView": uv_view, "componentType": 5126, "count": n, "type": "VEC2"}));
+         accessors.push(json!({"bufferView": idx_view, "componentType": 5125, "count": m.indices.len(), "type": "SCALAR"}));
++        let mut attributes=json!({"POSITION":base,"NORMAL":base+1,"TEXCOORD_0":base+2});
++        if m.secondary_uvs.len()==n {
++            let bytes:Vec<u8>=m.secondary_uvs.iter().flatten().flat_map(|f|f.to_le_bytes()).collect();
++            let view=push_view(&mut bin,&bytes,34962);
++            attributes["TEXCOORD_1"]=json!(accessors.len());
++            accessors.push(json!({"bufferView":view,"componentType":5126,"count":n,"type":"VEC2"}));
++        }
+         gl_prims.push(json!({
+-            "attributes": {"POSITION": base, "NORMAL": base + 1, "TEXCOORD_0": base + 2},
++            "attributes":attributes,
+             "indices": base + 3,
+             "material": m.material,
+         }));
+diff --git a/src/vehicle.rs b/src/vehicle.rs
+index f9d2403..f8cc326 100644
+--- a/src/vehicle.rs
++++ b/src/vehicle.rs
+@@ -105,6 +105,7 @@ pub struct Mesh {
+     pub positions: Vec<[f32; 3]>,
+     pub normals: Vec<[f32; 3]>,
+     pub uvs: Vec<[f32; 2]>,
++    pub secondary_uvs: Vec<[f32; 2]>,
+     pub indices: Vec<u32>,
+ }
+ 
+@@ -178,7 +179,7 @@ pub fn texture_index(game: &Path) -> Result<TextureIndex> {
+     let mut packs = Vec::new();
+     walk(game, &mut packs);
+     // Patched packs override the originals
+-    packs.sort_by_key(|p| p.to_string_lossy().contains("/patch/"));
++    packs.sort_by_key(|p| p.components().any(|c| c.as_os_str() == "patch"));
+     let mut index = HashMap::new();
+     for path in packs {
+         let mut f = fs::File::open(&path)?;
+@@ -414,6 +415,29 @@ fn right_handed(p: [f32; 3]) -> [f32; 3] {
+     [p[0], p[1], -p[2]]
+ }
+ 
++// Some track elements store joints and weights before the position despite listing them last.
++// A vertex buffer can contain elements of both layouts, so check only this element's vertices.
++fn track_vertex_layout(buffer: &VData, elem: &Elem) -> Option<VData> {
++    use wt_formats::dynmodel::channel::{E3DCOLOR, NORMAL, POSITION, SHORT2, SHORT4N, TEXCOORD};
++    let declared = [(POSITION, 0, SHORT4N, 0), (NORMAL, 0, E3DCOLOR, 8), (TEXCOORD, 0, SHORT2, 12),
++                    (TEXCOORD, 4, E3DCOLOR, 16), (TEXCOORD, 5, E3DCOLOR, 20)];
++    if buffer.stride != 24 || !buffer.channels.iter().map(|c| (c.usage, c.index, c.ty, c.offset)).eq(declared) {
++        return None;
++    }
++    let indices = &buffer.indices[elem.first_index..elem.first_index + 3 * elem.triangles];
++    if indices.is_empty() || !indices.iter().all(|&index| {
++        let start = (index as usize + elem.base_vertex) * buffer.stride;
++        let v = &buffer.vertices[start..start + buffer.stride];
++        v[14..16] == i16::MAX.to_le_bytes() && v[6..8] != i16::MAX.to_le_bytes()
++            && v[4..8].iter().map(|&weight| u16::from(weight)).sum::<u16>() == 255
++    }) { return None; }
++    let mut corrected = buffer.clone();
++    for (channel, offset) in corrected.channels.iter_mut().zip([8, 16, 20, 0, 4]) {
++        channel.offset = offset;
++    }
++    Some(corrected)
++}
++
+ /// Builds one mesh per node and material. `skin_material_base` is where matS materials start.
+ ///
+ /// `skin_material_base` is how many rigid materials (`matR`) the description lists and `material_count` how
+@@ -454,6 +478,8 @@ fn build_meshes(model: &DynModel, lod: &Lod, tree: &GeomNodeTree, skin_material_
+             mesh.node = node_index;
+             mesh.skinned = !placed;
+             let vd = &vdata[e.vdata];
++            let corrected = if skin.is_some() && node.starts_with("track_") { track_vertex_layout(vd, e) } else { None };
++            let vd = corrected.as_ref().unwrap_or(vd);
+             let mut remap: HashMap<u32, u32> = HashMap::new();
+             for tri in vd.indices[e.first_index..e.first_index + e.triangles * 3].chunks_exact(3) {
+                 // Reverse the winding to match the mirrored axis
+@@ -466,6 +492,7 @@ fn build_meshes(model: &DynModel, lod: &Lod, tree: &GeomNodeTree, skin_material_
+                         mesh.positions.push(right_handed(transform(tm, v.pos, 1.0)));
+                         mesh.normals.push(right_handed(normalize(transform_normal(tm, v.normal))));
+                         mesh.uvs.push(v.uv);
++                        if vd.has_uv1() { mesh.secondary_uvs.push(v.uv1); }
+                         if let Some(skin) = skin {
+                             let (joints, weights) = vertex_bones(model, skin, e, vd, src as usize, &index, node_index, &mut mesh.bones);
+                             mesh.joints.push(joints);
+@@ -613,6 +640,11 @@ impl Library {
+ 
+     /// Like [`Library::load`] without decoding any texture: the materials are there, their images are not.
+     /// For the skeleton and meshes alone (the rig of a vehicle), this is orders of magnitude cheaper.
++    pub fn external_materials(&self,name:&str)->Result<Vec<serde_json::Value>> {
++        Ok(material_infos(&self.descs,name)?.into_iter().map(|m|serde_json::json!({
++          "color":m.color,"normal":m.packed_normal,"camo":m.camo,"ao":m.occlusion,"name":m.name
++        })).collect())
++    }
+     pub fn load_geometry(&self, pack: &Path, name: &str, lod: usize) -> Result<Vehicle> {
+         load_from(self, pack, name, lod, false)
+     }
+@@ -657,8 +657,20 @@
+         grp.find(res, class).map(|r| grp.data(r)).with_context(|| format!("{res} not found in {}", pack.display()))
+     };
+     let model = DynModel::parse(find(name, class_id::DYN_MODEL)?)?;
+-    let tree = GeomNodeTree::parse(find(&format!("{name}_skeleton"), class_id::GEOM_NODE_TREE)?)?;
+     let lod = model.lods.get(lod).context("no such LOD")?;
++    let skeleton = format!("{name}_skeleton");
++    let tree = if let Some(resource) = grp.find(&skeleton, class_id::GEOM_NODE_TREE) {
++        GeomNodeTree::parse(grp.data(resource))?
++    } else if lod.rigids.len() == 1 && lod.skins.is_empty() {
++        // A rigid accessory without a skeleton is authored in its own model space.
++        let identity = [1., 0., 0., 0., 0., 1., 0., 0., 0., 0., 1., 0., 0., 0., 0., 1.];
++        let root = wt_formats::geom_node_tree::GeomNode {
++            name: lod.rigids[0].node.clone(), parent: None, tm: identity, wtm: identity,
++        };
++        GeomNodeTree { nodes: vec![root] }
++    } else {
++        anyhow::bail!("missing skeleton for multi-part model {name}");
++    };
+     let infos = material_infos(&library.descs, name)?;
+     let skin_material_base = infos.iter().position(|m| m.skinned).unwrap_or(infos.len());
+ 

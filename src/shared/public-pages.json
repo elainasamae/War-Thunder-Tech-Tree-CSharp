@@ -1,0 +1,68 @@
+{
+  "/": {
+    "heading": "War Thunder Tools",
+    "title": "War Thunder Tools, Tech Tree & Battle Data",
+    "description": "Use WTWIKI's War Thunder tools to plan vehicle research, browse battle maps and replays, check win rates, model missile flight and explore game data."
+  },
+  "/tree/": {
+    "heading": "War Thunder Tech Tree and Research Planner",
+    "title": "War Thunder Tech Tree & Research Point Calculator",
+    "description": "Browse War Thunder tech trees by nation and vehicle type. Plan a research route and calculate Research Points and Silver Lions for vehicles and modifications."
+  },
+  "/replays/": {
+    "heading": "War Thunder Battle Replay Search",
+    "title": "War Thunder Battle Replays & Match History",
+    "description": "Search War Thunder battle replays by player nickname. Find match scores, vehicles, kills and deaths, and open the replay timeline or map."
+  },
+  "/player/": {
+    "heading": "War Thunder Player Statistics",
+    "title": "War Thunder Player Stats & Vehicle Performance",
+    "description": "Look up a War Thunder player by nickname and compare battles, wins, kills and deaths by vehicle using available battle replay records."
+  },
+  "/winrates/": {
+    "heading": "War Thunder Win Rates",
+    "title": "War Thunder Win Rates by Nation and Main Battle Tank",
+    "description": "Compare monthly War Thunder Ground and Air Realistic Battles win rates by nation and battle rating, plus main battle tank win rates from sampled replays."
+  },
+  "/market/": {
+    "heading": "War Thunder Market Tracker",
+    "title": "War Thunder Market Prices & Gaijin Market Tracker",
+    "description": "Track War Thunder vehicle coupons, skins and other Gaijin Market items. View price charts, buy and sell listings, gainers and losers."
+  },
+  "/missiles/": {
+    "heading": "War Thunder Missile Ballistics",
+    "title": "War Thunder Missile Ballistics & Flight Comparison",
+    "description": "Compare missile flight in War Thunder and see how range, speed and altitude change under different launch conditions."
+  },
+  "/missiles/3d/": {
+    "heading": "War Thunder 3D Missile Ballistics Simulator",
+    "title": "War Thunder 3D Missile Ballistics Simulator",
+    "description": "Visualize War Thunder missile trajectories in 3D. Set launcher and target positions, launch conditions and aircraft to compare simulated flight paths."
+  },
+  "/models/": {
+    "heading": "War Thunder Vehicle Models",
+    "title": "War Thunder 3D Vehicle Models & Armor Viewer",
+    "description": "Explore War Thunder tank, aircraft and helicopter models. Inspect supported ground vehicle armor and internal components or preview aircraft loadouts."
+  },
+  "/map/": {
+    "heading": "War Thunder Battle Maps and Replays",
+    "title": "War Thunder Ground & Air Maps and Battle Replays",
+    "description": "Explore War Thunder ground and air battle maps with spawn points, capture zones and airfields. Open a battle replay to view 2D vehicle and missile tracks.",
+    "intro": "Browse ground maps by mission and difficulty or inspect airfields, ground targets and bombing bases in air battles. Paste a replay link or ID to view player routes, aircraft tracks and missile launches."
+  },
+  "/gamedata/": {
+    "heading": "War Thunder Game Data and Datamine",
+    "title": "War Thunder Datamine, Ammunition & Vehicle Game Data",
+    "description": "Search War Thunder game files for ammunition, vehicle configurations, flight models and explosive reactive armor data. Inspect fields and download raw JSON."
+  },
+  "/blacklist/": {
+    "heading": "War Thunder UID Blacklist",
+    "title": "War Thunder UID Blacklist Lookup",
+    "description": "Search the WTWIKI community-maintained War Thunder blacklist by player nickname or UID."
+  },
+  "/feedback/": {
+    "heading": "WTWIKI Feedback",
+    "title": "WTWIKI Feedback & War Thunder Tools Bug Reports",
+    "description": "Send feedback about WTWIKI, report incorrect War Thunder tool data or suggest improvements."
+  }
+}
