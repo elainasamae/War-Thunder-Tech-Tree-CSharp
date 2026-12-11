@@ -1,4 +1,4 @@
-import { localizedName, siteLanguage, uiText } from '../shared/site-language';
+import { chineseSite, dataLanguage, localizedName, uiText } from '../shared/site-language';
 import { StrictMode, useEffect, useMemo, useRef, useState } from 'react';
 import { renderSite } from '../shared/render-site';
 import { VehicleNamesProvider, useVehicleNames } from '../shared/vehicle-display-names';
@@ -150,7 +150,7 @@ function MapsPage() {
   const mission = map?.missions.find((m) => m.id === missionId) ?? map?.missions[0];
   const variant = mission?.variants[difficulty] ?? (mission && DIFFICULTIES.map((d) => mission.variants[d]).find(Boolean));
   const level = map && mission ? missionLevel(map, mission) : undefined;
-  const labels = useMemo(() => (map ? missionLabels(map.missions, siteLanguage) : []), [map]);
+  const labels = useMemo(() => (map ? missionLabels(map.missions, dataLanguage) : []), [map]);
 
   useEffect(() => {
     if (kind === 'ground' || air) return;
@@ -430,7 +430,7 @@ function MapsPage() {
 
             <section className="maps-panel" aria-label={uiText("地图信息")}>
               <h2>{localizedName(map.name)}</h2>
-              <p className="maps-sub">{siteLanguage === 'zh' && <>{map.name.en} · </>}{uiText(labels[map.missions.indexOf(mission)])} · {uiText(DIFFICULTY_LABELS[difficulty])}</p>
+              <p className="maps-sub">{chineseSite && <>{map.name.en} · </>}{uiText(labels[map.missions.indexOf(mission)])} · {uiText(DIFFICULTY_LABELS[difficulty])}</p>
               <dl className="maps-facts">
                 <div><dt>{uiText(DIFFICULTY_LABELS[difficulty])}{uiText("对局权重")}</dt><dd>{uiText(selectedRange?.label)}{uiText(selectedRange && ' · ')}{uiText(rangeDetail)}</dd></div>
                 <div><dt>{uiText("战场范围")}</dt><dd>{Math.round(variant.area.w)} × {Math.round(variant.area.h)}{uiText(" 米")}</dd></div>
@@ -519,7 +519,7 @@ function MapsPage() {
                 </ul>
                 {neutral.length > 1 && <p className="maps-muted">{uiText("据点间距：")}{neutral.slice(1).map((c, i) =>
                   `${neutral[i].label}–${c.label} ${Math.round(distance(neutral[i], c))} ${uiText('米')}`,
-                ).join(siteLanguage === 'en' ? ', ' : '，')}</p>}
+                ).join(chineseSite ? '，' : ', ')}</p>}
               </>}
               <h3>{uiText("出生点")}</h3>
               <ul className="maps-points">

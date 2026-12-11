@@ -1,0 +1,68 @@
+{
+  "/": {
+    "heading": "War Thunder 工具",
+    "title": "War Thunder 工具、科技樹與戰鬥資料",
+    "description": "使用 WTWIKI 的 War Thunder 工具規劃載具研發、瀏覽戰鬥地圖與重播、查看勝率、模擬飛彈飛行並探索遊戲資料。"
+  },
+  "/tree/": {
+    "heading": "War Thunder 科技樹與研發規劃",
+    "title": "War Thunder 科技樹與研發點數計算器",
+    "description": "依國家與載具類型瀏覽 War Thunder 科技樹。規劃研發路線，計算載具與改裝件所需的研發點數和銀獅。"
+  },
+  "/replays/": {
+    "heading": "War Thunder 戰鬥重播查詢",
+    "title": "War Thunder 戰鬥重播與對局紀錄",
+    "description": "依玩家暱稱搜尋 War Thunder 戰鬥重播。查看對局分數、載具、擊殺與陣亡，並開啟重播時間軸或地圖。"
+  },
+  "/player/": {
+    "heading": "War Thunder 玩家統計",
+    "title": "War Thunder 玩家戰績與載具表現",
+    "description": "依暱稱查詢 War Thunder 玩家，並根據可用的戰鬥重播紀錄，按載具比較場數、勝場、擊殺與陣亡。"
+  },
+  "/winrates/": {
+    "heading": "War Thunder 勝率",
+    "title": "War Thunder 各國與主戰坦克勝率",
+    "description": "比較 War Thunder 陸戰與空戰歷史模式每月按國家和權重的勝率，以及抽樣重播得出的主戰坦克勝率。"
+  },
+  "/market/": {
+    "heading": "War Thunder 市場行情",
+    "title": "War Thunder 市場價格與 Gaijin 市場行情追蹤",
+    "description": "追蹤 War Thunder 載具兌換券、塗裝及其他 Gaijin 市場商品。查看價格走勢圖、買賣掛單，以及漲幅榜與跌幅榜。"
+  },
+  "/missiles/": {
+    "heading": "War Thunder 飛彈彈道",
+    "title": "War Thunder 飛彈彈道與飛行比較",
+    "description": "比較 War Thunder 中的飛彈飛行表現，查看射程、速度與高度在不同發射條件下的變化。"
+  },
+  "/missiles/3d/": {
+    "heading": "War Thunder 3D 飛彈彈道模擬器",
+    "title": "War Thunder 3D 飛彈彈道模擬器",
+    "description": "以 3D 呈現 War Thunder 飛彈軌跡。設定發射點與目標位置、發射條件與載機，比較模擬的飛行路徑。"
+  },
+  "/models/": {
+    "heading": "War Thunder 載具模型",
+    "title": "War Thunder 3D 載具模型與裝甲檢視器",
+    "description": "探索 War Thunder 的坦克、飛機與直升機模型。檢視支援的地面載具裝甲與內部部件，或預覽飛機掛載。"
+  },
+  "/map/": {
+    "heading": "War Thunder 戰鬥地圖與重播",
+    "title": "War Thunder 陸戰與空戰地圖及戰鬥重播",
+    "description": "探索 War Thunder 陸戰與空戰地圖，包含出生點、據點與機場。開啟戰鬥重播即可查看 2D 載具與飛彈軌跡。",
+    "intro": "依任務與難度瀏覽陸戰地圖，或查看空戰中的機場、地面目標與轟炸基地。貼上重播連結或編號，即可查看玩家路線、飛機軌跡與飛彈發射。"
+  },
+  "/gamedata/": {
+    "heading": "War Thunder 遊戲資料與拆包",
+    "title": "War Thunder 拆包資料、彈藥與載具遊戲資料",
+    "description": "在 War Thunder 遊戲檔案中搜尋彈藥、載具配置、飛行模型與爆炸反應裝甲資料。檢視欄位並下載原始 JSON。"
+  },
+  "/blacklist/": {
+    "heading": "War Thunder UID 黑名單",
+    "title": "War Thunder UID 黑名單查詢",
+    "description": "依玩家暱稱或 UID 搜尋由 WTWIKI 社群維護的 War Thunder 黑名單。"
+  },
+  "/feedback/": {
+    "heading": "WTWIKI 意見回饋",
+    "title": "WTWIKI 意見回饋與 War Thunder 工具錯誤回報",
+    "description": "提供對 WTWIKI 的意見回饋、回報 War Thunder 工具中的錯誤資料或提出改進建議。"
+  }
+}
