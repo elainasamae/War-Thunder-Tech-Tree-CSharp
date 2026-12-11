@@ -3,6 +3,11 @@
   --site-header-height: 60px;
   --site-header-gutter: 24px;
 }
+/* Keep room for the scrollbar on every page, so the header and its controls sit at the same spot
+   whether or not a page is long enough to scroll (Windows scrollbars take up width). */
+html {
+  scrollbar-gutter: stable;
+}
 #site-header-root {
   position: sticky;
   top: 0;
@@ -184,8 +189,9 @@
 .site-menu-panel .site-nav .site-mobile-feedback {
   display: none;
 }
-/* Twelve links fit side by side from 1366px; narrower laptops close them up a little. */
-@media (max-width: 1365px) {
+/* The links fit side by side from 1440px; narrower laptops close them up a little.
+   (A Windows scrollbar takes 17px of a 1366px screen, so 1366 needs the tighter spacing too.) */
+@media (max-width: 1439px) {
   .site-header-nav {
     gap: 2px;
   }
@@ -201,11 +207,12 @@
     display: inline-flex;
   }
 }
+/* Every language but Chinese has longer link names, so their links collapse into the menu sooner. */
 @media (max-width: 1599px) {
-  :root[lang='en'] .site-header-nav {
+  :root:not([lang|='zh']) .site-header-nav {
     display: none;
   }
-  :root[lang='en'] .site-menu-button {
+  :root:not([lang|='zh']) .site-menu-button {
     display: inline-flex;
   }
 }
