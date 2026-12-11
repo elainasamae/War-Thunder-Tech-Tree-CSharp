@@ -123,12 +123,17 @@ export default function TechTree({
           </strong>
           <div className="card-cost">
             {kind === 'squadron' ? <span /> : <span>
-              {uiText(vehicle.research_rp == null
-                ? '—'
-                : vehicle.research_rp === 0
-                  ? '免费'
-                  : formatNumber(vehicle.research_rp))}{' '}
-              <small>RP</small>
+              {vehicle.research_rp == null ? (
+                <>
+                  — <small>RP</small>
+                </>
+              ) : vehicle.research_rp === 0 ? (
+                uiText('免费')
+              ) : (
+                <>
+                  {formatNumber(vehicle.research_rp)} <small>RP</small>
+                </>
+              )}
             </span>}
             <span>
               {uiText(vehicle.purchase_sl == null

@@ -1715,7 +1715,14 @@ export default function VehicleDetails({
           ['全真（陆战）权重 TSB', battleRatingLabel(vehicle, 'tsb')],
         ] as [string, string][])
       : []),
-    ['研发点', vehicle.research_rp == null ? '—' : `${formatNumber(vehicle.research_rp)} RP`],
+    [
+      '研发点',
+      vehicle.research_rp == null
+        ? '—'
+        : vehicle.research_rp === 0
+          ? '免费'
+          : `${formatNumber(vehicle.research_rp)} RP`,
+    ],
     [
       '购买费用',
       vehicle.purchase_sl == null

@@ -48,6 +48,8 @@ th, td { padding: 13px 16px; border-top: 1px solid var(--line); }
 .datamine-list td button { font-size: 12px; padding: 7px 10px; }
 .datamine-pagination { display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 16px; border-top: 1px solid var(--line); font-size: 12px; }
 .datamine-pagination span { margin-right: auto; color: var(--muted); }
+.datamine-page-jump { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+.datamine-page-jump input { width: 64px; padding: 6px 8px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text); font: inherit; }
 .datamine-detail { padding: 28px; max-width: 1200px; margin: 0 auto; }
 .datamine-detail:focus, #ammo-catalogue:focus { outline: none; }
 .datamine-detail-heading { display: flex; justify-content: space-between; gap: 12px; }

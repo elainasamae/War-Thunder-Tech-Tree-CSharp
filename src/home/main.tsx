@@ -1,7 +1,7 @@
 import { localizedSiteHref, uiText } from '../shared/site-language';
 import { StrictMode } from 'react';
 import { renderSite } from '../shared/render-site';
-import { ChartLine, Crosshair, Database, Film, GitBranch, Map, Radar, ShieldCheck, Trophy, UserRound } from 'lucide-react';
+import { Box, ChartLine, Database, Film, GitBranch, Map, Radar, ShieldCheck, Trophy, UserRound } from 'lucide-react';
 import { SiteHeader } from '../shared/SiteHeader';
 import './styles.css';
 
@@ -11,7 +11,7 @@ const pages = [
   { href: '/winrates/', title: '胜率统计', description: '各系胜率、主战坦克排行与玩家载具胜率', icon: Trophy },
   { href: '/market/', title: '市场行情', description: 'Gaijin 市场战雷商品价格走势与涨跌幅榜', icon: ChartLine },
   { href: '/missiles/', title: '导弹弹道', description: '导弹弹道计算、射程对比与三维模拟', icon: Radar },
-  { href: '/models/', title: '载具模型', description: '预览地面车辆、飞机和直升机的三维模型', icon: Crosshair },
+  { href: '/models/', title: '载具模型', description: '预览地面车辆、飞机和直升机的三维模型', icon: Box },
   { href: '/map/', title: '战场地图', description: '陆战地图、占领据点、出生点与网格', icon: Map },
   { href: '/gamedata/', title: '拆包数据', description: '弹药参数、载具数据、飞行模型与爆反', icon: Database },
   { href: '/blacklist/', title: 'UID 黑名单', description: '战雷玩家 UID 查询、名单与添加申请', icon: ShieldCheck },

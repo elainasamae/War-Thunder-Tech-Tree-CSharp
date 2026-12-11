@@ -351,7 +351,7 @@ h1 small {
 }
 .rank-label span {
   display: block;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 1px;
 }
 .rank-label strong {
@@ -367,7 +367,7 @@ h1 small {
   top: 12px;
   left: 72px;
   color: var(--text-secondary);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.5px;
 }
 .tree-lines {
@@ -485,7 +485,7 @@ h1 small {
 }
 .card-top span {
   color: var(--text-secondary);
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: 0.5px;
   min-width: 0;
   overflow: hidden;
@@ -503,13 +503,16 @@ h1 small {
   width: 16px;
   height: 16px;
   flex: 0 0 auto;
+  color: var(--class-color, currentColor);
   fill: currentColor;
 }
+/* The game's class colours are pale tints made for dark panels; on light cards they get a
+   darker shade of the same hue so white or near-white icons stay visible. */
 :root[data-theme='light'] .vehicle-class-icon {
-  filter: drop-shadow(0 0 0.6px rgb(20 28 36 / 0.8));
+  color: color-mix(in oklab, var(--class-color, currentColor) 45%, #1d2630);
 }
 .premium .card-top span {
-  color: light-dark(#957328, hsl(41 49% 72%));
+  color: light-dark(#6f531a, hsl(41 49% 72%));
 }
 .squadron .card-top span {
   color: var(--text-secondary);
@@ -530,15 +533,16 @@ h1 small {
   border-radius: 3px;
 }
 .vehicle-art {
-  height: 34px;
+  height: 32px;
   width: 100%;
   position: relative;
   display: grid;
   place-items: center;
 }
+/* The picture stays inside its own row so it never covers the vehicle name below it. */
 .vehicle-art img {
   position: absolute;
-  max-height: 48px;
+  max-height: 100%;
   max-width: 100px;
   object-fit: contain;
   z-index: 1;
@@ -546,6 +550,8 @@ h1 small {
 }
 .vehicle-name {
   display: block;
+  position: relative;
+  z-index: 2;
   max-width: calc(100% - 16px);
   font-weight: 500;
   font-size: 11px;
@@ -557,7 +563,7 @@ h1 small {
   margin-top: 1px;
 }
 .premium .vehicle-name {
-  color: light-dark(#725719, hsl(42 54% 72%));
+  color: light-dark(#5e4612, hsl(42 54% 72%));
 }
 .special .vehicle-name {
   color: var(--text-secondary);
@@ -567,14 +573,15 @@ h1 small {
   gap: 6px;
   justify-content: space-between;
   width: 100%;
-  font-size: 9px;
+  font-size: 11px;
+  line-height: 13px;
   color: var(--text-secondary);
   margin-top: auto;
   padding-top: 4px;
   white-space: nowrap;
 }
 .card-cost small {
-  font-size: 7px;
+  font-size: 9px;
   color: var(--text-secondary);
 }
 .squadron-progress {
@@ -603,10 +610,10 @@ h1 small {
   background: linear-gradient(to right, var(--squadron-fill) var(--progress), var(--squadron-track) var(--progress));
 }
 .premium .card-cost {
-  color: light-dark(#8d733a, hsl(41 35% 72%));
+  color: light-dark(#6b5420, hsl(41 35% 72%));
 }
 .premium .card-cost small {
-  color: light-dark(#907f5a, #afbdd2);
+  color: light-dark(#6e5f3d, #afbdd2);
 }
 .card-info {
   position: absolute;
@@ -695,7 +702,7 @@ h1 small {
   display: flex;
   gap: 13px;
   align-items: center;
-  font-size: 9px;
+  font-size: 11px;
   color: var(--text-secondary);
 }
 .legend > span {
@@ -705,8 +712,8 @@ h1 small {
   white-space: nowrap;
 }
 .legend i {
-  width: 5px;
-  height: 5px;
+  width: 7px;
+  height: 7px;
   background: #8ba9d9;
   border-radius: 1px;
 }
@@ -1986,7 +1993,7 @@ body {
   }
   .legend {
     gap: 9px;
-    font-size: 8px;
+    font-size: 11px;
   }
   .plan-bar {
     gap: 14px;
