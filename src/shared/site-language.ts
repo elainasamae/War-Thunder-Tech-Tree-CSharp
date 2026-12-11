@@ -184,8 +184,10 @@ export function uiText<T>(value: T): T {
 export async function prepareSiteLanguage() {
   document.documentElement.lang = siteLanguageTag;
   if (siteLanguage !== 'zh') {
-    const path = chinesePath(pagePath(new URL(window.location.href)));
-    const title = pageTitles[siteLanguage]?.[path] ?? pageTitles.en[path];
+    const address = pagePath(new URL(window.location.href));
+    const path = chinesePath(address);
+    // A language address (/en/map/) already carries its full title from the build; keep it.
+    const title = address === path ? pageTitles[siteLanguage]?.[path] ?? pageTitles.en[path] : undefined;
     // Each language's strings load only on its own pages. Inside the function so Node tests can import this file.
     const messageFiles = import.meta.glob<{ default: Record<string, string> }>('./site-messages.*.json');
     const load = (code: string) => messageFiles[`./site-messages.${code}.json`]?.().then((file) => file.default) ?? {};
