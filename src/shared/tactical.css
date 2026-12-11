@@ -1,5 +1,8 @@
 /* Tactical base layer shared by every page: a faint map grid, tabular figures, amber focus
-   and selection, slim scrollbars. Page stylesheets keep their own layout. */
+   and selection, slim scrollbars. Page stylesheets keep their own layout.
+   The grid sits on both html and body (fixed to the viewport, so they line up): html has its
+   own background, so a body shorter than the window would otherwise end the grid halfway. */
+:root[data-theme],
 :root[data-theme] body {
   background-color: var(--page);
   background-image:

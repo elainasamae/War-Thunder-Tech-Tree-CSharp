@@ -10,6 +10,17 @@ import { typeLabel, valueLabel, eraLabel, setOfficialTypeNames } from './transla
 import { catalogues, readDataset, entryName, summary } from './catalogues';
 
 const PAGE_SIZE = 40;
+// Labels such as "100 磅" and "1,000 磅" sort by their numbers, not character by character.
+const plainNumbers = (text: string) => text.replace(/(\d),(?=\d{3}\b)/g, '$1');
+const byNumberAware = (a: string, b: string) =>
+  plainNumbers(a).localeCompare(plainNumbers(b), siteLanguage, { numeric: true });
+// Snapshot dates read as 2026-12-04 rather than a locale's month/day order.
+function isoDate(value: string) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
 function displayedType(type: string) {
   const label = typeLabel(type);
   if (siteLanguage === 'zh') return label;
@@ -104,7 +115,7 @@ function AmmunitionPage() {
   const types = useMemo(() => new Map((index?.entries ?? [])
     .filter(entry => group === 'all' || (entry.groups ?? [entry.group]).includes(group))
     .map(entry => [typeLabel(entry.type), displayedType(entry.type)] as const)
-    .sort((a, b) => a[1].localeCompare(b[1], siteLanguage))), [index, group]);
+    .sort((a, b) => byNumberAware(a[1], b[1]))), [index, group]);
   const fields = useMemo(() => raw ? flattenFields(raw).filter(field => `${field.path} ${fieldLabel(field.path)} ${valueLabel(field.path, field.value)} ${JSON.stringify(field.value)}`.toLowerCase().includes(fieldSearch.toLowerCase())) : [], [raw, fieldSearch]);
   const pageCount = Math.max(1, Math.ceil(entries.length / PAGE_SIZE));
   function choose(entry: AmmoEntry) {
@@ -131,7 +142,7 @@ function AmmunitionPage() {
       {!selectedId && <><div className="datamine-heading"><span className="datamine-eyebrow">WAR THUNDER DATAMINE</span><h1 id="ammo-catalogue" tabIndex={-1}>{uiText("拆包数据")}</h1><p>{uiText("弹药、载具与爆反原始参数，按游戏版本快照查询。")}</p></div>
       <nav className="datamine-tabs" aria-label={uiText("数据分类")}>{Object.entries(catalogues).map(([key, item]) => <a key={key} href={localizedSiteHref(key === 'ammunition' ? '/gamedata/' : `/gamedata/?dataset=${key}`)} aria-current={dataset === key ? 'page' : undefined}>{uiText(item.label)}</a>)}</nav></>}
       {uiText(selectedId && <div className="datamine-detail-nav"><button onClick={returnToCatalogue}><ArrowLeft size={17} />{uiText("返回")}{uiText(noun)}{uiText("目录")}</button><span>{uiText(config.label)} / {uiText(selected ? entryName(selected, dataset) : '详情')}</span></div>)}
-      {index && <div className="datamine-meta"><span>{uiText("游戏版本 ")}<b>{uiText(index.version)}</b></span><span>{uiText(index.entries.length.toLocaleString())}{uiText(" 条")}{uiText(noun)}{uiText("记录")}{uiText(index.referenceCount && index.referenceCount > index.entries.length ? `（合并自 ${index.referenceCount.toLocaleString()} 处引用）` : '')}</span><span>{uiText(index.fileCount.toLocaleString())}{uiText(" 个")}{uiText(config.files)}{uiText("文件")}</span><span>{uiText("快照日期 ")}{uiText(new Date(index.sourceDate).toLocaleDateString())}</span><a href={`${index.repository}/tree/${index.commit}`} target="_blank" rel="noreferrer">{uiText("来源提交 ")}{uiText(index.commit.slice(0, 8))} <ExternalLink size={13} /></a></div>}
+      {index && <div className="datamine-meta"><span>{uiText("游戏版本 ")}<b>{uiText(index.version)}</b></span><span>{uiText(index.entries.length.toLocaleString())}{uiText(" 条")}{uiText(noun)}{uiText("记录")}{uiText(index.referenceCount && index.referenceCount > index.entries.length ? `（合并自 ${index.referenceCount.toLocaleString()} 处引用）` : '')}</span><span>{uiText(index.fileCount.toLocaleString())}{uiText(" 个")}{uiText(config.files)}{uiText("文件")}</span><span>{uiText("快照日期 ")}{isoDate(index.sourceDate)}</span><a href={`${index.repository}/tree/${index.commit}`} target="_blank" rel="noreferrer">{uiText("来源提交 ")}{uiText(index.commit.slice(0, 8))} <ExternalLink size={13} /></a></div>}
       <div className="datamine-note">{uiText("原始字段保留游戏内部名称和数值；中文说明仅用于辅助阅读。")}{uiText(config.note)}</div>
       {error ? <div role="alert" className="datamine-empty">{uiText(error)}<button onClick={() => setReload(value => value + 1)}>{uiText("重试")}</button></div> : !index ? <div role="status" className="datamine-empty">{uiText("正在加载")}{uiText(noun)}{uiText("索引…")}</div> : <>
         {!selectedId && <><section className="datamine-filters" aria-label={uiText(`${noun}筛选`)}>
@@ -141,7 +152,7 @@ function AmmunitionPage() {
         </section>
           <section className="datamine-list" aria-label={uiText(`${noun}列表`)}><div className="datamine-list-heading"><h2>{uiText(noun)}{uiText("目录")}</h2><span role="status">{uiText("找到 ")}{uiText(entries.length.toLocaleString())}{uiText(" 条记录")}</span></div>
             {entries.length ? <div className="datamine-table-scroll"><table><thead><tr><th>{uiText(dataset === 'era' ? '爆反 / 所属载具' : dataset === 'vehicles' ? '载具 / 内部型号' : '弹药 / 武器')}</th><th>{uiText(dataset === 'era' ? '材质' : '类型')}</th><th>{uiText(dataset === 'era' ? '动能防护等效参数' : dataset === 'vehicles' ? '分类' : '口径')}</th><th>{uiText(dataset === 'era' ? '聚能防护等效参数' : dataset === 'vehicles' ? '飞行模型' : '质量')}</th>{dataset === 'ammunition' && <th>{uiText("初速")}</th>}<th>{uiText("详情")}</th></tr></thead><tbody>{entries.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE).map(entry => <tr key={entry.id}><td><b>{uiText(entryName(entry, dataset))}</b><small>{uiText(entry.weapon)}{uiText(weaponCount(entry) > 1 ? ` 等 ${weaponCount(entry)} 种武器` : '')}</small><code title={uiText(entry.file)}>{uiText(entry.file.split('/').at(-1))}{uiText(entry.path.length ? ` · ${entry.path.join('.')}` : '')}</code></td><td><span className="datamine-type" title={uiText(entry.type)}>{displayedType(entry.type)}</span></td><td>{uiText(dataset === 'era' ? numberValue(entry.kineticProtection, '毫米') : dataset === 'vehicles' ? (config.groups as Record<string, string>)[entry.group] : numberValue(entry.caliber, '毫米', 1000))}</td><td>{uiText(dataset === 'era' ? numberValue(entry.cumulativeProtection, '毫米') : dataset === 'vehicles' ? (entry.related?.length ? '可查看' : '—') : numberValue(entry.mass, '千克'))}</td>{dataset === 'ammunition' && <td>{uiText(numberValue(entry.speed, '米/秒'))}</td>}<td><button aria-label={uiText(`查看 ${entryName(entry, dataset)} 的拆包数据`)} onClick={() => choose(entry)}>{uiText("查看数据")}</button></td></tr>)}</tbody></table></div> : <div className="datamine-empty">{uiText(allMatchCount ? <><span>{uiText("有 ")}{allMatchCount}{uiText(" 条匹配记录被当前分类或类型筛选隐藏。")}</span><button onClick={() => { setGroup('all'); setType('all'); setPage(0); }}>{uiText("查看全部匹配")}</button></> : `没有匹配的${noun}，请调整名称或筛选条件。`)}</div>}
-            <div className="datamine-pagination"><span>{uiText("第 ")}{page + 1} / {pageCount}{uiText(" 页")}</span><button disabled={page === 0} onClick={() => setPage(value => value - 1)}>{uiText("上一页")}</button><button disabled={page + 1 >= pageCount} onClick={() => setPage(value => value + 1)}>{uiText("下一页")}</button></div>
+            <div className="datamine-pagination"><span>{uiText("第 ")}{page + 1} / {pageCount}{uiText(" 页")}</span>{pageCount > 2 && <label className="datamine-page-jump">{uiText("跳至")}<input key={page} type="number" inputMode="numeric" min={1} max={pageCount} defaultValue={page + 1} aria-label={uiText("跳转到页码")} onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur(); }} onBlur={event => { const value = Math.round(Number(event.currentTarget.value)); if (Number.isFinite(value) && value >= 1) setPage(Math.min(value, pageCount) - 1); else event.currentTarget.value = String(page + 1); }} />{uiText("页")}</label>}<button disabled={page === 0} onClick={() => setPage(value => value - 1)}>{uiText("上一页")}</button><button disabled={page + 1 >= pageCount} onClick={() => setPage(value => value + 1)}>{uiText("下一页")}</button></div>
           </section></>}
           {uiText(selectedId && !selected && <div role="alert" className="datamine-empty">{uiText("未找到这条")}{uiText(noun)}{uiText("数据，请返回目录重新选择。")}</div>)}
           {selected && <section id="ammo-detail" tabIndex={-1} className="datamine-detail" aria-label={uiText(`${noun}详情`)}><div className="datamine-detail-heading"><div><small>{uiText((selected.groups ?? [selected.group]).map(key => (config.groups as Record<string, string>)[key] ?? key).join(' / '))} · {displayedType(selected.type)}</small><h1>{uiText(entryName(selected, dataset))}</h1><p>{uiText(selected.weapon)}</p></div></div>

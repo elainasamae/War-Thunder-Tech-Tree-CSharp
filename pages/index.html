@@ -29,8 +29,18 @@
         document
           .querySelector('meta[name="theme-color"]')
           ?.setAttribute('content', theme === 'dark' ? '#0f1318' : '#e9ebe4');
+        // With JavaScript on, keep the plain fallback list below invisible until the styled page
+        // replaces it, so it doesn't flash. It stays readable without JavaScript, and shows anyway
+        // if the page script fails to load.
+        document.documentElement.classList.add('js-boot');
+        setTimeout(() => document.documentElement.classList.remove('js-boot'), 4000);
       })();
     </script>
+    <style>
+      .js-boot #root > main {
+        visibility: hidden;
+      }
+    </style>
     <link rel="canonical" href="https://wtwiki.pw/" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta property="og:type" content="website" />
