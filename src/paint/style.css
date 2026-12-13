@@ -1,6 +1,8 @@
 .paint-main a { color: var(--accent); }
 .paint-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 16px; align-items: start; }
-.paint-panel { display: grid; gap: 12px; position: sticky; top: 12px; max-height: calc(100dvh - 24px); overflow: auto; }
+/* The site header is sticky too: the panel stops just below it, so its top is never hidden. */
+.paint-panel { display: grid; gap: 12px; position: sticky; top: calc(var(--site-header-height, 60px) + 12px);
+  max-height: calc(100dvh - var(--site-header-height, 60px) - 24px); overflow: auto; }
 .paint-panel .shot-field { margin-bottom: 0; }
 .paint-kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 3px; border-radius: var(--radius-lg); background: var(--surface-soft); border: 1px solid var(--line); }
 .paint-kinds button { border: 0; background: transparent; padding: 6px 4px; }
@@ -37,4 +39,8 @@
   .paint-stage { order: -1; }
   .paint-panel { position: static; max-height: none; }
   .paint-host { height: 62dvh; min-height: 320px; }
+}
+/* Fingers need bigger targets than the mouse-sized type and view switches. */
+@media (pointer: coarse) {
+  .paint-kinds button, .paint-page .shot-views button { min-height: 40px; }
 }

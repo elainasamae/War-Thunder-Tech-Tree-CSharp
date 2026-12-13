@@ -559,33 +559,54 @@ export class PaintScene {
     this.request();
   }
 
+  /** One-click tools: colour picker, fill and decal. */
+  private tap(tool: Tool, hit: NonNullable<ReturnType<PaintScene['pick']>>, clientX: number, clientY: number) {
+    const painter = this.model!.painter, s = this.settings;
+    if (tool === 'picker') {
+      const colour = this.colourAt(hit, clientX, clientY);
+      if (colour) this.onPaint({ type: 'pick', colour });
+      return;
+    }
+    if (tool === 'fill') painter.fillPiece(hit.triangle, s.colour, s.opacity);
+    else if (tool === 'decal') {
+      if (!s.decal) return;
+      const { right, up } = this.decalAxes(hit.normal);
+      painter.decal(hit.point, hit.normal, [right.x, right.y, right.z], [up.x, up.y, up.z], s.decalSize, s.decal, s.opacity);
+    } else return;
+    if (painter.commit()) this.onPaint({ type: 'stroke' });
+    this.request();
+  }
+
   private bindPointer() {
     const canvas = this.renderer.domElement, signal = this.abort.signal;
+    // Fingers on the canvas. A second finger makes the gesture a camera move (pinch or rotate):
+    // the stroke the first finger started is taken back, and a pending tap is dropped.
+    const fingers = new Set<number>();
+    let pendingTap: { pointer: number; x: number; y: number } | undefined;
     canvas.addEventListener('contextmenu', event => event.preventDefault(), { signal });
     canvas.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'touch') {
+        fingers.add(event.pointerId);
+        if (fingers.size > 1) {
+          pendingTap = undefined;
+          if (this.painting) {
+            this.painting = undefined;
+            this.model?.painter.cancel();
+            this.hover(undefined);
+            this.request();
+          }
+          return;
+        }
+      }
       const tool = this.settings.tool;
       if (tool === 'view' || event.button !== 0 || !event.isPrimary || !this.model) return;
       const hit = this.pick(event.clientX, event.clientY);
       if (!hit) return;
       event.preventDefault();
-      const painter = this.model.painter, s = this.settings;
-      if (tool === 'picker') {
-        const colour = this.colourAt(hit, event.clientX, event.clientY);
-        if (colour) this.onPaint({ type: 'pick', colour });
-        return;
-      }
-      if (tool === 'fill') {
-        painter.fillPiece(hit.triangle, s.colour, s.opacity);
-        if (painter.commit()) this.onPaint({ type: 'stroke' });
-        this.request();
-        return;
-      }
-      if (tool === 'decal') {
-        if (!s.decal) return;
-        const { right, up } = this.decalAxes(hit.normal);
-        painter.decal(hit.point, hit.normal, [right.x, right.y, right.z], [up.x, up.y, up.z], s.decalSize, s.decal, s.opacity);
-        if (painter.commit()) this.onPaint({ type: 'stroke' });
-        this.request();
+      if (tool === 'picker' || tool === 'fill' || tool === 'decal') {
+        // On touch, wait for the finger to lift: it may still become a two-finger gesture.
+        if (event.pointerType === 'touch') pendingTap = { pointer: event.pointerId, x: event.clientX, y: event.clientY };
+        else this.tap(tool, hit, event.clientX, event.clientY);
         return;
       }
       canvas.setPointerCapture(event.pointerId);
@@ -614,6 +635,16 @@ export class PaintScene {
       if (event.pointerType === 'mouse') this.hover(this.pick(event.clientX, event.clientY));
     }, { signal });
     const end = (event: PointerEvent) => {
+      fingers.delete(event.pointerId);
+      const tap = pendingTap;
+      if (tap?.pointer === event.pointerId) {
+        pendingTap = undefined;
+        const tool = this.settings.tool;
+        if (event.type === 'pointerup' && this.model && Math.hypot(event.clientX - tap.x, event.clientY - tap.y) < 12) {
+          const hit = this.pick(event.clientX, event.clientY);
+          if (hit) this.tap(tool, hit, event.clientX, event.clientY);
+        }
+      }
       if (!this.painting || this.painting.pointer !== event.pointerId) return;
       this.painting = undefined;
       if (this.model?.painter.commit()) this.onPaint({ type: 'stroke' });

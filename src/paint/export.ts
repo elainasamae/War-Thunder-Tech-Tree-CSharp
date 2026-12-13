@@ -150,12 +150,16 @@ export async function exportSkin(model: PaintModel, info: SkinInfo, preview: str
 
 /** Reads a skin package written by exportSkin. */
 export async function readSkin(file: Blob) {
-  const entries = await readZip(new Uint8Array(await file.arrayBuffer()));
+  // The page shows these messages: any damaged or foreign file reads as "not a skin package".
+  const notSkin = () => Error('不是 WTWIKI 涂装包');
+  let entries: Awaited<ReturnType<typeof readZip>>;
+  try { entries = await readZip(new Uint8Array(await file.arrayBuffer())); } catch { throw notSkin(); }
   const find = (name: string) => entries.find(entry => entry.name === name);
   const manifestEntry = find('skin.json');
-  if (!manifestEntry) throw Error('不是 WTWIKI 涂装包');
-  const manifest = JSON.parse(new TextDecoder().decode(manifestEntry.data)) as SkinManifest;
-  if (manifest.format !== 'wtwiki-skin' || !Array.isArray(manifest.layers)) throw Error('不是 WTWIKI 涂装包');
+  if (!manifestEntry) throw notSkin();
+  let manifest: SkinManifest;
+  try { manifest = JSON.parse(new TextDecoder().decode(manifestEntry.data)) as SkinManifest; } catch { throw notSkin(); }
+  if (manifest?.format !== 'wtwiki-skin' || !Array.isArray(manifest.layers)) throw notSkin();
   return { manifest, file: (name: string) => find(name)?.data };
 }
 

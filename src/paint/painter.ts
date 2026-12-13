@@ -55,10 +55,14 @@ export class Painter {
   get canUndo() { return this.undoStack.length > 0 || this.stroke.size > 0; }
   get canRedo() { return this.redoStack.length > 0; }
 
-  /** Whether a triangle takes paint, and whether its pixels are limited by the layer's mask. */
-  private reach(t: number) {
+  /**
+   * Whether a triangle takes paint, and whether its pixels are limited by the layer's mask.
+   * Erasing reaches everything: the mask keeps new paint off tracks and glass, but paint already
+   * there (from partly masked edge pixels, or laid with the limit off) must still come off.
+   */
+  private reach(t: number, erase = false) {
     const masked = this.maskedParts.has(this.triangles.part[t]);
-    if (!this.maskOnly || !this.hasMask) return { paints: true, masked: false };
+    if (erase || !this.maskOnly || !this.hasMask) return { paints: true, masked: false };
     return { paints: masked, masked };
   }
 
@@ -117,7 +121,7 @@ export class Painter {
       // Skip faces turned away from the brush, so thin plates are not painted through.
       const n = t * 3;
       if (set.normals[n] * normal[0] + set.normals[n + 1] * normal[1] + set.normals[n + 2] * normal[2] < 0.15) continue;
-      const { paints, masked } = this.reach(t);
+      const { paints, masked } = this.reach(t, !rgb);
       if (!paints) continue;
       const index = set.layer[t], layer = this.layers[index], state = this.touch(index);
       rasterTriangle(set, t, layer.width, layer.height, { center, radius }, (pixel, _x, _y, _z, distance) => {
@@ -169,7 +173,7 @@ export class Painter {
     const piece = this.pieces[t], set = this.triangles;
     for (let i = 0; i < set.count; i++) {
       if (this.pieces[i] !== piece) continue;
-      const { paints, masked } = this.reach(i);
+      const { paints, masked } = this.reach(i, !rgb);
       if (!paints) continue;
       const index = set.layer[i], layer = this.layers[index], state = this.touch(index);
       rasterTriangle(set, i, layer.width, layer.height, undefined, pixel => {
@@ -184,7 +188,7 @@ export class Painter {
   fillAll(rgb: RGB | undefined, opacity: number) {
     const used = new Map<number, { paints: boolean; masked: boolean }>();
     for (let t = 0; t < this.triangles.count; t++) {
-      const reach = this.reach(t), index = this.triangles.layer[t], seen = used.get(index);
+      const reach = this.reach(t, !rgb), index = this.triangles.layer[t], seen = used.get(index);
       if (!seen) used.set(index, reach);
       else { seen.paints ||= reach.paints; seen.masked &&= reach.masked; }
     }
@@ -217,6 +221,19 @@ export class Painter {
       if (bytes > HISTORY_BYTES) { this.undoStack.splice(0, i + 1); break; }
     }
     return true;
+  }
+
+  /** Drops the stroke in progress, putting its pixels back as they were (e.g. when a second finger turns it into a camera gesture). */
+  cancel() {
+    for (const [index, state] of this.stroke) {
+      if (state.x1 < state.x0) continue;
+      const layer = this.layers[index];
+      const width = state.x1 - state.x0 + 1, height = state.y1 - state.y0 + 1;
+      paste(layer.data, layer.width, state.x0, state.y0, width, height, crop(state.before, layer.width, state.x0, state.y0, width, height));
+      touchRect(layer, state.x0, state.y0, state.x1, state.y1);
+      this.changed(index);
+    }
+    this.stroke.clear();
   }
 
   private swap(from: Change[][], to: Change[][], key: 'before' | 'after') {
