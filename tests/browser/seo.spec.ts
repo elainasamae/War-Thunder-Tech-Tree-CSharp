@@ -27,7 +27,13 @@ test('public pages are discoverable without JavaScript and use distinct canonica
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://wtwiki.pw' + path);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', path === '/account/' ? 'noindex, follow' : 'index, follow, max-image-preview:large');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(page.getByRole('navigation', { name: '功能入口' }).getByRole('link')).toHaveCount(7);
+    // Each page lists its own tools: the built page keeps exactly the links its source page has,
+    // so nothing (such as language links) is added to this list at build time.
+    const source = fs.readFileSync(`pages${path}index.html`, 'utf8');
+    const toolNav = source.match(/<nav aria-label="功能入口">([\s\S]*?)<\/nav>/)?.[1] ?? '';
+    const toolLinks = toolNav.match(/<a\s/g)?.length ?? 0;
+    expect(toolLinks).toBeGreaterThan(0);
+    await expect(page.getByRole('navigation', { name: '功能入口' }).getByRole('link')).toHaveCount(toolLinks);
     titles.add(await page.title());
   }
   expect(titles.size).toBe(10);
