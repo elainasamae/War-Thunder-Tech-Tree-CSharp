@@ -113,6 +113,14 @@ html {
   font: inherit;
   cursor: pointer;
 }
+/* Pages set their own body font size, and these selects size themselves to their text: fix the
+   type here so the language and theme controls are the same width on every page. */
+.site-header .site-header-actions select {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: normal;
+}
 .site-header .theme-control {
   position: relative;
   padding: 0;
@@ -186,7 +194,8 @@ html {
 .site-menu-panel .site-nav a {
   justify-content: flex-start;
 }
-.site-menu-panel .site-nav .site-mobile-feedback {
+/* :root[data-theme] outweighs the shared `.site-nav a { display: flex }` in navigation.css. */
+:root[data-theme] .site-menu-panel .site-nav .site-mobile-feedback {
   display: none;
 }
 /* The links fit side by side from 1440px; narrower laptops close them up a little.
@@ -255,7 +264,7 @@ html {
   .site-language-control svg { inset-inline-start: 5px; width: 14px; }
   .site-menu-button { width: 38px; }
   .site-header .site-header-actions .site-feedback-link { display: none; }
-  .site-menu-panel .site-nav .site-mobile-feedback { display: flex; }
+  :root[data-theme] .site-menu-panel .site-nav .site-mobile-feedback { display: flex; }
 }
 @media (max-width: 360px) {
   .site-brand-text { display: none; }

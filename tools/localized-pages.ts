@@ -82,11 +82,11 @@ function chineseHtml(html: string, path: string) {
     .filter((locale) => !withAlternates.includes(`href="${locale.prefix + path}"`))
     .map((locale) => `<a href="${locale.prefix + path}" lang="${locale.tag}">${locale.name}</a>`);
   if (!languageLinks.length) return withAlternates;
-  if (withAlternates.includes('</ul>')) {
-    return withAlternates.replace('</ul>', `${languageLinks.map((link) => `<li>${link}</li>`).join('')}</ul>`);
-  }
+  // Its own list, not inside 功能入口: that one names the site's tools only.
+  const languageNav = `<nav aria-label="网站语言"><ul>${languageLinks.map((link) => `<li>${link}</li>`).join('')}</ul></nav>`;
+  const toolNav = /<nav aria-label="功能入口">[\s\S]*?<\/nav>/;
+  if (toolNav.test(withAlternates)) return withAlternates.replace(toolNav, (nav) => nav + languageNav);
   // Inside #root, like the other pages' link lists: crawlers see it, React replaces it on mount.
-  const languageNav = `<nav aria-label="网站语言">${languageLinks.join(' ')}</nav>`;
   return withAlternates.includes('<div id="root">')
     ? withAlternates.replace('<div id="root">', `<div id="root">${languageNav}`)
     : withAlternates.replace('</body>', `  ${languageNav}\n  </body>`);
