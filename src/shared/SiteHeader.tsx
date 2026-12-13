@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { SiteNavigation } from './SiteNavigation';
 import { ThemeControl } from './theme';
-import { readLanguagePreference, saveLanguagePreference, siteLanguage, type LanguagePreference } from './site-language';
+import { chineseSite, readLanguagePreference, saveLanguagePreference, siteLocales, type LanguagePreference } from './site-language';
 import { useClickStars } from './useClickStars';
 import './site-header.css';
 import './header-feedback.css';
@@ -34,7 +34,7 @@ export function SiteHeader({ current }: { current: string }) {
         trigger.current?.focus();
       }
     };
-    const wide = window.matchMedia(siteLanguage === 'en' ? '(min-width: 1600px)' : '(min-width: 1280px)');
+    const wide = window.matchMedia(chineseSite ? '(min-width: 1280px)' : '(min-width: 1600px)');
     const close = () => wide.matches && setOpen(false);
     document.addEventListener('pointerdown', outside);
     document.addEventListener('keydown', escape);
@@ -82,13 +82,16 @@ export function SiteHeader({ current }: { current: string }) {
           <label className="site-language-control">
             <Languages size={16} aria-hidden="true" />
             <select
-              aria-label={siteLanguage === 'en' ? 'Website language' : '网站语言'}
+              aria-label={uiText('网站语言')}
               defaultValue={readLanguagePreference()}
               onChange={(event) => saveLanguagePreference(event.target.value as LanguagePreference)}
             >
-              <option value="auto">{siteLanguage === 'en' ? 'Auto' : '自动'}</option>
-              <option value="zh" lang="zh-CN" aria-label="简体中文">中文</option>
-              <option value="en" lang="en" aria-label="English">EN</option>
+              <option value="auto">{uiText('自动')}</option>
+              {siteLocales.map((locale) => (
+                <option key={locale.code} value={locale.code} lang={locale.tag} aria-label={locale.name}>
+                  {locale.short}
+                </option>
+              ))}
             </select>
           </label>
           <button

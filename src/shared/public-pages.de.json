@@ -1,0 +1,68 @@
+{
+  "/": {
+    "heading": "War-Thunder-Werkzeuge",
+    "title": "War-Thunder-Werkzeuge, Forschungsbaum & Gefechtsdaten",
+    "description": "Mit den War-Thunder-Werkzeugen von WTWIKI die Fahrzeugforschung planen, Schlachtfeldkarten und Wiederholungen durchsuchen, Siegquoten prüfen, Raketenflüge simulieren und Spieldaten erkunden."
+  },
+  "/tree/": {
+    "heading": "War Thunder Forschungsbaum und Forschungsplaner",
+    "title": "War Thunder Forschungsbaum & Forschungspunkte-Rechner",
+    "description": "War-Thunder-Forschungsbäume nach Nation und Fahrzeugtyp durchsuchen. Eine Forschungsroute planen und Forschungspunkte sowie Silberlöwen für Fahrzeuge und Modifikationen berechnen."
+  },
+  "/replays/": {
+    "heading": "War Thunder Gefechtswiederholungen suchen",
+    "title": "War Thunder Gefechtswiederholungen & Gefechtsverlauf",
+    "description": "War-Thunder-Gefechtswiederholungen nach Spielername suchen. Punktzahlen, Fahrzeuge, Abschüsse und Tode finden und die Zeitachse oder Karte der Wiederholung öffnen."
+  },
+  "/player/": {
+    "heading": "War Thunder Spielerstatistiken",
+    "title": "War Thunder Spielerstatistiken & Fahrzeugleistung",
+    "description": "Einen War-Thunder-Spieler nach Spielernamen nachschlagen und Gefechte, Siege, Abschüsse und Tode je Fahrzeug anhand verfügbarer Wiederholungen vergleichen."
+  },
+  "/winrates/": {
+    "heading": "War Thunder Siegquoten",
+    "title": "War Thunder Siegquoten nach Nation und Kampfpanzer",
+    "description": "Monatliche Siegquoten in Realistischen Boden- und Luftschlachten nach Nation und BR vergleichen, dazu Siegquoten von Kampfpanzern aus Stichproben-Wiederholungen."
+  },
+  "/market/": {
+    "heading": "War Thunder Markt-Tracker",
+    "title": "War Thunder Marktpreise & Gaijin-Market-Tracker",
+    "description": "Fahrzeuggutscheine, Tarnungen und andere Artikel im Gaijin Market verfolgen. Preisdiagramme, Kauf- und Verkaufsangebote sowie Gewinner und Verlierer ansehen."
+  },
+  "/missiles/": {
+    "heading": "War Thunder Raketenballistik",
+    "title": "War Thunder Raketenballistik & Flugvergleich",
+    "description": "Raketenflüge in War Thunder vergleichen und sehen, wie sich Reichweite, Geschwindigkeit und Höhe unter verschiedenen Abschussbedingungen ändern."
+  },
+  "/missiles/3d/": {
+    "heading": "War Thunder 3D-Raketenballistik-Simulator",
+    "title": "War Thunder 3D-Raketenballistik-Simulator",
+    "description": "Raketenflugbahnen in War Thunder in 3D darstellen. Positionen von Werfer und Ziel, Abschussbedingungen und Flugzeug festlegen und simulierte Flugbahnen vergleichen."
+  },
+  "/models/": {
+    "heading": "War Thunder Fahrzeugmodelle",
+    "title": "War Thunder 3D-Fahrzeugmodelle & Panzerungsbetrachter",
+    "description": "Panzer-, Flugzeug- und Hubschraubermodelle aus War Thunder erkunden. Panzerung und innere Bauteile unterstützter Bodenfahrzeuge untersuchen oder Flugzeugbewaffnungen ansehen."
+  },
+  "/map/": {
+    "heading": "War Thunder Schlachtfeldkarten und Wiederholungen",
+    "title": "War Thunder Boden- & Luftkarten und Gefechtswiederholungen",
+    "description": "Boden- und Luftschlacht-Karten von War Thunder mit Startpunkten, Eroberungszonen und Flugplätzen erkunden. Eine Gefechtswiederholung öffnen, um 2D-Fahrzeug- und Raketenbahnen zu sehen.",
+    "intro": "Bodenkarten nach Mission und Schwierigkeit durchsuchen oder Flugplätze, Bodenziele und Bombenbasen in Luftschlachten untersuchen. Einen Wiederholungslink oder eine ID einfügen, um Spielerwege, Flugbahnen und Raketenstarts zu sehen."
+  },
+  "/gamedata/": {
+    "heading": "War Thunder Spieldaten und Datamine",
+    "title": "War Thunder Datamine, Munition & Fahrzeug-Spieldaten",
+    "description": "War-Thunder-Spieldateien nach Munition, Fahrzeugkonfigurationen, Flugmodellen und Daten zur Explosiven Reaktivpanzerung durchsuchen. Felder untersuchen und rohes JSON herunterladen."
+  },
+  "/blacklist/": {
+    "heading": "War Thunder UID-Sperrliste",
+    "title": "War Thunder UID-Sperrliste durchsuchen",
+    "description": "Die von der Community gepflegte War-Thunder-Sperrliste von WTWIKI nach Spielername oder UID durchsuchen."
+  },
+  "/feedback/": {
+    "heading": "WTWIKI Feedback",
+    "title": "WTWIKI Feedback & Fehlerberichte zu War-Thunder-Werkzeugen",
+    "description": "Feedback zu WTWIKI senden, fehlerhafte Daten der War-Thunder-Werkzeuge melden oder Verbesserungen vorschlagen."
+  }
+}
