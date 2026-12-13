@@ -1,3 +1,4 @@
+import { localizedName, uiText } from '../shared/site-language';
 import { useEffect, useMemo, useState, type ComponentProps, type ReactNode } from 'react';
 import { Search } from 'lucide-react';
 import { AirReplay } from './AirReplay';
@@ -84,67 +85,64 @@ export function AirBattleMaps({ replay, ratings, form, mapId, onSelect }: {
   const visible = mapItems.filter(({map:m}) => !term || [m.name.zh, m.name.en, m.level].some(name => name.toLowerCase().includes(term)));
   const stats=useMemo(()=>ratings && layouts && mission ? airRatingFor(ratings,layouts,mission) : undefined,[ratings,layouts,mission]);
   const sampleBr=stats && brLabel(stats);
-  const ratingPanel=selected && <section className="maps-air-br" aria-label="空战对局权重">
-    <span>{layout && (modes[layout.mode]+' · ')}对局权重</span>
-    {stats ? <><strong>BR {sampleBr}</strong>
-      <small>{stats.scope==='同图同模式'?'当前任务暂无样本，参考同图同模式':stats.scope} · 近 {ratings?.windowDays} 天 {stats.n} 场回放实测</small></>
-      : <small>{ratings===null || layouts===null ? '权重数据暂时无法加载' : !ratings || (url && layouts===undefined) ? '正在加载权重…' : '近 '+ratings.windowDays+' 天暂无该任务和同图同模式的回放样本'}</small>}
-    {rank!==undefined && <span>本场 <strong>BR {rankBr(rank)}</strong></span>}
+  const ratingPanel=selected && <section className="maps-air-br" aria-label={uiText("空战对局权重")}>
+    <span>{uiText(layout && (modes[layout.mode]+' · '))}{uiText("对局权重")}</span>
+    {stats ? <><strong>BR {uiText(sampleBr)}</strong>
+      <small>{uiText(stats.scope==='同图同模式'?'当前任务暂无样本，参考同图同模式':stats.scope)}{uiText(" · 近 ")}{ratings?.windowDays}{uiText(" 天 ")}{stats.n}{uiText(" 场回放实测")}</small></>
+      : <small>{uiText(ratings===null || layouts===null ? '权重数据暂时无法加载' : !ratings || (url && layouts===undefined) ? '正在加载权重…' : '近 '+ratings.windowDays+' 天暂无该任务和同图同模式的回放样本')}</small>}
+    {rank!==undefined && <span>{uiText("本场 ")}<strong>BR {uiText(rankBr(rank))}</strong></span>}
   </section>;
-  return <section className="maps-layout maps-air-layout" aria-label="空战回放">
-    <aside className="maps-list" aria-label="空战地图列表">
+  return <section className="maps-layout maps-air-layout" aria-label={uiText("空战回放")}>
+    <aside className="maps-list" aria-label={uiText("空战地图列表")}>
       <label className="maps-search"><Search size={15} aria-hidden="true" />
-        <input type="search" aria-label="搜索空战地图" placeholder="搜索地图…" value={query} onChange={e => setQuery(e.target.value)} />
+        <input type="search" aria-label={uiText("搜索空战地图")} placeholder={uiText("搜索地图…")} value={query} onChange={e => setQuery(e.target.value)} />
       </label>
-      <select className="maps-select" aria-label="选择空战地图" value={selected?.level ?? ''} onChange={e => onSelect(e.target.value)}>
-        {!selected && <option value="">{replay ? '当前回放地图' : '选择地图'}</option>}
-        {mapItems.map(({map:m,rating}) => <option key={m.level} value={m.level}>{m.name.zh} · {'modeLabel' in rating ? rating.modeLabel+' BR ' : ''}{rating.label}</option>)}
+      <select className="maps-select" aria-label={uiText("选择空战地图")} value={selected?.level ?? ''} onChange={e => onSelect(e.target.value)}>
+        {!selected && <option value="">{uiText(replay ? '当前回放地图' : '选择地图')}</option>}
+        {mapItems.map(({map:m,rating}) => <option key={m.level} value={m.level}>{localizedName(m.name)} · {uiText('modeLabel' in rating ? rating.modeLabel+' BR ' : '')}{uiText(rating.label)}</option>)}
       </select>
       <nav className="maps-items">{visible.map(({map:m,rating}) =>
         <MapListItem key={m.level} name={m.name} image={m.image} selected={m === selected}
           rating={rating} onSelect={() => onSelect(m.level)} />)}
-        {!!maps.length && !visible.length && <p className="maps-muted">没有匹配的地图</p>}
+        {!!maps.length && !visible.length && <p className="maps-muted">{uiText("没有匹配的地图")}</p>}
       </nav>
-      {!!maps.length && <p className="maps-count">{maps.length} 张空战地图</p>}
+      {!!maps.length && <p className="maps-count">{maps.length}{uiText(" 张空战地图")}</p>}
     </aside>
     <div className="maps-stage">
-      {form}
-      {error && <p role="alert">空战地图目录加载失败。<button type="button" onClick={() => setAttempt(n => n + 1)}>重新加载</button></p>}
-      {!maps.length && !error && !replay && <p role="status">正在加载空战地图…</p>}
-      {replay && !onBattle && <p className="maps-replay-note">
-        当前回放位于「{battle?.name.zh ?? replay.tracks.level ?? '未收录地图'}」。
-        <button type="button" className="maps-link" onClick={() => onSelect('')}>返回回放地图</button>
+      {uiText(form)}
+      {error && <p role="alert">{uiText("空战地图目录加载失败。")}<button type="button" onClick={() => setAttempt(n => n + 1)}>{uiText("重新加载")}</button></p>}
+      {!maps.length && !error && !replay && <p role="status">{uiText("正在加载空战地图…")}</p>}
+      {replay && !onBattle && <p className="maps-replay-note">{uiText("当前回放位于「")}{battle ? localizedName(battle.name) : uiText(replay.tracks.level ?? '未收录地图')}」。
+        <button type="button" className="maps-link" onClick={() => onSelect('')}>{uiText("返回回放地图")}</button>
       </p>}
       {(selected || replay) && <div className="maps-toolbar">
-        {selected && !onBattle && <strong>{selected.name.zh}</strong>}
-        {selected && !onBattle && selected.missions.length>1 && <label className="maps-air-mission">任务
-          <select value={mission} onChange={e=>setRequested(e.target.value)} aria-label="空战地图任务">
-            {selected.missions.map((id,i)=><option key={id} value={id}>{missionLabels[i]}</option>)}
+        {selected && !onBattle && <strong>{localizedName(selected.name)}</strong>}
+        {selected && !onBattle && selected.missions.length>1 && <label className="maps-air-mission">{uiText("任务")}<select value={mission} onChange={e=>setRequested(e.target.value)} aria-label={uiText("空战地图任务")}>
+            {selected.missions.map((id,i)=><option key={id} value={id}>{uiText(missionLabels[i])}</option>)}
           </select>
         </label>}
-        {mission && (onBattle ? showFields && !recordedFields?.length : showFields || showGround) && rank===undefined && bands.length>1 && <label className="maps-air-mission">任务布局
-          <select aria-label="任务布局权重" value={band?.min} onChange={e=>setLayoutChoice({mission,min:Number(e.target.value)})}>
-            {bands.map(b=><option key={b.min} value={b.min}>BR {rankBr(b.min)}{b.max>=50?' 起':b.max===b.min?'':'–'+rankBr(b.max)}</option>)}
+        {uiText(mission && (onBattle ? showFields && !recordedFields?.length : showFields || showGround) && rank===undefined && bands.length>1 && <label className="maps-air-mission">{uiText("任务布局")}<select aria-label={uiText("任务布局权重")} value={band?.min} onChange={e=>setLayoutChoice({mission,min:Number(e.target.value)})}>
+            {bands.map(b=><option key={b.min} value={b.min}>BR {uiText(rankBr(b.min))}{uiText(b.max>=50?' 起':b.max===b.min?'':'–'+rankBr(b.max))}</option>)}
           </select>
-        </label>}
-        <div className="maps-layers maps-air-layers" role="group" aria-label="空战地图图层">
+        </label>)}
+        <div className="maps-layers maps-air-layers" role="group" aria-label={uiText("空战地图图层")}>
           {([['image', '底图'], ['grid', '网格']] as const).map(([key, label]) =>
-            <label key={key}><input type="checkbox" checked={layers[key]} onChange={e => setLayers(s => ({ ...s, [key]: e.target.checked }))} />{label}</label>)}
-          <label><input type="checkbox" checked={showFields} onChange={e=>setShowFields(e.target.checked)}/>机场</label>
-          <label><input type="checkbox" checked={showGround} onChange={e=>setShowGround(e.target.checked)}/>地面目标</label>
+            <label key={key}><input type="checkbox" checked={layers[key]} onChange={e => setLayers(s => ({ ...s, [key]: e.target.checked }))} />{uiText(label)}</label>)}
+          <label><input type="checkbox" checked={showFields} onChange={e=>setShowFields(e.target.checked)}/>{uiText("机场")}</label>
+          <label><input type="checkbox" checked={showGround} onChange={e=>setShowGround(e.target.checked)}/>{uiText("地面目标")}</label>
         </div>
       </div>}
-      {url && layouts === null ? <p role="alert" className="maps-muted">任务点位加载失败。<button type="button" className="maps-link" onClick={()=>setRetry(n=>n+1)}>重试</button></p>
+      {url && layouts === null ? <p role="alert" className="maps-muted">{uiText("任务点位加载失败。")}<button type="button" className="maps-link" onClick={()=>setRetry(n=>n+1)}>{uiText("重试")}</button></p>
         : (showFields || showGround) && selected && <p className="maps-muted maps-object-key">
-          <span><i className="side-one"/>队伍 1</span><span><i className="side-two"/>队伍 2</span><span><i/>中立或未知</span>
-          {onBattle ? (recordedFields?.length ? '机场来自本场回放。' : '机场来自任务配置，可能包含候选位置。')+'地面目标随时间轴显示。' : '任务配置点位，含候选位置。放大可展开相邻目标。'}
-          {!onBattle && layout?.mode==='historical' && preview.some(m=>m.kind==='base') && bombingBaseSummary(preview)}
-          {layout && showFields && !fields.length && ' 此任务未收录机场。'}
+          <span><i className="side-one"/>{uiText("队伍 1")}</span><span><i className="side-two"/>{uiText("队伍 2")}</span><span><i/>{uiText("中立或未知")}</span>
+          {uiText(onBattle ? (recordedFields?.length ? '机场来自本场回放。' : '机场来自任务配置，可能包含候选位置。')+'地面目标随时间轴显示。' : '任务配置点位，含候选位置。放大可展开相邻目标。')}
+          {uiText(!onBattle && layout?.mode==='historical' && preview.some(m=>m.kind==='base') && bombingBaseSummary(preview))}
+          {uiText(layout && showFields && !fields.length && ' 此任务未收录机场。')}
         </p>}
       {onBattle && replay
         ? <AirReplay key={replay.tracks.replayId} {...replay} gameMap={battle} layers={layers} fields={fields} showGround={showGround}
             targetKinds={targetKinds} ratingPanel={ratingPanel} />
-        : frame && selected && <><MapView {...frame} layers={layers} maxZoom={64} title={selected.name.zh + ' 空战战术地图'}
+        : frame && selected && <><MapView {...frame} layers={layers} maxZoom={64} title={localizedName(selected.name) + ' · ' + uiText('空战战术地图')}
             onBackgroundClick={()=>setSelectedMarker(null)}
             foreground={(_,pixel,zoom)=><AirMapObjects pixel={pixel} zoom={zoom} markers={preview} selected={selectedMarker} onSelect={setSelectedMarker}/>}/>{ratingPanel}</>}
     </div>

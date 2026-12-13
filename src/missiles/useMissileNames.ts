@@ -1,15 +1,11 @@
 import { useEffect, useState } from 'react';
 import { missileName as formatName, type Missile } from './physics';
+import { chineseVehicleNames, saveVehicleNameLanguage } from '../shared/site-language';
 const languageEvent = 'wt-name-language';
-let fallback = true;
-function readChinese() {
-  try { return JSON.parse(localStorage.getItem('wt-settings') || '{}').chinese !== false; }
-  catch { return fallback; }
-}
 export function useMissileNames() {
-  const [chinese, setChinese] = useState(readChinese);
+  const [chinese, setChinese] = useState(chineseVehicleNames);
   useEffect(() => {
-    const sync = () => setChinese(readChinese());
+    const sync = () => setChinese(chineseVehicleNames());
     const changed = (event: Event) => setChinese((event as CustomEvent<boolean>).detail);
     window.addEventListener('storage', sync);
     window.addEventListener(languageEvent, changed);
@@ -20,12 +16,7 @@ export function useMissileNames() {
   }, []);
   const toggleChinese = () => {
     const next = !chinese;
-    fallback = next;
-    try {
-      const existing = JSON.parse(localStorage.getItem('wt-settings') || '{}');
-      localStorage.setItem('wt-settings', JSON.stringify({ ...existing, chinese: next }));
-    } catch { /* Name switching remains available if storage is blocked. */ }
-    window.dispatchEvent(new CustomEvent(languageEvent, { detail: next }));
+    saveVehicleNameLanguage(next);
     setChinese(next);
   };
   return { chinese, toggleChinese, missileName: (m: Missile) => formatName(m, chinese) };

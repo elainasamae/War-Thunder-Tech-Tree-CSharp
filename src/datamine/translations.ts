@@ -44,18 +44,18 @@ export function setOfficialTypeNames(names: Record<string, string> = {}) { offic
 
 // Event items carry joke names in the game files; keep plain descriptions for those.
 const plainEventTypes = /^(?:football_(?:jump|kick)|snowball|sonicWave)(?:_tank)?$/;
-export function typeLabel(type: string): string {
-  if (officialTypeNames[type] && !plainEventTypes.test(type)) return officialTypeNames[type];
+export function typeLabel(type: string, preferOfficial = true): string {
+  if (preferOfficial && officialTypeNames[type] && !plainEventTypes.test(type)) return officialTypeNames[type];
   if (plainEventTypes.test(type)) return projectileNames[type.replace(/_tank$/, '')] ?? type;
   const vehicleTypes: Record<string, string> = { tank: '坦克', aircraft: '飞机', helicopter: '直升机', ship: '舰船', ground: '陆战载具', naval: '海战载具', fighter: '战斗机', bomber: '轰炸机', assault: '攻击机', heavy_tank: '重型坦克', medium_tank: '中型坦克', light_tank: '轻型坦克', tank_destroyer: '坦克歼击车', spaa: '自行防空车' };
   const classTypes: Record<string, string> = { typeFighter: '战斗机配置', typeBomber: '轰炸机配置', typeStormovik: '攻击机配置', typeTransport: '运输机配置', typeLightTank: '轻型坦克', typeMediumTank: '中型坦克 / 主战坦克', typeHeavyTank: '重型坦克', typeTankDestroyer: '坦克歼击车', typeSPAA: '自行防空车', typeDestroyer: '驱逐舰', typeTorpedoBoat: '鱼雷艇', typeTorpedoGunBoat: '鱼雷炮艇', typeSubmarineChaser: '猎潜艇', typeGunBoat: '炮艇', typeNavalFerryBarge: '渡船 / 武装驳船', typeMinelayer: '布雷舰', typeShip: '舰船' };
   if (vehicleTypes[type] || classTypes[type]) return vehicleTypes[type] ?? classTypes[type];
   if (/^ERA_|_era_|_era$/i.test(type)) return eraLabel(type);
-  if (type.includes(' / ')) return type.split(' / ').map(typeLabel).join(' / ');
+  if (type.includes(' / ')) return type.split(' / ').map((part) => typeLabel(part, preferOfficial)).join(' / ');
   if (projectileNames[type]) return projectileNames[type];
   const base = type.replace(/_tank$/, '').replace(/_ball_(M\d+)$/, '_ball');
   let label = projectileNames[base];
-  if (!label && base.endsWith('_ball')) label = typeLabel(base.slice(0, -5));
+  if (!label && base.endsWith('_ball')) label = typeLabel(base.slice(0, -5), preferOfficial);
   if (!label && base.endsWith('_t')) {
     const inner = base.slice(0, -2);
     if (projectileNames[inner]) label = `曳光${projectileNames[inner]}`;

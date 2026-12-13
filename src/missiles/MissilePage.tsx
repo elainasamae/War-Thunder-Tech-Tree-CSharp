@@ -1,3 +1,4 @@
+import { uiText } from '../shared/site-language';
 import { SiteHeader } from '../shared/SiteHeader';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Crosshair, Search, Play, Pause, RotateCcw, X } from 'lucide-react';
@@ -151,7 +152,7 @@ function Plot({
         className="flight-plot"
         viewBox={`0 0 ${width} ${height}`}
         role="group"
-        aria-label="导弹弹道曲线"
+        aria-label={uiText("导弹弹道曲线")}
         onKeyDown={(event) => {
           if (event.key === 'Escape') {
             touchPinned.current = false;
@@ -184,7 +185,7 @@ function Plot({
           if (event.pointerType === 'mouse') touchPinned.current = false;
         }}
       >
-        <title>导弹与目标的近似模拟弹道</title>
+        <title>{uiText("导弹与目标的近似模拟弹道")}</title>
         {Array.from({ length: 6 }, (_, i) => {
           const fx = pad + (i * (width - pad - 22)) / 5,
             fy = height - pad - (i * (height - pad - 22)) / 5;
@@ -193,19 +194,19 @@ function Plot({
               <line x1={fx} x2={fx} y1={22} y2={height - pad} className="grid" />
               <line x1={pad} x2={width - 22} y1={fy} y2={fy} className="grid" />
               <text x={fx} y={height - pad + 25} textAnchor="middle">
-                {num(minX + ((maxX - minX) * i) / 5, 1)}
+                {uiText(num(minX + ((maxX - minX) * i) / 5, 1))}
               </text>
               <text x={pad - 10} y={fy + 4} textAnchor="end">
-                {num(minY + ((maxY - minY) * i) / 5, view === 'speed' ? 0 : 1)}
+                {uiText(num(minY + ((maxY - minY) * i) / 5, view === 'speed' ? 0 : 1))}
               </text>
             </g>
           );
         })}
         <text x={width / 2} y={height - 10} textAnchor="middle">
-          {view === 'speed' ? '飞行时间 (s)' : view === '3d' ? '水平投影 (km)' : '纵向距离 (km)'}
+          {uiText(view === 'speed' ? '飞行时间 (s)' : view === '3d' ? '水平投影 (km)' : '纵向距离 (km)')}
         </text>
         <text transform={`translate(15 ${height / 2}) rotate(-90)`} textAnchor="middle">
-          {ylabel}
+          {uiText(ylabel)}
         </text>
         {flights.map((f, i) => {
           const s = nearest(f, time);
@@ -225,7 +226,7 @@ function Plot({
                     fill="none"
                   />
                   <rect x={target[0] - 5} y={target[1] - 5} width="10" height="10" fill="#8090aa">
-                    <title>目标</title>
+                    <title>{uiText("目标")}</title>
                   </rect>
                 </>
               )}
@@ -234,7 +235,7 @@ function Plot({
                 role="button"
                 tabIndex={0}
                 data-missile-id={f.missile.id}
-                aria-label={`查看 ${missileName(f.missile)} 当前参数`}
+                aria-label={uiText(`查看 ${missileName(f.missile)} 当前参数`)}
                 aria-describedby={hovered?.id === f.missile.id ? TELEMETRY_ID : undefined}
                 onMouseEnter={(event) =>
                   setHovered({ id: f.missile.id, anchor: event.currentTarget })
@@ -397,15 +398,15 @@ export default function MissilePage() {
       <main>
         <div className="page-heading">
           <div>
-            <span className="eyebrow">{catalog.category.toUpperCase()}</span>
-            <h1>{catalog.label}弹道</h1>
+            <span className="eyebrow">{uiText(catalog.category.toUpperCase())}</span>
+            <h1>{uiText(catalog.label)}{uiText("弹道")}</h1>
           </div>
-          <span className="model-label">近似模拟 · 非游戏原始弹道</span>
+          <span className="model-label">{uiText("近似模拟 · 非游戏原始弹道")}</span>
         </div>
         <BallisticViews current="2d" type={mode} />
-        <div className="category-tabs view-tabs" role="group" aria-label="导弹类型">
-          <button onClick={toggleChinese} aria-label="切换导弹名称语言">
-            {chinese ? '中文名称' : 'English names'}
+        <div className="category-tabs view-tabs" role="group" aria-label={uiText("导弹类型")}>
+          <button onClick={toggleChinese} aria-label={uiText("切换导弹名称语言")}>
+            {uiText(chinese ? '中文名称' : 'English names')}
           </button>
           {missileModes.map((value) => (
             <button
@@ -421,31 +422,31 @@ export default function MissilePage() {
                 setConditions(next);
                 setApplied(next);
                 setInputError('');
-                history.replaceState(null, '', `/missiles/${modeQuery(value)}`);
+                history.replaceState(null, '', location.pathname + modeQuery(value));
               }}
             >
-              {CATALOGS[value].label}
+              {uiText(CATALOGS[value].label)}
             </button>
           ))}
         </div>
         {error ? (
           <div role="alert" className="load-error">
-            {error}
-            <button onClick={() => setRetry((n) => n + 1)}>重新加载</button>
+            {uiText(error)}
+            <button onClick={() => setRetry((n) => n + 1)}>{uiText("重新加载")}</button>
           </div>
         ) : !data ? (
-          <div className="load-error">正在加载游戏参数…</div>
+          <div className="load-error">{uiText("正在加载游戏参数…")}</div>
         ) : (
           <div className="workspace">
             <aside className="glass missile-picker">
               <div className="panel-heading">
-                <h2>导弹选择</h2>
-                <span>{data.missiles.length} 个参数型号</span>
+                <h2>{uiText("导弹选择")}</h2>
+                <span>{data.missiles.length}{uiText(" 个参数型号")}</span>
               </div>
-              <section className="selected-missiles" aria-label="已选导弹">
+              <section className="selected-missiles" aria-label={uiText("已选导弹")}>
                 <div className="selected-heading">
-                  <h3>已选导弹</h3>
-                  <span>{selected.length} / 4 · 同条件比较</span>
+                  <h3>{uiText("已选导弹")}</h3>
+                  <span>{selected.length}{uiText(" / 4 · 同条件比较")}</span>
                 </div>
                 <div className="selected-list">
                   {selected.map((id, i) => {
@@ -455,13 +456,13 @@ export default function MissilePage() {
                       <div key={id} className="selected-missile">
                         <i style={{ background: plotColors[i] }} />
                         <div>
-                          <strong>{missileName(m)}</strong>
-                          <small>{guidance(m)}</small>
+                          <strong>{uiText(missileName(m))}</strong>
+                          <small>{uiText(guidance(m))}</small>
                         </div>
                         <button
                           onClick={() => removeMissile(id)}
-                          aria-label={`移除 ${missileName(m)}`}
-                          title={`移除 ${missileName(m)}`}
+                          aria-label={uiText(`移除 ${missileName(m)}`)}
+                          title={uiText(`移除 ${missileName(m)}`)}
                         >
                           <X size={15} />
                         </button>
@@ -469,26 +470,26 @@ export default function MissilePage() {
                     );
                   })}
                   {!selected.length && (
-                    <p className="selection-empty">还未选择导弹，请从下方列表添加。</p>
+                    <p className="selection-empty">{uiText("还未选择导弹，请从下方列表添加。")}</p>
                   )}
                 </div>
               </section>
               <label className="search">
                 <Search size={17} />
                 <input
-                  aria-label="搜索导弹"
-                  placeholder={catalog.placeholder}
+                  aria-label={uiText("搜索导弹")}
+                  placeholder={uiText(catalog.placeholder)}
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                 />
               </label>
-              <select aria-label="制导类型" value={kind} onChange={(e) => setKind(e.target.value)}>
+              <select aria-label={uiText("制导类型")} value={kind} onChange={(e) => setKind(e.target.value)}>
                 {['全部', ...new Set(data.missiles.map(guidance))].map((k) => (
-                  <option key={k}>{k}</option>
+                  <option key={k}>{uiText(k)}</option>
                 ))}
               </select>
-              <p className="selection-hint">全部导弹 · 点击添加</p>
-              <div className="missile-list" aria-label="全部导弹">
+              <p className="selection-hint">{uiText("全部导弹 · 点击添加")}</p>
+              <div className="missile-list" aria-label={uiText("全部导弹")}>
                 {filtered.map((m) => (
                   <button
                     key={m.id}
@@ -497,22 +498,22 @@ export default function MissilePage() {
                     onClick={() => addMissile(m.id)}
                     aria-pressed={selected.includes(m.id)}
                   >
-                    <span className="checkmark">{selected.includes(m.id) ? '✓' : '+'}</span>
+                    <span className="checkmark">{uiText(selected.includes(m.id) ? '✓' : '+')}</span>
                     <span>
-                      <strong>{missileName(m)}</strong>
+                      <strong>{uiText(missileName(m))}</strong>
                       <small>
-                        {guidance(m)} · {num(m.rocket.mass, 1)} kg
+                        {uiText(guidance(m))} · {uiText(num(m.rocket.mass, 1))} kg
                       </small>
                     </span>
                   </button>
                 ))}
-                {!filtered.length && <p className="empty">没有匹配的导弹</p>}
+                {!filtered.length && <p className="empty">{uiText("没有匹配的导弹")}</p>}
               </div>
             </aside>
             <section className="results">
               <div className="glass conditions">
                 <div className="panel-heading">
-                  <h2>发射条件</h2>
+                  <h2>{uiText("发射条件")}</h2>
                   <button
                     className="text-button"
                     onClick={() => {
@@ -521,20 +522,18 @@ export default function MissilePage() {
                       setInputError('');
                     }}
                   >
-                    <RotateCcw size={14} />
-                    重置
-                  </button>
+                    <RotateCcw size={14} />{uiText("重置")}</button>
                 </div>
                 <div className="conditions-grid">
                   {currentFields.map(([key, label, min, max, step, unit]) => (
                     <label key={key}>
                       <span>
-                        {label}
-                        <small>{unit}</small>
+                        {uiText(label)}
+                        <small>{uiText(unit)}</small>
                       </span>
                       <input
                         type="number"
-                        aria-label={label}
+                        aria-label={uiText(label)}
                         min={min}
                         max={max}
                         step={step}
@@ -550,40 +549,37 @@ export default function MissilePage() {
                   ))}
                 </div>
                 <div className="conditions-footer">
-                  <span className="loft-note">有高抛参数的导弹按游戏数据自动高抛</span>
-                  <button className="primary" onClick={calculate} disabled={!selected.length}>
-                    计算弹道{dirty ? ' · 条件已修改' : ''}
+                  <span className="loft-note">{uiText("有高抛参数的导弹按游戏数据自动高抛")}</span>
+                  <button className="primary" onClick={calculate} disabled={!selected.length}>{uiText("计算弹道")}{uiText(dirty ? ' · 条件已修改' : '')}
                   </button>
                 </div>
-                <p className="course-note">{catalog.note}</p>
-                {inputError && (
+                <p className="course-note">{uiText(catalog.note)}</p>
+                {uiText(inputError && (
                   <p role="alert" className="input-error">
-                    {inputError}
+                    {uiText(inputError)}
                   </p>
-                )}
+                ))}
               </div>
               <div className="glass plot-panel">
                 <div className="plot-toolbar">
-                  <div className="view-tabs" role="group" aria-label="图表视图">
+                  <div className="view-tabs" role="group" aria-label={uiText("图表视图")}>
                     {(['side', 'top', '3d', 'speed'] as View[]).map((v, i) => (
                       <button key={v} aria-pressed={view === v} onClick={() => setView(v)}>
-                        {['侧视弹道', '俯视弹道', '空间投影', '速度曲线'][i]}
+                        {uiText(['侧视弹道', '俯视弹道', '空间投影', '速度曲线'][i])}
                       </button>
                     ))}
                   </div>
                   <span>
-                    {num(time, 1)} / {num(duration, 1)} s
+                    {uiText(num(time, 1))} / {uiText(num(duration, 1))} s
                   </span>
                 </div>
                 {flights.length ? (
                   <>
                     <Plot flights={flights} time={time} view={view} rotation={rotation} />
                     {view === '3d' && (
-                      <label className="rotation">
-                        投影角度
-                        <input
+                      <label className="rotation">{uiText("投影角度")}<input
                           type="range"
-                          aria-label="投影角度"
+                          aria-label={uiText("投影角度")}
                           min="-3.14"
                           max="3.14"
                           step=".01"
@@ -597,23 +593,21 @@ export default function MissilePage() {
                         <button
                           key={f.missile.id}
                           onClick={() => removeMissile(f.missile.id)}
-                          aria-label={`移除图中 ${missileName(f.missile)}`}
+                          aria-label={uiText(`移除图中 ${missileName(f.missile)}`)}
                         >
                           <i style={{ background: plotColors[i] }} />
-                          {missileName(f.missile)}
+                          {uiText(missileName(f.missile))}
                           <X size={12} />
                         </button>
                       ))}
                       {view !== 'speed' && (
                         <span>
-                          <i className="target-marker" />
-                          目标（虚线）
-                        </span>
+                          <i className="target-marker" />{uiText("目标（虚线）")}</span>
                       )}
                     </div>
                     <div className="playback">
                       <button
-                        aria-label={playing ? '暂停回放' : '播放弹道'}
+                        aria-label={uiText(playing ? '暂停回放' : '播放弹道')}
                         onClick={() => {
                           if (time >= duration) setTime(0);
                           setPlaying((p) => !p);
@@ -623,7 +617,7 @@ export default function MissilePage() {
                       </button>
                       <input
                         type="range"
-                        aria-label="回放时间"
+                        aria-label={uiText("回放时间")}
                         min={0}
                         max={duration}
                         step=".1"
@@ -634,7 +628,7 @@ export default function MissilePage() {
                         }}
                       />
                       <select
-                        aria-label="回放速度"
+                        aria-label={uiText("回放速度")}
                         value={rate}
                         onChange={(e) => setRate(Number(e.target.value))}
                       >
@@ -649,28 +643,28 @@ export default function MissilePage() {
                 ) : (
                   <div className="empty-plot">
                     <Crosshair size={38} />
-                    <p>从左侧选择导弹，查看弹道</p>
+                    <p>{uiText("从左侧选择导弹，查看弹道")}</p>
                   </div>
                 )}
               </div>
               {flights.length > 0 && (
                 <div className="glass telemetry">
                   <div className="panel-heading">
-                    <h2>飞行数据</h2>
-                    <span>游标 {num(time, 1)} s · 超出存活时间时显示末帧</span>
+                    <h2>{uiText("飞行数据")}</h2>
+                    <span>{uiText("游标 ")}{uiText(num(time, 1))}{uiText(" s · 超出存活时间时显示末帧")}</span>
                   </div>
                   <div className="table-scroll">
                     <table>
                       <thead>
                         <tr>
-                          <th>导弹</th>
-                          <th>当前速度</th>
-                          <th>当前高度</th>
-                          <th>当前推力</th>
-                          <th>锁定状态</th>
-                          <th>命中时间</th>
-                          <th>最近距离</th>
-                          <th>模拟结束原因</th>
+                          <th>{uiText("导弹")}</th>
+                          <th>{uiText("当前速度")}</th>
+                          <th>{uiText("当前高度")}</th>
+                          <th>{uiText("当前推力")}</th>
+                          <th>{uiText("锁定状态")}</th>
+                          <th>{uiText("命中时间")}</th>
+                          <th>{uiText("最近距离")}</th>
+                          <th>{uiText("模拟结束原因")}</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -684,15 +678,15 @@ export default function MissilePage() {
                               <tr key={f.missile.id}>
                                 <th>
                                   <i style={{ background: plotColors[i] }} />
-                                  {missileName(f.missile)}
+                                  {uiText(missileName(f.missile))}
                                 </th>
-                                <td>{num(s.speed)} km/h</td>
-                                <td>{num(s.y)} m</td>
-                                <td>{num(s.thrust)} N</td>
-                                <td>{lockAt(f, time)}</td>
-                                <td>{Number.isFinite(hit) ? `${hit.toFixed(2)} s` : '—'}</td>
-                                <td>{num(f.closest, 1)} m</td>
-                                <td>{f.reason}</td>
+                                <td>{uiText(num(s.speed))} km/h</td>
+                                <td>{uiText(num(s.y))} m</td>
+                                <td>{uiText(num(s.thrust))} N</td>
+                                <td>{uiText(lockAt(f, time))}</td>
+                                <td>{uiText(Number.isFinite(hit) ? `${hit.toFixed(2)} s` : '—')}</td>
+                                <td>{uiText(num(f.closest, 1))} m</td>
+                                <td>{uiText(f.reason)}</td>
                               </tr>
                             );
                           })}
@@ -705,7 +699,7 @@ export default function MissilePage() {
           </div>
         )}
       </main>
-      <footer>非官方项目 · 游戏内容 © Gaijin Entertainment · 弹道为近似模拟</footer>
+      <footer>{uiText("非官方项目 · 游戏内容 © Gaijin Entertainment · 弹道为近似模拟")}</footer>
     </div>
   );
 }

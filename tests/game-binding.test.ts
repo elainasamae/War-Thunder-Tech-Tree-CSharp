@@ -30,7 +30,11 @@ test('each account binds one nickname, can replace or remove it, and bound playe
   try {
     const file = join(dir, 'session.json');
     const session = new ReplaySession(file);
-    assert.equal((await call(session, null, 'GET')).status, 401);
+    const signedOut = await call(session, null, 'GET');
+    assert.equal(signedOut.status, 200);
+    assert.deepEqual(await signedOut.json(), { nickname: null, boundAt: null });
+    assert.equal((await call(session, null, 'PUT', { nickname: 'popPower' })).status, 401);
+    assert.equal((await call(session, null, 'DELETE')).status, 401);
     assert.deepEqual(await (await call(session, 'a1', 'GET')).json(), { nickname: null, boundAt: null });
     // Writes must come from this site, as JSON with a valid nickname.
     assert.equal((await call(session, 'a1', 'PUT', { nickname: 'popPower' }, 'https://evil.example')).status, 403);

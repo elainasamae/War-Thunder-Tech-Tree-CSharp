@@ -1,3 +1,4 @@
+import { uiText } from './site-language';
 import { Monitor, Moon, Sun } from 'lucide-react';
 import { useSyncExternalStore } from 'react';
 import './theme.css';
@@ -48,10 +49,10 @@ export function ThemeControl() {
   const current = useSyncExternalStore(subscribe, () => preference);
   const Icon = current === 'system' ? Monitor : current === 'dark' ? Moon : Sun;
   return (
-    <label className="theme-control" title="选择页面外观，跟随系统会自动切换昼夜主题">
+    <label className="theme-control" title={uiText("选择页面外观，跟随系统会自动切换昼夜主题")}>
       <Icon size={17} aria-hidden="true" />
       <select
-        aria-label="页面主题"
+        aria-label={uiText("页面主题")}
         value={current}
         onChange={(event) => {
           preference = event.target.value as Preference;
@@ -63,9 +64,9 @@ export function ThemeControl() {
           apply();
         }}
       >
-        <option value="system">跟随系统</option>
-        <option value="light">浅色模式</option>
-        <option value="dark">夜间模式</option>
+        <option value="system">{uiText("跟随系统")}</option>
+        <option value="light">{uiText("浅色模式")}</option>
+        <option value="dark">{uiText("夜间模式")}</option>
       </select>
     </label>
   );

@@ -1,3 +1,4 @@
+import { uiText } from '../shared/site-language';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AreaSeries,
@@ -307,14 +308,14 @@ function PriceChart({ points, colors }: { points: Point[]; colors: string }) {
       <p className="market-legend">
         {shown && (
           <>
-            {stamp(shown.time)} ·{' '}
-            {shown.price === null ? (
+            {uiText(stamp(shown.time))} ·{' '}
+            {uiText(shown.price === null ? (
               '售罄'
             ) : (
               <span className={dir(change)}>
-                {price(shown.price)}（{arrow(change)}）
+                {uiText(price(shown.price))}（{uiText(arrow(change))}）
               </span>
-            )}
+            ))}
           </>
         )}
       </p>
@@ -494,7 +495,7 @@ export default function MarketPage() {
         if (tab !== 'fav') setTab('all');
       }}
     >
-      {label}
+      {uiText(label)}
     </th>
   );
 
@@ -505,56 +506,49 @@ export default function MarketPage() {
         <div className="uid-heading">
           <div>
             <p className="uid-eyebrow">GAIJIN MARKET // WAR THUNDER</p>
-            <h1>市场行情</h1>
-            <p>
-              战争雷霆在 Gaijin
-              市场上的商品价格，像看股票一样看涨跌：市场指数、涨跌幅榜、价格走势和自选。
-            </p>
+            <h1>{uiText("市场行情")}</h1>
+            <p>{uiText("战争雷霆在 Gaijin 市场上的商品价格，像看股票一样看涨跌：市场指数、涨跌幅榜、价格走势和自选。")}</p>
           </div>
         </div>
-        {error && (
+        {uiText(error && (
           <p className="market-status" role="alert">
-            {error}
+            {uiText(error)}
           </p>
-        )}
-        <section className="market-top" aria-label="市场指数">
+        ))}
+        <section className="market-top" aria-label={uiText("市场指数")}>
           <div className="market-index">
-            <span>市场指数</span>
-            <strong className={dir(indexChange)}>{latest ? latest.idx.toFixed(2) : '--'}</strong>
+            <span>{uiText("市场指数")}</span>
+            <strong className={dir(indexChange)}>{uiText(latest ? latest.idx.toFixed(2) : '--')}</strong>
             <em className={dir(indexChange)}>
-              {latest && dayBefore
+              {uiText(latest && dayBefore
                 ? `${latest.idx - dayBefore.idx >= 0 ? '+' : ''}${(latest.idx - dayBefore.idx).toFixed(2)}  ${arrow(indexChange)}`
-                : '等待首次抓取'}
+                : '等待首次抓取')}
             </em>
             {latest && (
-              <p className="market-breadth">
-                商品 <b>{latest.items}</b>{' '}
-                <span className="up">
-                  上涨 <b>{latest.up}</b>
+              <p className="market-breadth">{uiText("商品 ")}<b>{latest.items}</b>{' '}
+                <span className="up">{uiText("上涨 ")}<b>{latest.up}</b>
                 </span>{' '}
-                <span className="down">
-                  下跌 <b>{latest.down}</b>
+                <span className="down">{uiText("下跌 ")}<b>{latest.down}</b>
                 </span>{' '}
-                <span className="flat">
-                  持平 <b>{latest.flat}</b>
+                <span className="flat">{uiText("持平 ")}<b>{latest.flat}</b>
                 </span>
               </p>
             )}
             <p className="market-updated">
-              {!overview
+              {uiText(!overview
                 ? '加载中…'
                 : !overview.status.updating
                   ? '行情暂停更新' +
                     (overview.status.lastRun ? ` · 最后更新 ${ago(overview.status.lastRun)}` : '')
-                  : `更新于 ${ago(overview.status.lastRun)}${overview.status.nextRun ? ` · 下次 ${clock(overview.status.nextRun)}` : ''}`}
+                  : `更新于 ${ago(overview.status.lastRun)}${overview.status.nextRun ? ` · 下次 ${clock(overview.status.nextRun)}` : ''}`)}
             </p>
           </div>
           <IndexChart runs={runs} up={(indexChange ?? 0) >= 0} colors={colors} />
         </section>
         <div className="market-layout">
-          <section className="market-board" aria-label="商品行情">
+          <section className="market-board" aria-label={uiText("商品行情")}>
             <div className="market-toolbar">
-              <div className="market-tabs" role="group" aria-label="列表">
+              <div className="market-tabs" role="group" aria-label={uiText("列表")}>
                 {(
                   [
                     ['all', '全部'],
@@ -572,22 +566,22 @@ export default function MarketPage() {
                       setPage(0);
                     }}
                   >
-                    {label}
+                    {uiText(label)}
                   </button>
                 ))}
               </div>
               <select
                 value={period}
                 onChange={(e) => setPeriod(e.target.value as typeof period)}
-                aria-label="涨跌幅周期"
+                aria-label={uiText("涨跌幅周期")}
               >
-                <option value="change24">24 小时</option>
-                <option value="change7d">7 天</option>
+                <option value="change24">{uiText("24 小时")}</option>
+                <option value="change7d">{uiText("7 天")}</option>
               </select>
               <input
                 type="search"
-                placeholder="搜索商品…"
-                aria-label="搜索商品"
+                placeholder={uiText("搜索商品…")}
+                aria-label={uiText("搜索商品")}
                 value={search}
                 onChange={(e) => {
                   setSearch(e.target.value);
@@ -595,12 +589,12 @@ export default function MarketPage() {
                 }}
               />
               <button type="button" className="market-colors" onClick={() => setGreenUp((g) => !g)}>
-                {greenUp ? '绿涨红跌' : '红涨绿跌'}
+                {uiText(greenUp ? '绿涨红跌' : '红涨绿跌')}
               </button>
             </div>
             <div className="market-filters">
               <div className="market-filter-row">
-                <div className="market-kinds" role="group" aria-label="商品类型">
+                <div className="market-kinds" role="group" aria-label={uiText("商品类型")}>
                   {[
                     { id: 'all', label: '全部', count: items?.length ?? 0 },
                     ...[...KINDS, { id: 'other', label: '其他', types: [] }].map((k) => ({
@@ -621,31 +615,31 @@ export default function MarketPage() {
                           setPage(0);
                         }}
                       >
-                        {k.label}
+                        {uiText(k.label)}
                         <small>{k.count}</small>
                       </button>
                     ))}
                 </div>
                 <select
                   value={country}
-                  aria-label="国家"
+                  aria-label={uiText("国家")}
                   onChange={(e) => {
                     setCountry(e.target.value);
                     setPage(0);
                   }}
                 >
-                  <option value="all">全部国家</option>
+                  <option value="all">{uiText("全部国家")}</option>
                   {Object.entries(COUNTRIES)
                     .filter(([code]) => countries.has(code) || code === country)
                     .map(([code, name]) => (
                       <option key={code} value={code}>
-                        {name}（{countries.get(code) ?? 0}）
+                        {uiText(name)}（{countries.get(code) ?? 0}）
                       </option>
                     ))}
                 </select>
               </div>
               {showBranches && (
-                <div className="market-kinds" role="group" aria-label="载具类型">
+                <div className="market-kinds" role="group" aria-label={uiText("载具类型")}>
                   {[
                     ['all', '全部'] as [string, string],
                     ...BRANCHES.filter(([id]) => branches.has(id)),
@@ -659,7 +653,7 @@ export default function MarketPage() {
                         setPage(0);
                       }}
                     >
-                      {label}
+                      {uiText(label)}
                       {id !== 'all' && <small>{branches.get(id)}</small>}
                     </button>
                   ))}
@@ -670,7 +664,7 @@ export default function MarketPage() {
               <table className="market-table">
                 <thead>
                   <tr>
-                    <th className="market-star-col" aria-label="自选" />
+                    <th className="market-star-col" aria-label={uiText("自选")} />
                     {header('name', '名称')}
                     {header('price', '现价 (GJN)')}
                     {header('change', '涨跌幅')}
@@ -678,7 +672,7 @@ export default function MarketPage() {
                     {header('buyPrice', '最高求购')}
                     {header('depth', '在售')}
                     {header('buyDepth', '求购')}
-                    <th className="market-spark-col">走势</th>
+                    <th className="market-spark-col">{uiText("走势")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -694,35 +688,35 @@ export default function MarketPage() {
                           <button
                             type="button"
                             className={`market-star${fav.has(it.id) ? ' on' : ''}`}
-                            aria-label={fav.has(it.id) ? '移出自选' : '加入自选'}
+                            aria-label={uiText(fav.has(it.id) ? '移出自选' : '加入自选')}
                             onClick={(e) => {
                               e.stopPropagation();
                               toggleFav(it.id);
                             }}
                           >
-                            {fav.has(it.id) ? '★' : '☆'}
+                            {uiText(fav.has(it.id) ? '★' : '☆')}
                           </button>
                         </td>
-                        <td className="market-name" title={it.name}>
+                        <td className="market-name" title={uiText(it.name)}>
                           <Thumb id={it.id} color={it.color} />
-                          {it.name}
+                          {uiText(it.name)}
                         </td>
                         <td className={cls}>
-                          {it.price === null ? (
-                            <span className="market-soldout">售罄</span>
+                          {uiText(it.price === null ? (
+                            <span className="market-soldout">{uiText("售罄")}</span>
                           ) : (
                             price(it.price)
-                          )}
+                          ))}
                         </td>
                         <td>
-                          <span className={`market-badge ${cls}`}>{arrow(it.change)}</span>
+                          <span className={`market-badge ${cls}`}>{uiText(arrow(it.change))}</span>
                         </td>
                         <td className={cls}>
-                          {it.changeAmount === null
+                          {uiText(it.changeAmount === null
                             ? '--'
-                            : `${it.changeAmount > 0 ? '+' : ''}${price(it.changeAmount)}`}
+                            : `${it.changeAmount > 0 ? '+' : ''}${price(it.changeAmount)}`)}
                         </td>
-                        <td>{price(it.buyPrice)}</td>
+                        <td>{uiText(price(it.buyPrice))}</td>
                         <td>{it.depth}</td>
                         <td>{it.buyDepth}</td>
                         <td>
@@ -735,31 +729,26 @@ export default function MarketPage() {
               </table>
               {!rows.length && (
                 <p className="market-status">
-                  {!items
+                  {uiText(!items
                     ? '正在加载行情…'
                     : !items.length
                       ? '还没有行情数据，等待第一次抓取完成。'
                       : tab === 'fav'
                         ? '自选为空，点商品前面的 ☆ 加入自选。'
-                        : '没有符合条件的商品。'}
+                        : '没有符合条件的商品。')}
                 </p>
               )}
             </div>
             {rows.length > 0 && (
               <div className="market-pager">
                 {short && (
-                  <span className="market-hint">
-                    * 历史数据仅{' '}
-                    {span < 86400
+                  <span className="market-hint">{uiText("* 历史数据仅")}{' '}
+                    {uiText(span < 86400
                       ? `${(span / 3600).toFixed(1)} 小时`
-                      : `${(span / 86400).toFixed(1)} 天`}
-                    ，涨跌幅暂从首次记录起算
-                  </span>
+                      : `${(span / 86400).toFixed(1)} 天`)}{uiText("，涨跌幅暂从首次记录起算")}</span>
                 )}
-                <span>共 {rows.length} 件</span>
-                <button type="button" disabled={page <= 0} onClick={() => setPage((p) => p - 1)}>
-                  上一页
-                </button>
+                <span>{uiText("共 ")}{rows.length}{uiText(" 件")}</span>
+                <button type="button" disabled={page <= 0} onClick={() => setPage((p) => p - 1)}>{uiText("上一页")}</button>
                 <span>
                   {Math.min(page, pages - 1) + 1} / {pages}
                 </span>
@@ -767,74 +756,70 @@ export default function MarketPage() {
                   type="button"
                   disabled={page >= pages - 1}
                   onClick={() => setPage((p) => p + 1)}
-                >
-                  下一页
-                </button>
+                >{uiText("下一页")}</button>
               </div>
             )}
           </section>
-          <aside className="market-detail" aria-label="商品详情">
+          <aside className="market-detail" aria-label={uiText("商品详情")}>
             {!current || !detail ? (
               <p className="market-status">
-                {selected && !detail ? '正在加载价格走势…' : '点击任意商品查看价格走势'}
+                {uiText(selected && !detail ? '正在加载价格走势…' : '点击任意商品查看价格走势')}
               </p>
             ) : (
               <>
                 <div className="market-detail-head">
                   <Thumb id={current.id} color={current.color} big />
                   <div>
-                    <h2>{current.name}</h2>
+                    <h2>{uiText(current.name)}</h2>
                     <a
                       href={officialUrl(detail.item.appid, detail.item.hash)}
                       target="_blank"
                       rel="noopener noreferrer"
-                    >
-                      在官方市场打开 ↗
-                    </a>
+                    >{uiText("在官方市场打开 ↗")}</a>
                   </div>
                   <button
                     type="button"
                     className={`market-star big${fav.has(current.id) ? ' on' : ''}`}
                     onClick={() => toggleFav(current.id)}
-                    aria-label="自选"
+                    aria-label={uiText("自选")}
                   >
-                    {fav.has(current.id) ? '★' : '☆'}
+                    {uiText(fav.has(current.id) ? '★' : '☆')}
                   </button>
                 </div>
                 <p className="market-detail-price">
                   <strong className={dir(current.change24)}>
-                    {current.price === null ? '售罄' : price(current.price)}
+                    {uiText(current.price === null ? '售罄' : price(current.price))}
                   </strong>
                   <span className={dir(current.change24)}>
-                    {arrow(current.change24)} <small>24h</small>
+                    {uiText(arrow(current.change24))} <small>24h</small>
                   </span>
                   <span className={dir(current.change7d)}>
-                    {arrow(current.change7d)} <small>7天</small>
+                    {uiText(arrow(current.change7d))} <small>{uiText("7天")}</small>
                   </span>
                 </p>
                 <dl className="market-stats">
                   <div>
-                    <dt>最高求购</dt>
-                    <dd>{price(current.buyPrice)}</dd>
+                    <dt>{uiText("最高求购")}</dt>
+                    <dd>{uiText(price(current.buyPrice))}</dd>
                   </div>
                   <div>
-                    <dt>买卖价差</dt>
+                    <dt>{uiText("买卖价差")}</dt>
                     <dd>
-                      {current.price !== null && current.buyPrice !== null
+                      {uiText(current.price !== null && current.buyPrice !== null
                         ? price(current.price - current.buyPrice)
-                        : '--'}
+                        : '--')}
                     </dd>
                   </div>
                   <div>
-                    <dt>在售数量</dt>
+                    <dt>{uiText("在售数量")}</dt>
                     <dd>{current.depth}</dd>
                   </div>
                   <div>
-                    <dt>求购数量</dt>
+                    <dt>{uiText("求购数量")}</dt>
                     <dd>{current.buyDepth}</dd>
                   </div>
                 </dl>
-                <div className="market-periods" role="group" aria-label="价格走势范围">
+                <div className="market-periods" role="group" aria-label={uiText("价格走势范围")}>
                   {RANGES.map((r) => (
                     <button
                       key={r.days}
@@ -842,15 +827,15 @@ export default function MarketPage() {
                       aria-pressed={range === r.days}
                       onClick={() => setRange(r.days)}
                     >
-                      {r.label}
+                      {uiText(r.label)}
                     </button>
                   ))}
                 </div>
                 <PriceChart key={`${detail.item.id}-${range}`} points={points} colors={colors} />
                 <p className="market-note">
-                  {detail.ticks < 2
+                  {uiText(detail.ticks < 2
                     ? '数据点还很少，需要多抓取几轮才会有走势。'
-                    : '最低售价走势，涨跌幅从所选范围的起点算起。'}
+                    : '最低售价走势，涨跌幅从所选范围的起点算起。')}
                 </p>
               </>
             )}

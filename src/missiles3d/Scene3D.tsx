@@ -1,3 +1,4 @@
+import { uiText } from '../shared/site-language';
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -526,32 +527,30 @@ export const Scene3D = forwardRef<SceneHandle, Props>(function Scene3D(props, re
 
   return (
     <div className="scene" ref={host}>
-      {error && (
+      {uiText(error && (
         <div className="scene-error" role="alert">
-          {error}
+          {uiText(error)}
         </div>
-      )}
+      ))}
       {!error && (
         <>
           <button
             ref={launcherLabel}
             className={`scene-label launcher ${props.active === 'launcher' ? 'active' : ''}`}
             onClick={() => props.onSelect('launcher')}
-          >
-            发射点 <span>A</span>
+          >{uiText("发射点 ")}<span>A</span>
           </button>
           <button
             ref={targetLabel}
             className={`scene-label target ${props.active === 'target' ? 'active' : ''}`}
             onClick={() => props.onSelect('target')}
-          >
-            目标点 <span>B</span>
+          >{uiText("目标点 ")}<span>B</span>
           </button>
           {props.flight && (
             <button
               ref={projectileHit}
               className="scene-missile-hotspot"
-              aria-label={`查看 ${missileName(props.flight.missile)} 当前参数`}
+              aria-label={uiText(`查看 ${missileName(props.flight.missile)} 当前参数`)}
               aria-describedby={hovered ? TELEMETRY_ID : undefined}
               onMouseEnter={() => setHovered(true)}
               onMouseLeave={(event) => {
@@ -575,18 +574,14 @@ export const Scene3D = forwardRef<SceneHandle, Props>(function Scene3D(props, re
             />
           )}
           <div className="scene-help">
-            <span className="desktop-scene-help">
-              拖动彩色箭头摆放 · 拖动黄色箭头调整发射方向 · 左键旋转 · 右键平移 · 滚轮缩放 · 悬停导弹查看参数
-            </span>
-            <span className="mobile-scene-help">
-              拖动彩色箭头摆放 · 拖动黄色箭头调整发射方向 · 单指旋转 · 双指缩放 / 平移 · 点击导弹查看参数
-            </span>
+            <span className="desktop-scene-help">{uiText("拖动彩色箭头摆放 · 拖动黄色箭头调整发射方向 · 左键旋转 · 右键平移 · 滚轮缩放 · 悬停导弹查看参数")}</span>
+            <span className="mobile-scene-help">{uiText("拖动彩色箭头摆放 · 拖动黄色箭头调整发射方向 · 单指旋转 · 双指缩放 / 平移 · 点击导弹查看参数")}</span>
           </div>
           <div className="axis-legend">
             <span className="x">X</span>
-            <span className="y">Y 高度</span>
+            <span className="y">{uiText("Y 高度")}</span>
             <span className="z">Z</span>
-            <small>网格 1 km · 各轴等比例</small>
+            <small>{uiText("网格 1 km · 各轴等比例")}</small>
           </div>
         </>
       )}

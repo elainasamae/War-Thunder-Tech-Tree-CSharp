@@ -47,7 +47,7 @@ test('an account binds, replaces and removes its game nickname; replay pages sta
 
 test('signed out, the replay page does not depend on a binding', async ({ page }) => {
   await page.route('**/api/accounts/session', (route) => route.fulfill({ json: { user: null } }));
-  await page.route('**/api/binding', (route) => route.fulfill({ status: 401, json: { error: '请先登录。' } }));
+  await page.route('**/api/binding', (route) => route.fulfill({ json: { nickname: null, boundAt: null } }));
   await page.goto('/replays/');
   await expect(page.getByLabel('玩家昵称', { exact: true })).toHaveValue('');
   await expect(page.getByRole('button', { name: /使用绑定昵称/ })).toHaveCount(0);

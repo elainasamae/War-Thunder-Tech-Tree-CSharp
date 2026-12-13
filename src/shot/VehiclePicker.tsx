@@ -1,3 +1,4 @@
+import { uiText } from '../shared/site-language';
 import { ChevronDown } from 'lucide-react';
 import { useVehicleNames } from '../shared/vehicle-display-names';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
@@ -23,10 +24,10 @@ export function NationPicker({ label, items, value, onChange }: {
     counts.set(nation, (counts.get(nation) ?? 0) + 1);
   }
   const nations = [...new Set([...NATION_ORDER, ...counts.keys()])].filter(nation => counts.has(nation));
-  return <label className="shot-field"><span>{label}</span>
-    <select aria-label={label} value={value} onChange={event => onChange(event.target.value)}>
-      <option value={ALL_NATIONS}>全部国家（{items.length}）</option>
-      {nations.map(nation => <option key={nation} value={nation}>{nation}（{counts.get(nation)}）</option>)}
+  return <label className="shot-field"><span>{uiText(label)}</span>
+    <select aria-label={uiText(label)} value={value} onChange={event => onChange(event.target.value)}>
+      <option value={ALL_NATIONS}>{uiText("全部国家（")}{items.length}）</option>
+      {nations.map(nation => <option key={nation} value={nation}>{uiText(nation)}（{counts.get(nation)}）</option>)}
     </select>
   </label>;
 }
@@ -53,8 +54,8 @@ export function GroundVehiclePicker({ side, items, value, onChange }: {
     }
   }
   return <>
-    <NationPicker label={attacking ? '攻击方国家' : '目标国家'} items={items} value={filter} onChange={selectNation} />
-    <VehiclePicker key={filter} label={attacking ? '攻击车辆' : '目标车辆'} items={choices} value={value}
+    <NationPicker label={uiText(attacking ? '攻击方国家' : '目标国家')} items={items} value={filter} onChange={selectNation} />
+    <VehiclePicker key={filter} label={uiText(attacking ? '攻击车辆' : '目标车辆')} items={choices} value={value}
       groupByNation={filter === ALL_NATIONS} onChange={onChange} />
   </>;
 }
@@ -113,7 +114,7 @@ export function VehiclePicker({ label, items: catalogue, value, onChange, aircra
   const selectedLabel = value ? labels.get(value) ?? '' : '';
   return (
     <div className="shot-field shot-picker">
-      <label htmlFor={`${id}-input`}>{label}</label>
+      <label htmlFor={`${id}-input`}>{uiText(label)}</label>
       <div className="shot-picker-box">
         <input
           ref={input}
@@ -124,8 +125,8 @@ export function VehiclePicker({ label, items: catalogue, value, onChange, aircra
           aria-autocomplete="list"
           aria-activedescendant={open && shown[active] ? `${id}-${shown[active].id}` : undefined}
           value={open ? query : selectedLabel}
-          placeholder={open ? (aircraft ? (groupByNation ? '搜索机型名称、编号或国家' : '搜索机型名称或编号')
-            : groupByNation ? '搜索车辆名称、编号、国家或车型' : '搜索车辆名称、编号或车型') : (aircraft ? '选择机型' : '选择车辆')}
+          placeholder={uiText(open ? (aircraft ? (groupByNation ? '搜索机型名称、编号或国家' : '搜索机型名称或编号')
+            : groupByNation ? '搜索车辆名称、编号、国家或车型' : '搜索车辆名称、编号或车型') : (aircraft ? '选择机型' : '选择车辆'))}
           onFocus={() => { setOpen(true); setQuery(''); }}
           onBlur={() => setOpen(false)}
           onChange={(event) => { setQuery(event.target.value); setOpen(true); }}
@@ -142,14 +143,14 @@ export function VehiclePicker({ label, items: catalogue, value, onChange, aircra
         <ul ref={list} id={`${id}-list`} role="listbox" className="shot-picker-list" onMouseDown={(event) => event.preventDefault()}>
           {shown.map((item, index) => [
             grouped && (index === 0 || country(shown[index - 1]) !== country(item)) &&
-              <li key={`group-${item.id}`} role="presentation" className="shot-picker-group">{country(item) || '其他'}</li>,
+              <li key={`group-${item.id}`} role="presentation" className="shot-picker-group">{uiText(country(item) || '其他')}</li>,
             <li key={item.id} id={`${id}-${item.id}`} data-index={index} role="option" aria-selected={item.id === value}
               className={index === active ? 'active' : undefined} onMouseEnter={() => setActive(index)} onClick={() => choose(item)}>
-              <b>{labels.get(item.id)}</b>
-              <small>{[groupByNation && !grouped ? country(item) : '', TYPES[item.type ?? '']].filter(Boolean).join(' · ')}</small>
+              <b>{uiText(labels.get(item.id))}</b>
+              <small>{uiText([groupByNation && !grouped ? country(item) : '', TYPES[item.type ?? '']].filter(Boolean).join(' · '))}</small>
             </li>,
           ])}
-          {!matches.length && <li className="shot-picker-empty">{aircraft ? '没有匹配的机型' : '没有匹配的车辆'}</li>}
+          {!matches.length && <li className="shot-picker-empty">{uiText(aircraft ? '没有匹配的机型' : '没有匹配的车辆')}</li>}
         </ul>
       )}
     </div>

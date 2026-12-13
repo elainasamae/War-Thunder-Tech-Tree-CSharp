@@ -1,8 +1,8 @@
 import React from 'react';
-import ReactDOM from 'react-dom/client';
+import { renderSite } from '../shared/render-site';
 import MissilePage from './MissilePage';
 import './missiles.css';
-ReactDOM.createRoot(document.getElementById('root')!).render(
+renderSite(
   <React.StrictMode>
     <MissilePage />
   </React.StrictMode>,

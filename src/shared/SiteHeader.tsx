@@ -1,8 +1,10 @@
-import { Crosshair, Menu, X } from 'lucide-react';
+import { localizedSiteHref, uiText } from './site-language';
+import { Crosshair, Languages, Menu, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { SiteNavigation } from './SiteNavigation';
 import { ThemeControl } from './theme';
+import { chineseSite, readLanguagePreference, saveLanguagePreference, siteLocales, type LanguagePreference } from './site-language';
 import { useClickStars } from './useClickStars';
 import './site-header.css';
 import './header-feedback.css';
@@ -32,7 +34,7 @@ export function SiteHeader({ current }: { current: string }) {
         trigger.current?.focus();
       }
     };
-    const wide = window.matchMedia('(min-width: 1200px)');
+    const wide = window.matchMedia(chineseSite ? '(min-width: 1280px)' : '(min-width: 1600px)');
     const close = () => wide.matches && setOpen(false);
     document.addEventListener('pointerdown', outside);
     document.addEventListener('keydown', escape);
@@ -58,32 +60,45 @@ export function SiteHeader({ current }: { current: string }) {
       }}
     >
       <div className="site-header-inner">
-        <a href="/" className="site-brand" aria-label="WTWIKI 首页">
+        <a href={localizedSiteHref('/')} className="site-brand" aria-label={uiText("WTWIKI 首页")}>
           <span className="site-brand-mark">
             <Crosshair size={18} aria-hidden="true" />
           </span>
           <span className="site-brand-text">
             <b>WTWIKI</b>
-            <small>战争雷霆中文工具站</small>
+            <small>{uiText("战争雷霆中文工具站")}</small>
           </span>
         </a>
         <SiteNavigation current={current} className="site-header-nav" />
         <div className="site-header-actions">
           <a
             className="site-feedback-link"
-            href="/feedback/"
-            aria-label="网站反馈"
+            href={localizedSiteHref('/feedback/')}
+            aria-label={uiText("网站反馈")}
             aria-current={current === '/feedback/' ? 'page' : undefined}
             onClick={current === '/feedback/' ? event => event.preventDefault() : undefined}
-          >
-            反馈
-          </a>
+          >{uiText("反馈")}</a>
           <ThemeControl />
+          <label className="site-language-control">
+            <Languages size={16} aria-hidden="true" />
+            <select
+              aria-label={uiText('网站语言')}
+              defaultValue={readLanguagePreference()}
+              onChange={(event) => saveLanguagePreference(event.target.value as LanguagePreference)}
+            >
+              <option value="auto">{uiText('自动')}</option>
+              {siteLocales.map((locale) => (
+                <option key={locale.code} value={locale.code} lang={locale.tag} aria-label={locale.name}>
+                  {locale.short}
+                </option>
+              ))}
+            </select>
+          </label>
           <button
             ref={trigger}
             type="button"
             className="site-menu-button"
-            aria-label="页面导航"
+            aria-label={uiText("页面导航")}
             aria-expanded={open}
             aria-controls="site-menu-panel"
             onClick={() => setOpen((value) => !value)}
@@ -94,7 +109,7 @@ export function SiteHeader({ current }: { current: string }) {
       </div>
       {open && (
         <div id="site-menu-panel" className="site-menu-panel">
-          <SiteNavigation current={current} />
+          <SiteNavigation current={current} showFeedback />
         </div>
       )}
     </header>,

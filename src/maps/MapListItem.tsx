@@ -1,3 +1,4 @@
+import { chineseSite, localizedName, uiText } from '../shared/site-language';
 import { Image } from 'lucide-react';
 
 export interface MapListRating { label: string; title: string; muted?: boolean }
@@ -7,8 +8,8 @@ export function MapListItem({ name, image, selected, onSelect, rating }: {
   onSelect: () => void; rating?: MapListRating;
 }) {
   return <button type="button" className="maps-item" aria-pressed={selected} onClick={onSelect}>
-    <span><b title={name.zh}>{name.zh}</b><small>{name.en}</small></span>
-    {rating && <em className={rating.muted ? 'maps-item-br is-pending' : 'maps-item-br'} title={rating.title}>{rating.label}</em>}
-    {image && <Image size={14} aria-label="有游戏底图" />}
+    <span><b title={localizedName(name)}>{localizedName(name)}</b>{chineseSite && name.en !== name.zh && <small>{name.en}</small>}</span>
+    {rating && <em className={rating.muted ? 'maps-item-br is-pending' : 'maps-item-br'} title={uiText(rating.title)}>{uiText(rating.label)}</em>}
+    {uiText(image && <Image size={14} aria-label={uiText("有游戏底图")} />)}
   </button>;
 }

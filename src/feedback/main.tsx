@@ -1,5 +1,6 @@
+import { uiText } from '../shared/site-language';
 import { StrictMode, useRef, useState, type FormEvent } from 'react';
-import { createRoot } from 'react-dom/client';
+import { renderSite } from '../shared/render-site';
 import { CheckCircle2, Send } from 'lucide-react';
 import { SiteHeader } from '../shared/SiteHeader';
 import { sendAnonymousForm } from '../shared/form-mail';
@@ -48,21 +49,21 @@ function FeedbackPage() {
   return <>
     <SiteHeader current="/feedback/" />
     <main className="feedback-page">
-      <h1>网站反馈</h1>
+      <h1>{uiText("网站反馈")}</h1>
       {state === 'sent' ? <section className="feedback-panel">
-        <p role="status"><CheckCircle2 size={20} aria-hidden="true" /> 邮件服务已接收你的反馈。</p>
-        <button type="button" onClick={() => { setState('editing'); requestAnimationFrame(() => field.current?.focus()); }}>再写一条</button>
+        <p role="status"><CheckCircle2 size={20} aria-hidden="true" />{uiText(" 邮件服务已接收你的反馈。")}</p>
+        <button type="button" onClick={() => { setState('editing'); requestAnimationFrame(() => field.current?.focus()); }}>{uiText("再写一条")}</button>
       </section> : <form className="feedback-panel" onSubmit={submit}>
-        <label htmlFor="feedback-content">反馈内容</label>
-        <p id="feedback-note">无需登录或填写邮箱。内容将通过 FormSubmit 匿名转发给网站维护者。</p>
+        <label htmlFor="feedback-content">{uiText("反馈内容")}</label>
+        <p id="feedback-note">{uiText("无需登录或填写邮箱。内容将通过 FormSubmit 匿名转发给网站维护者。")}</p>
         <textarea id="feedback-content" ref={field} aria-describedby="feedback-note" required maxLength={4000}
-          placeholder="遇到了什么问题，或希望网站怎样改进？" value={message} readOnly={state === 'sending'}
+          placeholder={uiText("遇到了什么问题，或希望网站怎样改进？")} value={message} readOnly={state === 'sending'}
           onChange={event => { setMessage(event.target.value); setError(''); }} />
-        {error && <p role="alert">{error}</p>}
+        {uiText(error && <p role="alert">{uiText(error)}</p>)}
         <div className="feedback-actions">
-          <span>{message.length.toLocaleString()} / 4,000</span>
+          <span>{uiText(message.length.toLocaleString())} / 4,000</span>
           <button className="primary-button" type="submit" disabled={state === 'sending'}>
-            <Send size={16} aria-hidden="true" />{state === 'sending' ? '正在发送…' : '匿名发送'}
+            <Send size={16} aria-hidden="true" />{uiText(state === 'sending' ? '正在发送…' : '匿名发送')}
           </button>
         </div>
       </form>}
@@ -70,4 +71,4 @@ function FeedbackPage() {
   </>;
 }
 
-createRoot(document.getElementById('root')!).render(<StrictMode><FeedbackPage /></StrictMode>);
+renderSite(<StrictMode><FeedbackPage /></StrictMode>);

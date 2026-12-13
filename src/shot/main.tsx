@@ -1,5 +1,6 @@
+import { chineseSite, uiText } from '../shared/site-language';
 import { createElement, StrictMode, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { createRoot } from 'react-dom/client';
+import { renderSite } from '../shared/render-site';
 import { Eye, EyeOff, Play, RotateCcw, Repeat, ShieldCheck } from 'lucide-react';
 import { SiteHeader } from '../shared/SiteHeader';
 import { useVehicleNames } from '../shared/vehicle-display-names';
@@ -158,36 +159,36 @@ function ShotPage({ switcher }: { switcher: ReactNode }) {
       <main className="shot-main">
         <div className="shot-heading">
           <span className="shot-eyebrow">VEHICLE MODELS</span>
-          <h1>载具模型</h1>
-          {switcher}
-          <p>点击车体在当前视角观看命中轨迹。拖动可旋转查看，点击「重播」可再次播放。当前开放 Ⅶ 级及以上车辆。</p>
+          <h1>{uiText("载具模型")}</h1>
+          {uiText(switcher)}
+          <p>{uiText("点击车体在当前视角观看命中轨迹。拖动可旋转查看，点击「重播」可再次播放。当前开放 Ⅶ 级及以上车辆。")}</p>
         </div>
-        {error ? <div role="alert" className="shot-empty">{error}</div> : !model || !target || !attacker ? <div role="status" className="shot-empty">正在加载模拟数据…</div> : (
+        {error ? <div role="alert" className="shot-empty">{uiText(error)}</div> : !model || !target || !attacker ? <div role="status" className="shot-empty">{uiText("正在加载模拟数据…")}</div> : (
           <div className="shot-layout">
-            <section className="shot-panel shot-controls" aria-label="射击设置">
-              <h2>攻击方</h2>
+            <section className="shot-panel shot-controls" aria-label={uiText("射击设置")}>
+              <h2>{uiText("攻击方")}</h2>
               <GroundVehiclePicker side="attacker" items={attackers} value={attackerId} onChange={(id) => {
                 if (id !== attackerId) setResult(null);
                 setAttackerId(id);
                 setShellName('');
               }} />
-              <label className="shot-field"><span>弹药</span>
+              <label className="shot-field"><span>{uiText("弹药")}</span>
                 <select value={shell?.name} onChange={(event) => setShellName(event.target.value)}>
-                  {attacker.shells.map((s) => <option key={s.name} value={s.name}>{s.belt ? (s.name === 'Default' ? '默认弹链' : `${s.name}（弹链）`) : s.name} · {FAMILY_LABELS[s.family]}</option>)}
+                  {attacker.shells.map((s) => <option key={s.name} value={s.name}>{uiText(s.belt ? (s.name === 'Default' ? '默认弹链' : `${s.name}（弹链）`) : s.name)} · {uiText(FAMILY_LABELS[s.family])}</option>)}
                 </select>
               </label>
               {shell && <dl className="shot-facts">
-                <div><dt>弹种</dt><dd>{FAMILY_LABELS[shell.family]}（{shell.type}）</dd></div>
-                {shell.belt && <p className="shot-muted">弹链按其中穿深最高的弹种，模拟单发命中。</p>}
-                {shell.caliber && <div><dt>口径</dt><dd>{shell.caliber} 毫米</dd></div>}
-                {shell.velocity && <div><dt>初速</dt><dd>{shell.velocity} 米/秒</dd></div>}
-                {shell.tnt ? <div><dt>TNT 当量</dt><dd>{shell.tnt} 千克</dd></div> : null}
-                <div><dt>垂直穿深</dt><dd>{powerAtRange !== undefined ? `${Math.round(powerAtRange)} 毫米（${range} 米）` : `${shell.table[0][0]} 毫米（${shell.distances[0]} 米）`}</dd></div>
+                <div><dt>{uiText("弹种")}</dt><dd>{uiText(FAMILY_LABELS[shell.family])}（{uiText(shell.type)}）</dd></div>
+                {shell.belt && <p className="shot-muted">{uiText("弹链按其中穿深最高的弹种，模拟单发命中。")}</p>}
+                {shell.caliber && <div><dt>{uiText("口径")}</dt><dd>{shell.caliber}{uiText(" 毫米")}</dd></div>}
+                {shell.velocity && <div><dt>{uiText("初速")}</dt><dd>{shell.velocity}{uiText(" 米/秒")}</dd></div>}
+                {shell.tnt ? <div><dt>{uiText("TNT 当量")}</dt><dd>{shell.tnt}{uiText(" 千克")}</dd></div> : null}
+                <div><dt>{uiText("垂直穿深")}</dt><dd>{uiText(powerAtRange !== undefined ? `${Math.round(powerAtRange)} 毫米（${range} 米）` : `${shell.table[0][0]} 毫米（${shell.distances[0]} 米）`)}</dd></div>
               </dl>}
-              <label className="shot-field"><span>射击距离 <b>{range} 米</b></span>
+              <label className="shot-field"><span>{uiText("射击距离 ")}<b>{range}{uiText(" 米")}</b></span>
                 <input type="range" min={10} max={2500} step={10} value={range} onChange={(event) => setRange(Number(event.target.value))} />
               </label>
-              <h2>目标</h2>
+              <h2>{uiText("目标")}</h2>
               <GroundVehiclePicker side="target" items={targets} value={targetId} onChange={(id) => {
                 if (id !== targetId) {
                   setResult(null);
@@ -195,107 +196,107 @@ function ShotPage({ switcher }: { switcher: ReactNode }) {
                 }
                 setTargetId(id);
               }} />
-              <p className="shot-crew-line">乘员 {target.crew.length} 人：{target.crew.map((r) => ROLE_LABELS[r] ?? r).join('、')}
-                {measured ? ' · 装甲与内部布局：游戏损伤模型实测' : target.armor.turretFront?.volumetric ? ' · 炮塔正面数值可能偏低' : ''}{target.autoloader ? ' · 自动装弹机' : ''}{target.bustle ? (target.blowout ? ' · 尾舱弹药带泄压板' : ' · 尾舱弹药') : ''}</p>
+              <p className="shot-crew-line">{chineseSite ? `${uiText('乘员')} ${target.crew.length} 人：` : `${uiText('乘员')} (${target.crew.length}): `}{target.crew.map((r) => uiText(ROLE_LABELS[r] ?? r)).join(chineseSite ? '、' : ', ')}
+                {uiText(measured ? ' · 装甲与内部布局：游戏损伤模型实测' : target.armor.turretFront?.volumetric ? ' · 炮塔正面数值可能偏低' : '')}{uiText(target.autoloader ? ' · 自动装弹机' : '')}{uiText(target.bustle ? (target.blowout ? ' · 尾舱弹药带泄压板' : ' · 尾舱弹药') : '')}</p>
               {measured?.hullProfile ? <div className="shot-slopes">
-                <p className="shot-muted">车体外形为游戏损伤模型实测：首上倾角 <b>{slope.upper}°</b>、首下倾角 <b>{slope.lower}°</b>（与竖直方向夹角）。</p>
+                <p className="shot-muted">{uiText("车体外形为游戏损伤模型实测：首上倾角 ")}<b>{slope.upper}°</b>{uiText("、首下倾角 ")}<b>{slope.lower}°</b>{uiText("（与竖直方向夹角）。")}</p>
               </div> : <div className="shot-slopes">
-                <label className="shot-field"><span>车体上首倾角 <b>{slope.upper}°</b></span>
+                <label className="shot-field"><span>{uiText("车体上首倾角 ")}<b>{slope.upper}°</b></span>
                   <input type="range" min={0} max={85} step={1} value={slope.upper} onChange={(event) => setSlopes({ ...slope, upper: Number(event.target.value) })} />
                 </label>
-                <label className="shot-field"><span>车体下首倾角 <b>{slope.lower}°</b></span>
+                <label className="shot-field"><span>{uiText("车体下首倾角 ")}<b>{slope.lower}°</b></span>
                   <input type="range" min={0} max={70} step={1} value={slope.lower} onChange={(event) => setSlopes({ ...slope, lower: Number(event.target.value) })} />
                 </label>
-                <p className="shot-muted">{slopes ? '已手动调整倾角。' : defaultSlopes(target, measured).source === 'measured' ? '倾角为游戏损伤模型实测值。' : defaultSlopes(target).source === 'reference'
+                <p className="shot-muted">{uiText(slopes ? '已手动调整倾角。' : defaultSlopes(target, measured).source === 'measured' ? '倾角为游戏损伤模型实测值。' : defaultSlopes(target).source === 'reference'
                   ? '游戏文件不含装甲倾角，当前为该车系的参考实车倾角。'
-                  : `游戏文件不含装甲倾角，当前按车辆级别估算（${target.rank ? `${'Ⅰ Ⅱ Ⅲ Ⅳ Ⅴ Ⅵ Ⅶ Ⅷ'.split(' ')[target.rank - 1] ?? target.rank} 级` : '级别未知'}），可按实车调整。`}
-                  {slopes && <button type="button" className="shot-link" onClick={() => setSlopes(null)}>恢复默认值</button>}</p>
+                  : `游戏文件不含装甲倾角，当前按车辆级别估算（${target.rank ? `${'Ⅰ Ⅱ Ⅲ Ⅳ Ⅴ Ⅵ Ⅶ Ⅷ'.split(' ')[target.rank - 1] ?? target.rank} 级` : '级别未知'}），可按实车调整。`)}
+                  {slopes && <button type="button" className="shot-link" onClick={() => setSlopes(null)}>{uiText("恢复默认值")}</button>}</p>
               </div>}
-              {loadingModel && <p className="shot-muted" role="status">正在加载游戏损伤模型…</p>}
+              {loadingModel && <p className="shot-muted" role="status">{uiText("正在加载游戏损伤模型…")}</p>}
             </section>
 
-            <section className="shot-stage" aria-label="车辆模型">
+            <section className="shot-stage" aria-label={uiText("车辆模型")}>
               <div className="shot-toolbar">
-                <div className="shot-views">{VIEWS.map(([v, label]) => <button key={v} onClick={() => (showExterior ? exterior.current : scene.current)?.view(v)}>{label}</button>)}</div>
-                {exteriorUrl && <button aria-pressed={showProtection} onClick={() => {
+                <div className="shot-views">{VIEWS.map(([v, label]) => <button key={v} onClick={() => (showExterior ? exterior.current : scene.current)?.view(v)}>{uiText(label)}</button>)}</div>
+                {uiText(exteriorUrl && <button aria-pressed={showProtection} onClick={() => {
                   setViewMode(showProtection ? 'exterior' : 'protection');
                   setResult(null); setStats(null);
-                }}><ShieldCheck size={15} />保护分析</button>}
+                }}><ShieldCheck size={15} />{uiText("保护分析")}</button>)}
                 <button aria-pressed={xray} onClick={() => {
                   setViewMode(xray ? 'exterior' : 'xray');
                   setResult(null); setStats(null);
-                }}>{xray ? <EyeOff size={15} /> : <Eye size={15} />}{xray ? '外观' : '透视'}</button>
-                {showExterior && exteriorShot?.hit && <button onClick={() => exterior.current?.replay()}><Play size={15} />重播</button>}
-                {showExterior && exteriorShot && <button onClick={() => { exterior.current?.clear(); setExteriorShot(null); }}><RotateCcw size={15} />清除</button>}
-                {!showExterior && result && result.outcome !== 'miss' && <button onClick={() => scene.current?.replay()}><Play size={15} />重播</button>}
-                {!showExterior && result && <button onClick={() => { setResult(null); setStats(null); }}><RotateCcw size={15} />清除</button>}
+                }}>{xray ? <EyeOff size={15} /> : <Eye size={15} />}{uiText(xray ? '外观' : '透视')}</button>
+                {showExterior && exteriorShot?.hit && <button onClick={() => exterior.current?.replay()}><Play size={15} />{uiText("重播")}</button>}
+                {showExterior && exteriorShot && <button onClick={() => { exterior.current?.clear(); setExteriorShot(null); }}><RotateCcw size={15} />{uiText("清除")}</button>}
+                {!showExterior && result && result.outcome !== 'miss' && <button onClick={() => scene.current?.replay()}><Play size={15} />{uiText("重播")}</button>}
+                {!showExterior && result && <button onClick={() => { setResult(null); setStats(null); }}><RotateCcw size={15} />{uiText("清除")}</button>}
               </div>
               {showExterior && createElement('wt-vehicle-exterior', {
                 key: target.id, className: 'shot-scene', ref: exterior, src: exteriorUrl, damageHistory, 'aria-label': vehicleNames.label(target.id, target.name) + ' 游戏外观',
                 onreplaytier: (event: CustomEvent<number>) => setVisibleCrewGroups(event.detail), onexteriorshot: (event: CustomEvent<boolean>) => exteriorFired(event.detail),
               })}
               {!showExterior && <ShotScene ref={scene} vehicleId={target.id} skin={target.paint} colors={colors} model={model} result={result} xray={xray} onShoot={xray ? undefined : fire} onHover={setHover} />}
-              <div className="shot-hint" role="status">{inspectHit ? (hasInterior ? '轨迹示意 · 拖动可旋转查看，点击车体可再次开火。' : interiorMessage) : showExterior ? (exteriorShot ? `第 ${exteriorShot.count} 发 · ${exteriorShot.hit ? '命中车体' : '未命中'}` : '左键拖动旋转，按住右键拖动平移，滚轮缩放。点击车体开火。')
+              <div className="shot-hint" role="status">{uiText(inspectHit ? (hasInterior ? '轨迹示意 · 拖动可旋转查看，点击车体可再次开火。' : interiorMessage) : showExterior ? (exteriorShot ? `第 ${exteriorShot.count} 发 · ${exteriorShot.hit ? '命中车体' : '未命中'}` : '左键拖动旋转，按住右键拖动平移，滚轮缩放。点击车体开火。')
                 : xray ? '左键拖动旋转，按住右键拖动平移，滚轮或双指缩放。'
                 : hoverArmor ? `${ZONE_LABELS[hover!]}：动能等效 ${hoverArmor.k} 毫米 · 化学能等效 ${hoverArmor.c} 毫米${target.era[hover!] ? ' · 有爆炸反应装甲' : ''}`
-                : '左键拖动旋转，按住右键拖动平移，滚轮缩放。点击车体开火。'}</div>
-              {inspectHit && <ul className="shot-legend" aria-label="命中轨迹"><li><i className="lg-shell" />弹道</li><li><i className="lg-pen" />弹芯</li><li><i className="lg-spall" />破片</li></ul>}
+                : '左键拖动旋转，按住右键拖动平移，滚轮缩放。点击车体开火。')}</div>
+              {inspectHit && <ul className="shot-legend" aria-label={uiText("命中轨迹")}><li><i className="lg-shell" />{uiText("弹道")}</li><li><i className="lg-pen" />{uiText("弹芯")}</li><li><i className="lg-spall" />{uiText("破片")}</li></ul>}
               {!showExterior && <ul className="shot-legend">
-                {!xray && <><li><i className="lg-shell" />弹道</li><li><i className="lg-aim" />原弹道（被爆反偏转）</li><li><i className="lg-pen" />弹芯</li><li><i className="lg-spall" />装甲破片</li><li><i className="lg-jet" />金属射流</li><li><i className="lg-frag" />弹体破片</li><li><i className="lg-pressure" />超压</li></>}
-                <li><i className="lg-crew" style={swatch(colors.crew)} />乘员</li><li><i className="lg-ammo" style={swatch(colors.ammo)} />弹药</li><li><i className="lg-fuel" style={swatch(colors.fuel)} />燃油</li>{model.mesh?.some(({ part }) => part.l) && <li><i className="lg-liner" style={swatch(colors.liner)} />防崩落内衬</li>}{!xray && <><li><i className="lg-dmg" />受损</li><li><i className="lg-dead" />摧毁 / 阵亡</li></>}
+                {!xray && <><li><i className="lg-shell" />{uiText("弹道")}</li><li><i className="lg-aim" />{uiText("原弹道（被爆反偏转）")}</li><li><i className="lg-pen" />{uiText("弹芯")}</li><li><i className="lg-spall" />{uiText("装甲破片")}</li><li><i className="lg-jet" />{uiText("金属射流")}</li><li><i className="lg-frag" />{uiText("弹体破片")}</li><li><i className="lg-pressure" />{uiText("超压")}</li></>}
+                <li><i className="lg-crew" style={swatch(colors.crew)} />{uiText("乘员")}</li><li><i className="lg-ammo" style={swatch(colors.ammo)} />{uiText("弹药")}</li><li><i className="lg-fuel" style={swatch(colors.fuel)} />{uiText("燃油")}</li>{model.mesh?.some(({ part }) => part.l) && <li><i className="lg-liner" style={swatch(colors.liner)} />{uiText("防崩落内衬")}</li>}{!xray && <><li><i className="lg-dmg" />{uiText("受损")}</li><li><i className="lg-dead" />{uiText("摧毁 / 阵亡")}</li></>}
               </ul>}
             </section>
 
-            <section className="shot-panel shot-result" aria-label={panelTitle} aria-live="polite">
-              <h2>{panelTitle}</h2>
-              {showExterior && exteriorShot && <p className="exterior-shot-result"><b>{exteriorShot.hit ? '命中车体' : '未命中'}</b> · 第 {exteriorShot.count} 发</p>}
+            <section className="shot-panel shot-result" aria-label={uiText(panelTitle)} aria-live="polite">
+              <h2>{uiText(panelTitle)}</h2>
+              {showExterior && exteriorShot && <p className="exterior-shot-result"><b>{uiText(exteriorShot.hit ? '命中车体' : '未命中')}</b>{uiText(" · 第 ")}{exteriorShot.count}{uiText(" 发")}</p>}
               {inspectHit && <ReplayCrewStatus members={hasCrewReplay ? crew : target.crew.map((role, i) => ({ id: String(i), label: ROLE_LABELS[role] ?? role }))}
                 groups={replayGroups} visible={visibleCrewGroups} />}
               {showProtection ? <dl className="shot-facts">
-                <div><dt>车辆</dt><dd>{vehicleNames.label(target.id, target.name)}</dd></div>
-                <div><dt>乘员</dt><dd>{target.crew.length} 人</dd></div>
-                {Object.keys(target.era).length > 0 && <div><dt>反应装甲</dt><dd>已配备</dd></div>}
-                {target.blowout && <div><dt>泄压板</dt><dd>已配备</dd></div>}
-                {damageMesh?.parts.some((part) => part.l) && <div><dt>防崩落内衬</dt><dd>已配备</dd></div>}
-              </dl> : xray ? null : showExterior ? !exteriorShot && <p className="shot-muted">点击模型即可开火。</p> : !result ? <p className="shot-muted">点击模型即可开火。</p> : <>
+                <div><dt>{uiText("车辆")}</dt><dd>{uiText(vehicleNames.label(target.id, target.name))}</dd></div>
+                <div><dt>{uiText("乘员")}</dt><dd>{target.crew.length}{uiText(" 人")}</dd></div>
+                {Object.keys(target.era).length > 0 && <div><dt>{uiText("反应装甲")}</dt><dd>{uiText("已配备")}</dd></div>}
+                {target.blowout && <div><dt>{uiText("泄压板")}</dt><dd>{uiText("已配备")}</dd></div>}
+                {damageMesh?.parts.some((part) => part.l) && <div><dt>{uiText("防崩落内衬")}</dt><dd>{uiText("已配备")}</dd></div>}
+              </dl> : xray ? null : showExterior ? !exteriorShot && <p className="shot-muted">{uiText("点击模型即可开火。")}</p> : !result ? <p className="shot-muted">{uiText("点击模型即可开火。")}</p> : <>
                 <div className={`shot-verdict v-${result.outcome === 'pen' ? result.verdict : result.outcome}`}>
-                  <b>{OUTCOME_LABELS[result.outcome]}</b><span>{result.summary}</span>
+                  <b>{uiText(OUTCOME_LABELS[result.outcome])}</b><span>{uiText(result.summary)}</span>
                 </div>
                 {result.hit && <dl className="shot-facts">
-                  <div><dt>命中部位</dt><dd>{ZONE_LABELS[result.hit.zone]}</dd></div>
-                  <div><dt>入射角</dt><dd>{result.hit.angle.toFixed(1)}°</dd></div>
-                  <div><dt>{result.game ? '外层等效装甲' : result.hit.measured ? '实测视线装甲' : '等效装甲'}</dt><dd>{Math.round(result.hit.armor)} 毫米{result.hit.era ? `（含爆反 ${Math.round(result.hit.era.value)}${result.hit.era.deflection ? `，弹芯偏转 ${result.hit.era.deflection.toFixed(0)}°` : ''}）` : ''}{!result.hit.measured && target.armor[result.hit.zone]?.volumetric ? '（可能偏低）' : ''}</dd></div>
-                  <div><dt>{result.game ? '穿深' : result.hit.measured ? '该方向视线穿深' : '该角度穿深'}</dt><dd>{Math.round(result.hit.pen)} 毫米</dd></div>
-                  <div><dt>余量</dt><dd className={result.hit.margin >= 0 ? 'pos' : 'neg'}>{result.hit.margin >= 0 ? '+' : ''}{Math.round(result.hit.margin)} 毫米</dd></div>
+                  <div><dt>{uiText("命中部位")}</dt><dd>{uiText(ZONE_LABELS[result.hit.zone])}</dd></div>
+                  <div><dt>{uiText("入射角")}</dt><dd>{uiText(result.hit.angle.toFixed(1))}°</dd></div>
+                  <div><dt>{uiText(result.game ? '外层等效装甲' : result.hit.measured ? '实测视线装甲' : '等效装甲')}</dt><dd>{Math.round(result.hit.armor)}{uiText(" 毫米")}{uiText(result.hit.era ? `（含爆反 ${Math.round(result.hit.era.value)}${result.hit.era.deflection ? `，弹芯偏转 ${result.hit.era.deflection.toFixed(0)}°` : ''}）` : '')}{uiText(!result.hit.measured && target.armor[result.hit.zone]?.volumetric ? '（可能偏低）' : '')}</dd></div>
+                  <div><dt>{uiText(result.game ? '穿深' : result.hit.measured ? '该方向视线穿深' : '该角度穿深')}</dt><dd>{Math.round(result.hit.pen)}{uiText(" 毫米")}</dd></div>
+                  <div><dt>{uiText("余量")}</dt><dd className={result.hit.margin >= 0 ? 'pos' : 'neg'}>{uiText(result.hit.margin >= 0 ? '+' : '')}{Math.round(result.hit.margin)}{uiText(" 毫米")}</dd></div>
                 </dl>}
-                <h3>乘员</h3>
-                <ul className="shot-states">{crew.map((m) => { const s = result.modules[m.id].state; return <li key={m.id} className={`s-${s}`}><span>{m.label}</span><b>{s === 'destroyed' ? '阵亡' : s === 'damaged' ? '负伤' : '完好'}</b></li>; })}</ul>
-                {damaged.length > 0 && <><h3>受损模块</h3><ul className="shot-states">{damaged.map((m) => { const r = result.modules[m.id]; return <li key={m.id} className={`s-${r.state}`}><span>{m.label}</span><b>{r.detonated ? '殉爆' : r.fire ? '起火' : STATE_LABELS[r.state]}</b></li>; })}</ul></>}
-                <h3>过程</h3>
-                <ol className="shot-log">{result.log.map((line, i) => <li key={i}>{line}</li>)}</ol>
-                <button className="shot-repeat" onClick={repeat}><Repeat size={15} />同一射击重复模拟 100 次</button>
+                <h3>{uiText("乘员")}</h3>
+                <ul className="shot-states">{crew.map((m) => { const s = result.modules[m.id].state; return <li key={m.id} className={`s-${s}`}><span>{uiText(m.label)}</span><b>{uiText(s === 'destroyed' ? '阵亡' : s === 'damaged' ? '负伤' : '完好')}</b></li>; })}</ul>
+                {damaged.length > 0 && <><h3>{uiText("受损模块")}</h3><ul className="shot-states">{damaged.map((m) => { const r = result.modules[m.id]; return <li key={m.id} className={`s-${r.state}`}><span>{uiText(m.label)}</span><b>{uiText(r.detonated ? '殉爆' : r.fire ? '起火' : STATE_LABELS[r.state])}</b></li>; })}</ul></>}
+                <h3>{uiText("过程")}</h3>
+                <ol className="shot-log">{result.log.map((line, i) => <li key={i}>{uiText(line)}</li>)}</ol>
+                <button className="shot-repeat" onClick={repeat}><Repeat size={15} />{uiText("同一射击重复模拟 100 次")}</button>
                 {stats && <dl className="shot-facts shot-stats">
-                  <div><dt>击穿</dt><dd>{stats.pen}%</dd></div><div><dt>跳弹</dt><dd>{stats.ricochet}%</dd></div>
-                  <div><dt>弹药殉爆摧毁</dt><dd>{stats.destroyed}%</dd></div><div><dt>失去战斗力</dt><dd>{stats.knockedOut}%</dd></div>
-                  <div><dt>起火</dt><dd>{stats.fire}%</dd></div><div><dt>平均阵亡</dt><dd>{(stats.crewKilled / stats.runs).toFixed(2)} 人</dd></div>
-                  {crew.map((m) => <div key={m.id}><dt>{m.label}阵亡</dt><dd>{stats.crew[m.id] ?? 0}%</dd></div>)}
+                  <div><dt>{uiText("击穿")}</dt><dd>{stats.pen}%</dd></div><div><dt>{uiText("跳弹")}</dt><dd>{stats.ricochet}%</dd></div>
+                  <div><dt>{uiText("弹药殉爆摧毁")}</dt><dd>{stats.destroyed}%</dd></div><div><dt>{uiText("失去战斗力")}</dt><dd>{stats.knockedOut}%</dd></div>
+                  <div><dt>{uiText("起火")}</dt><dd>{stats.fire}%</dd></div><div><dt>{uiText("平均阵亡")}</dt><dd>{uiText((stats.crewKilled / stats.runs).toFixed(2))}{uiText(" 人")}</dd></div>
+                  {crew.map((m) => <div key={m.id}><dt>{uiText(`${m.label}阵亡`)}</dt><dd>{stats.crew[m.id] ?? 0}%</dd></div>)}
                 </dl>}
               </>}
               {!showProtection && <details className="shot-armor">
-                <summary>{vehicleNames.label(target.id, target.name)} 装甲数据</summary>
+                <summary>{uiText(vehicleNames.label(target.id, target.name))}{uiText(" 装甲数据")}</summary>
                 {measured && <>
-                  <p className="shot-muted">游戏损伤模型实测（视线厚度，毫米）。典型为该部位中位数，弱点 / 强区为 20% / 80% 分位。</p>
-                  <table><thead><tr><th>部位</th><th>典型</th><th>弱点</th><th>强区</th><th>化学能</th></tr></thead>
-                    <tbody>{(Object.keys(ZONE_LABELS) as Zone[]).filter((z) => measured.zones[z]).map((z) => { const a = measured.zones[z]!; return <tr key={z}><td>{ZONE_LABELS[z]}{target.era[z] ? ' *' : ''}</td><td>{a.k}</td><td>{a.kWeak}</td><td>{a.kStrong}</td><td>{a.c}</td></tr>; })}</tbody>
+                  <p className="shot-muted">{uiText("游戏损伤模型实测（视线厚度，毫米）。典型为该部位中位数，弱点 / 强区为 20% / 80% 分位。")}</p>
+                  <table><thead><tr><th>{uiText("部位")}</th><th>{uiText("典型")}</th><th>{uiText("弱点")}</th><th>{uiText("强区")}</th><th>{uiText("化学能")}</th></tr></thead>
+                    <tbody>{(Object.keys(ZONE_LABELS) as Zone[]).filter((z) => measured.zones[z]).map((z) => { const a = measured.zones[z]!; return <tr key={z}><td>{uiText(ZONE_LABELS[z])}{uiText(target.era[z] ? ' *' : '')}</td><td>{a.k}</td><td>{a.kWeak}</td><td>{a.kStrong}</td><td>{a.c}</td></tr>; })}</tbody>
                   </table>
-                  <p className="shot-muted">以下为游戏文件中各部位的标称数据：</p>
+                  <p className="shot-muted">{uiText("以下为游戏文件中各部位的标称数据：")}</p>
                 </>}
-                <table><thead><tr><th>部位</th><th>动能</th><th>化学能</th><th>来源部件</th></tr></thead>
-                  <tbody>{(Object.keys(ZONE_LABELS) as Zone[]).filter((z) => target.armor[z]).map((z) => { const a = target.armor[z]!; return <tr key={z}><td>{ZONE_LABELS[z]}{target.era[z] ? ' *' : ''}{a.est ? '（估）' : ''}{a.volumetric ? '（偏低）' : ''}</td><td>{a.k}</td><td>{a.c}</td><td><code>{a.layers.map((l) => `${l.part} ${l.t}×${l.kq}`).join(' + ')}</code></td></tr>; })}</tbody>
+                <table><thead><tr><th>{uiText("部位")}</th><th>{uiText("动能")}</th><th>{uiText("化学能")}</th><th>{uiText("来源部件")}</th></tr></thead>
+                  <tbody>{(Object.keys(ZONE_LABELS) as Zone[]).filter((z) => target.armor[z]).map((z) => { const a = target.armor[z]!; return <tr key={z}><td>{uiText(ZONE_LABELS[z])}{uiText(target.era[z] ? ' *' : '')}{uiText(a.est ? '（估）' : '')}{uiText(a.volumetric ? '（偏低）' : '')}</td><td>{a.k}</td><td>{a.c}</td><td><code>{uiText(a.layers.map((l) => `${l.part} ${l.t}×${l.kq}`).join(' + '))}</code></td></tr>; })}</tbody>
                 </table>
-                {Object.keys(target.era).length > 0 && <p className="shot-muted">{model.era ? '* 带爆炸反应装甲：弹道穿过哪块爆反，就按该块在游戏文件中的等效值增加防护；重型爆反会使尾翼稳定脱壳穿甲弹的弹芯偏转。' : '* 带爆炸反应装甲，命中时有 80% 概率触发额外防护。'}</p>}
-                {target.estimated && <p className="shot-muted">（估）：游戏文件未给出该部位厚度，按相邻部位推算。</p>}
-                {!measured && Object.values(target.armor).some((a) => a?.volumetric) && <p className="shot-muted">（偏低）：该部位在游戏中是体积装甲，厚度按实车三维外形计算，游戏文件中的数值只是默认值，此处结果可能偏低。</p>}
+                {Object.keys(target.era).length > 0 && <p className="shot-muted">{uiText(model.era ? '* 带爆炸反应装甲：弹道穿过哪块爆反，就按该块在游戏文件中的等效值增加防护；重型爆反会使尾翼稳定脱壳穿甲弹的弹芯偏转。' : '* 带爆炸反应装甲，命中时有 80% 概率触发额外防护。')}</p>}
+                {target.estimated && <p className="shot-muted">{uiText("（估）：游戏文件未给出该部位厚度，按相邻部位推算。")}</p>}
+                {!measured && Object.values(target.armor).some((a) => a?.volumetric) && <p className="shot-muted">{uiText("（偏低）：该部位在游戏中是体积装甲，厚度按实车三维外形计算，游戏文件中的数值只是默认值，此处结果可能偏低。")}</p>}
               </details>}
             </section>
           </div>
@@ -304,4 +305,4 @@ function ShotPage({ switcher }: { switcher: ReactNode }) {
     </div>
   );
 }
-createRoot(document.getElementById('root')!).render(<StrictMode><GaragePage Ground={ShotPage} header={<SiteHeader current="/models/" />} /></StrictMode>);
+renderSite(<StrictMode><GaragePage Ground={ShotPage} header={<SiteHeader current="/models/" />} /></StrictMode>);

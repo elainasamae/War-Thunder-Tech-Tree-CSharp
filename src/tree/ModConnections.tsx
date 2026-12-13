@@ -1,3 +1,4 @@
+import { uiText } from '../shared/site-language';
 import { useEffect, useId, useState, type RefObject } from 'react';
 
 interface Connection {
@@ -88,7 +89,7 @@ export default function ModConnections({ grid, connections }: Props) {
           strokeWidth="2"
           markerEnd={`url(#${marker})`}
         >
-          <title>{path.label}</title>
+          <title>{uiText(path.label)}</title>
         </path>
       ))}
     </svg>

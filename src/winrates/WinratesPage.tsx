@@ -1,3 +1,4 @@
+import { uiText } from '../shared/site-language';
 import { useEffect, useState } from 'react';
 import { SiteHeader } from '../shared/SiteHeader';
 import { useVehicleNames } from '../shared/vehicle-display-names';
@@ -65,17 +66,16 @@ function NationView({ data, bracketId, onBracket }: { data: Data; bracketId: str
   return (
     <>
       <div className="winrate-toolbar">
-        <div className="winrate-tabs" role="group" aria-label="对局权重">
+        <div className="winrate-tabs" role="group" aria-label={uiText("对局权重")}>
           {data.brackets.map((b) => (
             <button key={b.id} type="button" aria-pressed={b.id === bracket.id} onClick={() => onBracket(b.id)}>
-              {b.label}
-              <small>{count(b.battles)} 局</small>
+              {uiText(b.label)}
+              <small>{uiText(count(b.battles))}{uiText(" 局")}</small>
             </button>
           ))}
         </div>
         <p className="winrate-meta">
-          {dayLabel(data.from)}至{dayLabel(data.to)} · 抽样 {count(bracket.battles)} 局 · {count(games)} 人次
-        </p>
+          {uiText(dayLabel(data.from))}{uiText("至")}{uiText(dayLabel(data.to))}{uiText(" · 抽样 ")}{uiText(count(bracket.battles))}{uiText(" 局 · ")}{uiText(count(games))}{uiText(" 人次")}</p>
       </div>
       {bracket.nations.length ? (
         <ol className="winrate-list">
@@ -87,17 +87,17 @@ function NationView({ data, bracketId, onBracket }: { data: Data; bracketId: str
                 <span className="winrate-rank">{i + 1}</span>
                 <span className="winrate-nation">
                   {country && <img src={country.flag} alt="" />}
-                  {country?.name ?? n.nation}
+                  {uiText(country?.name ?? n.nation)}
                 </span>
                 <RateBar rate={rate} />
-                <strong className={rate >= 0.5 ? 'is-up' : 'is-down'}>{percent(rate)}</strong>
-                <small title={`胜 ${count(n.wins)} / ${count(n.games)} 人次`}>{count(n.games)} 人次</small>
+                <strong className={rate >= 0.5 ? 'is-up' : 'is-down'}>{uiText(percent(rate))}</strong>
+                <small title={uiText(`胜 ${count(n.wins)} / ${count(n.games)} 人次`)}>{uiText(count(n.games))}{uiText(" 人次")}</small>
               </li>
             );
           })}
         </ol>
       ) : (
-        <p className="winrate-status">这个月的这个权重段还没有抽到对局，正在持续抽样。</p>
+        <p className="winrate-status">{uiText("这个月的这个权重段还没有抽到对局，正在持续抽样。")}</p>
       )}
     </>
   );
@@ -109,25 +109,25 @@ function TankRow({ tank, rank }: { tank: Tank; rank?: number }) {
   const rate = tank.games > 0 ? tank.winRate : null;
   return (
     <li className={rank === undefined ? 'is-few' : ''}>
-      <span className="winrate-rank">{rank ?? '–'}</span>
+      <span className="winrate-rank">{uiText(rank ?? '–')}</span>
       <span className="winrate-tank-image">
-        {tank.image && (
+        {uiText(tank.image && (
           <img src={tank.image} alt="" loading="lazy" onError={(e) => (e.currentTarget.style.visibility = 'hidden')} />
-        )}
+        ))}
       </span>
       <span className="winrate-tank">
-        <b>{names.label(tank.id, tank.name)}</b>
+        <b>{uiText(names.label(tank.id, tank.name))}</b>
         <small>
           {country && <img src={country.flag} alt="" />}
-          {country?.name ?? ''}
-          {tank.br !== null && ` · ${tank.br.toFixed(1)}`}
+          {uiText(country?.name ?? '')}
+          {uiText(tank.br !== null && ` · ${tank.br.toFixed(1)}`)}
         </small>
       </span>
       {rate === null ? <span className="winrate-bar-empty" aria-hidden="true" /> : <RateBar rate={rate} />}
       <strong className={rate === null ? 'is-pending' : rate >= 0.5 ? 'is-up' : 'is-down'}>
-        {rate === null ? '待统计' : percent(rate)}
+        {uiText(rate === null ? '待统计' : percent(rate))}
       </strong>
-      <small title={`胜 ${count(tank.wins)} / ${count(tank.games)} 局`}>{count(tank.games)} 局</small>
+      <small title={uiText(`胜 ${count(tank.wins)} / ${count(tank.games)} 局`)}>{uiText(count(tank.games))}{uiText(" 局")}</small>
     </li>
   );
 }
@@ -141,18 +141,17 @@ function TankView({ data }: { data: Data }) {
   return (
     <>
       <p className="winrate-meta winrate-tank-meta">
-        {dayLabel(data.from)}至{dayLabel(data.to)} · 12.0 以上对局 {count(data.tanks?.battles ?? 0)} 局 · {count(sorties)} 次出击
-      </p>
+        {uiText(dayLabel(data.from))}{uiText("至")}{uiText(dayLabel(data.to))}{uiText(" · 12.0 以上对局 ")}{uiText(count(data.tanks?.battles ?? 0))}{uiText(" 局 · ")}{uiText(count(sorties))}{uiText(" 次出击")}</p>
       {ranked.length ? (
         <ol className="winrate-list winrate-tanks">
           {ranked.map((tank, i) => <TankRow key={tank.id} tank={tank} rank={i + 1} />)}
         </ol>
       ) : (
-        <p className="winrate-status">这个月还没有达到 {TANK_MIN_GAMES} 局的主战坦克，正在持续抽样。</p>
+        <p className="winrate-status">{uiText("这个月还没有达到 ")}{TANK_MIN_GAMES}{uiText(" 局的主战坦克，正在持续抽样。")}</p>
       )}
       {few.length > 0 && (
         <>
-          <h2 className="winrate-subhead">样本不足 {TANK_MIN_GAMES} 局（不参与排名，仅供参考）</h2>
+          <h2 className="winrate-subhead">{uiText("样本不足 ")}{TANK_MIN_GAMES}{uiText(" 局（不参与排名，仅供参考）")}</h2>
           <ul className="winrate-list winrate-tanks">
             {few.map((tank) => <TankRow key={tank.id} tank={tank} />)}
           </ul>
@@ -160,15 +159,13 @@ function TankView({ data }: { data: Data }) {
       )}
       {pending.length > 0 && (
         <>
-          <h2 className="winrate-subhead">暂无样本（已纳入统计，等待有效对局）</h2>
+          <h2 className="winrate-subhead">{uiText("暂无样本（已纳入统计，等待有效对局）")}</h2>
           <ul className="winrate-list winrate-tanks winrate-pending">
             {pending.map((tank) => <TankRow key={tank.id} tank={tank} />)}
           </ul>
         </>
       )}
-      <p className="winrate-note">
-        统计 12.0 及以上的主战坦克（中型、重型坦克，不含轻型坦克、坦克歼击车和防空车）。在 12.0 以上的对局中读取整局回放，玩家这局出击过的每辆主战坦克各计一次该局胜负（同一辆车多次出击只算一次）。胜率 = 获胜局数 ÷ 出击局数；双方票数都归零算双方失败，无法判断胜负的对局不计入。权重为该车在对局中的匹配权重，中线为 50%，少于 {TANK_MIN_GAMES} 局的坦克不参与排名。当前符合范围但尚无样本的载具会单独列出，不计算胜率，其权重使用当前陆战 RB 数据。
-      </p>
+      <p className="winrate-note">{uiText("统计 12.0 及以上的主战坦克（中型、重型坦克，不含轻型坦克、坦克歼击车和防空车）。在 12.0 以上的对局中读取整局回放，玩家这局出击过的每辆主战坦克各计一次该局胜负（同一辆车多次出击只算一次）。胜率 = 获胜局数 ÷ 出击局数；双方票数都归零算双方失败，无法判断胜负的对局不计入。权重为该车在对局中的匹配权重，中线为 50%，少于 ")}{TANK_MIN_GAMES}{uiText(" 局的坦克不参与排名。当前符合范围但尚无样本的载具会单独列出，不计算胜率，其权重使用当前陆战 RB 数据。")}</p>
     </>
   );
 }
@@ -222,41 +219,35 @@ export default function WinratesPage() {
         <div className="uid-heading">
           <div>
             <p className="uid-eyebrow">WIN RATES // GROUND &amp; AIR RB</p>
-            <h1>胜率统计</h1>
-            <p>
-              陆战历史和空战历史（RB）各系胜率，以及 12.0 以上主战坦克胜率排行。
-            </p>
+            <h1>{uiText("胜率统计")}</h1>
+            <p>{uiText("陆战历史和空战历史（RB）各系胜率，以及 12.0 以上主战坦克胜率排行。")}</p>
           </div>
         </div>
-        {data?.updated_at && (
-          <p className="winrate-meta" role="status">
-            数据更新于 {new Date(data.updated_at).toLocaleString('zh-CN')}（本地时间）
-            {Date.now() - Date.parse(data.updated_at) > 3600000 && ' · 最近暂无新增有效样本，以下为已累计数据。'}
+        {uiText(data?.updated_at && (
+          <p className="winrate-meta" role="status">{uiText("数据更新于 ")}{uiText(new Date(data.updated_at).toLocaleString('zh-CN'))}{uiText("（本地时间）")}{uiText(Date.now() - Date.parse(data.updated_at) > 3600000 && ' · 最近暂无新增有效样本，以下为已累计数据。')}
           </p>
-        )}
+        ))}
         {error ? (
-          <p className="winrate-status" role="alert">{error}</p>
+          <p className="winrate-status" role="alert">{uiText(error)}</p>
         ) : (
-          <section className="winrate-panel" aria-label="胜率统计">
+          <section className="winrate-panel" aria-label={uiText("胜率统计")}>
             <div className="winrate-toolbar">
-              <div className="winrate-views" role="group" aria-label="统计内容">
+              <div className="winrate-views" role="group" aria-label={uiText("统计内容")}>
                 {views.map(([id, label]) => (
                   <button key={id} type="button" aria-pressed={view === id} onClick={() => setView(id)}>
-                    {label}
+                    {uiText(label)}
                   </button>
                 ))}
               </div>
               {data && (
-                <label className="winrate-month">
-                  统计月份
-                  <select value={data.month} onChange={(e) => setMonth(e.target.value === data.months[0] ? '' : e.target.value)}>
-                    {data.months.map((m) => <option key={m} value={m}>{monthLabel(m)}</option>)}
+                <label className="winrate-month">{uiText("统计月份")}<select value={data.month} onChange={(e) => setMonth(e.target.value === data.months[0] ? '' : e.target.value)}>
+                    {data.months.map((m) => <option key={m} value={m}>{uiText(monthLabel(m))}</option>)}
                   </select>
                 </label>
               )}
             </div>
             {!data ? (
-              <p className="winrate-status" role="status">正在加载胜率数据…</p>
+              <p className="winrate-status" role="status">{uiText("正在加载胜率数据…")}</p>
             ) : view === 'tanks' ? (
               <TankView data={data} />
             ) : (

@@ -1,3 +1,4 @@
+import { uiText } from '../shared/site-language';
 import { radarArrayType } from './radarArrayType';
 import { useEffect, useState } from 'react';
 import { readJson } from './data';
@@ -31,14 +32,14 @@ const kinds: Record<string, string> = { search: '搜索', track: '跟踪', acqui
 const limits = (value: Limits) => value ? `${number(value[0])}° ～ ${number(value[1])}°` : unknown;
 const flag = (value: boolean | null) => value == null ? unknown : value ? '支持' : '不支持';
 function Rows({ rows }: { rows: [string, React.ReactNode][] }) {
-  return <dl className="radar-detail-rows">{rows.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>;
+  return <dl className="radar-detail-rows">{rows.map(([label, value]) => <div key={label}><dt>{uiText(label)}</dt><dd>{uiText(value)}</dd></div>)}</dl>;
 }
 function Mode({ mode }: { mode: RadarMode }) {
   const scanRanges = [...new Set(mode.scanPatterns.map(radarScanExtent).filter((value) => value !== unknown))];
   return <details className="radar-mode">
-    <summary><span>{radarModeLabel(mode.name || mode.id)}</span><small>{kinds[mode.kind] || mode.kind}{mode.pd ? ' · 多普勒' : ''}{mode.tws ? ' · TWS' : ''}</small></summary>
+    <summary><span>{uiText(radarModeLabel(mode.name || mode.id))}</span><small>{uiText(kinds[mode.kind] || mode.kind)}{uiText(mode.pd ? ' · 多普勒' : '')}{uiText(mode.tws ? ' · TWS' : '')}</small></summary>
     <div className="radar-mode-body">
-      {mode.scanPatternContext && <p className="radar-explainer">按模式上下文存在多种扫描配置，下列图样并非同时启用。</p>}
+      {uiText(mode.scanPatternContext && <p className="radar-explainer">{uiText("按模式上下文存在多种扫描配置，下列图样并非同时启用。")}</p>)}
       <Rows rows={[
         ['可选扫描范围（水平 × 垂直）', mode.scanPatternContext === 'possible activation contexts' ? unknown : scanRanges.length ? scanRanges.join(' / ') : unknown],
         ['目标类型', targets(mode.targetTypes)],
@@ -47,9 +48,9 @@ function Mode({ mode }: { mode: RadarMode }) {
         ['参考探测距离', mode.referenceDetection ? `${distance(mode.referenceDetection.rangeM)}（目标 RCS ${mode.referenceDetection.rcsM2 == null ? '未提供' : `${number(mode.referenceDetection.rcsM2)} m²`}）` : unknown],
         ['敌我识别 IFF', flag(mode.iff)], ['多普勒处理', flag(mode.pd)], ['边扫描边跟踪 TWS', flag(mode.tws)],
       ]} />
-      <p className="radar-explainer">距离档位是显示范围，不等于实际探测距离；参考探测距离对应给定雷达反射面积（RCS），实战距离受目标与环境影响。</p>
+      <p className="radar-explainer">{uiText("距离档位是显示范围，不等于实际探测距离；参考探测距离对应给定雷达反射面积（RCS），实战距离受目标与环境影响。")}</p>
       {mode.scanPatterns.length ? mode.scanPatterns.map((pattern, index) => <div className="radar-scan" key={`${pattern.id}-${index}`}>
-        <h5>{mode.kind === 'track' ? '跟踪 / 锁定' : '扫描'}图样 {index + 1}<small>{pattern.id} · {pattern.type}</small></h5>
+        <h5>{uiText(mode.kind === 'track' ? '跟踪 / 锁定' : '扫描')}{uiText("图样 ")}{index + 1}<small>{uiText(pattern.id)} · {uiText(pattern.type)}</small></h5>
         <Rows rows={[
           ['扫描范围（水平 × 垂直）', radarScanExtent(pattern)],
           ['扫描可转动范围（水平 × 垂直）', angularExtent(pattern.azimuthLimitsDeg ? pattern.azimuthLimitsDeg[1] - pattern.azimuthLimitsDeg[0] : null, pattern.elevationLimitsDeg ? pattern.elevationLimitsDeg[1] - pattern.elevationLimitsDeg[0] : null)],
@@ -58,8 +59,8 @@ function Mode({ mode }: { mode: RadarMode }) {
           ['扫描条带', pattern.bars != null && pattern.barHeightDeg != null ? `${quantity(pattern.bars, '线')} × ${quantity(pattern.barHeightDeg, '°')}` : unknown],
           ['扫描线数', quantity(pattern.bars, '线')], ['扫描周期', quantity(pattern.periodS, 's')],
         ]} />
-      </div>) : <p className="radar-explainer">未提供可确认的扫描图样。</p>}
-      <p className="radar-explainer">运动界限与扫描角宽不同；跟踪 / 锁定角度不代表搜索覆盖范围。未提供的字段不代表数值为零。</p>
+      </div>) : <p className="radar-explainer">{uiText("未提供可确认的扫描图样。")}</p>}
+      <p className="radar-explainer">{uiText("运动界限与扫描角宽不同；跟踪 / 锁定角度不代表搜索覆盖范围。未提供的字段不代表数值为零。")}</p>
     </div>
   </details>;
 }
@@ -71,17 +72,17 @@ function Radar({ radar }: { radar: AircraftRadar }) {
   const azimuthLimits = [...new Set((searches.length ? searches : visibleModes).flatMap((mode) => mode.scanPatterns.flatMap((pattern) => pattern.azimuthLimitsDeg && pattern.azimuthLimitsDeg.every(Number.isFinite) && pattern.azimuthLimitsDeg[1] >= pattern.azimuthLimitsDeg[0] ? [`${number(pattern.azimuthLimitsDeg[1] - pattern.azimuthLimitsDeg[0])}°`] : [])))];
   const selectableRanges = [...new Set(searches.filter((mode) => mode.scanPatternContext !== 'possible activation contexts').flatMap((mode) => mode.scanPatterns.map(radarScanExtent)).filter((value) => value !== unknown))];
   return <article className="aircraft-radar-card">
-    <header><h4><small className="radar-model-label">{radar.modelSource ? '雷达型号' : '配置名称'}</small>{radarModelLabel(radar)}{arrayType && <span className={`radar-array-badge radar-array-badge--${arrayType.toLowerCase()}`} title={arrayType === 'AESA' ? '有源电子扫描阵列' : '无源电子扫描阵列'}>{arrayType}</span>}</h4></header>
+    <header><h4><small className="radar-model-label">{uiText(radar.modelSource ? '雷达型号' : '配置名称')}</small>{uiText(radarModelLabel(radar))}{arrayType && <span className={`radar-array-badge radar-array-badge--${arrayType.toLowerCase()}`} title={uiText(arrayType === 'AESA' ? '有源电子扫描阵列' : '无源电子扫描阵列')}>{uiText(arrayType)}</span>}</h4></header>
     <div className="radar-overview">
-      <div><span>水平可转动总角度</span><strong>{azimuthLimits.length ? azimuthLimits.join(' / ') : unknown}</strong></div>
-      <div><span>搜索距离档位</span><strong>{scales.length ? scales.map(distance).join(' / ') : unknown}</strong></div>
-      <div><span>同时跟踪上限（配置）</span><strong>{quantity(radar.trackingTargetsMax, '个')}</strong></div>
+      <div><span>{uiText("水平可转动总角度")}</span><strong>{uiText(azimuthLimits.length ? azimuthLimits.join(' / ') : unknown)}</strong></div>
+      <div><span>{uiText("搜索距离档位")}</span><strong>{uiText(scales.length ? scales.map(distance).join(' / ') : unknown)}</strong></div>
+      <div><span>{uiText("同时跟踪上限（配置）")}</span><strong>{uiText(quantity(radar.trackingTargetsMax, '个'))}</strong></div>
     </div>
     <Rows rows={[
       ['可选扫描范围（水平 × 垂直）', selectableRanges.length ? selectableRanges.join(' / ') : unknown],
       ['武器目标上限（配置）', quantity(radar.weaponTargetsMax, '个')],
     ]} />
-    <div className="radar-modes" aria-label={`${radar.model} 模式详情`}>{visibleModes.map((mode, index) => <Mode key={`${mode.id}-${index}`} mode={mode} />)}</div>
+    <div className="radar-modes" aria-label={uiText(`${radar.model} 模式详情`)}>{visibleModes.map((mode, index) => <Mode key={`${mode.id}-${index}`} mode={mode} />)}</div>
   </article>;
 }
 export default function AircraftRadarDetails({ unitId }: { unitId: string }) {
@@ -96,12 +97,12 @@ export default function AircraftRadarDetails({ unitId }: { unitId: string }) {
     }).catch(() => { if (alive) setState({ unitId, data: null, error: true, loading: false }); });
     return () => { alive = false; };
   }, [unitId, retry]);
-  if (state.unitId !== unitId || state.loading) return <p className="radar-load-state" role="status">正在读取雷达资料…</p>;
-  if (state.error) return <div className="radar-load-state" role="alert">雷达资料暂时无法读取。<button onClick={() => setRetry((value) => value + 1)}>重试雷达资料</button></div>;
+  if (state.unitId !== unitId || state.loading) return <p className="radar-load-state" role="status">{uiText("正在读取雷达资料…")}</p>;
+  if (state.error) return <div className="radar-load-state" role="alert">{uiText("雷达资料暂时无法读取。")}<button onClick={() => setRetry((value) => value + 1)}>{uiText("重试雷达资料")}</button></div>;
   if (!state.data?.radars.length) return null;
-  return <section className="aircraft-radar-details" aria-label="机载雷达">
-    <h3>机载雷达</h3>
-    <p className="radar-explainer">红外搜索跟踪（IRST）不计入雷达模式。展开模式查看扫描角度、距离和目标能力。</p>
+  return <section className="aircraft-radar-details" aria-label={uiText("机载雷达")}>
+    <h3>{uiText("机载雷达")}</h3>
+    <p className="radar-explainer">{uiText("红外搜索跟踪（IRST）不计入雷达模式。展开模式查看扫描角度、距离和目标能力。")}</p>
     {state.data.radars.map((radar, index) => <Radar key={`${radar.sensorPath}-${index}`} radar={radar} />)}
   </section>;
 }

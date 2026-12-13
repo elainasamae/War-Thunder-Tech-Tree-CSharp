@@ -3,6 +3,11 @@
   --site-header-height: 60px;
   --site-header-gutter: 24px;
 }
+/* Keep room for the scrollbar on every page, so the header and its controls sit at the same spot
+   whether or not a page is long enough to scroll (Windows scrollbars take up width). */
+html {
+  scrollbar-gutter: stable;
+}
 #site-header-root {
   position: sticky;
   top: 0;
@@ -33,7 +38,9 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  flex-shrink: 0;
+  /* On narrow phones the brand gives up room first, so the actions never leave the screen. */
+  flex-shrink: 1;
+  min-width: 0;
   min-height: 44px;
   color: var(--text);
   text-decoration: none;
@@ -53,10 +60,20 @@
   background: var(--accent-soft);
   border: 1px solid var(--accent-line);
 }
+.site-brand-mark {
+  flex-shrink: 0;
+}
 .site-brand-text {
   display: flex;
   flex-direction: column;
   gap: 1px;
+  min-width: 0;
+}
+.site-brand-text b,
+.site-brand-text small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .site-brand-text b {
   font-size: 15px;
@@ -84,6 +101,37 @@
   gap: 8px;
   flex-shrink: 0;
   margin-left: auto;
+}
+.site-language-control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-secondary);
+}
+.site-language-control svg {
+  position: absolute;
+  inset-inline-start: 8px;
+  pointer-events: none;
+}
+.site-language-control select {
+  height: 38px;
+  min-height: 38px;
+  padding-inline: 28px 4px;
+  min-width: 73px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+  background: var(--surface);
+  font: inherit;
+  cursor: pointer;
+}
+/* Pages set their own body font size, and these selects size themselves to their text: fix the
+   type here so the language and theme controls are the same width on every page. */
+.site-header .site-header-actions select {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: normal;
 }
 .site-header .theme-control {
   position: relative;
@@ -158,8 +206,13 @@
 .site-menu-panel .site-nav a {
   justify-content: flex-start;
 }
-/* Twelve links fit side by side from 1366px; narrower laptops close them up a little. */
-@media (max-width: 1365px) {
+/* :root[data-theme] outweighs the shared `.site-nav a { display: flex }` in navigation.css. */
+:root[data-theme] .site-menu-panel .site-nav .site-mobile-feedback {
+  display: none;
+}
+/* The links fit side by side from 1440px; narrower laptops close them up a little.
+   (A Windows scrollbar takes 17px of a 1366px screen, so 1366 needs the tighter spacing too.) */
+@media (max-width: 1439px) {
   .site-header-nav {
     gap: 2px;
   }
@@ -167,12 +220,20 @@
     padding: 7px 8px;
   }
 }
-/* Below 1200px they move into the menu. */
-@media (max-width: 1199px) {
+@media (max-width: 1279px) {
   .site-header-nav {
     display: none;
   }
   .site-menu-button {
+    display: inline-flex;
+  }
+}
+/* Every language but Chinese has longer link names, so their links collapse into the menu sooner. */
+@media (max-width: 1599px) {
+  :root:not([lang|='zh']) .site-header-nav {
+    display: none;
+  }
+  :root:not([lang|='zh']) .site-menu-button {
     display: inline-flex;
   }
 }
@@ -192,12 +253,52 @@
     height: 42px;
     min-height: 42px;
   }
+  .site-language-control select {
+    height: 44px;
+    min-height: 44px;
+  }
+}
+/* Phones: the theme switch shrinks to its icon; tapping it still opens the native picker. */
+@media (max-width: 560px) {
+  .site-header .theme-control {
+    width: 44px;
+    flex-shrink: 0;
+  }
+  .site-header .theme-control > svg {
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+  }
+  .site-header .theme-control select {
+    width: 100%;
+    padding: 0;
+    color: transparent;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .site-header .theme-control select option {
+    color: var(--text);
+  }
 }
 @media (max-width: 420px) {
+  .site-header-inner,
+  .site-header-actions {
+    gap: 4px;
+  }
+  .site-brand {
+    gap: 5px;
+  }
   .site-brand-text small {
     display: none;
   }
   .site-header .theme-control select {
-    max-width: 123px;
+    max-width: 92px;
   }
+  .site-language-control select { min-width: 63px; padding-inline-start: 24px; }
+  .site-language-control svg { inset-inline-start: 5px; width: 14px; }
+  .site-menu-button { width: 38px; }
+  .site-header .site-header-actions .site-feedback-link { display: none; }
+  :root[data-theme] .site-menu-panel .site-nav .site-mobile-feedback { display: flex; }
+}
+@media (max-width: 360px) {
+  .site-brand-text { display: none; }
 }

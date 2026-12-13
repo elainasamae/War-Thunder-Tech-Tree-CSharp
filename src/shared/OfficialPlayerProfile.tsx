@@ -1,3 +1,4 @@
+import { uiText } from './site-language';
 import { useEffect, useState } from 'react';
 import { ExternalLink, UserRound } from 'lucide-react';
 import './official-player-profile.css';
@@ -56,28 +57,28 @@ function ProfileRequest({ nickname }: { nickname: string }) {
   const squadronUrl = officialUrl(squadron?.url, 'squadron');
   const synced = profile && Number.isFinite(Date.parse(profile.fetchedAt)) ? new Date(profile.fetchedAt) : null;
   return (
-    <section className="official-profile" aria-label="官网公开资料" aria-busy={state.status === 'loading'}>
+    <section className="official-profile" aria-label={uiText("官网公开资料")} aria-busy={state.status === 'loading'}>
       <div className="official-profile-avatar">
         {avatar && !imageFailed ? (
-          <img src={avatar} alt={`${nickname} 的官网头像`} referrerPolicy="no-referrer" onError={() => setImageFailed(true)} />
-        ) : <UserRound size={32} aria-label="默认玩家头像" />}
+          <img src={avatar} alt={uiText(`${nickname} 的官网头像`)} referrerPolicy="no-referrer" onError={() => setImageFailed(true)} />
+        ) : <UserRound size={32} aria-label={uiText("默认玩家头像")} />}
       </div>
       <div className="official-profile-body">
-        <div className="official-profile-heading"><strong>{nickname}</strong><span>官网公开资料</span></div>
+        <div className="official-profile-heading"><strong>{nickname}</strong><span>{uiText("官网公开资料")}</span></div>
         <div className="official-profile-details" aria-live="polite">
-          {state.status === 'loading' && <span>正在同步官网资料…</span>}
-          {state.status === 'unavailable' && <span>官网资料暂不可用，不影响本站战绩查询。</span>}
+          {state.status === 'loading' && <span>{uiText("正在同步官网资料…")}</span>}
+          {state.status === 'unavailable' && <span>{uiText("官网资料暂不可用，不影响本站战绩查询。")}</span>}
           {profile && <>
-            <span>等级 {Number.isInteger(profile.level) && profile.level! >= 1 && profile.level! <= 100 ? profile.level : '未公开'}</span>
-            <span>联队 {squadron && (squadron.tag || squadron.name) ? (
-              squadronUrl ? <a href={squadronUrl} target="_blank" rel="noopener noreferrer">{squadron.tag}{squadron.name && squadron.name !== squadron.tag ? ` · ${squadron.name}` : ''}</a> : (squadron.tag || squadron.name)
-            ) : '未公开'}</span>
+            <span>{uiText("等级 ")}{uiText(Number.isInteger(profile.level) && profile.level! >= 1 && profile.level! <= 100 ? profile.level : '未公开')}</span>
+            <span>{uiText("联队 ")}{uiText(squadron && (squadron.tag || squadron.name) ? (
+              squadronUrl ? <a href={squadronUrl} target="_blank" rel="noopener noreferrer">{uiText(squadron.tag)}{uiText(squadron.name && squadron.name !== squadron.tag ? ` · ${squadron.name}` : '')}</a> : (squadron.tag || squadron.name)
+            ) : '未公开')}</span>
           </>}
         </div>
-        <p>官网资料与本站保存的战绩口径不同。</p>
+        <p>{uiText("官网资料与本站保存的战绩口径不同。")}</p>
         <div className="official-profile-source">
-          <a href={source} target="_blank" rel="noopener noreferrer">查看官网 <ExternalLink size={12} aria-hidden="true" /></a>
-          {synced && <span>最近同步 <time dateTime={profile!.fetchedAt}>{synced.toLocaleString('zh-CN')}</time></span>}
+          <a href={source} target="_blank" rel="noopener noreferrer">{uiText("查看官网 ")}<ExternalLink size={12} aria-hidden="true" /></a>
+          {synced && <span>{uiText("最近同步 ")}<time dateTime={profile!.fetchedAt}>{uiText(synced.toLocaleString('zh-CN'))}</time></span>}
         </div>
       </div>
     </section>

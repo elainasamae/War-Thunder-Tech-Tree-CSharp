@@ -77,8 +77,8 @@ export function viewBoxFor(area: Area, margin = 0.06) {
 export const distance = (a: { x: number; z: number }, b: { x: number; z: number }) => Math.hypot(a.x - b.x, a.z - b.z);
 
 /** Mode tab label; repeated modes (several missions of one type) get a running number. */
-export function missionLabels(missions: Mission[]) {
-  return numberedLabels(missions.map(m => m.mode.zh));
+export function missionLabels(missions: Mission[], language: keyof Label = 'zh') {
+  return numberedLabels(missions.map(m => m.mode[language] || m.mode.zh));
 }
 
 export function numberedLabels(labels: string[]) {

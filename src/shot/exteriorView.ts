@@ -1,3 +1,4 @@
+import { uiText } from '../shared/site-language';
 import type { CameraView } from './ShotScene';
 import type { ExteriorDamageHistory } from './exteriorDamage';
 import catalogue from '../../Data/shot/exterior/index.json';
@@ -37,7 +38,7 @@ export class ExteriorView extends HTMLElement {
     const message = document.createElement('p');
     message.className = 'shot-scene-error';
     message.setAttribute('role', 'status');
-    message.textContent = '正在加载游戏外观…';
+    message.textContent = uiText('正在加载游戏外观…');
     this.replaceChildren(message);
     try {
       const { displayExterior } = await import('./displayExterior');
@@ -51,7 +52,18 @@ export class ExteriorView extends HTMLElement {
       message.remove();
       this.dataset.ready = 'true';
     } catch {
-      if (!controller.signal.aborted) message.textContent = '游戏外观加载失败，请刷新重试。';
+      if (controller.signal.aborted) return;
+      // Offer a retry in place, so a passing network error doesn't need a full page reload.
+      const text = document.createElement('span');
+      text.textContent = uiText('游戏外观加载失败。');
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.textContent = uiText('重试');
+      retry.addEventListener('click', () => {
+        controller.abort();
+        void this.connectedCallback();
+      });
+      message.replaceChildren(text, retry);
     }
   }
 

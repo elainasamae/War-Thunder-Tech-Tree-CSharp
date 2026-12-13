@@ -1,3 +1,4 @@
+import { uiText } from '../shared/site-language';
 import { SiteHeader } from '../shared/SiteHeader';
 import { useEffect, useRef, useState } from 'react';
 import { ShieldCheck, UserRound, LogOut } from 'lucide-react';
@@ -117,11 +118,10 @@ function Users({ changed, currentUserId }: { changed: () => void; currentUserId:
       <div className="uid-panel-heading">
         <div>
           <h2 id="users-title">
-            <ShieldCheck size={20} /> 用户权限
-          </h2>
-          <p>管理员可以分配权限和删除其他用户；admin 为固定管理员。</p>
+            <ShieldCheck size={20} />{uiText(" 用户权限")}</h2>
+          <p>{uiText("管理员可以分配权限和删除其他用户；admin 为固定管理员。")}</p>
         </div>
-        <span>{total} 个账号</span>
+        <span>{total}{uiText(" 个账号")}</span>
       </div>
       <form
         className="account-search"
@@ -131,29 +131,27 @@ function Users({ changed, currentUserId }: { changed: () => void; currentUserId:
           setQuery(search);
         }}
       >
-        <label htmlFor="user-search">查找用户名</label>
+        <label htmlFor="user-search">{uiText("查找用户名")}</label>
         <input
           id="user-search"
           maxLength={32}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
-        <button className="uid-apply-jump" disabled={loading}>
-          查询
-        </button>
+        <button className="uid-apply-jump" disabled={loading}>{uiText("查询")}</button>
       </form>
-      {error && (
+      {uiText(error && (
         <p className="uid-form-error" role="alert">
-          {error}
+          {uiText(error)}
         </p>
-      )}
-      {success && (
+      ))}
+      {uiText(success && (
         <p className="uid-admin-success" role="status">
-          {success}
+          {uiText(success)}
         </p>
-      )}
+      ))}
       {loading ? (
-        <p role="status">正在读取用户…</p>
+        <p role="status">{uiText("正在读取用户…")}</p>
       ) : users.length ? (
         <div className="account-user-list">
           {users.map((user) => {
@@ -162,15 +160,15 @@ function Users({ changed, currentUserId }: { changed: () => void; currentUserId:
               <div className="account-user-row" key={user.id}>
                 <div>
                   <strong>{user.username}</strong>
-                  <small>注册于 {formatLocalDate(accountTimestamp(user.createdAt))}</small>
+                  <small>{uiText("注册于 ")}{uiText(formatLocalDate(accountTimestamp(user.createdAt)))}</small>
                 </div>
                 {protectedUser ? (
-                  <span className="account-protected">固定管理员 · 受保护</span>
+                  <span className="account-protected">{uiText("固定管理员 · 受保护")}</span>
                 ) : (
                   <label>
-                    <span className="account-sr-only">{user.username} 的权限</span>
+                    <span className="account-sr-only">{user.username}{uiText(" 的权限")}</span>
                     <select
-                      aria-label={`${user.username} 的权限`}
+                      aria-label={uiText(`${user.username} 的权限`)}
                       value={drafts[user.id] || user.role}
                       disabled={!!busy}
                       onChange={(e) =>
@@ -179,7 +177,7 @@ function Users({ changed, currentUserId }: { changed: () => void; currentUserId:
                     >
                       {Object.entries(roles).map(([value, label]) => (
                         <option key={value} value={value}>
-                          {label}
+                          {uiText(label)}
                         </option>
                       ))}
                     </select>
@@ -192,16 +190,14 @@ function Users({ changed, currentUserId }: { changed: () => void; currentUserId:
                       disabled={!!busy || !drafts[user.id] || drafts[user.id] === user.role}
                       onClick={() => void save(user)}
                     >
-                      {busy === user.id ? '正在保存…' : '保存权限'}
+                      {uiText(busy === user.id ? '正在保存…' : '保存权限')}
                     </button>
                     {user.id !== currentUserId && (
                       <button
                         className="uid-apply-jump account-delete"
                         disabled={!!busy || loading}
                         onClick={() => setDeleting(user)}
-                      >
-                        删除用户
-                      </button>
+                      >{uiText("删除用户")}</button>
                     )}
                   </div>
                 )}
@@ -210,31 +206,25 @@ function Users({ changed, currentUserId }: { changed: () => void; currentUserId:
           })}
         </div>
       ) : (
-        <p>没有找到匹配账号。</p>
+        <p>{uiText("没有找到匹配账号。")}</p>
       )}
       <div className="account-pagination">
         <button
           className="uid-apply-jump"
           disabled={page <= 1 || loading || !!busy}
           onClick={() => setPage((p) => p - 1)}
-        >
-          上一页
-        </button>
-        <span>第 {page} 页</span>
+        >{uiText("上一页")}</button>
+        <span>{uiText("第 ")}{page}{uiText(" 页")}</span>
         <button
           className="uid-apply-jump"
           disabled={page * 30 >= total || loading || !!busy}
           onClick={() => setPage((p) => p + 1)}
-        >
-          下一页
-        </button>
+        >{uiText("下一页")}</button>
         <button
           className="uid-apply-jump"
           disabled={loading || !!busy}
           onClick={() => setRevision((n) => n + 1)}
-        >
-          刷新
-        </button>
+        >{uiText("刷新")}</button>
       </div>
       {deleting && (
         <dialog
@@ -247,25 +237,21 @@ function Users({ changed, currentUserId }: { changed: () => void; currentUserId:
             if (!busy) setDeleting(null);
           }}
         >
-          <h2 id="delete-user-title">删除用户 {deleting.username}？</h2>
-          <p id="delete-user-description">
-            账号会永久删除，所有登录会话立即失效。已发布的黑名单记录会保留。
-          </p>
+          <h2 id="delete-user-title">{uiText("删除用户 ")}{deleting.username}？</h2>
+          <p id="delete-user-description">{uiText("账号会永久删除，所有登录会话立即失效。已发布的黑名单记录会保留。")}</p>
           <div className="account-actions">
             <button
               className="uid-apply-jump"
               autoFocus
               disabled={!!busy}
               onClick={() => setDeleting(null)}
-            >
-              取消
-            </button>
+            >{uiText("取消")}</button>
             <button
               className="uid-apply-jump account-delete"
               disabled={!!busy}
               onClick={() => void removeUser()}
             >
-              {busy ? '正在删除…' : '确认删除'}
+              {uiText(busy ? '正在删除…' : '确认删除')}
             </button>
           </div>
         </dialog>
@@ -365,34 +351,32 @@ export default function AccountPage() {
       <main className="uid-main account-main">
         <div className="uid-heading">
           <div>
-            <h1>{user ? '我的账户' : '登录 / 注册'}</h1>
+            <h1>{uiText(user ? '我的账户' : '登录 / 注册')}</h1>
           </div>
         </div>
-        {error && (
+        {uiText(error && (
           <p className="uid-form-error" role="alert">
-            {error}
+            {uiText(error)}
           </p>
-        )}
-        {message && (
+        ))}
+        {uiText(message && (
           <p className="uid-admin-success" role="status">
-            {message}
+            {uiText(message)}
           </p>
-        )}
+        ))}
         {loading ? (
-          <p role="status">正在确认登录状态…</p>
+          <p role="status">{uiText("正在确认登录状态…")}</p>
         ) : !user ? (
           <section className="uid-admin-panel account-login">
-            {error && (
+            {uiText(error && (
               <button
                 className="uid-apply-jump"
                 onClick={() => {
                   setError('');
                   setRevision((n) => n + 1);
                 }}
-              >
-                重新检查登录状态
-              </button>
-            )}
+              >{uiText("重新检查登录状态")}</button>
+            ))}
             <div className="account-tabs">
               <button
                 aria-pressed={mode === 'login'}
@@ -400,25 +384,19 @@ export default function AccountPage() {
                   setMode('login');
                   setError('');
                 }}
-              >
-                登录
-              </button>
+              >{uiText("登录")}</button>
               <button
                 aria-pressed={mode === 'register'}
                 onClick={() => {
                   setMode('register');
                   setError('');
                 }}
-              >
-                注册账户
-              </button>
+              >{uiText("注册账户")}</button>
             </div>
             <form className="account-form" onSubmit={authenticate} aria-busy={busy}>
-              <label htmlFor="account-username">
-                用户名
-                <input
+              <label htmlFor="account-username">{uiText("用户名")}<input
                   id="account-username"
-                  aria-label="用户名"
+                  aria-label={uiText("用户名")}
                   autoComplete="username"
                   required
                   pattern="[A-Za-z0-9_]{3,32}"
@@ -427,13 +405,11 @@ export default function AccountPage() {
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                 />
-                <small>3–32 位字母、数字或下划线，不区分大小写。</small>
+                <small>{uiText("3–32 位字母、数字或下划线，不区分大小写。")}</small>
               </label>
-              <label htmlFor="account-password">
-                密码
-                <input
+              <label htmlFor="account-password">{uiText("密码")}<input
                   id="account-password"
-                  aria-label="密码"
+                  aria-label={uiText("密码")}
                   type="password"
                   autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
                   required
@@ -442,14 +418,12 @@ export default function AccountPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                 />
-                {mode === 'register' && <small>至少 10 个字符。</small>}
+                {mode === 'register' && <small>{uiText("至少 10 个字符。")}</small>}
               </label>
               {mode === 'register' && (
-                <label htmlFor="account-confirm">
-                  确认密码
-                  <input
+                <label htmlFor="account-confirm">{uiText("确认密码")}<input
                     id="account-confirm"
-                    aria-label="确认密码"
+                    aria-label={uiText("确认密码")}
                     type="password"
                     autoComplete="new-password"
                     required
@@ -460,9 +434,9 @@ export default function AccountPage() {
                 </label>
               )}
               <button type="submit" className="uid-primary" disabled={busy}>
-                {busy ? '正在提交…' : mode === 'register' ? '创建账户' : '登录账户'}
+                {uiText(busy ? '正在提交…' : mode === 'register' ? '创建账户' : '登录账户')}
               </button>
-              {mode === 'register' && <p>新账号为普通用户。直接添加黑名单需由管理员授权。</p>}
+              {mode === 'register' && <p>{uiText("新账号为普通用户。直接添加黑名单需由管理员授权。")}</p>}
             </form>
           </section>
         ) : (
@@ -472,17 +446,14 @@ export default function AccountPage() {
                 <h2>
                   <UserRound size={20} /> {user.username}
                 </h2>
-                <p>{roles[user.role]}</p>
+                <p>{uiText(roles[user.role])}</p>
               </div>
               <div className="account-actions">
                 {user.role !== 'member' && (
-                  <a className="uid-primary" href="/blacklist/?manage=1#manage">
-                    添加黑名单
-                  </a>
+                  <a className="uid-primary" href="/blacklist/?manage=1#manage">{uiText("添加黑名单")}</a>
                 )}
                 <button className="uid-apply-jump" disabled={busy} onClick={() => void logout()}>
-                  <LogOut size={16} /> 退出登录
-                </button>
+                  <LogOut size={16} />{uiText(" 退出登录")}</button>
               </div>
             </section>
             <GameBindingPanel />
@@ -504,11 +475,9 @@ export default function AccountPage() {
               />
             )}
             <section className="uid-admin-panel account-login">
-              <h2>修改密码</h2>
+              <h2>{uiText("修改密码")}</h2>
               <form className="account-form" onSubmit={changePassword}>
-                <label htmlFor="old-password">
-                  当前密码
-                  <input
+                <label htmlFor="old-password">{uiText("当前密码")}<input
                     id="old-password"
                     type="password"
                     autoComplete="current-password"
@@ -518,9 +487,7 @@ export default function AccountPage() {
                     onChange={(e) => setOldPassword(e.target.value)}
                   />
                 </label>
-                <label htmlFor="new-password">
-                  新密码
-                  <input
+                <label htmlFor="new-password">{uiText("新密码")}<input
                     id="new-password"
                     type="password"
                     autoComplete="new-password"
@@ -530,11 +497,9 @@ export default function AccountPage() {
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                   />
-                  <small>至少 10 个字符。修改后需要重新登录。</small>
+                  <small>{uiText("至少 10 个字符。修改后需要重新登录。")}</small>
                 </label>
-                <button className="uid-primary" disabled={busy}>
-                  保存新密码
-                </button>
+                <button className="uid-primary" disabled={busy}>{uiText("保存新密码")}</button>
               </form>
             </section>
           </>

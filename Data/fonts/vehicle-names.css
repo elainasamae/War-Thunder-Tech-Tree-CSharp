@@ -1,7 +1,8 @@
 @font-face {
   font-family: wt_symbol;
   src: url('./wt-symbol.woff2') format('woff2');
-  font-display: swap;
+  /* Symbols only: hide them briefly while the font loads rather than show raw ▃ ○ ▄ shapes. */
+  font-display: block;
   font-weight: 100 900;
   /* Game insignia used in unit names. Other text uses the site's normal fonts. */
   unicode-range: U+22C4-22F1, U+2409-2422, U+2509-25EE, U+2622, U+F059;

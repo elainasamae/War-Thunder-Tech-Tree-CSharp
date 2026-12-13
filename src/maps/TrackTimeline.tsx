@@ -1,3 +1,4 @@
+import { uiText } from '../shared/site-language';
 import { useEffect, useRef, useState } from 'react';
 import { Pause, Play } from 'lucide-react';
 import { formatClock } from './tracks';
@@ -38,8 +39,8 @@ export function TrackTimeline({ durationMs, timeMs, onTime, marks }: {
   }
   const at = (ms: number) => `${(ms / Math.max(1, durationMs)) * 100}%`;
   return (
-    <div className="maps-timeline" role="group" aria-label="时间轴">
-      <button type="button" className="maps-timeline-play" aria-label={playing ? '暂停' : '播放'} onClick={toggle}>
+    <div className="maps-timeline" role="group" aria-label={uiText("时间轴")}>
+      <button type="button" className="maps-timeline-play" aria-label={uiText(playing ? '暂停' : '播放')} onClick={toggle}>
         {playing ? <Pause size={15} /> : <Play size={15} />}
       </button>
       <div className="maps-timeline-track">
@@ -49,8 +50,8 @@ export function TrackTimeline({ durationMs, timeMs, onTime, marks }: {
           max={durationMs}
           step={100}
           value={Math.round(timeMs)}
-          aria-label="回放时间"
-          aria-valuetext={formatClock(timeMs)}
+          aria-label={uiText("回放时间")}
+          aria-valuetext={uiText(formatClock(timeMs))}
           onChange={(e) => onTime(Number(e.target.value))}
         />
         <div className="maps-timeline-marks">
@@ -61,14 +62,14 @@ export function TrackTimeline({ durationMs, timeMs, onTime, marks }: {
               className={`maps-timeline-mark is-${m.kind}`}
               style={{ left: at(m.timeMs), background: m.kind === 'spawn' ? m.color : undefined }}
               data-replay-tip
-              aria-label={`${m.label} ${formatClock(m.timeMs)}`}
+              aria-label={uiText(`${m.label} ${formatClock(m.timeMs)}`)}
               onClick={() => onTime(m.timeMs)}
             />
           ))}
         </div>
       </div>
-      <span className="maps-timeline-clock">{formatClock(timeMs)} / {formatClock(durationMs)}</span>
-      <select aria-label="播放速度" value={speed} onChange={(e) => setSpeed(Number(e.target.value))}>
+      <span className="maps-timeline-clock">{uiText(formatClock(timeMs))} / {uiText(formatClock(durationMs))}</span>
+      <select aria-label={uiText("播放速度")} value={speed} onChange={(e) => setSpeed(Number(e.target.value))}>
         {SPEEDS.map((s) => (
           <option key={s} value={s}>{s}×</option>
         ))}

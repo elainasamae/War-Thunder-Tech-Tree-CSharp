@@ -258,7 +258,10 @@ export class ReplaySession {
     } catch {
       return reply({ error: '暂时无法确认登录状态，请稍后重试。' }, 503);
     }
-    if (!user) return reply({ error: '请先登录。' }, 401);
+    // Signed out, reading simply finds no binding (a 401 here showed up as a console error on
+    // every replay/player page visit); changing a binding still needs an account.
+    if (!user)
+      return request.method === 'GET' ? reply({ nickname: null, boundAt: null }) : reply({ error: '请先登录。' }, 401);
     const shown = () => {
       const b = this.bindings.get(user.id);
       return { nickname: b?.nickname ?? null, boundAt: b ? new Date(b.boundAt).toISOString() : null };

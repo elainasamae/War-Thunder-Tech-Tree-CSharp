@@ -1,3 +1,4 @@
+import { uiText } from '../shared/site-language';
 import { useState, type CSSProperties } from 'react';
 import { formatNumber } from './data';
 
@@ -25,17 +26,17 @@ export default function SquadronProgress({
     <div
       className="squadron-progress"
       role="progressbar"
-      aria-label={`${name} 联队研发进度`}
+      aria-label={uiText(`${name} 联队研发进度`)}
       aria-valuemin={0}
       aria-valuemax={total}
       aria-valuenow={value}
-      aria-valuetext={description}
-      title={description}
+      aria-valuetext={uiText(description)}
+      title={uiText(description)}
       style={{ '--progress': `${total > 0 ? (value / total) * 100 : 0}%` } as CSSProperties}
     >
       <div className="squadron-progress-labels" aria-hidden="true">
         <span>0</span>
-        <span>{formatNumber(total)}</span>
+        <span>{uiText(formatNumber(total))}</span>
       </div>
       <div className="squadron-progress-track" aria-hidden="true" />
     </div>

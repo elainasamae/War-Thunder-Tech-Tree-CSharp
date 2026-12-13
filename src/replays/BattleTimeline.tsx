@@ -1,3 +1,4 @@
+import { uiText } from '../shared/site-language';
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, ListOrdered, RotateCcw } from 'lucide-react';
 import type { BattleTimeline as Timeline } from './core';
@@ -118,22 +119,22 @@ export function BattleTimeline({
         onClick={toggle}
       >
         <ListOrdered size={16} />
-        {open ? '收起详细战绩' : '详细战绩'}
+        {uiText(open ? '收起详细战绩' : '详细战绩')}
         <ChevronDown size={16} className={open ? 'is-open' : ''} />
       </button>
       {open && (
         <section
           id={panelId}
           className="replay-timeline-panel"
-          aria-label="战绩时间线"
+          aria-label={uiText("战绩时间线")}
           aria-busy={loading}
         >
-          <h5>战绩时间线</h5>
-          {loading && <p role="status">正在读取回放事件，首次查询可能需要一些时间…</p>}
-          {error && <p role="alert">{error}</p>}
+          <h5>{uiText("战绩时间线")}</h5>
+          {loading && <p role="status">{uiText("正在读取回放事件，首次查询可能需要一些时间…")}</p>}
+          {uiText(error && <p role="alert">{uiText(error)}</p>)}
           {data && (
             <>
-              {data.reason && <p role="status">{data.reason}</p>}
+              {uiText(data.reason && <p role="status">{uiText(data.reason)}</p>)}
               {!!data.events.length && (
                 <ol>
                   {data.events.map((event, index) => (
@@ -141,28 +142,28 @@ export function BattleTimeline({
                       key={`${event.timeMs}-${event.kind}-${index}`}
                       className={`event-${event.kind}`}
                     >
-                      <time>{elapsed(event.timeMs)}</time>
+                      <time>{uiText(elapsed(event.timeMs))}</time>
                       <div className="replay-event-body">
-                        <span>{event.label}</span>
+                        <span>{uiText(event.label)}</span>
                         {event.kind === 'kill' && (
                           <dl className="replay-event-equipment">
                             <div>
-                              <dt>使用载具</dt>
-                              <dd className="wt-vehicle-name" title={event.vehicle?.id}>
-                                {names.label(event.vehicle?.id, event.vehicle?.name || '载具未确认')}
+                              <dt>{uiText("使用载具")}</dt>
+                              <dd className="wt-vehicle-name" title={uiText(event.vehicle?.id)}>
+                                {uiText(names.label(event.vehicle?.id, event.vehicle?.name || '载具未确认'))}
                               </dd>
                             </div>
                             <div>
-                              <dt>武器／弹药</dt>
-                              <dd title={event.weapon?.id}>{event.weapon?.name || '回放未提供'}</dd>
+                              <dt>{uiText("武器／弹药")}</dt>
+                              <dd title={uiText(event.weapon?.id)}>{uiText(event.weapon?.name || '回放未提供')}</dd>
                             </div>
                             <div>
-                              <dt>击毁目标</dt>
-                              <dd title={event.targetWeapon?.id || event.targetVehicle?.id}>
-                                {event.targetWeapon
+                              <dt>{uiText("击毁目标")}</dt>
+                              <dd title={uiText(event.targetWeapon?.id || event.targetVehicle?.id)}>
+                                {uiText(event.targetWeapon
                                   ? `${event.targetWeapon.name}（武器）`
-                                  : <span className="wt-vehicle-name">{names.label(event.targetVehicle?.id, event.targetVehicle?.name || '目标载具未确认')}</span>}
-                                {event.targetPlayer && <small>{event.targetPlayer}</small>}
+                                  : <span className="wt-vehicle-name">{uiText(names.label(event.targetVehicle?.id, event.targetVehicle?.name || '目标载具未确认'))}</span>)}
+                                {uiText(event.targetPlayer && <small>{uiText(event.targetPlayer)}</small>)}
                               </dd>
                             </div>
                           </dl>
@@ -170,24 +171,24 @@ export function BattleTimeline({
                         {event.kind === 'death' && (
                           <dl className="replay-event-equipment">
                             <div>
-                              <dt>损失载具</dt>
-                              <dd className="wt-vehicle-name" title={event.vehicle?.id}>
-                                {names.label(event.vehicle?.id, event.vehicle?.name || '载具未确认')}
+                              <dt>{uiText("损失载具")}</dt>
+                              <dd className="wt-vehicle-name" title={uiText(event.vehicle?.id)}>
+                                {uiText(names.label(event.vehicle?.id, event.vehicle?.name || '载具未确认'))}
                               </dd>
                             </div>
-                            {(event.attackerPlayer || event.attackerVehicle) && (
+                            {uiText((event.attackerPlayer || event.attackerVehicle) && (
                               <div>
-                                <dt>攻击方</dt>
-                                <dd title={event.attackerVehicle?.id}>
-                                  <span className="wt-vehicle-name">{names.label(event.attackerVehicle?.id, event.attackerVehicle?.name || '载具未确认')}</span>
-                                  {event.attackerPlayer && <small>{event.attackerPlayer}</small>}
+                                <dt>{uiText("攻击方")}</dt>
+                                <dd title={uiText(event.attackerVehicle?.id)}>
+                                  <span className="wt-vehicle-name">{uiText(names.label(event.attackerVehicle?.id, event.attackerVehicle?.name || '载具未确认'))}</span>
+                                  {uiText(event.attackerPlayer && <small>{uiText(event.attackerPlayer)}</small>)}
                                 </dd>
                               </div>
-                            )}
+                            ))}
                             {event.attackerWeapon && (
                               <div>
-                                <dt>武器／弹药</dt>
-                                <dd title={event.attackerWeapon.id}>{event.attackerWeapon.name}</dd>
+                                <dt>{uiText("武器／弹药")}</dt>
+                                <dd title={uiText(event.attackerWeapon.id)}>{uiText(event.attackerWeapon.name)}</dd>
                               </div>
                             )}
                           </dl>
@@ -198,23 +199,19 @@ export function BattleTimeline({
                 </ol>
               )}
               {!data.events.length && data.status !== 'unavailable' && (
-                <p>此局未读取到该玩家可确认的击杀、占点、损伤或载具损失事件。</p>
+                <p>{uiText("此局未读取到该玩家可确认的击杀、占点、损伤或载具损失事件。")}</p>
               )}
               {data.status !== 'unavailable' && (
-                <small>
-                  时间从本局回放开始计算。载具只显示已关联确认的记录；缺失信息不推测。助攻及得分变化的发生时间暂未解析。
-                  {data.events.some((event) => event.kind === 'death') &&
-                    '载具损失通知可能包含退出或结束清理，死亡总数以结算为准。'}
+                <small>{uiText("时间从本局回放开始计算。载具只显示已关联确认的记录；缺失信息不推测。助攻及得分变化的发生时间暂未解析。")}{uiText(data.events.some((event) => event.kind === 'death') &&
+                    '载具损失通知可能包含退出或结束清理，死亡总数以结算为准。')}
                 </small>
               )}
             </>
           )}
-          {!loading && (error || (data && data.status !== 'available')) && (
+          {uiText(!loading && (error || (data && data.status !== 'available')) && (
             <button type="button" className="uid-secondary" onClick={() => void load()}>
-              <RotateCcw size={14} />
-              重新读取
-            </button>
-          )}
+              <RotateCcw size={14} />{uiText("重新读取")}</button>
+          ))}
         </section>
       )}
     </div>

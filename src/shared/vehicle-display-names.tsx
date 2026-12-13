@@ -1,11 +1,8 @@
+import { uiText } from './site-language';
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { loadNames } from '../tree/data';
 import type { NameIndex } from '../tree/types';
-
-function chineseNamesEnabled() {
-  try { return JSON.parse(localStorage.getItem('wt-settings') || '{}')?.chinese !== false; }
-  catch { return true; }
-}
+import { chineseVehicleNames, vehicleNameLanguageKey } from './site-language';
 
 export function vehicleDisplayNames(index: NameIndex | null, chinese: boolean) {
   function lookup(table: Record<string, string> | undefined, id: string) {
@@ -37,15 +34,15 @@ export const useVehicleNames = () => useContext(VehicleNames);
 
 export function VehicleNamesProvider({ children }: { children: ReactNode }) {
   const [index, setIndex] = useState<NameIndex | null>(null);
-  const [chinese, setChinese] = useState(chineseNamesEnabled);
+  const [chinese, setChinese] = useState(chineseVehicleNames);
   useEffect(() => {
     let mounted = true;
     const refresh = () => {
-      setChinese(chineseNamesEnabled());
+      setChinese(chineseVehicleNames());
       void loadNames().then(data => { if (mounted) setIndex(data); }).catch(() => {});
     };
     const settingsChanged = (event: StorageEvent) => {
-      if (event.key === 'wt-settings' || event.key === null) setChinese(chineseNamesEnabled());
+      if (event.key === vehicleNameLanguageKey || event.key === null) setChinese(chineseVehicleNames());
     };
     const languageChanged = (event: Event) => setChinese((event as CustomEvent<boolean>).detail);
     refresh();
@@ -62,5 +59,5 @@ export function VehicleNamesProvider({ children }: { children: ReactNode }) {
     };
   }, []);
   const names = useMemo(() => vehicleDisplayNames(index, chinese), [index, chinese]);
-  return <VehicleNames.Provider value={names}>{children}</VehicleNames.Provider>;
+  return <VehicleNames.Provider value={names}>{uiText(children)}</VehicleNames.Provider>;
 }

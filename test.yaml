@@ -1,0 +1,6 @@
+NAME                                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                                   STORAGECLASS          VOLUMEATTRIBUTESCLASS   REASON   AGE
+host-10m-pv                                10Mi       RWO            Retain           Bound    default/host-10m-pvc                    host-test             <unset>                          3h30m
+nfs-5g-pv                                  5Gi        RWX            Retain           Bound    default/nfs-static-pvc                  nfs                   <unset>                          93m
+pvc-27446c33-4242-4d1c-8557-6cc925c2cf03   100Mi      RWX            Delete           Bound    default/redis-100m-pvc-redis-pv-sts-0   nfs-client-retained   <unset>                          85s
+pvc-3eca96d8-ed45-4f4c-9351-2f5daee7ce3c   100Mi      RWX            Delete           Bound    default/redis-100m-pvc-redis-pv-sts-2   nfs-client-retained   <unset>                          80s
+pvc-426d68b6-c745-4e0f-aeaa-3ff7cb0218d7   100Mi      RWX            Delete           Bound    default/redis-100m-pvc-redis-pv-sts-1   nfs-client-retained   <unset>                          82s

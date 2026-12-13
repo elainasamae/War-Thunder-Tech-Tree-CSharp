@@ -1,3 +1,4 @@
+import { localizedName, uiText } from '../shared/site-language';
 import { useMemo, useState, type ReactNode } from 'react';
 import { useVehicleNames } from '../shared/vehicle-display-names';
 import type { AirSimData } from './air';
@@ -25,12 +26,12 @@ export function matchesFilter(scope: MissileFilter, side: Relation) {
 function replayMap(tracks: ReplayTracks, gameMap: AirBattleMap | undefined, air: AirSimData | null, ground: GroundData | null) {
   const map = gameMap ?? air?.maps.find(m => m.level === tracks.level);
   let extent = map?.map, image = map?.image;
-  let name = map?.name.zh ?? tracks.level ?? tracks.mission ?? '空战地图';
+  let name = map ? localizedName(map.name) : tracks.level ?? tracks.mission ?? uiText('空战地图');
   if (!extent) {
     const groundMap = ground?.maps.find(m => m.level === tracks.level || m.missions.some(v => v.level === tracks.level));
     const mission = groundMap?.missions.find(v => v.level === tracks.level);
     const level = groundMap && mission ? missionLevel(groundMap, mission) : groundMap;
-    if (level?.fullMap) { extent = level.fullMap; image = level.fullImage; name = groundMap!.name.zh; }
+    if (level?.fullMap) { extent = level.fullMap; image = level.fullImage; name = localizedName(groundMap!.name); }
   }
   let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity;
   const include = (points: number[]) => {
@@ -84,12 +85,12 @@ export function AirReplay({ tracks, slot, timeMs, onTime, air, ground, lines, ma
     const vehicle = t.vehicle && vehicleNames.label(t.vehicle, t.vehicle);
     return player && vehicle ? `${player}（${vehicle}）` : player || vehicle || '回放未确认';
   }).join('、');
-  const details = selected && <section className="maps-missile-detail" aria-label="导弹详情" aria-live="polite">
-    <header><strong>{model(selected)}</strong><button type="button" aria-label="关闭导弹详情" onClick={() => setSelection(null)}>×</button></header>
-    <dl><dt>发射者</dt><dd>{shooter(selected)}</dd>
-      {selected.hits?.length ? <><dt>命中目标</dt><dd>{targetNames(selected.hits)}</dd></> :
-        selected.tracked?.length ? <><dt>跟踪目标（推测）</dt><dd>{targetNames(selected.tracked)}</dd></> :
-        <><dt>目标</dt><dd>回放未确认</dd></>}
+  const details = selected && <section className="maps-missile-detail" aria-label={uiText("导弹详情")} aria-live="polite">
+    <header><strong>{uiText(model(selected))}</strong><button type="button" aria-label={uiText("关闭导弹详情")} onClick={() => setSelection(null)}>×</button></header>
+    <dl><dt>{uiText("发射者")}</dt><dd>{uiText(shooter(selected))}</dd>
+      {selected.hits?.length ? <><dt>{uiText("命中目标")}</dt><dd>{uiText(targetNames(selected.hits))}</dd></> :
+        selected.tracked?.length ? <><dt>{uiText("跟踪目标（推测）")}</dt><dd>{uiText(targetNames(selected.tracked))}</dd></> :
+        <><dt>{uiText("目标")}</dt><dd>{uiText("回放未确认")}</dd></>}
     </dl>
   </section>;
   const draw = (unit: number) => filtered.map(m => {
@@ -110,9 +111,9 @@ export function AirReplay({ tracks, slot, timeMs, onTime, air, ground, lines, ma
     const label = `${model(m)} · ${shooter(m)} · ${formatClock(m.start * 100)}`;
     const chosen = selected?.id === m.id;
     return <g key={m.id} className={`maps-missile is-${m.side}`} data-owner={m.slot}
-      role="button" tabIndex={0} aria-label={label} aria-pressed={chosen} onClick={() => setSelection(m.id)}
+      role="button" tabIndex={0} aria-label={uiText(label)} aria-pressed={chosen} onClick={() => setSelection(m.id)}
       onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelection(m.id); } }}>
-      <title>{label}</title>
+      <title>{uiText(label)}</title>
       <path className="maps-missile-hit" d={path} />
       <circle cx={x} cy={-z} r={unit * 0.8} fill="transparent" />
       {chosen && <path d={path} fill="none" stroke="var(--maps-highlight, #fff)" strokeWidth={unit * 0.48} />}
@@ -124,36 +125,36 @@ export function AirReplay({ tracks, slot, timeMs, onTime, air, ground, lines, ma
   return <div className="maps-air-replay">
     <section className="maps-stage">
       <div className="maps-toolbar">
-        <div className="maps-segment" role="group" aria-label="导弹显示范围">
+        <div className="maps-segment" role="group" aria-label={uiText("导弹显示范围")}>
           {([['all', '全部导弹'], ['team', '队友导弹'], ['self', '只看自己']] as const).map(([value, label]) =>
-            <button type="button" key={value} aria-pressed={scope === value} onClick={() => setScope(value)}>{label}</button>)}
+            <button type="button" key={value} aria-pressed={scope === value} onClick={() => setScope(value)}>{uiText(label)}</button>)}
         </div>
-        <span className="maps-muted" aria-live="polite">已选 {filtered.length} 枚 · 飞行中 {filtered.filter(m => m.start <= tick && tick < m.end).length} 枚</span>
+        <span className="maps-muted" aria-live="polite">{uiText("已选 ")}{filtered.length}{uiText(" 枚 · 飞行中 ")}{filtered.filter(m => m.start <= tick && tick < m.end).length}{uiText(" 枚")}</span>
       </div>
-      <MapView variant={frame.variant} level={frame.level} fit={frame.fit} title={`${frame.name} 空战回放俯视图`}
+      <MapView variant={frame.variant} level={frame.level} fit={frame.fit} title={uiText(`${frame.name} 空战回放俯视图`)}
         tracks={lines} layers={layers} maxZoom={64} foreground={draw} corner={details}
         onBackgroundClick={()=>setSelection(null)}
         extra={(_,pixel,zoom)=><AirMapObjects pixel={pixel} zoom={zoom} markers={[...fields,...groundMarkers]}
           selected={typeof selection==='string' ? selection : null} onSelect={setSelection}/>}>
         <TrackTimeline durationMs={tracks.durationMs} timeMs={timeMs} onTime={onTime} marks={marks} />
       </MapView>
-      {ratingPanel}
+      {uiText(ratingPanel)}
     </section>
     <aside className="maps-panel">
-      <h2>{frame.name}</h2>
-      <p className="maps-sub">{tracks.players.length} 名玩家 · {formatClock(tracks.durationMs)}{!frame.level.image && ' · 坐标网格底图'}</p>
-      {showGround && <p className="maps-muted" aria-live="off">{tracks.groundUnits ? `${bombingBaseSummary(groundMarkers)}当前地面目标 ${groundMarkers.length} 个 · 本场共记录 ${tracks.groundUnits.length} 个` : '这份回放未提供地面单位记录。'}</p>}
-      <h3>导弹图例</h3>
-      <ul className="maps-missile-legend">{(Object.keys(LEGEND) as Relation[]).filter(s => s !== 'unknown' || filtered.some(m => m.side === s)).map(s => <li key={s}><i className={`maps-missile is-${s}`}/>{LEGEND[s]}</li>)}</ul>
-      <h3>发射记录</h3>
+      <h2>{uiText(frame.name)}</h2>
+      <p className="maps-sub">{tracks.players.length}{uiText(" 名玩家 · ")}{uiText(formatClock(tracks.durationMs))}{uiText(!frame.level.image && ' · 坐标网格底图')}</p>
+      {showGround && <p className="maps-muted" aria-live="off">{uiText(tracks.groundUnits ? `${bombingBaseSummary(groundMarkers)}当前地面目标 ${groundMarkers.length} 个 · 本场共记录 ${tracks.groundUnits.length} 个` : '这份回放未提供地面单位记录。')}</p>}
+      <h3>{uiText("导弹图例")}</h3>
+      <ul className="maps-missile-legend">{(Object.keys(LEGEND) as Relation[]).filter(s => s !== 'unknown' || filtered.some(m => m.side === s)).map(s => <li key={s}><i className={`maps-missile is-${s}`}/>{uiText(LEGEND[s])}</li>)}</ul>
+      <h3>{uiText("发射记录")}</h3>
       {filtered.length ? <ul className="maps-launches">{filtered.map(m => <li key={m.id}>
-        <button type="button" aria-pressed={selected?.id === m.id} onClick={() => { setSelection(m.id); onTime(m.start * 100); }} title="查看导弹并跳到发射时刻">
-          <i className={`maps-missile is-${m.side}`}/><time>{formatClock(m.start * 100)}</time>
-          <span><strong>{model(m)}</strong><small>{shooter(m)}</small></span>
+        <button type="button" aria-pressed={selected?.id === m.id} onClick={() => { setSelection(m.id); onTime(m.start * 100); }} title={uiText("查看导弹并跳到发射时刻")}>
+          <i className={`maps-missile is-${m.side}`}/><time>{uiText(formatClock(m.start * 100))}</time>
+          <span><strong>{uiText(model(m))}</strong><small>{uiText(shooter(m))}</small></span>
         </button>
-      </li>)}</ul> : <p className="maps-muted">{scope === 'all' ? '这场回放未读到导弹发射记录。' : '此范围内没有确认的导弹发射记录。'}</p>}
-      {tracks.missileDataPartial && <p className="maps-muted">部分导弹位置未能解析。</p>}
-      {!tracks.complete && <p className="maps-muted">已显示读到的回放片段。</p>}
+      </li>)}</ul> : <p className="maps-muted">{uiText(scope === 'all' ? '这场回放未读到导弹发射记录。' : '此范围内没有确认的导弹发射记录。')}</p>}
+      {tracks.missileDataPartial && <p className="maps-muted">{uiText("部分导弹位置未能解析。")}</p>}
+      {!tracks.complete && <p className="maps-muted">{uiText("已显示读到的回放片段。")}</p>}
     </aside>
   </div>;
 }

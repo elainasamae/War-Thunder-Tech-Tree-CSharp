@@ -1,3 +1,4 @@
+import { uiText } from '../shared/site-language';
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -690,7 +691,7 @@ export const ShotScene = forwardRef<ShotSceneHandle, Props>(function ShotScene(p
 
   return (
     <div className="shot-scene" data-hit-inspection={props.gameMeshOnly ? '' : undefined} ref={host}>
-      {error && <p className="shot-scene-error" role="alert">{error}</p>}
+      {uiText(error && <p className="shot-scene-error" role="alert">{uiText(error)}</p>)}
     </div>
   );
 });

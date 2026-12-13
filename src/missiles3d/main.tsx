@@ -1,7 +1,8 @@
+import { uiText } from '../shared/site-language';
 import { SiteHeader } from '../shared/SiteHeader';
 import { BallisticViews } from '../shared/BallisticViews';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { createRoot } from 'react-dom/client';
+import { renderSite } from '../shared/render-site';
 import { useVehicleNames, VehicleNamesProvider } from '../shared/vehicle-display-names';
 import {
   ArrowUpRight,
@@ -96,21 +97,21 @@ function PointCard({
     <section className={`point-card ${id} ${active ? 'selected' : ''}`}>
       <button className="point-heading" onClick={select} aria-pressed={active}>
         <span className="point-dot" />
-        <strong>{name}</strong>
-        <small>{active ? '正在摆放' : '点击选择'}</small>
+        <strong>{uiText(name)}</strong>
+        <small>{uiText(active ? '正在摆放' : '点击选择')}</small>
       </button>
       <div className="coordinates">
         {AXES.map((axis, i) => (
           <div className="coord-field" key={axis}>
             <label className={axis.toLowerCase()} htmlFor={`${id}-${axis}`}>
-              {axis}
-              {i === 1 && <small>高度</small>}
+              {uiText(axis)}
+              {i === 1 && <small>{uiText("高度")}</small>}
             </label>
             <div className="coord-input">
               <input
                 id={`${id}-${axis}`}
                 data-testid={`${id}-${axis}`}
-                aria-label={`${name} ${axis} 坐标`}
+                aria-label={uiText(`${name} ${axis} 坐标`)}
                 type="number"
                 step="100"
                 value={draft[i]}
@@ -126,8 +127,8 @@ function PointCard({
             </div>
             <button
               className={`axis-lock ${locks[i] ? 'locked' : ''}`}
-              title={locks[i] ? `解除 ${name} ${axis} 坐标锁定` : `固定 ${name} ${axis} 坐标`}
-              aria-label={`固定 ${name} ${axis} 坐标`}
+              title={uiText(locks[i] ? `解除 ${name} ${axis} 坐标锁定` : `固定 ${name} ${axis} 坐标`)}
+              aria-label={uiText(`固定 ${name} ${axis} 坐标`)}
               aria-pressed={locks[i]}
               onClick={() => freeze(i)}
             >
@@ -378,12 +379,10 @@ function App() {
           <div className="eyebrow">
             MISSILE LAB <span>3D</span>
           </div>
-          <h1>三维弹道</h1>
+          <h1>{uiText("三维弹道")}</h1>
         </div>
         <button className="button reset" onClick={reset}>
-          <RotateCcw size={15} />
-          重置场景
-        </button>
+          <RotateCcw size={15} />{uiText("重置场景")}</button>
       </div>
       <BallisticViews
         current="3d"
@@ -395,12 +394,10 @@ function App() {
         <aside className="panel">
           <div className="section-heading">
             <Move3D size={18} />
-            <h2>摆放点位</h2>
-            <span>单位：米</span>
+            <h2>{uiText("摆放点位")}</h2>
+            <span>{uiText("单位：米")}</span>
           </div>
-          <p className="muted intro">
-            选中一个点，拖动场景内的箭头；坐标输入后按回车或移出输入框。
-          </p>
+          <p className="muted intro">{uiText("选中一个点，拖动场景内的箭头；坐标输入后按回车或移出输入框。")}</p>
           {(['launcher', 'target'] as PointId[]).map((id) => (
             <PointCard
               key={id}
@@ -414,7 +411,7 @@ function App() {
             />
           ))}
           <div className="drag-control">
-            <label htmlFor="drag-mode">拖动方式</label>
+            <label htmlFor="drag-mode">{uiText("拖动方式")}</label>
             <select
               id="drag-mode"
               value={mode}
@@ -423,10 +420,10 @@ function App() {
                 setMessage('');
               }}
             >
-              <option value="free">自由移动</option>
-              <option value="X">仅沿 X 轴</option>
-              <option value="Y">仅沿 Y 轴（高度）</option>
-              <option value="Z">仅沿 Z 轴</option>
+              <option value="free">{uiText("自由移动")}</option>
+              <option value="X">{uiText("仅沿 X 轴")}</option>
+              <option value="Y">{uiText("仅沿 Y 轴（高度）")}</option>
+              <option value="Z">{uiText("仅沿 Z 轴")}</option>
             </select>
           </div>
           <div className={`distance-control ${radius !== null ? 'enabled' : ''}`}>
@@ -438,13 +435,13 @@ function App() {
                 onChange={lockDistance}
               />
               <LockKeyhole size={15} />
-              <strong>锁定双方距离</strong>
+              <strong>{uiText("锁定双方距离")}</strong>
             </label>
-            <p className="muted">约束初始摆放的三维直线距离，另一点保持原位。</p>
+            <p className="muted">{uiText("约束初始摆放的三维直线距离，另一点保持原位。")}</p>
             {radius !== null && (
               <div className="distance-edit">
                 <input
-                  aria-label="锁定距离"
+                  aria-label={uiText("锁定距离")}
                   type="number"
                   min="20"
                   max="200000"
@@ -455,36 +452,30 @@ function App() {
                   }}
                 />
                 <span>m</span>
-                <button onClick={applyDistance}>应用</button>
+                <button onClick={applyDistance}>{uiText("应用")}</button>
               </div>
             )}
             {radius !== null && freeCount === 1 && (
-              <p className="constraint-tip">
-                当前只允许沿一轴移动，固定距离后仅有两个可用位置。切换自由移动可沿等距圆或球面摆放。
-              </p>
+              <p className="constraint-tip">{uiText("当前只允许沿一轴移动，固定距离后仅有两个可用位置。切换自由移动可沿等距圆或球面摆放。")}</p>
             )}
             {freeCount === 0 && (
-              <p className="constraint-tip">
-                当前点的三个坐标均已固定，请解除坐标锁或切换拖动方式。
-              </p>
+              <p className="constraint-tip">{uiText("当前点的三个坐标均已固定，请解除坐标锁或切换拖动方式。")}</p>
             )}
           </div>
           <div className="section-heading conditions-heading">
             <Crosshair size={17} />
-            <h2>飞行条件</h2>
+            <h2>{uiText("飞行条件")}</h2>
           </div>
-          <label className="field-label" htmlFor="missile-search">
-            导弹型号
-          </label>
-          <button className="button" onClick={toggleChinese} aria-label="切换导弹名称语言">
-            {chinese ? '中文名称' : 'English names'}
+          <label className="field-label" htmlFor="missile-search">{uiText("导弹型号")}</label>
+          <button className="button" onClick={toggleChinese} aria-label={uiText("切换导弹名称语言")}>
+            {uiText(chinese ? '中文名称' : 'English names')}
           </button>
           <input
             id="missile-search"
             className="missile-search"
             type="search"
-            aria-label="搜索三维导弹型号"
-            placeholder="搜索 AIM-120、R-73、AGM-65…"
+            aria-label={uiText("搜索三维导弹型号")}
+            placeholder={uiText("搜索 AIM-120、R-73、AGM-65…")}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
@@ -504,47 +495,45 @@ function App() {
             }}
           >
             {!missiles.length && (
-              <option value={missileId}>{fetchError ? '型号加载失败' : '正在加载导弹…'}</option>
+              <option value={missileId}>{uiText(fetchError ? '型号加载失败' : '正在加载导弹…')}</option>
             )}
             {missileModes.map((mode) => (
-              <optgroup key={mode} label={CATALOGS[mode].label}>
+              <optgroup key={mode} label={uiText(CATALOGS[mode].label)}>
                 {options
                   .filter((m) => m.category === CATALOGS[mode].category)
                   .map((m) => (
                     <option key={m.id} value={m.id}>
-                      {missileName(m)}
+                      {uiText(missileName(m))}
                     </option>
                   ))}
               </optgroup>
             ))}
           </select>
           <p className="catalog-note">
-            {query
+            {uiText(query
               ? `${matching.length} 个匹配型号 · 当前型号保留显示`
-              : `可用 ${missiles.length} 个型号 · 空空 / 空对地 / 地对空`}
+              : `可用 ${missiles.length} 个型号 · 空空 / 空对地 / 地对空`)}
           </p>
-          {fetchError && (
+          {uiText(fetchError && (
             <div className="catalog-error" role="alert">
-              {fetchError}
-              <button onClick={() => setRetry((n) => n + 1)}>重新加载</button>
+              {uiText(fetchError)}
+              <button onClick={() => setRetry((n) => n + 1)}>{uiText("重新加载")}</button>
             </div>
-          )}
-          <label className="field-label" htmlFor="launch-aircraft">
-            载机
-          </label>
-          <select id="launch-aircraft" aria-label="载机" value={aircraftId} onChange={(e) => setAircraftId(e.target.value)}>
-            <option value="">不指定（仅按导弹参数判断）</option>
+          ))}
+          <label className="field-label" htmlFor="launch-aircraft">{uiText("载机")}</label>
+          <select id="launch-aircraft" aria-label={uiText("载机")} value={aircraftId} onChange={(e) => setAircraftId(e.target.value)}>
+            <option value="">{uiText("不指定（仅按导弹参数判断）")}</option>
             {aircraftList.map((a) => (
               <option key={a.id} value={a.id}>
-                {vehicleNames.label(a.id, a.name)}
-                {a.radar.name ? ` · ${a.radar.name}` : ''}
+                {uiText(vehicleNames.label(a.id, chinese ? a.name : a.nameEn || a.name))}
+                {uiText(a.radar.name ? ` · ${a.radar.name}` : '')}
               </option>
             ))}
           </select>
           {aircraft && (
             <p className="catalog-note">
-              {`雷达 ${aircraft.radar.name || '—'}：跟踪方位 ${spanText(aircraft.radar.azimuth)}、俯仰 ${spanText(aircraft.radar.elevation)}，最大探测 ${(aircraft.radar.range / 1000).toFixed(0)} km`}
-              {missile && !needsLaunchRadar(missile) ? '；该导弹不依赖载机雷达' : ''}
+              {uiText(`雷达 ${aircraft.radar.name || '—'}：跟踪方位 ${spanText(aircraft.radar.azimuth)}、俯仰 ${spanText(aircraft.radar.elevation)}，最大探测 ${(aircraft.radar.range / 1000).toFixed(0)} km`)}
+              {uiText(missile && !needsLaunchRadar(missile) ? '；该导弹不依赖载机雷达' : '')}
             </p>
           )}
           {missile?.category === 'air-to-ground' && (
@@ -554,8 +543,7 @@ function App() {
                 setActive('target');
                 move('target', [points.target[0], 0, points.target[2]], false, 1);
               }}
-            >
-              将目标点放至地面 <ArrowUpRight size={13} />
+            >{uiText("将目标点放至地面 ")}<ArrowUpRight size={13} />
             </button>
           )}
           {missile?.category === 'surface-to-air' && (
@@ -567,18 +555,17 @@ function App() {
                   move('launcher', [points.launcher[0], 0, points.launcher[2]], false, 1);
                   setSettings((s) => ({ ...s, launchSpeed: 0 }));
                 }}
-              >
-                将发射点放至地面 <ArrowUpRight size={13} />
+              >{uiText("将发射点放至地面 ")}<ArrowUpRight size={13} />
               </button>
-              <p className="catalog-note">平台速度可为 0；弹射初速采用导弹参数，制导为近似模拟。</p>
+              <p className="catalog-note">{uiText("平台速度可为 0；弹射初速采用导弹参数，制导为近似模拟。")}</p>
             </>
           )}
           <div className="flight-fields">
             <label>
-              {missile?.category === 'surface-to-air' ? '发射平台速度' : '发射速度'}{' '}
+              {uiText(missile?.category === 'surface-to-air' ? '发射平台速度' : '发射速度')}{' '}
               <span>km/h</span>
               <input
-                aria-label={missile?.category === 'surface-to-air' ? '发射平台速度' : '发射速度'}
+                aria-label={uiText(missile?.category === 'surface-to-air' ? '发射平台速度' : '发射速度')}
                 type="number"
                 value={settings.launchSpeed}
                 min={missile?.category === 'surface-to-air' ? 0 : 100}
@@ -598,10 +585,9 @@ function App() {
                 }
               />
             </label>
-            <label>
-              目标速度 <span>km/h</span>
+            <label>{uiText("目标速度 ")}<span>km/h</span>
               <input
-                aria-label="目标速度"
+                aria-label={uiText("目标速度")}
                 type="number"
                 value={settings.targetSpeed}
                 min="0"
@@ -617,10 +603,9 @@ function App() {
             </label>
           </div>
           {settings.targetSpeed > 0 && (
-            <label className="setting-row">
-              目标水平航向{' '}
+            <label className="setting-row">{uiText("目标水平航向")}{' '}
               <input
-                aria-label="目标水平航向"
+                aria-label={uiText("目标水平航向")}
                 type="number"
                 value={settings.targetHeading}
                 min="-360"
@@ -632,7 +617,7 @@ function App() {
                   }))
                 }
               />
-              <span>°，0° 沿 +X</span>
+              <span>{uiText("°，0° 沿 +X")}</span>
             </label>
           )}
           <label className="check-row aim">
@@ -645,41 +630,38 @@ function App() {
                 const sight = lineOfSight(points);
                 setSettings((s) => (autoAim ? { ...s, autoAim } : { ...s, autoAim, heading: Math.round(sight.heading), pitch: Math.round(sight.elevation) }));
               }}
-            />
-            发射方向自动对准目标
-          </label>
-          <div className="aim-locks" role="group" aria-label="拖动黄色箭头时锁定飞行方向分量">
-            <span>拖动箭头时锁定</span>
+            />{uiText("发射方向自动对准目标")}</label>
+          <div className="aim-locks" role="group" aria-label={uiText("拖动黄色箭头时锁定飞行方向分量")}>
+            <span>{uiText("拖动箭头时锁定")}</span>
             {AXES.map((axis, i) => (
               <button
                 key={axis}
                 className={`axis-lock aim-axis ${axis.toLowerCase()} ${aimLocks[i] ? 'locked' : ''}`}
-                aria-label={`锁定飞行方向 ${axis} 分量`}
+                aria-label={uiText(`锁定飞行方向 ${axis} 分量`)}
                 aria-pressed={aimLocks[i]}
-                title={aimLocks[i] ? `解除飞行方向 ${axis} 分量锁定` : `锁定飞行方向 ${axis} 分量`}
+                title={uiText(aimLocks[i] ? `解除飞行方向 ${axis} 分量锁定` : `锁定飞行方向 ${axis} 分量`)}
                 onClick={() => setAimLocks((locks) => locks.map((v, j) => (j === i ? !v : v)) as Locks)}
               >
                 {aimLocks[i] ? <LockKeyhole size={13} /> : <UnlockKeyhole size={13} />}
-                {axis}
+                {uiText(axis)}
               </button>
             ))}
           </div>
           {aimLocks.some(Boolean) && (
             <div className="aim-lock-note">
-              {aimLocks.every(Boolean)
+              {uiText(aimLocks.every(Boolean)
                 ? '三个分量都已锁定，箭头不能拖动'
                 : aimLocks[1] && !aimLocks[0] && !aimLocks[2]
                   ? '保持俯仰角，只改变水平方向'
                   : `${AXES.filter((_, i) => aimLocks[i]).join('、')} 分量保持 ${AXES.filter((_, i) => aimLocks[i])
                       .map((axis) => angleDirection(aimNow.heading, aimNow.pitch)[AXES.indexOf(axis)].toFixed(2))
-                      .join('、')}`}
+                      .join('、')}`)}
             </div>
           )}
           {!settings.autoAim && (
-            <label className="setting-row">
-              发射水平方向{' '}
+            <label className="setting-row">{uiText("发射水平方向")}{' '}
               <input
-                aria-label="发射水平方向"
+                aria-label={uiText("发射水平方向")}
                 type="number"
                 value={settings.heading}
                 min="-360"
@@ -691,19 +673,18 @@ function App() {
                   }))
                 }
               />
-              <span>°，0° 沿 +X，目标在 {Math.round(lineOfSight(points).heading)}°</span>
+              <span>{uiText("°，0° 沿 +X，目标在 ")}{Math.round(lineOfSight(points).heading)}°</span>
             </label>
           )}
-          {missile && (blocked || (!settings.autoAim && launchHint(missile, aircraft))) && (
+          {uiText(missile && (blocked || (!settings.autoAim && launchHint(missile, aircraft))) && (
             <div className={`aim-limit ${blocked ? 'blocked' : ''}`} role="status">
-              {displayReport(blocked?.message) ?? launchHint(missile, aircraft)}
+              {uiText(displayReport(blocked?.message) ?? launchHint(missile, aircraft))}
             </div>
-          )}
+          ))}
           {!settings.autoAim && (
-            <label className="setting-row">
-              发射俯仰角{' '}
+            <label className="setting-row">{uiText("发射俯仰角")}{' '}
               <input
-                aria-label="发射俯仰角"
+                aria-label={uiText("发射俯仰角")}
                 type="number"
                 value={settings.pitch}
                 min="-90"
@@ -718,13 +699,13 @@ function App() {
               <span>°</span>
             </label>
           )}
-          <div className="test-note">弹道沿用现有近似模型，用于游戏趋势展示。</div>
+          <div className="test-note">{uiText("弹道沿用现有近似模型，用于游戏趋势展示。")}</div>
         </aside>
         <section className="stage">
           <div className="stage-toolbar">
             <div className="stage-title">
               <span className="live-dot" />
-              {dragging ? '正在摆放，松开后更新弹道' : '三维工作区'}
+              {uiText(dragging ? '正在摆放，松开后更新弹道' : '三维工作区')}
             </div>
             <div className="view-controls">
               {(
@@ -743,12 +724,12 @@ function App() {
                     sceneRef.current?.view(v);
                   }}
                 >
-                  {label}
+                  {uiText(label)}
                 </button>
               ))}
               <button
-                title="完整显示两点与弹道"
-                aria-label="完整显示两点与弹道"
+                title={uiText("完整显示两点与弹道")}
+                aria-label={uiText("完整显示两点与弹道")}
                 onClick={() => {
                   setView('perspective');
                   sceneRef.current?.fit();
@@ -777,46 +758,42 @@ function App() {
           />
           <div className="scene-summary">
             <div>
-              <small>双方直线距离</small>
+              <small>{uiText("双方直线距离")}</small>
               <strong data-testid="separation">
-                {format(separation, 1)} <span>m</span>
+                {uiText(format(separation, 1))} <span>m</span>
                 {radius !== null && <LockKeyhole size={13} />}
               </strong>
             </div>
             <div>
-              <small>水平距离</small>
+              <small>{uiText("水平距离")}</small>
               <strong>
-                {format(horizontal, 1)} <span>m</span>
+                {uiText(format(horizontal, 1))} <span>m</span>
               </strong>
             </div>
             <div>
-              <small>目标高度差</small>
+              <small>{uiText("目标高度差")}</small>
               <strong>
-                {format(points.target[1] - points.launcher[1], 1)} <span>m</span>
+                {uiText(format(points.target[1] - points.launcher[1], 1))} <span>m</span>
               </strong>
             </div>
             <div className="trajectory-key">
-              <span />
-              导弹弹道
-              <i />
-              飞行中位置
-            </div>
+              <span />{uiText("导弹弹道")}<i />{uiText("飞行中位置")}</div>
           </div>
           <div className="message-area" role="status">
-            {message ? (
-              <span className="error-text">{message}</span>
+            {uiText(message ? (
+              <span className="error-text">{uiText(message)}</span>
             ) : separation < 20 ? (
               '两点至少间隔 20 米才会生成弹道'
             ) : radius !== null ? (
               `已锁定 ${format(radius, 1)} m · 淡蓝色球面显示当前点的等距范围`
             ) : (
               '锁按钮固定对应坐标；拖动方式只限制鼠标摆放，坐标框可单独编辑。'
-            )}
+            ))}
           </div>
           <div className="playback">
             <button
               className="play-button"
-              aria-label={playing ? '暂停弹道' : '播放弹道'}
+              aria-label={uiText(playing ? '暂停弹道' : '播放弹道')}
               disabled={!flight || dragging}
               onClick={() => {
                 if (time >= duration) setTime(0);
@@ -827,7 +804,7 @@ function App() {
             </button>
             <button
               className="replay"
-              aria-label="回到发射时刻"
+              aria-label={uiText("回到发射时刻")}
               onClick={() => {
                 setTime(0);
                 setPlaying(false);
@@ -837,11 +814,11 @@ function App() {
             </button>
             <div className="timeline">
               <div>
-                <strong>{time.toFixed(1)} s</strong>
-                <small>{duration.toFixed(1)} s</small>
+                <strong>{uiText(time.toFixed(1))} s</strong>
+                <small>{uiText(duration.toFixed(1))} s</small>
               </div>
               <input
-                aria-label="弹道时间"
+                aria-label={uiText("弹道时间")}
                 type="range"
                 min="0"
                 max={duration || 1}
@@ -855,7 +832,7 @@ function App() {
               />
             </div>
             <select
-              aria-label="播放倍速"
+              aria-label={uiText("播放倍速")}
               value={rate}
               onChange={(e) => setRate(Number(e.target.value))}
             >
@@ -866,27 +843,27 @@ function App() {
           </div>
           <div className="telemetry">
             <div>
-              <small>当前速度</small>
+              <small>{uiText("当前速度")}</small>
               <strong>
-                {sample ? format(sample.speed) : '—'} <span>km/h</span>
+                {uiText(sample ? format(sample.speed) : '—')} <span>km/h</span>
               </strong>
             </div>
             <div>
-              <small>当前高度</small>
+              <small>{uiText("当前高度")}</small>
               <strong>
-                {sample ? format(sample.y) : '—'} <span>m</span>
+                {uiText(sample ? format(sample.y) : '—')} <span>m</span>
               </strong>
             </div>
             <div>
-              <small>当前距目标</small>
+              <small>{uiText("当前距目标")}</small>
               <strong>
-                {sample ? format(sample.distance) : '—'} <span>m</span>
+                {uiText(sample ? format(sample.distance) : '—')} <span>m</span>
               </strong>
             </div>
             <div className="result">
-              <small>模拟结果</small>
+              <small>{uiText("模拟结果")}</small>
               <strong className={!dragging && flight?.outcome ? `outcome-${flight.outcome}` : undefined}>
-                {dragging ? '等待摆放完成' : (displayReport(flight?.reason) ?? '等待有效点位')}
+                {uiText(dragging ? '等待摆放完成' : (displayReport(flight?.reason) ?? '等待有效点位'))}
               </strong>
             </div>
           </div>
@@ -896,4 +873,4 @@ function App() {
   );
 }
 
-createRoot(document.getElementById('root')!).render(<VehicleNamesProvider><App /></VehicleNamesProvider>);
+renderSite(<VehicleNamesProvider><App /></VehicleNamesProvider>);

@@ -1,3 +1,4 @@
+import { uiText } from '../shared/site-language';
 import { useState } from 'react';
 import { ChevronDown, ScanSearch } from 'lucide-react';
 import type { PublicSuspicion } from './replay-tracks';
@@ -9,11 +10,11 @@ const level = (score: number) => (score >= 60 ? 'high' : score >= 30 ? 'medium' 
 const LEVEL_LABEL = { high: '高', medium: '中', low: '低' } as const;
 
 function Score({ player }: { player: PublicSuspicion }) {
-  if (player.score === undefined) return <span className="suspicion-score is-none">数据不足</span>;
+  if (player.score === undefined) return <span className="suspicion-score is-none">{uiText("数据不足")}</span>;
   return (
     <span className={`suspicion-score is-${level(player.score)}`}>
       {player.score}
-      <small>{LEVEL_LABEL[level(player.score)]}</small>
+      <small>{uiText(LEVEL_LABEL[level(player.score)])}</small>
     </span>
   );
 }
@@ -40,43 +41,40 @@ export function SuspicionCheck({ replayId, nickname }: { replayId: string; nickn
     return (
       <div className="suspicion">
         <button type="button" className="suspicion-run" onClick={run}>
-          <ScanSearch size={15} aria-hidden="true" />
-          外挂可疑度分析（测试）
-        </button>
-        {state.kind === 'error' && <p className="suspicion-note" role="alert">{state.message}</p>}
+          <ScanSearch size={15} aria-hidden="true" />{uiText("外挂可疑度分析（测试）")}</button>
+        {state.kind === 'error' && <p className="suspicion-note" role="alert">{uiText(state.message)}</p>}
       </div>
     );
   if (state.kind === 'loading')
     return (
       <div className="suspicion" role="status">
-        <p className="suspicion-note">正在分析整场回放{state.parts ? `（已读 ${state.parts} 段）` : ''}…</p>
+        <p className="suspicion-note">{uiText("正在分析整场回放")}{uiText(state.parts ? `（已读 ${state.parts} 段）` : '')}…</p>
       </div>
     );
   const me = state.players.find((p) => p.name.toLowerCase() === nickname.toLowerCase());
   const columns = state.players.find((p) => p.details)?.details!.indicators ?? [];
   return (
-    <section className="suspicion" aria-label="外挂可疑度分析">
+    <section className="suspicion" aria-label={uiText("外挂可疑度分析")}>
       <div className="suspicion-head">
-        <h4>外挂可疑度（测试）</h4>
+        <h4>{uiText("外挂可疑度（测试）")}</h4>
         {me && <Score player={me} />}
       </div>
       {!me ? (
-        <p className="suspicion-note">回放中没有找到 {nickname} 的地面载具数据（可能只驾驶了飞机或直升机）。</p>
+        <p className="suspicion-note">{uiText("回放中没有找到 ")}{nickname}{uiText(" 的地面载具数据（可能只驾驶了飞机或直升机）。")}</p>
       ) : me.score === undefined ? (
-        <p className="suspicion-note">{nickname} 在这局中的有效数据太少，无法评估。</p>
+        <p className="suspicion-note">{nickname}{uiText(" 在这局中的有效数据太少，无法评估。")}</p>
       ) : null}
       {me?.details && (
-        <ul className="suspicion-indicators" aria-label="指标明细（管理员可见）">
+        <ul className="suspicion-indicators" aria-label={uiText("指标明细（管理员可见）")}>
           {me.details.indicators.map((i) => (
-            <li key={i.key} title={i.help}>
-              <span>{i.name}</span>
+            <li key={i.key} title={uiText(i.help)}>
+              <span>{uiText(i.name)}</span>
               <b>
                 {i.value}
-                {i.unit}
+                {uiText(i.unit)}
               </b>
-              <small>
-                同局中位 {i.median}
-                {i.unit} · {i.z === undefined ? '样本不足' : `偏离 ${i.z > 0 ? '+' : ''}${i.z}`} · 样本 {i.samples}
+              <small>{uiText("同局中位 ")}{i.median}
+                {uiText(i.unit)} · {uiText(i.z === undefined ? '样本不足' : `偏离 ${i.z > 0 ? '+' : ''}${i.z}`)}{uiText(" · 样本 ")}{i.samples}
               </small>
             </li>
           ))}
@@ -84,18 +82,18 @@ export function SuspicionCheck({ replayId, nickname }: { replayId: string; nickn
       )}
       <button type="button" className="suspicion-lobby-toggle" aria-expanded={lobby} onClick={() => setLobby((v) => !v)}>
         <ChevronDown size={14} aria-hidden="true" />
-        {lobby ? '收起同局玩家' : `查看同局全部玩家（${state.players.length} 人）`}
+        {uiText(lobby ? '收起同局玩家' : `查看同局全部玩家（${state.players.length} 人）`)}
       </button>
       {lobby && (
         <div className="suspicion-table-wrap">
           <table className="suspicion-table">
             <thead>
               <tr>
-                <th>玩家</th>
-                <th>可疑度</th>
+                <th>{uiText("玩家")}</th>
+                <th>{uiText("可疑度")}</th>
                 {columns.map((c) => (
-                  <th key={c.key} title={c.help}>
-                    {c.name}
+                  <th key={c.key} title={uiText(c.help)}>
+                    {uiText(c.name)}
                   </th>
                 ))}
               </tr>
@@ -104,8 +102,8 @@ export function SuspicionCheck({ replayId, nickname }: { replayId: string; nickn
               {state.players.map((p) => (
                 <tr key={p.slot} className={p === me ? 'is-me' : ''}>
                   <td>
-                    {p.name}
-                    {me && <small>{p === me ? '本人' : p.team === me.team ? '队友' : '敌方'}</small>}
+                    {uiText(p.name)}
+                    {me && <small>{uiText(p === me ? '本人' : p.team === me.team ? '队友' : '敌方')}</small>}
                   </td>
                   <td>
                     <Score player={p} />
@@ -114,7 +112,7 @@ export function SuspicionCheck({ replayId, nickname }: { replayId: string; nickn
                     const i = p.details?.indicators.find((x) => x.key === c.key);
                     return (
                       <td key={c.key}>
-                        {i?.value ?? '—'}
+                        {uiText(i?.value ?? '—')}
                         {i?.z !== undefined && i.z >= 2 && <small className="suspicion-high">+{i.z}</small>}
                       </td>
                     );
@@ -125,9 +123,7 @@ export function SuspicionCheck({ replayId, nickname }: { replayId: string; nickn
           </table>
         </div>
       )}
-      <p className="suspicion-note">
-        测试功能：分数由回放数据统计得出，并与同局其他玩家比较。分数高只说明这局表现与同局明显不同，结果仅供参考，不能作为作弊证据。
-      </p>
+      <p className="suspicion-note">{uiText("测试功能：分数由回放数据统计得出，并与同局其他玩家比较。分数高只说明这局表现与同局明显不同，结果仅供参考，不能作为作弊证据。")}</p>
     </section>
   );
 }

@@ -1,3 +1,4 @@
+import { uiText } from '../shared/site-language';
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { Minus, Plus, RotateCcw } from 'lucide-react';
 import { GRID_CELLS, distance, gridCell, rowLabel, viewBoxFor, type Airfield, type Helipad, type LevelInfo, type Variant } from './model';
@@ -205,7 +206,7 @@ export function MapView({ variant, level, layers, title, tracks = [], children, 
         viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
         preserveAspectRatio="xMidYMid meet"
         role={foreground || tracks.length || kills.length ? 'group' : 'img'}
-        aria-label={title}
+        aria-label={uiText(title)}
         onPointerDown={down}
         onPointerMove={move}
         onPointerUp={up}
@@ -227,7 +228,7 @@ export function MapView({ variant, level, layers, title, tracks = [], children, 
         </defs>
         <rect x={home.x - home.w} y={home.y - home.h} width={home.w * 3} height={home.h * 3} className="maps-ground" />
         <rect x={home.x - home.w} y={home.y - home.h} width={home.w * 3} height={home.h * 3} fill="url(#maps-ground)" />
-        {showImage && <image href={picture!} x={x0} y={-z1} width={x1 - x0} height={z1 - z0} preserveAspectRatio="none" />}
+        {uiText(showImage && <image href={picture!} x={x0} y={-z1} width={x1 - x0} height={z1 - z0} preserveAspectRatio="none" />)}
         <g transform={`translate(${area.x} ${-area.z}) rotate(${-area.angle})`}>
           {/* Outside the playable box is dimmed, like the game's red border zone. */}
           {!full && <path className="maps-outside" fillRule="evenodd" d={`M ${-area.w * 3} ${-area.h * 3} H ${area.w * 3} V ${area.h * 3} H ${-area.w * 3} Z M ${-area.w / 2} ${-area.h / 2} V ${area.h / 2} H ${area.w / 2} V ${-area.h / 2} Z`} />}
@@ -238,12 +239,12 @@ export function MapView({ variant, level, layers, title, tracks = [], children, 
           <rect className="maps-border" x={-area.w / 2} y={-area.h / 2} width={area.w} height={area.h} strokeWidth={unit * 0.35} />
           {!full && layers.grid && <g className="maps-grid-label" fontSize={unit * 2.2}>
             {colLines.slice(0, -1).map((i) => <text key={`c${i}`} x={-area.w / 2 + (i + 0.5) * step} y={-area.h / 2 - unit * 1.2} textAnchor="middle">{i + 1}</text>)}
-            {rowLines.slice(0, -1).map((i) => <text key={`r${i}`} x={-area.w / 2 - unit * 1.4} y={-area.h / 2 + (i + 0.5) * stepV} textAnchor="end" dominantBaseline="central">{rowLabel(i)}</text>)}
+            {rowLines.slice(0, -1).map((i) => <text key={`r${i}`} x={-area.w / 2 - unit * 1.4} y={-area.h / 2 + (i + 0.5) * stepV} textAnchor="end" dominantBaseline="central">{uiText(rowLabel(i))}</text>)}
           </g>}
         </g>
         {full && full.airfields.map((a, i) => (
           <g key={`af${i}`} className={`maps-airbase team-${a.team}`}>
-            <title>{`队伍 ${a.team} 机场${a.ranks ? (a.ranks === 'low' ? ' · 低等级房间' : ' · 中高等级房间') : ''} · 跑道约 ${km(a.length)} · 距战场中心 ${km(distance(a, centre))}`}</title>
+            <title>{uiText(`队伍 ${a.team} 机场${a.ranks ? (a.ranks === 'low' ? ' · 低等级房间' : ' · 中高等级房间') : ''} · 跑道约 ${km(a.length)} · 距战场中心 ${km(distance(a, centre))}`)}</title>
             {/* The runway to scale, and a badge that keeps its size on screen. */}
             <g transform={`translate(${a.x} ${-a.z}) rotate(${-a.angle})`}>
               <line x1={-a.length / 2} x2={a.length / 2} className="maps-runway-halo" strokeWidth={Math.max(unit * 0.6, 120)} />
@@ -252,34 +253,34 @@ export function MapView({ variant, level, layers, title, tracks = [], children, 
             <g transform={`translate(${a.x} ${-a.z}) scale(${unit})`}>
               <rect x={-2} y={-2} width={4} height={4} rx={0.9} strokeWidth={0.3} />
               <path d={PLANE} transform="scale(0.13) translate(-12 -12)" className="maps-airbase-glyph" strokeWidth={2} />
-              {a.ranks && <text y={3.6} fontSize={1.7} textAnchor="middle">{a.ranks === 'low' ? '低级' : '高级'}</text>}
+              {a.ranks && <text y={3.6} fontSize={1.7} textAnchor="middle">{uiText(a.ranks === 'low' ? '低级' : '高级')}</text>}
             </g>
           </g>
         ))}
         {full && full.helipads.map((h, i) => (
           <g key={`hp${i}`} className={`maps-airbase is-heli team-${h.team}${h.rear ? ' is-rear' : ''}`} transform={`translate(${h.x} ${-h.z}) scale(${unit})`}>
-            <title>{`队伍 ${h.team} ${h.rear ? '后方' : '前沿'}直升机停机坪 · 距战场中心 ${km(distance(h, centre))}`}</title>
+            <title>{uiText(`队伍 ${h.team} ${h.rear ? '后方' : '前沿'}直升机停机坪 · 距战场中心 ${km(distance(h, centre))}`)}</title>
             <circle r={1.9} strokeWidth={0.3} />
             <text fontSize={2.2} textAnchor="middle" dominantBaseline="central">H</text>
-            {h.rear && <text y={3.4} fontSize={1.6} textAnchor="middle">后方</text>}
+            {h.rear && <text y={3.4} fontSize={1.6} textAnchor="middle">{uiText("后方")}</text>}
           </g>
         ))}
         {!full && layers.captures && captures.map((c, i) => (
           <g key={i} className={`maps-capture team-${c.team}`}>
-            <title>{`${c.label ? `据点 ${c.label}` : `队伍 ${c.team} 据点`} · ${gridCell(area, c.x, c.z) ?? '战场外'} · ${c.shape === 'box' ? `${Math.round(c.w!)} × ${Math.round(c.h!)} 米` : c.shape === 'ellipse' ? `半轴 ${Math.round(c.rx!)} × ${Math.round(c.rz!)} 米` : `半径 ${Math.round(c.r)} 米`}`}</title>
+            <title>{uiText(`${c.label ? `据点 ${c.label}` : `队伍 ${c.team} 据点`} · ${gridCell(area, c.x, c.z) ?? '战场外'} · ${c.shape === 'box' ? `${Math.round(c.w!)} × ${Math.round(c.h!)} 米` : c.shape === 'ellipse' ? `半轴 ${Math.round(c.rx!)} × ${Math.round(c.rz!)} 米` : `半径 ${Math.round(c.r)} 米`}`)}</title>
             {c.shape === 'box'
               ? <rect transform={`translate(${c.x} ${-c.z}) rotate(${-c.angle!})`} x={-c.w! / 2} y={-c.h! / 2} width={c.w} height={c.h} strokeWidth={unit * 0.3} />
               : c.shape === 'ellipse'
                 ? <ellipse transform={`translate(${c.x} ${-c.z}) rotate(${-c.angle!})`} rx={c.rx} ry={c.rz} strokeWidth={unit * 0.3} />
                 : <circle cx={c.x} cy={-c.z} r={Math.max(c.r, unit * 1.6)} strokeWidth={unit * 0.3} />}
-            <text x={c.x} y={-c.z} fontSize={unit * 2.6} textAnchor="middle" dominantBaseline="central">{c.label || (c.team === 1 ? '①' : '②')}</text>
+            <text x={c.x} y={-c.z} fontSize={unit * 2.6} textAnchor="middle" dominantBaseline="central">{uiText(c.label || (c.team === 1 ? '①' : '②'))}</text>
           </g>
         ))}
         {!full && layers.spawns && spawns.map((s, i) => (
           // The spawn area's orientation in the mission files is not where tanks face, so the
           // marker carries no direction: a team-coloured badge with a tank.
           <g key={i} className={`maps-spawn team-${s.team}`} transform={`translate(${s.x} ${-s.z}) scale(${unit})`}>
-            <title>{`队伍 ${s.team} 出生点 · ${gridCell(area, s.x, s.z) ?? '战场外'}`}</title>
+            <title>{uiText(`队伍 ${s.team} 出生点 · ${gridCell(area, s.x, s.z) ?? '战场外'}`)}</title>
             <rect x={-2.2} y={-2.2} width={4.4} height={4.4} rx={0.9} strokeWidth={0.3} />
             <g className="maps-spawn-tank" transform="scale(0.15) translate(-12 -13)" strokeWidth={2.2}>
               <rect x="2" y="14" width="20" height="6" rx="3" />
@@ -287,7 +288,7 @@ export function MapView({ variant, level, layers, title, tracks = [], children, 
             </g>
           </g>
         ))}
-        {extra?.(unit,pixel,zoom)}
+        {uiText(extra?.(unit,pixel,zoom))}
         {tracks.map((t) => {
           const d = t.points.map((p, i) => `${i ? 'L' : 'M'}${p.x} ${-p.z}`).join(' ');
           const first = t.points[0], last = t.points.at(-1)!;
@@ -311,7 +312,7 @@ export function MapView({ variant, level, layers, title, tracks = [], children, 
           );
           if (t.team)
             return (
-              <g key={t.key} className={`maps-track is-minor team-${t.team}`} tabIndex={0} data-replay-tip aria-label={t.label}>
+              <g key={t.key} className={`maps-track is-minor team-${t.team}`} tabIndex={0} data-replay-tip aria-label={uiText(t.label)}>
                 <path d={d} className="maps-track-halo" strokeWidth={unit * 0.3} />
                 <path d={d} className="maps-track-line" strokeWidth={unit * 0.15} strokeDasharray={dash} />
                 {t.active && !t.kind && <circle cx={last.x} cy={-last.z} r={unit * 0.9} className="maps-track-head" strokeWidth={unit * 0.25} />}
@@ -322,7 +323,7 @@ export function MapView({ variant, level, layers, title, tracks = [], children, 
               </g>
             );
           return (
-            <g key={t.key} className="maps-track" tabIndex={0} data-replay-tip aria-label={t.label}>
+            <g key={t.key} className="maps-track" tabIndex={0} data-replay-tip aria-label={uiText(t.label)}>
               <path d={d} className="maps-track-halo" strokeWidth={unit * 0.55} />
               <path d={d} stroke={t.color} strokeWidth={unit * 0.28} strokeDasharray={dash} />
               <circle cx={first.x} cy={-first.z} r={unit * 0.9} fill={t.color} className="maps-track-start" strokeWidth={unit * 0.25} />
@@ -340,21 +341,21 @@ export function MapView({ variant, level, layers, title, tracks = [], children, 
           );
         })}
         {kills.map((k) => (
-          <g key={k.key} className="maps-kill" tabIndex={0} data-replay-tip aria-label={k.label} transform={`translate(${k.x} ${-k.z}) scale(${unit})`}>
+          <g key={k.key} className="maps-kill" tabIndex={0} data-replay-tip aria-label={uiText(k.label)} transform={`translate(${k.x} ${-k.z}) scale(${unit})`}>
             <circle r={1} strokeWidth={0.28} />
             <path d="M-0.55 -0.55 L0.55 0.55 M0.55 -0.55 L-0.55 0.55" strokeWidth={0.28} />
           </g>
         ))}
-        {foreground?.(unit,pixel,zoom)}
+        {uiText(foreground?.(unit,pixel,zoom))}
       </svg>
-      {corner && <div className="maps-corner">{corner}</div>}
-      {children && <div className="maps-overlay" ref={overlay}>{children}</div>}
-      {tip?.isConnected && tipText && <div className="maps-replay-tip wt-vehicle-name" role="tooltip">{tipText}</div>}
-      <div className="maps-zoom" aria-label="缩放">
-        <button type="button" aria-label="放大地图" disabled={zoom >= MAX_ZOOM - 0.01} onClick={() => zoomAt(1.4)}><Plus size={15} /></button>
+      {uiText(corner && <div className="maps-corner">{uiText(corner)}</div>)}
+      {uiText(children && <div className="maps-overlay" ref={overlay}>{uiText(children)}</div>)}
+      {uiText(tip?.isConnected && tipText && <div className="maps-replay-tip wt-vehicle-name" role="tooltip">{uiText(tipText)}</div>)}
+      <div className="maps-zoom" aria-label={uiText("缩放")}>
+        <button type="button" aria-label={uiText("放大地图")} disabled={zoom >= MAX_ZOOM - 0.01} onClick={() => zoomAt(1.4)}><Plus size={15} /></button>
         <span>{Math.round(zoom * 100)}%</span>
-        <button type="button" aria-label="缩小地图" disabled={zoom <= minZoom + 0.01} onClick={() => zoomAt(1 / 1.4)}><Minus size={15} /></button>
-        <button type="button" aria-label="重置视图" onClick={() => setView(home)}><RotateCcw size={14} /></button>
+        <button type="button" aria-label={uiText("缩小地图")} disabled={zoom <= minZoom + 0.01} onClick={() => zoomAt(1 / 1.4)}><Minus size={15} /></button>
+        <button type="button" aria-label={uiText("重置视图")} onClick={() => setView(home)}><RotateCcw size={14} /></button>
       </div>
     </div>
   );

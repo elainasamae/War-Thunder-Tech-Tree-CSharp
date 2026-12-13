@@ -86,6 +86,7 @@ npm.cmd run build:self-host  # 打包网站 API，输出 artifacts/self-host/ser
 
 ### 文档
 
+- [网站发布](docs/DEPLOY.md)与[后端自托管](docs/SELF-HOSTING.md)
 - [docs/api/](docs/api/README.md)：对外接口文档，全部接口的总览和机器人查询、科技树图片接口说明
 - [REPLAYS.md](docs/REPLAYS.md)、[replay-timeline.md](docs/replay-timeline.md)、[REPLAY-AUTO-SORTIES.md](docs/REPLAY-AUTO-SORTIES.md)：回放与战绩
 - [DATAMINE.md](docs/DATAMINE.md)：拆包数据；[MISSILES.md](docs/MISSILES.md)：导弹弹道
@@ -170,6 +171,7 @@ Use the development or preview server to open pages locally. Publishing changes 
 
 ### Documentation
 
+- [Website deployment](docs/DEPLOY.md) and [backend self-hosting](docs/SELF-HOSTING.md).
 - [Public API](docs/api/README.md) covers bot queries, tech tree images, win rates, and other endpoints.
 - [Replays](docs/REPLAYS.md), [replay timeline](docs/replay-timeline.md), and [automatic sortie tracking](docs/REPLAY-AUTO-SORTIES.md).
 - [Extracted game data](docs/DATAMINE.md) and [missile ballistics](docs/MISSILES.md).

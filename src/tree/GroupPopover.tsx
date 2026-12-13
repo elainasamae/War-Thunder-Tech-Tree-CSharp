@@ -1,3 +1,4 @@
+import { uiText } from '../shared/site-language';
 import { X } from 'lucide-react';
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
@@ -77,16 +78,16 @@ export default function GroupPopover({ anchor, label, count, zoom, onClose, chil
       ref={panel}
       className="group-popover"
       role="region"
-      aria-label={label}
+      aria-label={uiText(label)}
       style={{ ...position, width }}
     >
       <header>
-        <span className="wt-vehicle-name">{label} · {count} 辆</span>
-        <button aria-label="关闭载具组" onClick={onClose}>
+        <span className="wt-vehicle-name">{uiText(label)} · {count}{uiText(" 辆")}</span>
+        <button aria-label={uiText("关闭载具组")} onClick={onClose}>
           <X size={14} />
         </button>
       </header>
-      <div className="group-popover-cards">{children}</div>
+      <div className="group-popover-cards">{uiText(children)}</div>
     </div>,
     document.body,
   );

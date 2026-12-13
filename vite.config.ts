@@ -2,6 +2,7 @@ import { defineConfig, type Plugin, type ProxyOptions } from 'vite';
 import react from '@vitejs/plugin-react';
 import { copyFile, mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { localizedPages } from './tools/localized-pages';
 
 // Every folder in pages/ is the page at the same address: pages/tree/index.html is /tree/.
 const pages = [
@@ -126,6 +127,7 @@ export default defineConfig({
   plugins: [
     react(),
     movedPagesPlugin(),
+    localizedPages(),
     {
       name: 'copy-third-party-notices',
       apply: 'build',

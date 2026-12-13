@@ -1,3 +1,4 @@
+import { uiText } from '../shared/site-language';
 import { useLayoutEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { conditionalPropulsions, guidance, lockAt, type Flight, type Sample } from './physics';
@@ -92,41 +93,39 @@ export function MissileTelemetryCard({
     <div ref={card} id={TELEMETRY_ID} role="tooltip" className="missile-telemetry-card">
       <div className="missile-telemetry-heading">
         <span style={{ background: color }} />
-        <strong>{missileName(flight.missile)}</strong>
-        <time>{format(sample.t, 1)} s</time>
+        <strong>{uiText(missileName(flight.missile))}</strong>
+        <time>{uiText(format(sample.t, 1))} s</time>
       </div>
       <div className="missile-telemetry-phase">
-        {ended
+        {uiText(ended
           ? `末帧 · ${flight.reason}`
           : sample.thrust > 0
             ? '动力飞行'
             : sample.speed === 0 && flight.missile.category === 'surface-to-air'
               ? '等待点火'
-              : '无动力飞行'}
+              : '无动力飞行')}
       </div>
       <dl>
         {metrics.map(([label, value]) => (
           <div key={label}>
-            <dt>{label}</dt>
-            <dd>{value}</dd>
+            <dt>{uiText(label)}</dt>
+            <dd>{uiText(value)}</dd>
           </div>
         ))}
       </dl>
       {flight.lockPhases.length > 1 && (
-        <ol className="missile-telemetry-locks" aria-label="锁定过程">
+        <ol className="missile-telemetry-locks" aria-label={uiText("锁定过程")}>
           {flight.lockPhases.map((phase) => (
             <li key={phase.t} className={phase.t <= time ? 'passed' : undefined}>
-              <time>{format(phase.t, 1)} s</time>
-              {phase.label}
+              <time>{uiText(format(phase.t, 1))} s</time>
+              {uiText(phase.label)}
             </li>
           ))}
         </ol>
       )}
       <p>
-        {flight.missile.propulsionApproximation && <>发动机采用额定流量近似；</>}
-        {conditionalPropulsions(flight.missile.rocket).size > 0 && <>二次点火时机按拆包中的点火条件（时间、速度、接近速度、剩余命中时间）推算；</>}
-        攻角由弹体姿态与气流方向计算，为近似模拟值；锁定状态按导引头视场与接收距离判断，不含干扰与杂波。
-      </p>
+        {flight.missile.propulsionApproximation && <>{uiText("发动机采用额定流量近似；")}</>}
+        {conditionalPropulsions(flight.missile.rocket).size > 0 && <>{uiText("二次点火时机按拆包中的点火条件（时间、速度、接近速度、剩余命中时间）推算；")}</>}{uiText("攻角由弹体姿态与气流方向计算，为近似模拟值；锁定状态按导引头视场与接收距离判断，不含干扰与杂波。")}</p>
     </div>,
     document.body,
   );

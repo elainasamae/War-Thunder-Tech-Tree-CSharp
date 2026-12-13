@@ -1,3 +1,4 @@
+import { chineseSite, localizedName, uiText } from '../shared/site-language';
 import { useEffect, useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
 import { MapView } from './MapView';
@@ -53,7 +54,7 @@ export function AirMaps({ data, ratings }: { data: AirSimData; ratings?: AirRati
   const listRatings = useMemo(() => new Map(data.maps.map(m => [m.id, ratings
     ? airListRating(ratings, 'enduring_confrontation', ['[Enduring Confrontation] '+m.name.en])
     : undefined])), [data.maps, ratings]);
-  if (!map || !area) return <div role="status" className="maps-empty">没有全真空战地图数据</div>;
+  if (!map || !area) return <div role="status" className="maps-empty">{uiText("没有全真空战地图数据")}</div>;
   const term = query.trim().toLowerCase();
   const visible = data.maps.filter((m) => !term || m.name.zh.toLowerCase().includes(term) || m.name.en.toLowerCase().includes(term) || m.id.includes(term));
   // The airfields a battle of the chosen room ranks opens: their approximate places.
@@ -75,7 +76,7 @@ export function AirMaps({ data, ratings }: { data: AirSimData; ratings?: AirRati
               <text key={`c${i}`} x={map.grid.x + (i + 0.5) * map.grid.step[0]} y={-mapZ1 - unit * 1.2} textAnchor="middle">{i + 1}</text>
             ))}
             {Array.from({ length: map.grid.rows }, (_, i) => (
-              <text key={`r${i}`} x={mapX0 - unit * 1.4} y={-(map.grid.z - (i + 0.5) * map.grid.step[1])} textAnchor="end" dominantBaseline="central">{rowLabel(i)}</text>
+              <text key={`r${i}`} x={mapX0 - unit * 1.4} y={-(map.grid.z - (i + 0.5) * map.grid.step[1])} textAnchor="end" dominantBaseline="central">{uiText(rowLabel(i))}</text>
             ))}
           </g>
         </>
@@ -85,7 +86,7 @@ export function AirMaps({ data, ratings }: { data: AirSimData; ratings?: AirRati
         const length = runwayLength(a);
         return (
           <g key={`af${a.team}-${a.row}-${a.n}`} className={`maps-airbase air-airfield team-${a.team}`}>
-            <title>{`队伍 ${a.team} · ${ROW_LABELS[a.row] ?? ''}机场（大概位置）· ${airCell(map, a)} 附近${length ? ` · 跑道约 ${km(length)}` : ''}`}</title>
+            <title>{uiText(`队伍 ${a.team} · ${ROW_LABELS[a.row] ?? ''}机场（大概位置）· ${airCell(map, a)} 附近${length ? ` · 跑道约 ${km(length)}` : ''}`)}</title>
             {close && a.runway && (
               <>
                 <line x1={a.runway[0].x} y1={-a.runway[0].z} x2={a.runway[1].x} y2={-a.runway[1].z} className="maps-runway-halo" strokeWidth={Math.max(unit * 0.6, (a.width ?? 100) * 1.4)} />
@@ -95,7 +96,7 @@ export function AirMaps({ data, ratings }: { data: AirSimData; ratings?: AirRati
             {close ? (
               a.points.map((p) => (
                 <g key={p.n} className="air-ccrp" transform={`translate(${p.x} ${-p.z}) scale(${unit})`}>
-                  <title>{`CCRP ${p.n} · ${CCRP_LABELS[p.n]}`}</title>
+                  <title>{uiText(`CCRP ${p.n} · ${CCRP_LABELS[p.n]}`)}</title>
                   <circle r={2} strokeWidth={0.3} />
                   <text fontSize={2.5} textAnchor="middle" dominantBaseline="central">{p.n}</text>
                 </g>
@@ -111,7 +112,7 @@ export function AirMaps({ data, ratings }: { data: AirSimData; ratings?: AirRati
       })}
       {layers.carriers && map.carriers.map((c) => (
         <g key={`cv${c.team}`} className={`air-carrier team-${c.team}`} transform={`translate(${c.x} ${-c.z}) rotate(${-c.heading}) scale(${unit * 0.45})`}>
-          <title>{`队伍 ${c.team} 航母 · 初始大概位置 · ${airCell(map, c)} 附近（开局后会移动）`}</title>
+          <title>{uiText(`队伍 ${c.team} 航母 · 初始大概位置 · ${airCell(map, c)} 附近（开局后会移动）`)}</title>
           <path d={CARRIER_MARK} strokeWidth={0.45} />
           <rect x={0.2} y={0.15} width={1.8} height={0.7} rx={0.15} strokeWidth={0.25} />
         </g>
@@ -121,31 +122,29 @@ export function AirMaps({ data, ratings }: { data: AirSimData; ratings?: AirRati
 
   return (
     <div className="maps-layout">
-      <aside className="maps-list" aria-label="地图列表">
+      <aside className="maps-list" aria-label={uiText("地图列表")}>
         <label className="maps-search">
           <Search size={15} aria-hidden="true" />
-          <input type="search" placeholder="搜索地图…" aria-label="搜索地图" value={query} onChange={(e) => setQuery(e.target.value)} />
+          <input type="search" placeholder={uiText("搜索地图…")} aria-label={uiText("搜索地图")} value={query} onChange={(e) => setQuery(e.target.value)} />
         </label>
-        <select className="maps-select" aria-label="选择地图" value={map.id} onChange={(e) => setMapId(e.target.value)}>
-          {data.maps.map((m) => <option key={m.id} value={m.id}>{m.name.zh}{listRatings.get(m.id) && ' · '+listRatings.get(m.id)!.label}</option>)}
+        <select className="maps-select" aria-label={uiText("选择地图")} value={map.id} onChange={(e) => setMapId(e.target.value)}>
+          {data.maps.map((m) => <option key={m.id} value={m.id}>{localizedName(m.name)}{uiText(listRatings.get(m.id) && ' · '+listRatings.get(m.id)!.label)}</option>)}
         </select>
         <nav className="maps-items">
           {visible.map((m) => (
             <MapListItem key={m.id} name={m.name} image={m.image} selected={m.id === map.id}
               rating={listRatings.get(m.id)} onSelect={() => setMapId(m.id)} />
           ))}
-          {!visible.length && <p className="maps-muted">没有匹配的地图</p>}
+          {!visible.length && <p className="maps-muted">{uiText("没有匹配的地图")}</p>}
         </nav>
-        <p className="maps-count">{data.maps.length} 张全真空战地图</p>
+        <p className="maps-count">{data.maps.length}{uiText(" 张全真空战地图")}</p>
       </aside>
 
-      <section className="maps-stage" aria-label="战术地图">
+      <section className="maps-stage" aria-label={uiText("战术地图")}>
         <div className="maps-toolbar">
-          <span className="air-mode">无间断作战 · 机场每局随机刷新，图中为大概位置</span>
-          <label className="air-br">
-            对局权重
-            <select aria-label="对局权重" value={formatBr(br)} onChange={(e) => setBr(Number(e.target.value))}>
-              {BATTLE_RATINGS.map((value) => <option key={value} value={formatBr(value)}>{formatBr(value)}</option>)}
+          <span className="air-mode">{uiText("无间断作战 · 机场每局随机刷新，图中为大概位置")}</span>
+          <label className="air-br">{uiText("对局权重")}<select aria-label={uiText("对局权重")} value={formatBr(br)} onChange={(e) => setBr(Number(e.target.value))}>
+              {BATTLE_RATINGS.map((value) => <option key={value} value={formatBr(value)}>{uiText(formatBr(value))}</option>)}
             </select>
           </label>
         </div>
@@ -156,61 +155,58 @@ export function AirMaps({ data, ratings }: { data: AirSimData; ratings?: AirRati
           maxZoom={200}
           fit={[...fields, ...map.carriers]}
           extra={extra}
-          title={`${map.name.zh} 全真空战地图`}
+          title={uiText(`${localizedName(map.name)} 全真空战地图`)}
           corner={
-            <div className="maps-layers" role="group" aria-label="图层">
+            <div className="maps-layers" role="group" aria-label={uiText("图层")}>
               {LAYER_LABELS.map(([key, label]) => {
                 if (key === 'carriers' && !map.carriers.length) return null;
                 const off = key === 'image' && !map.image;
                 return (
                   <label key={key} className={off ? 'is-disabled' : ''}>
                     <input type="checkbox" checked={layers[key] && !off} disabled={off} onChange={(e) => setLayers((l) => ({ ...l, [key]: e.target.checked }))} />
-                    {label}
+                    {uiText(label)}
                   </label>
                 );
               })}
-              <span className="maps-hint">放大到机场附近<br />显示 CCRP 0–3 号点</span>
+              <span className="maps-hint">{uiText("放大到机场附近")}<br />{uiText("显示 CCRP 0–3 号点")}</span>
             </div>
           }
         />
       </section>
 
-      <section className="maps-panel" aria-label="地图信息">
-        <h2>{map.name.zh}</h2>
-        <p className="maps-sub">{map.name.en} · 全真空战 · 无间断作战 · 对局权重 {formatBr(br)}</p>
+      <section className="maps-panel" aria-label={uiText("地图信息")}>
+        <h2>{localizedName(map.name)}</h2>
+        <p className="maps-sub">{chineseSite && map.name.en}{uiText(" · 全真空战 · 无间断作战 · 对局权重 ")}{uiText(formatBr(br))}</p>
         <dl className="maps-facts">
-          <div><dt>地图范围</dt><dd>{km(map.map[2] - map.map[0])} 见方</dd></div>
-          <div><dt>网格</dt><dd>10 × 10 格 · 每格 {km(map.grid.step[0])}</dd></div>
-          {map.carriers.length > 0 && <div><dt>航母</dt><dd>每队 1 艘 · 开局后会移动</dd></div>}
+          <div><dt>{uiText("地图范围")}</dt><dd>{uiText(km(map.map[2] - map.map[0]))}{uiText(" 见方")}</dd></div>
+          <div><dt>{uiText("网格")}</dt><dd>{uiText("10 × 10 格 · 每格 ")}{uiText(km(map.grid.step[0]))}</dd></div>
+          {map.carriers.length > 0 && <div><dt>{uiText("航母")}</dt><dd>{uiText("每队 1 艘 · 开局后会移动")}</dd></div>}
         </dl>
-        <h3>CCRP 标点与机场模块血量</h3>
+        <h3>{uiText("CCRP 标点与机场模块血量")}</h3>
         <ol className="air-ccrp-legend">
           {CCRP_LABELS.map((label, n) => (
             <li key={n}>
               <b>{n}</b>
-              <span>{label}<small>{CCRP_EFFECTS[n]}</small></span>
-              {hp && <strong title={`对局权重 ${formatBr(br)} 时的血量`}>{(n === 0 ? hp.runway : hp.module).toLocaleString('zh-CN')}</strong>}
+              <span>{uiText(label)}<small>{uiText(CCRP_EFFECTS[n])}</small></span>
+              {hp && <strong title={uiText(`对局权重 ${formatBr(br)} 时的血量`)}>{uiText((n === 0 ? hp.runway : hp.module).toLocaleString('zh-CN'))}</strong>}
             </li>
           ))}
         </ol>
-        <h3>机场大概位置（按网格）</h3>
-        <p className="maps-muted air-fields-note">机场数量与所在的排由房间权重决定，位置每局在各排的候选点中随机刷新；双方大致相对但不对称。</p>
+        <h3>{uiText("机场大概位置（按网格）")}</h3>
+        <p className="maps-muted air-fields-note">{uiText("机场数量与所在的排由房间权重决定，位置每局在各排的候选点中随机刷新；双方大致相对但不对称。")}</p>
         {[1, 2].map((team) => (
           <div key={team} className={`air-fields team-${team}`}>
-            <b>队伍 {team}</b>
+            <b>{uiText("队伍 ")}{team}</b>
             {[1, 2, 3].map((row) => {
               const cells = fields.filter((a) => a.team === team && a.row === row).map((a) => airCell(map, a));
-              return cells.length ? <p key={row}><span>{ROW_LABELS[row]}</span>{cells.join('、')} 附近</p> : null;
+              return cells.length ? <p key={row}><span>{uiText(ROW_LABELS[row])}</span>{uiText(cells.join('、'))}{uiText(" 附近")}</p> : null;
             })}
             {map.carriers.some((c) => c.team === team) && (
-              <p><span>航母</span>{map.carriers.filter((c) => c.team === team).map((c) => airCell(map, c)).join('、')} 附近（初始）</p>
+              <p><span>{uiText("航母")}</span>{uiText(map.carriers.filter((c) => c.team === team).map((c) => airCell(map, c)).join('、'))}{uiText(" 附近（初始）")}</p>
             )}
           </div>
         ))}
-        <p className="maps-note">
-          机场取自拆包任务文件（版本 {data.source.version ?? data.source.commit.slice(0, 7)}），机场数量、布局与模块血量随对局权重变化，图中为大概位置，图标朝向为跑道方向。
-          放大后的 CCRP 0–3 号点取自附近一个机场的跑道、油库、机库、居民区区域中心，仅作参考。底图为游戏内地图，版权归 Gaijin Entertainment 所有。
-        </p>
+        <p className="maps-note">{uiText("机场取自拆包任务文件（版本 ")}{uiText(data.source.version ?? data.source.commit.slice(0, 7))}{uiText("），机场数量、布局与模块血量随对局权重变化，图中为大概位置，图标朝向为跑道方向。 放大后的 CCRP 0–3 号点取自附近一个机场的跑道、油库、机库、居民区区域中心，仅作参考。底图为游戏内地图，版权归 Gaijin Entertainment 所有。")}</p>
       </section>
     </div>
   );

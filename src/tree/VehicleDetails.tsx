@@ -1,3 +1,4 @@
+import { uiText } from '../shared/site-language';
 import { hasAircraftFlightPerformance } from './specificationSource';
 import {
   Check,
@@ -100,8 +101,8 @@ function Rows({ rows }: { rows: [string, ReactNode][] }) {
     <dl className="detail-rows">
       {rows.map(([label, value], index) => (
         <div key={`${label}-${index}`}>
-          <dt>{label}</dt>
-          <dd>{value}</dd>
+          <dt>{uiText(label)}</dt>
+          <dd>{uiText(value)}</dd>
         </div>
       ))}
     </dl>
@@ -157,7 +158,7 @@ function AircraftSpecifications({
   return (
     <>
       {hasAircraftFlightPerformance(data) ? (<>
-      <h3>飞行性能</h3>
+      <h3>{uiText("飞行性能")}</h3>
       <Rows
         rows={rows([
           [
@@ -171,7 +172,7 @@ function AircraftSpecifications({
         ])}
       />
       </>) : null}
-      <h3>基本参数</h3>
+      <h3>{uiText("基本参数")}</h3>
       <Rows
         rows={rows([
           ['乘员', data.crew == null ? null : `${text(data.crew)} 人`],
@@ -197,7 +198,7 @@ function AircraftSpecifications({
       />
       {(data.speed_limit ?? data.mach_limit ?? data.g_limit) != null && (
         <>
-          <h3>结构限制</h3>
+          <h3>{uiText("结构限制")}</h3>
           <Rows
             rows={rows([
               ['极限速度（表速）', value('speed_limit')],
@@ -214,7 +215,7 @@ function AircraftSpecifications({
       )}
       {armament.length > 0 && (
         <>
-          <h3>机载武器</h3>
+          <h3>{uiText("机载武器")}</h3>
           <Rows
             rows={armament.map((gun) => {
               const name = text(chinese && gun.name_zh ? gun.name_zh : gun.name);
@@ -262,11 +263,8 @@ function NavalSpecifications({
   const name = (item: JsonObject) => text(chinese && item.name_zh ? item.name_zh : item.name);
   return (
     <>
-      <p className="detail-note">
-        当前为{modeLabel(mode)}
-        模式。区间值为未改装到满改装，装填时间为基础乘员 / 王牌乘员。
-      </p>
-      <h3>基本参数</h3>
+      <p className="detail-note">{uiText("当前为")}{uiText(modeLabel(mode))}{uiText("模式。区间值为未改装到满改装，装填时间为基础乘员 / 王牌乘员。")}</p>
+      <h3>{uiText("基本参数")}</h3>
       <Rows
         rows={[
           ['排水量', text(data.displacement)],
@@ -280,7 +278,7 @@ function NavalSpecifications({
       />
       {items(data.armour).length > 0 && (
         <>
-          <h3>{data.source === 'datamine' || data.source === 'game+wiki' ? '已核实装甲厚度' : '装甲（前 / 侧 / 后）'}</h3>
+          <h3>{uiText(data.source === 'datamine' || data.source === 'game+wiki' ? '已核实装甲厚度' : '装甲（前 / 侧 / 后）')}</h3>
           <Rows
             rows={items(data.armour).map((zone): [string, string] => [
               armourParts[text(zone.part)] ?? text(zone.part),
@@ -293,7 +291,7 @@ function NavalSpecifications({
         const guns = armament.filter((gun) => text(gun.role) === role);
         return (
           <div key={role}>
-            <h3>{armamentRoles[role] ?? text(guns[0].role_name)}</h3>
+            <h3>{uiText(armamentRoles[role] ?? text(guns[0].role_name))}</h3>
             <Rows
               rows={guns.map((gun): [string, string] => {
                 const reload = object(gun.reload);
@@ -331,7 +329,7 @@ function NavalSpecifications({
       })}
       {setups.length > 0 && (
         <>
-          <h3>附加武器（可选方案）</h3>
+          <h3>{uiText("附加武器（可选方案）")}</h3>
           <Rows
             rows={setups.map((setup): [string, string] => [
               text(setup.setup).replace(/^Setup (\d+)$/, '方案 $1'),
@@ -367,11 +365,11 @@ function Specifications({ data, mode }: { data: JsonObject; mode: Mode }) {
       <span className="optic-device">
         {generation && (
           <span className={`quality-tag ${generation.high ? 'high' : 'low'}`}>
-            {generation.high ? '高清' : '低清'}
+            {uiText(generation.high ? '高清' : '低清')}
           </span>
         )}
-        {name}（{generation ? `${generation.name} ` : ''}
-        {size.replace('x', '×')}）
+        {uiText(name)}（{uiText(generation ? `${generation.name} ` : '')}
+        {uiText(size.replace('x', '×'))}）
       </span>
     );
   };
@@ -392,14 +390,11 @@ function Specifications({ data, mode }: { data: JsonObject; mode: Mode }) {
   );
   return (
     <>
-      <p className="detail-note">
-        当前为{modeLabel(mode)}
-        模式。区间值随改装与乘员熟练度变化。
-      </p>
+      <p className="detail-note">{uiText("当前为")}{uiText(modeLabel(mode))}{uiText("模式。区间值随改装与乘员熟练度变化。")}</p>
       <Rows rows={basics.map(([key, value]) => [labels[key] || key, modeValue(value, mode)])} />
       {data.protection != null && (
         <>
-          <h3>防护</h3>
+          <h3>{uiText("防护")}</h3>
           <Rows
             rows={[
               [
@@ -421,7 +416,7 @@ function Specifications({ data, mode }: { data: JsonObject; mode: Mode }) {
       {data.aps != null && <ActiveProtection aps={object(data.aps)} />}
       {data.optics != null && (
         <>
-          <h3>光学</h3>
+          <h3>{uiText("光学")}</h3>
           <Rows
             rows={[
               ['光学特性', featureList(optics.features)],
@@ -435,7 +430,7 @@ function Specifications({ data, mode }: { data: JsonObject; mode: Mode }) {
       )}
       {data.main_gun != null && (
         <>
-          <h3>主武器</h3>
+          <h3>{uiText("主武器")}</h3>
           <Rows
             rows={[
               ['名称', text(gun.name)],
@@ -534,7 +529,7 @@ function ActiveProtection({ aps }: { aps: JsonObject }) {
   const shots = numeric(aps.shotCount ?? 0);
   return (
     <>
-      <h3>主动防护系统</h3>
+      <h3>{uiText("主动防护系统")}</h3>
       <Rows
         rows={[
           ['型号', apsModels[text(aps.model)] ?? text(aps.model)],
@@ -562,7 +557,7 @@ function ActiveProtection({ aps }: { aps: JsonObject }) {
       />
       {modules.length > 1 && (
         <>
-          <h3>拦截模块</h3>
+          <h3>{uiText("拦截模块")}</h3>
           <Rows
             rows={modules.map((m): [string, ReactNode] => [
               `${apsModuleName(text(m.name))}（${m.mount === 'hull' ? '车体' : '炮塔'}）`,
@@ -577,9 +572,7 @@ function ActiveProtection({ aps }: { aps: JsonObject }) {
           />
         </>
       )}
-      <p className="detail-note">
-        速度为来袭弹药的飞行速度。
-      </p>
+      <p className="detail-note">{uiText("速度为来袭弹药的飞行速度。")}</p>
     </>
   );
 }
@@ -595,9 +588,8 @@ function calibres(counts: JsonObject) {
     <span className="optic-device">
       {tags.map(([key, name]) => (
         <span key={key} className="calibre">
-          <span className={`quality-tag ${key === 'large' ? 'high' : 'neutral'}`}>{name}</span>
-          {numeric(counts[key])} 发
-        </span>
+          <span className={`quality-tag ${key === 'large' ? 'high' : 'neutral'}`}>{uiText(name)}</span>
+          {numeric(counts[key])}{uiText(" 发")}</span>
       ))}
     </span>
   );
@@ -615,19 +607,19 @@ function thermalRows(thermals: JsonObject[]): [string, ReactNode][] {
   return thermals.map((entry) => [
     text(entry.label),
     <span className="optic-device">
-      <span className={`quality-tag ${entry.quality === 'high' ? 'high' : 'low'}`}>{entry.quality === 'high' ? '高清' : '低清'}</span>
-      {[entry.generation, entry.resolution].filter(Boolean).map(text).join(' · ')}
+      <span className={`quality-tag ${entry.quality === 'high' ? 'high' : 'low'}`}>{uiText(entry.quality === 'high' ? '高清' : '低清')}</span>
+      {uiText([entry.generation, entry.resolution].filter(Boolean).map(text).join(' · '))}
     </span>,
   ]);
 }
 function CardRows({ rows, title }: { rows: [string, ReactNode][]; title?: string }) {
   return (
     <span className="equipment-specs">
-      {title && <em>{title}</em>}
+      {uiText(title && <em>{uiText(title)}</em>)}
       {rows.map(([label, value]) => (
         <span key={label}>
-          <small>{label}</small>
-          <span>{value}</span>
+          <small>{uiText(label)}</small>
+          <span>{uiText(value)}</span>
         </span>
       ))}
     </span>
@@ -654,16 +646,16 @@ function Equipment({ data }: { data: JsonObject }) {
   }
   return (
     <>
-      <h3>{ground ? '车载设备' : '机载设备'}</h3>
+      <h3>{uiText(ground ? '车载设备' : '机载设备')}</h3>
       <div className="equipment-grid">
         {equipment.map((entry, index) => (
           <div key={text(entry.id) || index} data-equipment-id={text(entry.id)} className={`equipment-item ${entry.present ? 'present' : ''}`}>
             <span>
-              {text(entry.label)}
+              {uiText(text(entry.label))}
               {Array.isArray(entry.modes) && entry.modes.length > 0 && (
                 <span className="equipment-modes">
                   {entry.modes.map((mode) => (
-                    <small key={text(mode)}>{text(mode)}</small>
+                    <small key={text(mode)}>{uiText(text(mode))}</small>
                   ))}
                 </span>
               )}
@@ -671,30 +663,28 @@ function Equipment({ data }: { data: JsonObject }) {
                 // A warning receiver's bands, ranges and angles, from its game file.
                 <CardRows
                   key={text(spec.name) || 'specs'}
-                  title={text(spec.name) && !text(entry.label).includes(text(spec.name)) ? text(spec.name) : undefined}
+                  title={uiText(text(spec.name) && !text(entry.label).includes(text(spec.name)) ? text(spec.name) : undefined)}
                   rows={(Array.isArray(spec.rows) ? spec.rows : []).flatMap((row) => (Array.isArray(row) ? [[text(row[0]), text(row[1])] as [string, ReactNode]] : []))}
                 />
               ))}
               {entry.detailLabel || extra.has(text(entry.id)) ? (
-                <CardRows title={entry.detailLabel ? text(entry.detailLabel) : undefined} rows={extra.get(text(entry.id)) ?? []} />
+                <CardRows title={uiText(entry.detailLabel ? text(entry.detailLabel) : undefined)} rows={extra.get(text(entry.id)) ?? []} />
               ) : null}
             </span>
             <b>
-              {entry.present ? <Check size={17} /> : '无'}
+              {uiText(entry.present ? <Check size={17} /> : '无')}
               {entry.present && entry.quantity ? (
                 <small>
-                  {text(object(entry.quantity).perSalvo)} / {text(object(entry.quantity).total)}
+                  {uiText(text(object(entry.quantity).perSalvo))} / {uiText(text(object(entry.quantity).total))}
                 </small>
               ) : null}
             </b>
           </div>
         ))}
       </div>
-      {data.infrared_countermeasures && (
-        <p className="detail-note">
-          IRCCM 是导弹的抗干扰能力，并不表示能抵抗所有红外对抗设备。
-        </p>
-      )}
+      {uiText(data.infrared_countermeasures && (
+        <p className="detail-note">{uiText("IRCCM 是导弹的抗干扰能力，并不表示能抵抗所有红外对抗设备。")}</p>
+      ))}
     </>
   );
 }
@@ -713,8 +703,8 @@ function Ammunition({ data, chinese }: { data: JsonObject; chinese: boolean }) {
   if (data.no_weapons === true)
     return (
       <div className="empty-detail">
-        <p>该载具本身不携带武器</p>
-        <span>雷达、指挥车等由配套的发射车或其他载具开火。</span>
+        <p>{uiText("该载具本身不携带武器")}</p>
+        <span>{uiText("雷达、指挥车等由配套的发射车或其他载具开火。")}</span>
       </div>
     );
   if (!rounds.length) return <Empty />;
@@ -724,7 +714,7 @@ function Ammunition({ data, chinese }: { data: JsonObject; chinese: boolean }) {
     return (
       <>
         <div className="detail-note">
-          {text(data.weapon)} <span>穿深单位：mm · 距离单位：m</span>
+          {uiText(text(data.weapon))} <span>{uiText("穿深单位：mm · 距离单位：m")}</span>
         </div>
         {rounds.map((round, index) => (
           <RoundCard key={index} round={round} open={index === 0} chinese={chinese} />
@@ -733,8 +723,7 @@ function Ammunition({ data, chinese }: { data: JsonObject; chinese: boolean }) {
     );
   return (
     <>
-      <div className="detail-note">
-        全部 {weapons.length} 件武器及可用弹药 <span>穿深单位：mm · 距离单位：m</span>
+      <div className="detail-note">{uiText("全部 ")}{weapons.length}{uiText(" 件武器及可用弹药 ")}<span>{uiText("穿深单位：mm · 距离单位：m")}</span>
       </div>
       {weapons.map((weapon, index) => {
         const own = rounds.filter((round) => numeric(round.weapon_index) === index);
@@ -742,11 +731,11 @@ function Ammunition({ data, chinese }: { data: JsonObject; chinese: boolean }) {
         return (
           <section className="ammo-weapon" key={index}>
             <h3>
-              {weaponRoles[text(weapon.role)] ?? '武器'} ·{' '}
-              {text(chinese && weapon.name_zh ? weapon.name_zh : weapon.name)}
-              {count > 1 && ` × ${count}`}
+              {uiText(weaponRoles[text(weapon.role)] ?? '武器')} ·{' '}
+              {uiText(text(chinese && weapon.name_zh ? weapon.name_zh : weapon.name))}
+              {uiText(count > 1 && ` × ${count}`)}
               {weapon.ammunition != null && numeric(weapon.ammunition) > 0 && (
-                <small>备弹 {formatNumber(numeric(weapon.ammunition))} 发</small>
+                <small>{uiText("备弹 ")}{uiText(formatNumber(numeric(weapon.ammunition)))}{uiText(" 发")}</small>
               )}
             </h3>
             {own.map((round, roundIndex) => (
@@ -769,18 +758,18 @@ function PenetrationTable({ rows, angles }: { rows: JsonObject[]; angles: string
       <table>
         <thead>
           <tr>
-            <th>距离 m</th>
+            <th>{uiText("距离 m")}</th>
             {angles.map((angle) => (
-              <th key={angle}>{angle}°</th>
+              <th key={angle}>{uiText(angle)}°</th>
             ))}
           </tr>
         </thead>
         <tbody>
           {rows.map((row, rowIndex) => (
             <tr key={rowIndex}>
-              <th>{text(row.distance_m)}</th>
+              <th>{uiText(text(row.distance_m))}</th>
               {angles.map((angle) => (
-                <td key={angle}>{text(object(row.by_angle)[angle])}</td>
+                <td key={angle}>{uiText(text(object(row.by_angle)[angle]))}</td>
               ))}
             </tr>
           ))}
@@ -803,29 +792,29 @@ function RoundCard({
   return (
     <details className="round-card" open={open}>
       <summary>
-        <b>{round.belt && (name === 'Default' || name === '默认') ? '默认弹链' : name}</b>
-        <span className="tag">{text(round.type)}</span>
-        <span>{round.belt ? `弹链 · ${beltRounds.length} 发一组` : text(round.muzzle_velocity)}</span>
+        <b>{uiText(round.belt && (name === 'Default' || name === '默认') ? '默认弹链' : name)}</b>
+        <span className="tag">{uiText(text(round.type))}</span>
+        <span>{uiText(round.belt ? `弹链 · ${beltRounds.length} 发一组` : text(round.muzzle_velocity))}</span>
       </summary>
       <div className="round-body">
         {beltRounds.length > 0 ? (
-          <ol className="belt-rounds" aria-label="弹链组成（按发射顺序）">
+          <ol className="belt-rounds" aria-label={uiText("弹链组成（按发射顺序）")}>
             {beltRounds.map((entry, index) => {
               const explosive = items(entry.characteristics).find(
                 (c) => text(c.label) === 'TNT equivalent' || text(c.label) === 'Explosive Mass',
               );
               return (
                 <li key={index}>
-                  <span className="tag">{text(entry.type)}</span>
-                  <b>{text(chinese && entry.name_zh ? entry.name_zh : entry.name)}</b>
+                  <span className="tag">{uiText(text(entry.type))}</span>
+                  <b>{uiText(text(chinese && entry.name_zh ? entry.name_zh : entry.name))}</b>
                   <span>
-                    {[
+                    {uiText([
                       text(entry.projectile_mass),
                       text(entry.muzzle_velocity),
                       explosive ? `装药 ${text(explosive.value)}` : null,
                     ]
                       .filter((part) => part && part !== '—')
-                      .join(' · ')}
+                      .join(' · '))}
                   </span>
                 </li>
               );
@@ -847,13 +836,11 @@ function RoundCard({
           />
         )}
         {round.seeker_ranges != null && (
-          <p className="detail-note">
-            锁定距离为导引头上限，动目标锁定距离为识别基准；实际距离受目标特征、天气和遮挡影响。
-          </p>
+          <p className="detail-note">{uiText("锁定距离为导引头上限，动目标锁定距离为识别基准；实际距离受目标特征、天气和遮挡影响。")}</p>
         )}
         {items(round.penetration_profiles).map((profile, profileIndex) => (
           <div className="penetration" key={profileIndex}>
-            <h4>{labels[text(profile.mechanism)] || text(profile.mechanism)}穿深</h4>
+            <h4>{uiText(labels[text(profile.mechanism)] || text(profile.mechanism))}{uiText("穿深")}</h4>
             <PenetrationTable
               rows={items(profile.penetration_mm)}
               angles={Array.isArray(profile.angles_deg) ? profile.angles_deg.map(text) : []}
@@ -870,14 +857,13 @@ function NavalAmmunition({ data, chinese }: { data: JsonObject; chinese: boolean
   if (!weapons.length) return <Empty />;
   return (
     <>
-      <div className="detail-note">
-        各武器的可用弹药 <span>穿深单位：mm · 距离单位：m</span>
+      <div className="detail-note">{uiText("各武器的可用弹药 ")}<span>{uiText("穿深单位：mm · 距离单位：m")}</span>
       </div>
       {weapons.map((weapon, index) => (
         <section className="naval-weapon" key={index}>
           <h3>
-            {armamentRoles[text(weapon.role)] ?? text(weapon.role_name)} ·{' '}
-            {text(chinese && weapon.weapon_zh ? weapon.weapon_zh : weapon.weapon)}
+            {uiText(armamentRoles[text(weapon.role)] ?? text(weapon.role_name))} ·{' '}
+            {uiText(text(chinese && weapon.weapon_zh ? weapon.weapon_zh : weapon.weapon))}
           </h3>
           {items(weapon.ammunition).map((round, roundIndex) => (
             <RoundCard
@@ -894,10 +880,10 @@ function NavalAmmunition({ data, chinese }: { data: JsonObject; chinese: boolean
               <details className="round-card" key={beltIndex}>
                 <summary>
                   <b>
-                    {chinese ? (beltNames[text(belt.name)] ?? text(belt.name)) : text(belt.name)}
+                    {uiText(chinese ? (beltNames[text(belt.name)] ?? text(belt.name)) : text(belt.name))}
                   </b>
-                  <span className="tag">弹链</span>
-                  <span>{text(belt.filling)}</span>
+                  <span className="tag">{uiText("弹链")}</span>
+                  <span>{uiText(text(belt.filling))}</span>
                 </summary>
                 <div className="round-body">
                   <Rows
@@ -908,7 +894,7 @@ function NavalAmmunition({ data, chinese }: { data: JsonObject; chinese: boolean
                   />
                   {rows.length > 0 && (
                     <div className="penetration">
-                      <h4>最大穿深</h4>
+                      <h4>{uiText("最大穿深")}</h4>
                       <PenetrationTable rows={rows} angles={angles} />
                     </div>
                   )}
@@ -935,7 +921,7 @@ function dispenserCalibres(entry: JsonObject, calibres: JsonObject) {
     <span className="optic-device">
       {tags.map((tag, index) => (
         <span key={index} className={`quality-tag ${tag.kind === 'large' ? 'high' : 'neutral'}`}>
-          {tag.kind === 'large' ? '大口径' : '小口径'} {tag.count}
+          {uiText(tag.kind === 'large' ? '大口径' : '小口径')} {uiText(tag.count)}
         </span>
       ))}
     </span>
@@ -949,8 +935,8 @@ function PresetLoadouts({ data, chinese }: { data: JsonObject; chinese: boolean 
   if (!fixed.length && !presets.length) return <Empty />;
   return (
     <>
-      <p className="detail-note">该机没有自定义挂载，按游戏数据列出固定武装与可选挂载方案。</p>
-      <h3>固定武装</h3>
+      <p className="detail-note">{uiText("该机没有自定义挂载，按游戏数据列出固定武装与可选挂载方案。")}</p>
+      <h3>{uiText("固定武装")}</h3>
       {fixed.length ? (
         <Rows
           rows={fixed.map((item) => [
@@ -959,9 +945,9 @@ function PresetLoadouts({ data, chinese }: { data: JsonObject; chinese: boolean 
           ])}
         />
       ) : (
-        <p className="muted">无固定武装。</p>
+        <p className="muted">{uiText("无固定武装。")}</p>
       )}
-      <h3>挂载方案</h3>
+      <h3>{uiText("挂载方案")}</h3>
       <Rows
         rows={presets.map((preset) => {
           const guns = items(preset.items).filter((item) => item.kind === 'gun');
@@ -1004,22 +990,19 @@ function Loadouts({ data, chinese }: { data: JsonObject; chinese: boolean }) {
   return (
     <>
       <div className="loadout-limits">
-        <span>
-          最大挂载 <b>{text(data.maximum_load)}</b>
+        <span>{uiText("最大挂载 ")}<b>{uiText(text(data.maximum_load))}</b>
         </span>
-        <span>
-          单侧机翼 <b>{text(data.wing_load_maximum)}</b>
+        <span>{uiText("单侧机翼 ")}<b>{uiText(text(data.wing_load_maximum))}</b>
         </span>
-        <span>
-          最大左右差 <b>{text(data.maximum_imbalance)}</b>
+        <span>{uiText("最大左右差 ")}<b>{uiText(text(data.maximum_imbalance))}</b>
         </span>
       </div>
       <div className="loadout-filters">
         <label className="search-field">
           <Search size={15} />
           <input
-            aria-label="搜索挂载武器"
-            placeholder="搜索武器名称…"
+            aria-label={uiText("搜索挂载武器")}
+            placeholder={uiText("搜索武器名称…")}
             value={search}
             onChange={(event) => {
               setSearch(event.target.value);
@@ -1028,7 +1011,7 @@ function Loadouts({ data, chinese }: { data: JsonObject; chinese: boolean }) {
           />
         </label>
         <select
-          aria-label="挂点筛选"
+          aria-label={uiText("挂点筛选")}
           value={slot}
           onChange={(event) => {
             setSlot(event.target.value);
@@ -1036,29 +1019,27 @@ function Loadouts({ data, chinese }: { data: JsonObject; chinese: boolean }) {
           }}
         >
           <option value="all">
-            {slots.length
+            {uiText(slots.length
               ? `全部 ${slots.length} 个${fixedPreset ? '位置' : '挂点'}`
-              : '全部挂载方案'}
+              : '全部挂载方案')}
           </option>
           {slots.map((slot) => (
             <option key={slot} value={slot}>
-              {fixedPreset ? '发射位置' : '挂点'} {slot}
+              {uiText(fixedPreset ? '发射位置' : '挂点')} {slot}
             </option>
           ))}
         </select>
       </div>
       {fixedPreset && (
-        <p className="muted">
-          固定挂载方案：编号表示武器发射位置，每个位置装载 1 枚导弹，不能独立混装。
-        </p>
+        <p className="muted">{uiText("固定挂载方案：编号表示武器发射位置，每个位置装载 1 枚导弹，不能独立混装。")}</p>
       )}
       <div className={`table-scroll loadout-table${fixedPreset ? ' fixed-loadout-table' : ''}`}>
         <table>
           <thead>
             <tr>
-              <th>挂载武器</th>
-              <th>{fixedPreset ? '弹药总重' : '重量'}</th>
-              <th>投放极速</th>
+              <th>{uiText("挂载武器")}</th>
+              <th>{uiText(fixedPreset ? '弹药总重' : '重量')}</th>
+              <th>{uiText("投放极速")}</th>
               {slots.map((slot) => (
                 <th key={slot}>{slot}</th>
               ))}
@@ -1074,19 +1055,19 @@ function Loadouts({ data, chinese }: { data: JsonObject; chinese: boolean }) {
                     onClick={(event) => openWeapon(entry, event.currentTarget)}
                   >
                     <WeaponIcon url={entry.icon_url} />
-                    <span>{loadoutName(entry, chinese)}</span>
+                    <span>{uiText(loadoutName(entry, chinese))}</span>
                     {dispenserCalibres(entry, object(data.countermeasure_calibres))}
                   </button>
                 </th>
-                <td>{formatLoadoutWeight(text(entry.weight))}</td>
-                <td>{releaseSpeedLabel(entry)}</td>
+                <td>{uiText(formatLoadoutWeight(text(entry.weight)))}</td>
+                <td>{uiText(releaseSpeedLabel(entry))}</td>
                 {slots.map((slot) => (
                   <td key={slot}>
-                    {Array.isArray(entry.available_slots) &&
+                    {uiText(Array.isArray(entry.available_slots) &&
                     entry.available_slots.includes(slot) ? (
                       <button
                         className="compatible"
-                        aria-label={`${loadoutName(entry, chinese)} ${fixedPreset ? '发射位置' : '挂点'} ${slot} 参数`}
+                        aria-label={uiText(`${loadoutName(entry, chinese)} ${fixedPreset ? '发射位置' : '挂点'} ${slot} 参数`)}
                         aria-haspopup="dialog"
                         aria-expanded={active?.weapon === entry && active.slot === slot}
                         onClick={(event) => openWeapon(entry, event.currentTarget, slot)}
@@ -1095,7 +1076,7 @@ function Loadouts({ data, chinese }: { data: JsonObject; chinese: boolean }) {
                       </button>
                     ) : (
                       '·'
-                    )}
+                    ))}
                   </td>
                 ))}
               </tr>
@@ -1103,14 +1084,14 @@ function Loadouts({ data, chinese }: { data: JsonObject; chinese: boolean }) {
           </tbody>
         </table>
       </div>
-      <p className="detail-note">速度上限按马赫数显示；“—”表示数据未明确记录。</p>
-      {!filtered.length && <p className="muted">没有匹配的挂载武器。</p>}
+      <p className="detail-note">{uiText("速度上限按马赫数显示；“—”表示数据未明确记录。")}</p>
+      {!filtered.length && <p className="muted">{uiText("没有匹配的挂载武器。")}</p>}
       {active && (
         <DetailPopover
           className="weapon-detail-popover"
           anchor={active.anchor}
-          title={loadoutName(active.weapon, chinese)}
-          label={`${loadoutName(active.weapon, chinese)} 挂载详情`}
+          title={uiText(loadoutName(active.weapon, chinese))}
+          label={uiText(`${loadoutName(active.weapon, chinese)} 挂载详情`)}
           closeLabel="关闭挂载详情"
           icon={<WeaponIcon key={text(active.weapon.icon_url)} url={active.weapon.icon_url} />}
           onClose={() => setActive(null)}
@@ -1143,25 +1124,19 @@ function Loadouts({ data, chinese }: { data: JsonObject; chinese: boolean }) {
             ]}
           />
           {Object.keys(releaseMachBySlot(active.weapon)).length > 0 && (
-            <p className="detail-note">
-              投放速度限制按马赫数显示；换算为公里/小时会随飞行高度和温度变化。
-            </p>
+            <p className="detail-note">{uiText("投放速度限制按马赫数显示；换算为公里/小时会随飞行高度和温度变化。")}</p>
           )}
           {active.weapon.man_in_the_loop === true && (
-            <p className="detail-note">
-              人在回路：投放后可切换到弹体视角，通过数据链手动选择或修正目标。
-            </p>
+            <p className="detail-note">{uiText("人在回路：投放后可切换到弹体视角，通过数据链手动选择或修正目标。")}</p>
           )}
           {active.weapon.seeker_ranges != null && (
-            <p className="detail-note">
-              锁定距离为导引头上限，动目标锁定距离为识别基准；实际距离受目标特征、天气和遮挡影响。
-            </p>
+            <p className="detail-note">{uiText("锁定距离为导引头上限，动目标锁定距离为识别基准；实际距离受目标特征、天气和遮挡影响。")}</p>
           )}
           {!items(active.weapon.parameters).length && (
-            <p className="detail-note">暂无其他武器参数</p>
+            <p className="detail-note">{uiText("暂无其他武器参数")}</p>
           )}
           {active.weapon.battle_zone_damage != null && (
-            <p className="detail-note">战区伤害：{text(active.weapon.battle_zone_damage)}</p>
+            <p className="detail-note">{uiText("战区伤害：")}{uiText(text(active.weapon.battle_zone_damage))}</p>
           )}
         </DetailPopover>
       )}
@@ -1282,7 +1257,7 @@ function DetailPopover({
       popover="auto"
       className={`detail-popover ${className}`}
       role="dialog"
-      aria-label={label}
+      aria-label={uiText(label)}
       style={position}
       onToggle={(event) => {
         if ((event.nativeEvent as ToggleEvent).newState === 'closed') {
@@ -1292,16 +1267,16 @@ function DetailPopover({
       }}
     >
       <header>
-        {icon}
+        {uiText(icon)}
         <div>
-          <h3>{title}</h3>
-          {subtitle && <small>{subtitle}</small>}
+          <h3>{uiText(title)}</h3>
+          {uiText(subtitle && <small>{uiText(subtitle)}</small>)}
         </div>
-        <button aria-label={closeLabel} onClick={() => panel.current?.hidePopover()}>
+        <button aria-label={uiText(closeLabel)} onClick={() => panel.current?.hidePopover()}>
           <X size={16} />
         </button>
       </header>
-      {children}
+      {uiText(children)}
     </div>
   );
 }
@@ -1326,16 +1301,16 @@ function ModPopover({
     <DetailPopover
       anchor={anchor}
       className="mod-detail-popover"
-      title={name}
-      subtitle={name !== text(mod.name) ? text(mod.name) : undefined}
-      label={`${name} 改装件详情`}
+      title={uiText(name)}
+      subtitle={uiText(name !== text(mod.name) ? text(mod.name) : undefined)}
+      label={uiText(`${name} 改装件详情`)}
       closeLabel="关闭改装件详情"
       icon={<ModIcon url={mod.icon_url} />}
       onClose={onClose}
     >
-      {description && <p className="mod-description">{description}</p>}
-      {storeRows.length > 0 && <section aria-label="可用挂载"><h4>可用挂载</h4><Rows rows={storeRows}/></section>}
-      {ammunitionRows.length > 0 && <section aria-label="使用弹药"><h4>使用弹药</h4><Rows rows={ammunitionRows}/></section>}
+      {uiText(description && <p className="mod-description">{uiText(description)}</p>)}
+      {storeRows.length > 0 && <section aria-label={uiText("可用挂载")}><h4>{uiText("可用挂载")}</h4><Rows rows={storeRows}/></section>}
+      {ammunitionRows.length > 0 && <section aria-label={uiText("使用弹药")}><h4>{uiText("使用弹药")}</h4><Rows rows={ammunitionRows}/></section>}
       <Rows
         rows={[
           ['等级', tier],
@@ -1370,8 +1345,8 @@ function ModPopover({
             : []),
         ]}
       />
-      {ratingRows.length > 0 && <p className="detail-note">选择以上或更高的权重档位后才可装用此改装件。多项同时装用按所需的最高档位，不累加；仅研发解锁不会强制提高权重。</p>}
-      {autoIncluded && <p className="detail-note">已作为前置配件或层级解锁条件自动加入计划。</p>}
+      {ratingRows.length > 0 && <p className="detail-note">{uiText("选择以上或更高的权重档位后才可装用此改装件。多项同时装用按所需的最高档位，不累加；仅研发解锁不会强制提高权重。")}</p>}
+      {autoIncluded && <p className="detail-note">{uiText("已作为前置配件或层级解锁条件自动加入计划。")}</p>}
     </DetailPopover>
   );
 }
@@ -1483,19 +1458,18 @@ function Modifications({
   };
   return (
     <>
-      <div className="detail-note">
-        全部配件 {mods.length} 项 · {allUnlocked ? '全部已解锁' : `已选择 ${chosen.size} 项`}{' '}
+      <div className="detail-note">{uiText("全部配件 ")}{mods.length}{uiText(" 项 · ")}{uiText(allUnlocked ? '全部已解锁' : `已选择 ${chosen.size} 项`)}{' '}
         <em className="mod-order-note">
-          {connections.length > 0 && '箭头表示前置研发顺序'}
-          <span className="mobile-hint"> · 长按配件查看详情</span>
+          {uiText(connections.length > 0 && '箭头表示前置研发顺序')}
+          <span className="mobile-hint">{uiText(" · 长按配件查看详情")}</span>
         </em>
-        <span>{allUnlocked ? '右键查看详情' : '左键选择 / 取消 · 右键查看详情'}</span>
+        <span>{uiText(allUnlocked ? '右键查看详情' : '左键选择 / 取消 · 右键查看详情')}</span>
       </div>
       <div className="mod-scroll">
         <div
           className="mod-grid"
           ref={grid}
-          aria-label="改装件网格"
+          aria-label={uiText("改装件网格")}
           style={{
             gridTemplateColumns: `92px repeat(${columnCount}, minmax(118px, 1fr))`,
             gridTemplateRows: `repeat(${maxTier}, ${hasDynamicRating ? 60 : 46}px)`,
@@ -1508,24 +1482,20 @@ function Modifications({
               className={`mod-tier-progress ${tier.nextUnlocked ? 'ready' : ''}`}
               style={{ gridColumn: 1, gridRow: tier.tier }}
             >
-              <b>等级 {roman[tier.tier]}</b>
+              <b>{uiText("等级 ")}{uiText(roman[tier.tier])}</b>
               {allUnlocked ? (
                 <span>
-                  <Check size={10} />
-                  全部已解锁
-                </span>
+                  <Check size={10} />{uiText("全部已解锁")}</span>
               ) : tier.tier < maxTier ? (
                 <>
-                  <small>
-                    解锁 {roman[tier.tier + 1]} 需 {tier.required} 项
-                  </small>
+                  <small>{uiText("解锁 ")}{uiText(roman[tier.tier + 1])}{uiText(" 需 ")}{tier.required}{uiText(" 项")}</small>
                   <span>
-                    {tier.nextUnlocked ? <Check size={10} /> : <LockKeyhole size={10} />}计划{' '}
+                    {tier.nextUnlocked ? <Check size={10} /> : <LockKeyhole size={10} />}{uiText("计划")}{' '}
                     {tier.count} / {tier.required}
                   </span>
                 </>
               ) : (
-                <small>末层 · 计划 {tier.count} 项</small>
+                <small>{uiText("末层 · 计划 ")}{tier.count}{uiText(" 项")}</small>
               )}
             </div>
           ))}
@@ -1535,17 +1505,17 @@ function Modifications({
               data-mod-id={text(mod.mod_id)}
               {...touchDetails(mod)}
               aria-label={
-                allUnlocked
+                uiText(allUnlocked
                   ? `查看 ${translated(mod)} 改装件详情`
-                  : `选择 ${translated(mod)} 改装件`
+                  : `选择 ${translated(mod)} 改装件`)
               }
               aria-pressed={allUnlocked ? undefined : targets.has(text(mod.mod_id))}
               title={
-                allUnlocked
+                uiText(allUnlocked
                   ? '金币载具配件已解锁，右键查看详情'
                   : chosen.has(text(mod.mod_id)) && !targets.has(text(mod.mod_id))
                     ? '已自动补齐，左键设为计划目标；右键查看详情'
-                    : '左键选择或取消；右键查看详情'
+                    : '左键选择或取消；右键查看详情')
               }
               aria-haspopup="dialog"
               aria-expanded={active?.mod === mod}
@@ -1571,8 +1541,8 @@ function Modifications({
             >
               <ModIcon url={mod.icon_url} />
               <span className="mod-caption">
-                <b>{translated(mod)}</b>
-                {modRating(mod) && <small className="mod-br-badge" title={`${modeLabel(mode)}：装用此改装件所需的最低权重`}>需 BR {modRating(mod)}</small>}
+                <b>{uiText(translated(mod))}</b>
+                {uiText(modRating(mod) && <small className="mod-br-badge" title={uiText(`${modeLabel(mode)}：装用此改装件所需的最低权重`)}>{uiText("需 BR ")}{uiText(modRating(mod))}</small>)}
               </span>
               {chosen.has(text(mod.mod_id)) && <Check size={12} className="mod-chosen-mark" />}
             </button>
@@ -1580,29 +1550,25 @@ function Modifications({
           <ModConnections grid={grid} connections={connections} />
         </div>
       </div>
-      <section className="mod-resource-summary" aria-label="改装件所需资源" aria-live="polite">
+      <section className="mod-resource-summary" aria-label={uiText("改装件所需资源")} aria-live="polite">
         <div>
-          <b>所需资源</b>
+          <b>{uiText("所需资源")}</b>
           {allUnlocked ? (
-            <p>金币载具全部改装件已解锁，无需研发或购买。</p>
+            <p>{uiText("金币载具全部改装件已解锁，无需研发或购买。")}</p>
           ) : plan.extraCount > 0 ? (
-            <p className="mod-plan-note">
-              目标 {targets.size} 项 · 自动补齐 {plan.extraCount} 项（前置关系及层级解锁）
-            </p>
+            <p className="mod-plan-note">{uiText("目标 ")}{targets.size}{uiText(" 项 · 自动补齐 ")}{plan.extraCount}{uiText(" 项（前置关系及层级解锁）")}</p>
           ) : (
             <p>
-              {targets.size
+              {uiText(targets.size
                 ? `已选择 ${targets.size} 项目标配件`
-                : '左键选择配件，在此查看资源合计'}
+                : '左键选择配件，在此查看资源合计')}
             </p>
           )}
         </div>
         <div className="mod-resource-totals">
-          <span>
-            研发点 <strong>{formatNumber(rp)} RP</strong>
+          <span>{uiText("研发点 ")}<strong>{uiText(formatNumber(rp))} RP</strong>
           </span>
-          <span>
-            购买银狮 <strong>{formatNumber(sl)} SL</strong>
+          <span>{uiText("购买银狮 ")}<strong>{uiText(formatNumber(sl))} SL</strong>
           </span>
         </div>
       </section>
@@ -1635,13 +1601,13 @@ function Empty({ development = false }: { development?: boolean }) {
     <div className="empty-detail">
       {development ? (
         <>
-          <p>该载具尚未在正式服上线</p>
-          <span>这类资料会在载具正式上线、游戏文件定型后补充。</span>
+          <p>{uiText("该载具尚未在正式服上线")}</p>
+          <span>{uiText("这类资料会在载具正式上线、游戏文件定型后补充。")}</span>
         </>
       ) : (
         <>
-          <p>该载具暂无这类资料</p>
-          <span>可以打开 Wiki 查看原始信息。</span>
+          <p>{uiText("该载具暂无这类资料")}</p>
+          <span>{uiText("可以打开 Wiki 查看原始信息。")}</span>
         </>
       )}
     </div>
@@ -1749,7 +1715,14 @@ export default function VehicleDetails({
           ['全真（陆战）权重 TSB', battleRatingLabel(vehicle, 'tsb')],
         ] as [string, string][])
       : []),
-    ['研发点', vehicle.research_rp == null ? '—' : `${formatNumber(vehicle.research_rp)} RP`],
+    [
+      '研发点',
+      vehicle.research_rp == null
+        ? '—'
+        : vehicle.research_rp === 0
+          ? '免费'
+          : `${formatNumber(vehicle.research_rp)} RP`,
+    ],
     [
       '购买费用',
       vehicle.purchase_sl == null
@@ -1779,7 +1752,7 @@ export default function VehicleDetails({
       <div className="dialog-inner">
         <header className="dialog-header">
           <div className="detail-hero-art">
-            {vehicle.image_url && (
+            {uiText(vehicle.image_url && (
               <img
                 src={vehicle.image_url}
                 alt=""
@@ -1787,36 +1760,33 @@ export default function VehicleDetails({
                   event.currentTarget.style.display = 'none';
                 }}
               />
-            )}
+            ))}
           </div>
           <div className="detail-heading">
-            <div className="eyebrow">
-              载具档案 <span>/</span> 等级 {vehicle.rank}
+            <div className="eyebrow">{uiText("载具档案 ")}<span>/</span>{uiText(" 等级 ")}{uiText(vehicle.rank)}
             </div>
-            <h2 id="vehicle-dialog-title">{name}</h2>
+            <h2 id="vehicle-dialog-title">{uiText(name)}</h2>
             <p className="detail-meta">
-              <span className="detail-english-name">{vehicle.vehicle}</span>
+              <span className="detail-english-name">{uiText(vehicle.vehicle)}</span>
               <span>
-                {mode.toUpperCase()} {battleRatingLabel(vehicle, mode)}
+                {uiText(mode.toUpperCase())} {uiText(battleRatingLabel(vehicle, mode))}
               </span>
-              {classification && (
-                <span className="vehicle-class-badge" title={classification} aria-label={`载具类型：${classification}`}>
+              {uiText(classification && (
+                <span className="vehicle-class-badge" title={uiText(classification)} aria-label={uiText(`载具类型：${classification}`)}>
                   {classIcon && <VehicleClassIcon icon={classIcon} color={vehicle.classification?.color} />}
-                  <span className="vehicle-class-label">{classification}</span>
+                  <span className="vehicle-class-label">{uiText(classification)}</span>
                 </span>
-              )}
+              ))}
               {vehicle.in_development && (
-                <span className="development-badge" title="游戏文件里已有、正式服尚未上线的载具">
-                  未上线
-                </span>
+                <span className="development-badge" title={uiText("游戏文件里已有、正式服尚未上线的载具")}>{uiText("未上线")}</span>
               )}
             </p>
           </div>
-          <button className="dialog-close" aria-label="关闭载具详情" onClick={onClose}>
+          <button className="dialog-close" aria-label={uiText("关闭载具详情")} onClick={onClose}>
             <X size={21} />
           </button>
         </header>
-        <div className="detail-tabs" role="tablist" aria-label="载具资料类别">
+        <div className="detail-tabs" role="tablist" aria-label={uiText("载具资料类别")}>
           {tabs.map((item) => (
             <button
               role="tab"
@@ -1848,7 +1818,7 @@ export default function VehicleDetails({
                 }
               }}
             >
-              {item.label}
+              {uiText(item.label)}
             </button>
           ))}
         </div>
@@ -1863,19 +1833,17 @@ export default function VehicleDetails({
           {loading ? (
             <div className="empty-detail">
               <span className="spinner" />
-              <p>正在读取资料…</p>
+              <p>{uiText("正在读取资料…")}</p>
             </div>
           ) : error ? (
             <div role="alert" className="empty-detail">
-              <p>{error}</p>
-              <button onClick={() => setRetry((value) => value + 1)}>重试</button>
+              <p>{uiText(error)}</p>
+              <button onClick={() => setRetry((value) => value + 1)}>{uiText("重试")}</button>
             </div>
           ) : tab === 'basic' ? (
             <>
               {vehicle.in_development && (
-                <p className="development-note">
-                  该载具来自开发服的游戏文件，尚未在正式服上线；上线前数值可能调整，部分资料会在上线后补充。
-                </p>
+                <p className="development-note">{uiText("该载具来自开发服的游戏文件，尚未在正式服上线；上线前数值可能调整，部分资料会在上线后补充。")}</p>
               )}
               <Rows rows={basicRows} />
             </>
@@ -1919,19 +1887,17 @@ export default function VehicleDetails({
           <div className="detail-links">
             <button onClick={copyId}>
               <Copy size={15} />
-              {copied || '复制 ID'}
+              {uiText(copied || '复制 ID')}
             </button>
-            {vehicle.url && (
+            {uiText(vehicle.url && (
               <a href={vehicle.url} target="_blank" rel="noopener noreferrer">
                 War Thunder Wiki <ExternalLink size={14} />
               </a>
-            )}
+            ))}
           </div>
           {vehicle.tree_section === 'researchable' && (
             <button className="primary-button" onClick={onPlan}>
-              <Route size={16} />
-              选择最快研发路径
-            </button>
+              <Route size={16} />{uiText("选择最快研发路径")}</button>
           )}
         </footer>
       </div>

@@ -1,3 +1,4 @@
+import { uiText } from '../shared/site-language';
 import { ChevronDown, ChevronRight, Folder, Info } from 'lucide-react';
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { buildLayout, CARD_HEIGHT, CARD_WIDTH, type CardLayout } from './layout';
@@ -86,7 +87,7 @@ export default function TechTree({
       >
         <button
           className="vehicle-select"
-          aria-label={`选择 ${name}`}
+          aria-label={uiText(`选择 ${name}`)}
           aria-pressed={selected.has(vehicle.unit_id)}
           onClick={() => onSelect(vehicle)}
           onContextMenu={(event) => {
@@ -97,15 +98,15 @@ export default function TechTree({
           <div className="card-top">
             <span
               className="card-classification"
-              title={cardLabel}
-              aria-label={classification ? `载具类型：${classification}` : undefined}
+              title={uiText(cardLabel)}
+              aria-label={uiText(classification ? `载具类型：${classification}` : undefined)}
             >
-              {classIcon ? <VehicleClassIcon icon={classIcon} color={vehicle.classification?.color} /> : classification || (status ? null : cardLabel)}
+              {uiText(classIcon ? <VehicleClassIcon icon={classIcon} color={vehicle.classification?.color} /> : classification || (status ? null : cardLabel))}
             </span>
-            <b title={vehicle.dynamic_battle_rating ? '动态权重：最低–最高，取决于装用的改装件' : undefined}>{battleRatingLabel(vehicle, mode)}</b>
+            <b title={uiText(vehicle.dynamic_battle_rating ? '动态权重：最低–最高，取决于装用的改装件' : undefined)}>{uiText(battleRatingLabel(vehicle, mode))}</b>
           </div>
           <div className="vehicle-art">
-            {vehicle.image_url && (
+            {uiText(vehicle.image_url && (
               <img
                 src={vehicle.image_url}
                 loading="lazy"
@@ -115,24 +116,29 @@ export default function TechTree({
                   event.currentTarget.style.display = 'none';
                 }}
               />
-            )}
+            ))}
           </div>
-          <strong className="vehicle-name" title={name}>
-            {name}
+          <strong className="vehicle-name" title={uiText(name)}>
+            {uiText(name)}
           </strong>
           <div className="card-cost">
             {kind === 'squadron' ? <span /> : <span>
-              {vehicle.research_rp == null
-                ? '—'
-                : vehicle.research_rp === 0
-                  ? '免费'
-                  : formatNumber(vehicle.research_rp)}{' '}
-              <small>RP</small>
+              {vehicle.research_rp == null ? (
+                <>
+                  — <small>RP</small>
+                </>
+              ) : vehicle.research_rp === 0 ? (
+                uiText('免费')
+              ) : (
+                <>
+                  {formatNumber(vehicle.research_rp)} <small>RP</small>
+                </>
+              )}
             </span>}
             <span>
-              {vehicle.purchase_sl == null
+              {uiText(vehicle.purchase_sl == null
                 ? vehicle.purchase_display || '—'
-                : formatNumber(vehicle.purchase_sl)}{' '}
+                : formatNumber(vehicle.purchase_sl))}{' '}
               <small>SL</small>
             </span>
           </div>
@@ -142,8 +148,8 @@ export default function TechTree({
         )}
         <button
           className="card-info"
-          aria-label={`查看 ${name} 详情`}
-          title="查看详情（也可右键载具）"
+          aria-label={uiText(`查看 ${name} 详情`)}
+          title={uiText("查看详情（也可右键载具）")}
           onClick={() => onDetails(vehicle)}
         >
           <Info size={13} />
@@ -156,12 +162,12 @@ export default function TechTree({
               else anchors.current.delete(card.groupId!);
             }}
             aria-expanded={expanded.has(card.groupId!)}
-            aria-label={`${expanded.has(card.groupId!) ? '折叠' : '展开'} ${name} 载具组`}
+            aria-label={uiText(`${expanded.has(card.groupId!) ? '折叠' : '展开'} ${name} 载具组`)}
             onClick={() => onGroup(card.groupId!)}
           >
             <Folder size={12} />
             <span>
-              {card.groupCount} 辆{groupedSelected > 0 ? ` · 已选 ${groupedSelected}` : ''}
+              {card.groupCount}{uiText(" 辆")}{uiText(groupedSelected > 0 ? ` · 已选 ${groupedSelected}` : '')}
             </span>
             {expanded.has(card.groupId!) ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
           </button>
@@ -192,13 +198,13 @@ export default function TechTree({
             style={{ top: rank.y, height: rank.height, width: layout.width }}
           >
             <div className="rank-label">
-              <span>等级</span>
-              <strong>{rank.rank}</strong>
+              <span>{uiText("等级")}</span>
+              <strong>{uiText(rank.rank)}</strong>
             </div>
             <div className="rank-rule">
-              {rank.number === maxRank
+              {uiText(rank.number === maxRank
                 ? '当前最高等级'
-                : `解锁下一级需 ${unlockRequirement(tree.vehicle_type, rank.number, tree.unlock_requirements)} 辆`}
+                : `解锁下一级需 ${unlockRequirement(tree.vehicle_type, rank.number, tree.unlock_requirements)} 辆`)}
             </div>
           </div>
         ))}
@@ -230,7 +236,7 @@ export default function TechTree({
       {openGroup && (
         <GroupPopover
           anchor={anchors.current.get(openGroup.groupId!) ?? null}
-          label={`${vehicleName(openGroup.vehicle, names, chinese)} 载具组`}
+          label={uiText(`${vehicleName(openGroup.vehicle, names, chinese)} 载具组`)}
           count={openGroup.groupCount}
           zoom={zoom}
           onClose={() => onGroup(openGroup.groupId!)}

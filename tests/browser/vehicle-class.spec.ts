@@ -26,6 +26,20 @@ async function classColors(page: Page, file: string) {
 
 const rgb = (hex: string) => `rgb(${[1, 3, 5].map((at) => Number.parseInt(hex.slice(at, at + 2), 16)).join(', ')})`;
 
+// The game's class color as the icon shows it: as is on dark panels; on the light theme the pale
+// tints are darkened toward the page text so they stay visible on light cards.
+async function shownClassColor(page: Page, hex: string) {
+  return page.evaluate((hex) => {
+    const light = document.documentElement.dataset.theme === 'light';
+    const probe = document.createElement('span');
+    probe.style.color = light ? `color-mix(in oklab, ${hex} 45%, #1d2630)` : hex;
+    document.body.append(probe);
+    const computed = getComputedStyle(probe).color;
+    probe.remove();
+    return computed;
+  }, hex);
+}
+
 async function expectClassIcon(page: Page, wrapper: Locator, name: string, icon: string, color: string | undefined, visibleText = '') {
   await expect(wrapper).toHaveAttribute('aria-label', `载具类型：${name}`);
   await expect(wrapper).toHaveAttribute('title', new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
@@ -33,7 +47,7 @@ async function expectClassIcon(page: Page, wrapper: Locator, name: string, icon:
   const svg = wrapper.locator('svg.vehicle-class-icon');
   await expect(svg).toBeVisible();
   expect(color).toMatch(/^#[0-9a-f]{6}$/i);
-  await expect(svg).toHaveCSS('color', rgb(color!));
+  await expect(svg).toHaveCSS('color', await shownClassColor(page, color!));
   const use = svg.locator('use');
   const href = `/vehicle-class-icons/${icon}.svg#icon`;
   await expect(use).toHaveAttribute('href', href);
@@ -98,7 +112,7 @@ test('premium, squadron and event cards show only the game icon, with category i
   for (const theme of ['light', 'dark']) {
     await page.getByRole('combobox', { name: '页面主题' }).selectOption(theme);
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
-    await expect(label.locator('svg')).toHaveCSS('color', rgb(colors.get('us_m2a4_1st_armor_div')!));
+    await expect(label.locator('svg')).toHaveCSS('color', await shownClassColor(page, colors.get('us_m2a4_1st_armor_div')!));
     // Removing the visible category leaves both the game icon color and the
     // premium wrapper palette unchanged.
     const identityColor = await label.evaluate((element) => getComputedStyle(element).color);
@@ -110,7 +124,7 @@ test('premium, squadron and event cards show only the game icon, with category i
       const computed = getComputedStyle(probe).color;
       probe.remove();
       return computed;
-    }, theme === 'light' ? '#957328' : 'hsl(41 49% 72%)');
+    }, theme === 'light' ? '#6f531a' : 'hsl(41 49% 72%)');
     expect(identityColor).toBe(originalPremiumColor);
     await expectDetailClass(page, premium, '轻型坦克', 'light_tank', colors.get('us_m2a4_1st_armor_div'));
   }

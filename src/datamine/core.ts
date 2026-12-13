@@ -1,4 +1,5 @@
 import { extraFieldNames, typeLabel, eraLabel, moduleLabel } from './translations';
+import { uiText } from '../shared/site-language';
 
 export const groups: Record<string, string> = { all: '全部弹药', ground: '陆战弹药', aircraft: '航空机炮 / 机枪', naval: '海战弹药', rocket: '导弹 / 火箭弹', bomb: '航空炸弹', torpedo: '鱼雷' };
 export interface AmmoEntry {
@@ -86,5 +87,5 @@ export function fieldLabel(path: string) {
   return fieldNames[key] ?? extraFieldNames[key] ?? '';
 }
 export function numberValue(value: number | undefined, unit: string, multiplier = 1) {
-  return typeof value === 'number' && Number.isFinite(value) ? `${Number((value * multiplier).toFixed(4))} ${unit}` : '—';
+  return typeof value === 'number' && Number.isFinite(value) ? `${Number((value * multiplier).toFixed(4))} ${uiText(unit)}` : '—';
 }

@@ -1,5 +1,6 @@
+import { chineseSite, dataLanguage, localizedName, uiText } from '../shared/site-language';
 import { StrictMode, useEffect, useMemo, useRef, useState } from 'react';
-import { createRoot } from 'react-dom/client';
+import { renderSite } from '../shared/render-site';
 import { VehicleNamesProvider, useVehicleNames } from '../shared/vehicle-display-names';
 import { Film, Maximize2, Search, X } from 'lucide-react';
 import { SiteHeader } from '../shared/SiteHeader';
@@ -149,7 +150,7 @@ function MapsPage() {
   const mission = map?.missions.find((m) => m.id === missionId) ?? map?.missions[0];
   const variant = mission?.variants[difficulty] ?? (mission && DIFFICULTIES.map((d) => mission.variants[d]).find(Boolean));
   const level = map && mission ? missionLevel(map, mission) : undefined;
-  const labels = useMemo(() => (map ? missionLabels(map.missions) : []), [map]);
+  const labels = useMemo(() => (map ? missionLabels(map.missions, dataLanguage) : []), [map]);
 
   useEffect(() => {
     if (kind === 'ground' || air) return;
@@ -299,7 +300,7 @@ function MapsPage() {
   const replayForm = <>
     <form
       className="maps-replay"
-      aria-label="回放走线"
+      aria-label={uiText("回放走线")}
       onSubmit={(e) => {
         e.preventDefault();
         loadTracks(replayInput);
@@ -307,37 +308,33 @@ function MapsPage() {
     >
       <Film size={16} aria-hidden="true" />
       <input
-        aria-label="回放链接"
-        placeholder="粘贴回放链接（warthunder.com/…/replay/…）或输入回放编号"
+        aria-label={uiText("回放链接")}
+        placeholder={uiText("粘贴回放链接（warthunder.com/…/replay/…）或输入回放编号")}
         value={replayInput}
         onChange={(e) => setReplayInput(e.target.value)}
       />
       <button type="submit" className="maps-primary" disabled={trackState.loading || !data || !replayInput.trim()}>
-        {trackState.loading ? '解析中…' : '查看走线'}
+        {uiText(trackState.loading ? '解析中…' : '查看走线')}
       </button>
       {tracks && (kind === 'air-replay') === airBattle && (
         <>
-          <select aria-label="选择玩家" value={playerSlot ?? ''} onChange={(e) => setPlayerSlot(Number(e.target.value))}>
+          <select aria-label={uiText("选择玩家")} value={playerSlot ?? ''} onChange={(e) => setPlayerSlot(Number(e.target.value))}>
             {tracks.players.map((p) => (
-              <option key={p.slot} value={p.slot}>{p.name}</option>
+              <option key={p.slot} value={p.slot}>{uiText(p.name)}</option>
             ))}
           </select>
-          <label className="maps-replay-toggle" title="显示与该玩家同队的其他玩家走线">
-            <input type="checkbox" checked={shown.allies} onChange={(e) => setShown((s) => ({ ...s, allies: e.target.checked }))} />
-            队友
-          </label>
-          <label className="maps-replay-toggle" title="显示对方队伍的玩家走线">
-            <input type="checkbox" checked={shown.enemies} onChange={(e) => setShown((s) => ({ ...s, enemies: e.target.checked }))} />
-            敌方
-          </label>
-          <button type="button" aria-label="清除走线" title="清除走线" onClick={() => { setTracks(null); setPlayerSlot(null); setReplayInput(''); }}>
+          <label className="maps-replay-toggle" title={uiText("显示与该玩家同队的其他玩家走线")}>
+            <input type="checkbox" checked={shown.allies} onChange={(e) => setShown((s) => ({ ...s, allies: e.target.checked }))} />{uiText("队友")}</label>
+          <label className="maps-replay-toggle" title={uiText("显示对方队伍的玩家走线")}>
+            <input type="checkbox" checked={shown.enemies} onChange={(e) => setShown((s) => ({ ...s, enemies: e.target.checked }))} />{uiText("敌方")}</label>
+          <button type="button" aria-label={uiText("清除走线")} title={uiText("清除走线")} onClick={() => { setTracks(null); setPlayerSlot(null); setReplayInput(''); }}>
             <X size={15} />
           </button>
         </>
       )}
     </form>
-    {trackState.loading && <p role="status" className="maps-replay-note">正在下载并解析回放{trackState.parts ? `，已读取 ${trackState.parts} 段` : ''}…</p>}
-    {trackState.error && <p role="alert" className="maps-replay-note is-error">{trackState.error}</p>}
+    {trackState.loading && <p role="status" className="maps-replay-note">{uiText("正在下载并解析回放")}{uiText(trackState.parts ? `，已读取 ${trackState.parts} 段` : '')}…</p>}
+    {uiText(trackState.error && <p role="alert" className="maps-replay-note is-error">{uiText(trackState.error)}</p>)}
   </>;
 
   return (
@@ -345,86 +342,82 @@ function MapsPage() {
       <SiteHeader current="/map/" />
       <main className="maps-main">
         <div className="maps-heading">
-          <span className="maps-eyebrow">BATTLE MAPS // {kind === 'air' ? 'AIR SIMULATOR' : kind === 'air-replay' ? 'AIR REPLAY' : 'GROUND'}</span>
-          <h1>战场地图</h1>
-          <div className="maps-segment maps-kind" role="group" aria-label="战斗类型">
-            <button type="button" aria-pressed={kind === 'ground'} onClick={() => setKind('ground')}>陆战</button>
-            <button type="button" aria-pressed={kind === 'air-replay'} onClick={() => setKind('air-replay')}>空战回放</button>
-            <button type="button" aria-pressed={kind === 'air'} onClick={() => setKind('air')}>全真空战</button>
+          <span className="maps-eyebrow">BATTLE MAPS // {uiText(kind === 'air' ? 'AIR SIMULATOR' : kind === 'air-replay' ? 'AIR REPLAY' : 'GROUND')}</span>
+          <h1>{uiText("战场地图")}</h1>
+          <div className="maps-segment maps-kind" role="group" aria-label={uiText("战斗类型")}>
+            <button type="button" aria-pressed={kind === 'ground'} onClick={() => setKind('ground')}>{uiText("陆战")}</button>
+            <button type="button" aria-pressed={kind === 'air-replay'} onClick={() => setKind('air-replay')}>{uiText("空战回放")}</button>
+            <button type="button" aria-pressed={kind === 'air'} onClick={() => setKind('air')}>{uiText("全真空战")}</button>
           </div>
           <p>
-            {kind === 'air'
+            {uiText(kind === 'air'
               ? '空战全真（无间断作战）地图：游戏网格、双方机场与 CCRP 标点。'
-              : kind === 'air-replay' ? '选择空战地图，或载入回放查看飞机与导弹航迹。' : '陆战随机战斗地图：按模式与难度查看战场范围、网格、据点和双方出生点。'}
+              : kind === 'air-replay' ? '选择空战地图，或载入回放查看飞机与导弹航迹。' : '陆战随机战斗地图：按模式与难度查看战场范围、网格、据点和双方出生点。')}
           </p>
         </div>
         {kind === 'air-replay' ? (
-          <AirBattleMaps ratings={airRatings} mapId={airMapId} onSelect={setAirMapId} form={<>{replayForm}{error && <p role="alert">{error}</p>}</>}
+          <AirBattleMaps ratings={airRatings} mapId={airMapId} onSelect={setAirMapId} form={<>{replayForm}{uiText(error && <p role="alert">{uiText(error)}</p>)}</>}
             replay={airHere && tracks && player ? { tracks, slot: player.slot, timeMs, onTime: setTimeMs, air, ground: data, lines: [...others, ...lines], marks } : null} />
         ) : kind === 'air' ? (
-          airError ? <div role="alert" className="maps-empty">{airError}</div> : air ? <AirMaps data={air} ratings={airRatings} /> : <div role="status" className="maps-empty">正在加载全真空战地图…</div>
-        ) : error ? <div role="alert" className="maps-empty">{error}</div> : !data || !map || !mission || !variant || !level ? <div role="status" className="maps-empty">正在加载地图数据…</div> : (
+          airError ? <div role="alert" className="maps-empty">{uiText(airError)}</div> : air ? <AirMaps data={air} ratings={airRatings} /> : <div role="status" className="maps-empty">{uiText("正在加载全真空战地图…")}</div>
+        ) : error ? <div role="alert" className="maps-empty">{uiText(error)}</div> : !data || !map || !mission || !variant || !level ? <div role="status" className="maps-empty">{uiText("正在加载地图数据…")}</div> : (
           <div className="maps-layout">
-            <aside className="maps-list" aria-label="地图列表">
+            <aside className="maps-list" aria-label={uiText("地图列表")}>
               <label className="maps-search">
                 <Search size={15} aria-hidden="true" />
-                <input type="search" placeholder="搜索地图…" aria-label="搜索地图" value={query} onChange={(e) => setQuery(e.target.value)} />
+                <input type="search" placeholder={uiText("搜索地图…")} aria-label={uiText("搜索地图")} value={query} onChange={(e) => setQuery(e.target.value)} />
               </label>
-              <select className="maps-select" aria-label="选择地图" value={map.id} onChange={(e) => selectMap(data.maps.find((m) => m.id === e.target.value)!)}>
-                {data.maps.map((m) => <option key={m.id} value={m.id}>{m.name.zh}{ranges.get(m.id) && ` · ${ranges.get(m.id)!.label}`}</option>)}
+              <select className="maps-select" aria-label={uiText("选择地图")} value={map.id} onChange={(e) => selectMap(data.maps.find((m) => m.id === e.target.value)!)}>
+                {data.maps.map((m) => <option key={m.id} value={m.id}>{localizedName(m.name)}{uiText(ranges.get(m.id) && ` · ${ranges.get(m.id)!.label}`)}</option>)}
               </select>
               <nav className="maps-items">
                 {visible.map((m) => (
                   <MapListItem key={m.id} name={m.name} image={m.image} selected={m.id === map.id}
                     rating={ranges.get(m.id)} onSelect={() => selectMap(m)} />
                 ))}
-                {!visible.length && <p className="maps-muted">没有匹配的地图</p>}
+                {!visible.length && <p className="maps-muted">{uiText("没有匹配的地图")}</p>}
               </nav>
-              <p className="maps-count">{data.maps.length} 张陆战地图</p>
+              <p className="maps-count">{data.maps.length}{uiText(" 张陆战地图")}</p>
             </aside>
 
-            <section className="maps-stage" aria-label="战术地图">
+            <section className="maps-stage" aria-label={uiText("战术地图")}>
               {replayForm}
               {tracks && replayTarget && !tracksHere && (
-                <p className="maps-replay-note">
-                  走线属于「{replayTarget.map.name.zh} · {replayTarget.mission.mode.zh}」，当前地图或模式不同，已隐藏。
-                  <button type="button" className="maps-link" onClick={showReplayView}>切换到回放的地图和模式</button>
+                <p className="maps-replay-note">{uiText("走线属于「")}{localizedName(replayTarget.map.name)} · {localizedName(replayTarget.mission.mode)}{uiText("」，当前地图或模式不同，已隐藏。")}<button type="button" className="maps-link" onClick={showReplayView}>{uiText("切换到回放的地图和模式")}</button>
                 </p>
               )}
               {!tracksHere && <div className="maps-toolbar">
-                <div className="maps-tabs" role="group" aria-label="模式">
+                <div className="maps-tabs" role="group" aria-label={uiText("模式")}>
                   {map.missions.map((m, i) => (
                     <button key={m.id} type="button" aria-pressed={m.id === mission.id} onClick={() => { setMissionId(m.id); if (!m.variants[difficulty]) setDifficulty(DIFFICULTIES.find((d) => m.variants[d]) ?? 'arcade'); }}>
-                      {labels[i]}
+                      {uiText(labels[i])}
                     </button>
                   ))}
                 </div>
-                <div className="maps-segment" role="group" aria-label="难度">
+                <div className="maps-segment" role="group" aria-label={uiText("难度")}>
                   {DIFFICULTIES.map((d) => (
                     <button key={d} type="button" aria-pressed={d === difficulty} disabled={!mission.variants[d]} onClick={() => setDifficulty(d)}>
-                      {DIFFICULTY_LABELS[d]}
+                      {uiText(DIFFICULTY_LABELS[d])}
                     </button>
                   ))}
                 </div>
               </div>}
-              <MapView variant={variant} level={level} layers={layers} tracks={[...others, ...lines]} kills={killMarkers} full={fullView ? { airfields: map.airfields ?? [], helipads: map.helipads ?? [] } : undefined} title={`${map.name.zh} ${labels[map.missions.indexOf(mission)]} ${DIFFICULTY_LABELS[difficulty]} 战术地图`}
+              <MapView variant={variant} level={level} layers={layers} tracks={[...others, ...lines]} kills={killMarkers} full={fullView ? { airfields: map.airfields ?? [], helipads: map.helipads ?? [] } : undefined} title={uiText(`${localizedName(map.name)} ${labels[map.missions.indexOf(mission)]} ${DIFFICULTY_LABELS[difficulty]} 战术地图`)}
                 corner={
-                  <div className="maps-layers" role="group" aria-label="图层">
-                    <button type="button" className="maps-full-toggle" aria-pressed={fullView} title="显示整张地图：固定翼机场与直升机停机坪" onClick={() => setFullView((v) => !v)}>
-                      <Maximize2 size={13} aria-hidden="true" />
-                      完整地图
-                    </button>
+                  <div className="maps-layers" role="group" aria-label={uiText("图层")}>
+                    <button type="button" className="maps-full-toggle" aria-pressed={fullView} title={uiText("显示整张地图：固定翼机场与直升机停机坪")} onClick={() => setFullView((v) => !v)}>
+                      <Maximize2 size={13} aria-hidden="true" />{uiText("完整地图")}</button>
                     {LAYER_LABELS.map(([key, label]) => {
                       // The whole level has no grid, zones or tank spawns; its picture is the level map.
                       const off = fullView ? key !== 'image' || !level.fullImage : key === 'image' && !level.image;
                       return (
                         <label key={key} className={off ? 'is-disabled' : ''}>
                           <input type="checkbox" checked={layers[key] && !off} disabled={off} onChange={(e) => setLayers((l) => ({ ...l, [key]: e.target.checked }))} />
-                          {label}
+                          {uiText(label)}
                         </label>
                       );
                     })}
-                    <span className="maps-hint">滚轮或双击缩放<br />拖动平移</span>
+                    <span className="maps-hint">{uiText("滚轮或双击缩放")}<br />{uiText("拖动平移")}</span>
                   </div>
                 }
               >
@@ -435,118 +428,115 @@ function MapsPage() {
               </MapView>
             </section>
 
-            <section className="maps-panel" aria-label="地图信息">
-              <h2>{map.name.zh}</h2>
-              <p className="maps-sub">{map.name.en} · {labels[map.missions.indexOf(mission)]} · {DIFFICULTY_LABELS[difficulty]}</p>
+            <section className="maps-panel" aria-label={uiText("地图信息")}>
+              <h2>{localizedName(map.name)}</h2>
+              <p className="maps-sub">{chineseSite && <>{map.name.en} · </>}{uiText(labels[map.missions.indexOf(mission)])} · {uiText(DIFFICULTY_LABELS[difficulty])}</p>
               <dl className="maps-facts">
-                <div><dt>{DIFFICULTY_LABELS[difficulty]}对局权重</dt><dd>{selectedRange?.label}{selectedRange && ' · '}{rangeDetail}</dd></div>
-                <div><dt>战场范围</dt><dd>{Math.round(variant.area.w)} × {Math.round(variant.area.h)} 米</dd></div>
-                <div><dt>网格边长</dt><dd>{Math.round(variant.area.w / 10)} 米</dd></div>
-                {spawnGap !== undefined && <div><dt>双方出生点最近</dt><dd>{(spawnGap / 1000).toFixed(2)} 公里</dd></div>}
-                <div><dt>底图</dt><dd>{level.image ? '游戏战术地图' : '暂无，仅显示网格'}</dd></div>
+                <div><dt>{uiText(`${DIFFICULTY_LABELS[difficulty]}对局权重`)}</dt><dd>{uiText(selectedRange?.label)}{uiText(selectedRange && ' · ')}{uiText(rangeDetail)}</dd></div>
+                <div><dt>{uiText("战场范围")}</dt><dd>{Math.round(variant.area.w)} × {Math.round(variant.area.h)}{uiText(" 米")}</dd></div>
+                <div><dt>{uiText("网格边长")}</dt><dd>{Math.round(variant.area.w / 10)}{uiText(" 米")}</dd></div>
+                {spawnGap !== undefined && <div><dt>{uiText("双方出生点最近")}</dt><dd>{uiText((spawnGap / 1000).toFixed(2))}{uiText(" 公里")}</dd></div>}
+                <div><dt>{uiText("底图")}</dt><dd>{uiText(level.image ? '游戏战术地图' : '暂无，仅显示网格')}</dd></div>
               </dl>
               {tracksHere && player && (
                 <>
-                  <h3>走线 · {player.name}</h3>
+                  <h3>{uiText("走线 · ")}{uiText(player.name)}</h3>
                   <ol className="maps-lives">
                     {player.lives.map((life, i) => (
                       <li key={i} className={timeMs >= life.startMs && timeMs < life.endMs ? 'is-active' : timeMs < life.startMs ? 'is-future' : ''}>
                         <i style={{ background: lifeColor(i) }} aria-hidden="true" />
                         <div>
                           <b>
-                            {life.vehicleName}
-                            {life.kind && <em className="maps-life-kind">{life.kind === 'helicopter' ? '直升机' : '飞机'}</em>}
+                            {uiText(life.vehicleName)}
+                            {life.kind && <em className="maps-life-kind">{uiText(life.kind === 'helicopter' ? '直升机' : '飞机')}</em>}
                           </b>
-                          <span>{formatClock(life.startMs)}–{formatClock(life.endMs)}</span>
+                          <span>{uiText(formatClock(life.startMs))}–{uiText(formatClock(life.endMs))}</span>
                           <small className={life.died ? 'is-death' : ''}>
-                            {life.died
+                            {uiText(life.died
                               ? `被击毁${life.killedBy?.player ? `：${life.killedBy.player}` : ''}${life.killedBy?.vehicleName ? `（${life.killedBy.vehicleName}）` : ''}`
-                              : '存活至战斗结束或离开'}
+                              : '存活至战斗结束或离开')}
                           </small>
                         </div>
                       </li>
                     ))}
                   </ol>
                   {player.lives.some((l) => l.kind) && !fullView && (
-                    <button type="button" className="maps-air-hint" onClick={() => setFullView(true)}>
-                      飞行走线常超出坦克战场，点此在完整地图中查看
-                    </button>
+                    <button type="button" className="maps-air-hint" onClick={() => setFullView(true)}>{uiText("飞行走线常超出坦克战场，点此在完整地图中查看")}</button>
                   )}
-                  {player.lives.some((l) => l.kind) && <p className="maps-muted">时间轴走到驾驶飞机或直升机的时段时，地图会自动缩小显示完整地图；回到地面载具时自动切回。</p>}
+                  {player.lives.some((l) => l.kind) && <p className="maps-muted">{uiText("时间轴走到驾驶飞机或直升机的时段时，地图会自动缩小显示完整地图；回到地面载具时自动切回。")}</p>}
                   {kills.length > 0 && (
                     <>
-                      <h3>击毁 · {kills.length} 个目标</h3>
+                      <h3>{uiText("击毁 · ")}{kills.length}{uiText(" 个目标")}</h3>
                       <ul className="maps-kills">
                         {kills.map((k, i) => (
                           <li key={i} className={k.timeMs > timeMs ? 'is-future' : ''}>
-                            <span>{formatClock(k.timeMs)}</span>
-                            <b>{k.victim}（{k.vehicleName}）</b>
+                            <span>{uiText(formatClock(k.timeMs))}</span>
+                            <b>{uiText(k.victim)}（{uiText(k.vehicleName)}）</b>
                           </li>
                         ))}
                       </ul>
                     </>
                   )}
-                  {!tracks!.complete && <p className="maps-muted">回放较长，只读取了前一部分。</p>}
-                  <p className="maps-muted">每条命一种颜色，● 为出生位置，✕ 为被击毁位置，黄色圆环为击毁敌方的位置。飞机与直升机为虚线，位置约每秒一个点。</p>
+                  {!tracks!.complete && <p className="maps-muted">{uiText("回放较长，只读取了前一部分。")}</p>}
+                  <p className="maps-muted">{uiText("每条命一种颜色，● 为出生位置，✕ 为被击毁位置，黄色圆环为击毁敌方的位置。飞机与直升机为虚线，位置约每秒一个点。")}</p>
                 </>
               )}
               {fullView && (
                 <>
-                  <h3>空军基地</h3>
+                  <h3>{uiText("空军基地")}</h3>
                   <ul className="maps-points">
                     {[1, 2].flatMap((team) => [
                       ...(map.airfields ?? []).filter((a) => a.team === team).map((a, i) => (
                         <li key={`af${team}-${i}`} className={`team-${team}`}>
-                          <b>队伍 {team} 机场</b>
-                          <span>{a.ranks === 'low' ? '低等级' : a.ranks === 'high' ? '中高等级' : ''}</span>
-                          <small>距战场 {(distance(a, variant.area) / 1000).toFixed(1)} 公里</small>
+                          <b>{uiText("队伍 ")}{team}{uiText(" 机场")}</b>
+                          <span>{uiText(a.ranks === 'low' ? '低等级' : a.ranks === 'high' ? '中高等级' : '')}</span>
+                          <small>{uiText("距战场 ")}{uiText((distance(a, variant.area) / 1000).toFixed(1))}{uiText(" 公里")}</small>
                         </li>
                       )),
                       ...(map.helipads ?? []).filter((h) => h.team === team).map((h, i) => (
                         <li key={`hp${team}-${i}`} className={`team-${team}`}>
-                          <b>队伍 {team} 直升机</b>
-                          <span>{h.rear ? '后方' : '前沿'}</span>
-                          <small>距战场 {(distance(h, variant.area) / 1000).toFixed(1)} 公里</small>
+                          <b>{uiText("队伍 ")}{team}{uiText(" 直升机")}</b>
+                          <span>{uiText(h.rear ? '后方' : '前沿')}</span>
+                          <small>{uiText("距战场 ")}{uiText((distance(h, variant.area) / 1000).toFixed(1))}{uiText(" 公里")}</small>
                         </li>
                       )),
                     ])}
                   </ul>
-                  {!(map.airfields ?? []).length && !(map.helipads ?? []).length && <p className="maps-muted">这张地图的任务文件中没有机场和停机坪数据。</p>}
-                  <p className="maps-muted">机场按房间等级分低等级与中高等级两处；直升机分前沿与后方停机坪。黄色方框为坦克战场范围。</p>
+                  {!(map.airfields ?? []).length && !(map.helipads ?? []).length && <p className="maps-muted">{uiText("这张地图的任务文件中没有机场和停机坪数据。")}</p>}
+                  <p className="maps-muted">{uiText("机场按房间等级分低等级与中高等级两处；直升机分前沿与后方停机坪。黄色方框为坦克战场范围。")}</p>
                 </>
               )}
               {variant.captures.length > 0 && <>
-                <h3>据点</h3>
+                <h3>{uiText("据点")}</h3>
                 <ul className="maps-points">
                   {variant.captures.map((c, i) => (
                     <li key={i} className={`team-${c.team}`}>
-                      <b>{c.label || (c.team === 1 ? '队伍 1 据点' : '队伍 2 据点')}</b>
-                      <span>{gridCell(variant.area, c.x, c.z) ?? '战场外'}</span>
-                      <small>{c.shape === 'box' ? `${Math.round(c.w!)} × ${Math.round(c.h!)} 米` : c.shape === 'ellipse' ? `半轴 ${Math.round(c.rx!)} × ${Math.round(c.rz!)} 米` : `半径 ${Math.round(c.r)} 米`}</small>
+                      <b>{uiText(c.label || (c.team === 1 ? '队伍 1 据点' : '队伍 2 据点'))}</b>
+                      <span>{uiText(gridCell(variant.area, c.x, c.z) ?? '战场外')}</span>
+                      <small>{uiText(c.shape === 'box' ? `${Math.round(c.w!)} × ${Math.round(c.h!)} 米` : c.shape === 'ellipse' ? `半轴 ${Math.round(c.rx!)} × ${Math.round(c.rz!)} 米` : `半径 ${Math.round(c.r)} 米`)}</small>
                     </li>
                   ))}
                 </ul>
-                {neutral.length > 1 && <p className="maps-muted">据点间距：{neutral.slice(1).map((c, i) => `${neutral[i].label}–${c.label} ${Math.round(distance(neutral[i], c))} 米`).join('，')}</p>}
+                {neutral.length > 1 && <p className="maps-muted">{uiText("据点间距：")}{neutral.slice(1).map((c, i) =>
+                  `${neutral[i].label}–${c.label} ${Math.round(distance(neutral[i], c))} ${uiText('米')}`,
+                ).join(chineseSite ? '，' : ', ')}</p>}
               </>}
-              <h3>出生点</h3>
+              <h3>{uiText("出生点")}</h3>
               <ul className="maps-points">
                 {[1, 2].map((team) => (
                   <li key={team} className={`team-${team}`}>
-                    <b>队伍 {team}</b>
-                    <span>{spawnsOf(team).map((s) => gridCell(variant.area, s.x, s.z) ?? '战场外').join('、') || '—'}</span>
+                    <b>{uiText("队伍 ")}{team}</b>
+                    <span>{uiText(spawnsOf(team).map((s) => gridCell(variant.area, s.x, s.z) ?? '战场外').join('、') || '—')}</span>
                   </li>
                 ))}
               </ul>
               <ul className="maps-legend">
-                <li><i className="lg-capture" />中立据点</li>
-                <li><i className="lg-team-1" />队伍 1</li>
-                <li><i className="lg-team-2" />队伍 2</li>
-                <li><i className="lg-outside" />战场外</li>
+                <li><i className="lg-capture" />{uiText("中立据点")}</li>
+                <li><i className="lg-team-1" />{uiText("队伍 1")}</li>
+                <li><i className="lg-team-2" />{uiText("队伍 2")}</li>
+                <li><i className="lg-outside" />{uiText("战场外")}</li>
               </ul>
-              <p className="maps-note">
-                战场范围、据点与出生点取自游戏任务文件（{data.source.version ? `版本 ${data.source.version}` : '拆包数据'}），与游戏内简报地图一致；匹配时实际出现哪些模式由服务器决定。
-                底图为游戏内战术地图，版权归 Gaijin Entertainment 所有。
-              </p>
+              <p className="maps-note">{uiText("战场范围、据点与出生点取自游戏任务文件（")}{uiText(data.source.version ? `版本 ${data.source.version}` : '拆包数据')}{uiText("），与游戏内简报地图一致；匹配时实际出现哪些模式由服务器决定。 底图为游戏内战术地图，版权归 Gaijin Entertainment 所有。")}</p>
             </section>
           </div>
         )}
@@ -555,4 +545,4 @@ function MapsPage() {
   );
 }
 
-createRoot(document.getElementById('root')!).render(<StrictMode><VehicleNamesProvider><MapsPage /></VehicleNamesProvider></StrictMode>);
+renderSite(<StrictMode><VehicleNamesProvider><MapsPage /></VehicleNamesProvider></StrictMode>);

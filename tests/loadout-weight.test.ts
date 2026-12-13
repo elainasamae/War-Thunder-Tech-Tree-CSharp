@@ -27,8 +27,8 @@ test('weight formatting preserves integers, missing values, and unrelated fields
 
 test('integer formatting is scoped to total weight table and popup, not weapon parameters', () => {
   const source = readFileSync(new URL('../src/tree/VehicleDetails.tsx', import.meta.url), 'utf8');
-  assert.match(source, /<td>\{formatLoadoutWeight\(text\(entry.weight\)\)\}<\/td>/);
+  assert.match(source, /<td>\{uiText\(formatLoadoutWeight\(text\(entry\.weight\)\)\)\}<\/td>/);
   assert.match(source, /formatLoadoutWeight\(text\(active.weapon.weight\)\)/);
   assert.equal((source.match(/formatLoadoutWeight\(/g) ?? []).length, 2);
-  assert.match(source, /labels\[text\(entry.label\)\] \|\| text\(entry.label\),\s*text\(entry.value\)/);
+  assert.match(source, /labels\[text\(entry\.label\)\] \|\| text\(entry\.label\),\s*formatLoadoutParameter\(text\(entry\.label\), text\(entry\.value\)\)/);
 });

@@ -1,3 +1,4 @@
+import { uiText } from '../shared/site-language';
 import { useEffect, useState } from 'react';
 
 export type MountedVisual = [file: string, matrix: number[]];
@@ -32,32 +33,32 @@ function MountEditor({ mounts, selection, onChange, onClear, canClear }: {
     delete next[active.tier];
     onChange(next);
   }
-  return <section className="air-mounts" aria-label="自定义挂载编辑器">
-    <div className="air-mount-heading"><strong>选择挂点</strong>
-      <button type="button" disabled={!canClear} onClick={onClear}>清空挂载</button>
+  return <section className="air-mounts" aria-label={uiText("自定义挂载编辑器")}>
+    <div className="air-mount-heading"><strong>{uiText("选择挂点")}</strong>
+      <button type="button" disabled={!canClear} onClick={onClear}>{uiText("清空挂载")}</button>
     </div>
-    <div className="air-mount-grid" role="group" aria-label="挂点分布">
+    <div className="air-mount-grid" role="group" aria-label={uiText("挂点分布")}>
       {mounts.map(mount => {
         const name = mount.options[selection[mount.tier]]?.name ?? '空挂点';
         return <button type="button" key={mount.tier} aria-pressed={active.tier === mount.tier}
-          title={name} onClick={() => {
+          title={uiText(name)} onClick={() => {
             setSearch('');
             if (mount.tier === active.tier && selection[mount.tier] !== undefined) remove();
             else setTier(mount.tier);
-          }}><b>挂点 {mount.tier + 1}</b><span>{name}</span></button>;
+          }}><b>{uiText("挂点 ")}{mount.tier + 1}</b><span>{uiText(name)}</span></button>;
       })}
     </div>
-    <label className="shot-field"><span>挂点 {active.tier + 1} · 可选挂载</span>
-      <input type="search" aria-label="搜索自定义挂载" placeholder="搜索挂载名称" value={search}
+    <label className="shot-field"><span>{uiText("挂点 ")}{active.tier + 1}{uiText(" · 可选挂载")}</span>
+      <input type="search" aria-label={uiText("搜索自定义挂载")} placeholder={uiText("搜索挂载名称")} value={search}
         onChange={event => setSearch(event.target.value)} />
     </label>
-    <div className="air-mount-options" role="group" aria-label={'挂点 ' + (active.tier + 1) + ' 可选挂载'}>
-      {!query && <button type="button" aria-pressed={selection[active.tier] === undefined} onClick={remove}>空挂点</button>}
+    <div className="air-mount-options" role="group" aria-label={uiText('挂点 ' + (active.tier + 1) + ' 可选挂载')}>
+      {!query && <button type="button" aria-pressed={selection[active.tier] === undefined} onClick={remove}>{uiText("空挂点")}</button>}
       {options.map(({ option, index }) => <button type="button" key={index} aria-pressed={selection[active.tier] === index}
         onClick={() => onChange({ ...selection, [active.tier]: index })}>
-        {option.name}{!option.parts.length && !option.nodes?.length && !option.hiddenNodes?.length && '（无独立外观）'}
+        {uiText(option.name)}{uiText(!option.parts.length && !option.nodes?.length && !option.hiddenNodes?.length && '（无独立外观）')}
       </button>)}
-      {!options.length && query && <p className="shot-muted" role="status">没有匹配的挂载</p>}
+      {uiText(!options.length && query && <p className="shot-muted" role="status">{uiText("没有匹配的挂载")}</p>)}
     </div>
   </section>;
 }
@@ -93,9 +94,9 @@ export function AircraftLoadoutPicker({ aircraft, onChange }: {
     return () => controller.abort();
   }, [aircraft, retry, onChange]);
 
-  if (failed) return <p className="shot-muted" role="status">挂载列表加载失败。 <button type="button" onClick={() => setRetry(n => n + 1)}>重试</button></p>;
+  if (failed) return <p className="shot-muted" role="status">{uiText("挂载列表加载失败。 ")}<button type="button" onClick={() => setRetry(n => n + 1)}>{uiText("重试")}</button></p>;
   const mounts = catalogue?.mounts ?? [];
-  if (catalogue && !catalogue.presets.length && !mounts.length) return <p className="shot-muted">这架机型暂无可预览的外挂。</p>;
+  if (catalogue && !catalogue.presets.length && !mounts.length) return <p className="shot-muted">{uiText("这架机型暂无可预览的外挂。")}</p>;
   function applyCustom(next: Selection) {
     if (!catalogue) return;
     const groups: Appearance[] = base?.fixed ? [base.fixed] : [];
@@ -116,15 +117,15 @@ export function AircraftLoadoutPicker({ aircraft, onChange }: {
     setSelection(preset?.selection ?? {});
     onChange(compose(aircraft, id, catalogue, preset ? [preset] : []));
   }
-  return <>{mounts.length > 0 && <div className="shot-views air-loadout-modes" role="group" aria-label="挂载查看方式">
-    <button type="button" aria-pressed={!editing} onClick={() => setEditing(false)}>预设挂载</button>
-    <button type="button" aria-pressed={editing} onClick={() => setEditing(true)}>自定义挂载</button>
+  return <>{mounts.length > 0 && <div className="shot-views air-loadout-modes" role="group" aria-label={uiText("挂载查看方式")}>
+    <button type="button" aria-pressed={!editing} onClick={() => setEditing(false)}>{uiText("预设挂载")}</button>
+    <button type="button" aria-pressed={editing} onClick={() => setEditing(true)}>{uiText("自定义挂载")}</button>
   </div>}
-  {!editing && <label className="shot-field air-loadout"><span>挂载预设</span>
-    <select aria-label="挂载预设" value={selected} disabled={!catalogue} onChange={event => applyPreset(event.target.value)}>
-      <option value="">{catalogue ? '无外挂' : '正在加载挂载…'}</option>
-      {mounts.length > 0 && <option value={CUSTOM}>自定义挂载</option>}
-      {catalogue?.presets.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
+  {!editing && <label className="shot-field air-loadout"><span>{uiText("挂载预设")}</span>
+    <select aria-label={uiText("挂载预设")} value={selected} disabled={!catalogue} onChange={event => applyPreset(event.target.value)}>
+      <option value="">{uiText(catalogue ? '无外挂' : '正在加载挂载…')}</option>
+      {mounts.length > 0 && <option value={CUSTOM}>{uiText("自定义挂载")}</option>}
+      {catalogue?.presets.map(p => <option key={p.id} value={p.id}>{uiText(p.name)}</option>)}
     </select>
   </label>}
     {editing && mounts.length > 0 && <MountEditor mounts={mounts} selection={selection} onChange={applyCustom}

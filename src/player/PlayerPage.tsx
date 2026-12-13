@@ -1,3 +1,4 @@
+import { uiText } from '../shared/site-language';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDown, ArrowUp, Helicopter, Plane, RefreshCw, Search, Ship, UserRound } from 'lucide-react';
 import { Tank } from '../tree/TankIcon';
@@ -134,7 +135,7 @@ export default function PlayerPage() {
       if (next.from) params.set('from', next.from);
       if (next.to) params.set('to', next.to);
     } else if (next.range !== 'all') params.set('days', next.range);
-    history.replaceState(null, '', `/player/?${params}`);
+    history.replaceState(null, '', `?${params}`);
   }
   function chooseRange(next: { range: Range; from: string; to: string }) {
     setRange(next.range);
@@ -246,8 +247,8 @@ export default function PlayerPage() {
         <div className="uid-heading">
           <div>
             <p className="uid-eyebrow">PLAYER DATA</p>
-            <h1>玩家数据</h1>
-            <p>按载具查看一名玩家的对局、胜率、击杀和死亡。</p>
+            <h1>{uiText("玩家数据")}</h1>
+            <p>{uiText("按载具查看一名玩家的对局、胜率、击杀和死亡。")}</p>
           </div>
         </div>
         <form
@@ -257,107 +258,97 @@ export default function PlayerPage() {
             void load(nickname);
           }}
         >
-          <label className="replay-name">
-            玩家昵称
-            <input required maxLength={64} autoComplete="off" spellCheck={false} aria-label="玩家昵称" list="player-recent-nicknames" value={nickname} placeholder="完整昵称，含 @live / @psn 后缀" onChange={(e) => setNickname(e.target.value)} />
+          <label className="replay-name">{uiText("玩家昵称")}<input required maxLength={64} autoComplete="off" spellCheck={false} aria-label={uiText("玩家昵称")} list="player-recent-nicknames" value={nickname} placeholder={uiText("完整昵称，含 @live / @psn 后缀")} onChange={(e) => setNickname(e.target.value)} />
             <datalist id="player-recent-nicknames">
               {[...new Set([...(bound ? [bound] : []), ...recent])].map((name) => (
                 <option key={name} value={name} />
               ))}
             </datalist>
-            {bound && bound !== nickname && (
-              <button type="button" className="replay-bound-name" onClick={() => setNickname(bound)}>
-                使用绑定昵称 {bound}
+            {uiText(bound && bound !== nickname && (
+              <button type="button" className="replay-bound-name" onClick={() => setNickname(bound)}>{uiText("使用绑定昵称 ")}{uiText(bound)}
               </button>
-            )}
+            ))}
           </label>
           <div className="replay-search-actions">
             <button className="uid-primary" type="submit" disabled={loading}>
-              <Search size={18} />
-              查询
-            </button>
-            {player && (
-              <button className="uid-secondary" type="button" disabled={loading || syncing} title="读取官网仍保留的全部回放（约两周），较慢" onClick={() => void load(player, 1000)}>
-                <RefreshCw size={16} />
-                同步近两周全部对局
-              </button>
-            )}
+              <Search size={18} />{uiText("查询")}</button>
+            {uiText(player && (
+              <button className="uid-secondary" type="button" disabled={loading || syncing} title={uiText("读取官网仍保留的全部回放（约两周），较慢")} onClick={() => void load(player, 1000)}>
+                <RefreshCw size={16} />{uiText("同步近两周全部对局")}</button>
+            ))}
           </div>
         </form>
         <OfficialPlayerProfile nickname={player} />
         <div aria-live="polite">
-          {error && <div className="replay-message replay-error" role="alert">{error}</div>}
-          {loading && <div className="replay-message">正在读取本站保存的战绩…</div>}
+          {uiText(error && <div className="replay-message replay-error" role="alert">{uiText(error)}</div>)}
+          {loading && <div className="replay-message">{uiText("正在读取本站保存的战绩…")}</div>}
           {!player && !loading && (
             <div className="replay-empty">
               <UserRound size={34} />
-              <h2>查看一名玩家的载具数据</h2>
-              <p>先显示本站已保存的对局，再自动同步官网最近的对局。</p>
+              <h2>{uiText("查看一名玩家的载具数据")}</h2>
+              <p>{uiText("先显示本站已保存的对局，再自动同步官网最近的对局。")}</p>
             </div>
           )}
-          {sync && (
+          {uiText(sync && (
             <p className="player-status" role="status">
-              {sync}
+              {uiText(sync)}
             </p>
-          )}
+          ))}
         </div>
-        {player && !loading && (
-          <section className="player-data" aria-label="玩家数据">
+        {uiText(player && !loading && (
+          <section className="player-data" aria-label={uiText("玩家数据")}>
             <h2>
-              {player}
-              <small>
-                本站保存 {all.battles} 局 · {day(all.since)} 至 {day(all.until)}
+              {uiText(player)}
+              <small>{uiText("本站保存 ")}{all.battles}{uiText(" 局 · ")}{uiText(day(all.since))}{uiText(" 至 ")}{uiText(day(all.until))}
               </small>
             </h2>
             {all.battles === 0 ? (
-              <p className="player-note">{syncing ? '正在从官网同步…' : '本站还没有这名玩家的对局。官网只保留约两周的回放；请确认昵称完整。'}</p>
+              <p className="player-note">{uiText(syncing ? '正在从官网同步…' : '本站还没有这名玩家的对局。官网只保留约两周的回放；请确认昵称完整。')}</p>
             ) : (
               <>
                 <div className="player-range">
-                  <div className="player-kinds" role="group" aria-label="时间范围">
+                  <div className="player-kinds" role="group" aria-label={uiText("时间范围")}>
                     {RANGES.map(([key, label]) => (
                       <button key={key} type="button" aria-pressed={range === key} onClick={() => chooseRange({ range: key, from, to })}>
-                        {label}
+                        {uiText(label)}
                       </button>
                     ))}
                   </div>
                   {range === 'custom' && (
                     <span className="player-dates">
-                      <input type="date" aria-label="开始日期" value={from} max={to || undefined} onChange={(e) => chooseRange({ range, from: e.target.value, to })} />
-                      至
-                      <input type="date" aria-label="结束日期" value={to} min={from || undefined} onChange={(e) => chooseRange({ range, from, to: e.target.value })} />
+                      <input type="date" aria-label={uiText("开始日期")} value={from} max={to || undefined} onChange={(e) => chooseRange({ range, from: e.target.value, to })} />{uiText("至")}<input type="date" aria-label={uiText("结束日期")} value={to} min={from || undefined} onChange={(e) => chooseRange({ range, from, to: e.target.value })} />
                     </span>
                   )}
-                  {range !== 'all' && <span className="player-range-count">所选时间内 {profile.battles} 局</span>}
+                  {range !== 'all' && <span className="player-range-count">{uiText("所选时间内 ")}{profile.battles}{uiText(" 局")}</span>}
                 </div>
                 {profile.battles === 0 ? (
-                  <p className="player-note">所选时间内没有对局。</p>
+                  <p className="player-note">{uiText("所选时间内没有对局。")}</p>
                 ) : (
                   <>
                     <dl className="player-totals">
-                      <div><dt>对局</dt><dd>{profile.battles}</dd></div>
-                      <div><dt>胜率</dt><dd>{percent(profile.winRate)}<small>{profile.wins} 胜 / {profile.losses} 负</small></dd></div>
-                      <div><dt>击杀玩家</dt><dd>{profile.kills}</dd></div>
-                      <div><dt>击杀 AI</dt><dd>{profile.aiKills}</dd></div>
-                      <div><dt>死亡</dt><dd>{profile.deaths}</dd></div>
-                      <div><dt>KD</dt><dd>{profile.kd.toFixed(2)}</dd></div>
-                      <div><dt>场均 PR</dt><dd>{profile.pr ?? '—'}</dd></div>
+                      <div><dt>{uiText("对局")}</dt><dd>{profile.battles}</dd></div>
+                      <div><dt>{uiText("胜率")}</dt><dd>{uiText(percent(profile.winRate))}<small>{profile.wins}{uiText(" 胜 / ")}{profile.losses}{uiText(" 负")}</small></dd></div>
+                      <div><dt>{uiText("击杀玩家")}</dt><dd>{profile.kills}</dd></div>
+                      <div><dt>{uiText("击杀 AI")}</dt><dd>{profile.aiKills}</dd></div>
+                      <div><dt>{uiText("死亡")}</dt><dd>{profile.deaths}</dd></div>
+                      <div><dt>KD</dt><dd>{uiText(profile.kd.toFixed(2))}</dd></div>
+                      <div><dt>{uiText("场均 PR")}</dt><dd>{uiText(profile.pr ?? '—')}</dd></div>
                     </dl>
                     <div className="player-filters">
-                      <div className="player-kinds" role="group" aria-label="载具类型">
+                      <div className="player-kinds" role="group" aria-label={uiText("载具类型")}>
                         {(['all', ...kinds] as const).map((k) => (
                           <button key={k} type="button" aria-pressed={kind === k} onClick={() => setKind(k)}>
-                            {k === 'all' ? '全部' : kindLabels[k]}
+                            {uiText(k === 'all' ? '全部' : kindLabels[k])}
                           </button>
                         ))}
                       </div>
-                      <select aria-label="国家" value={country} onChange={(e) => setCountry(e.target.value)}>
-                        <option value="">全部国家</option>
+                      <select aria-label={uiText("国家")} value={country} onChange={(e) => setCountry(e.target.value)}>
+                        <option value="">{uiText("全部国家")}</option>
                         {countries.map((c) => (
-                          <option key={c} value={c}>{replayCountries[c].name}</option>
+                          <option key={c} value={c}>{uiText(replayCountries[c].name)}</option>
                         ))}
                       </select>
-                      <input aria-label="筛选载具" placeholder="筛选载具，如 F-15、豹 2" value={filter} onChange={(e) => setFilter(e.target.value)} />
+                      <input aria-label={uiText("筛选载具")} placeholder={uiText("筛选载具，如 F-15、豹 2")} value={filter} onChange={(e) => setFilter(e.target.value)} />
                     </div>
                     <div className="player-table-wrap">
                       <table className="player-table">
@@ -365,9 +356,9 @@ export default function PlayerPage() {
                           <tr>
                             <th>#</th>
                             {COLUMNS.map(([key, label, help]) => (
-                              <th key={key} title={help} aria-sort={sort.key === key ? (sort.desc ? 'descending' : 'ascending') : undefined}>
+                              <th key={key} title={uiText(help)} aria-sort={sort.key === key ? (sort.desc ? 'descending' : 'ascending') : undefined}>
                                 <button type="button" onClick={() => setSort((s) => ({ key, desc: s.key === key ? !s.desc : !['name', 'country'].includes(key) }))}>
-                                  {label}
+                                  {uiText(label)}
                                   {sort.key === key && (sort.desc ? <ArrowDown size={12} /> : <ArrowUp size={12} />)}
                                 </button>
                               </th>
@@ -380,18 +371,18 @@ export default function PlayerPage() {
                             return (
                               <tr key={r.id}>
                                 <td className="player-index">{i + 1}</td>
-                                <td>{r.country && replayCountries[r.country] ? <img className="player-flag" src={replayCountries[r.country].flag} alt={replayCountries[r.country].name} title={replayCountries[r.country].name} /> : '—'}</td>
+                                <td>{uiText(r.country && replayCountries[r.country] ? <img className="player-flag" src={replayCountries[r.country].flag} alt={uiText(replayCountries[r.country].name)} title={uiText(replayCountries[r.country].name)} /> : '—')}</td>
                                 <td>{ranks[r.id] ?? '—'}</td>
                                 <td>
-                                  <span className="player-vehicle" title={`${kindLabels[r.kind]} · ${r.id}`}>
-                                    <Icon size={15} aria-label={kindLabels[r.kind]} />
-                                    <b>{names.label(r.id, r.name)}</b>
+                                  <span className="player-vehicle" title={uiText(`${kindLabels[r.kind]} · ${r.id}`)}>
+                                    <Icon size={15} aria-label={uiText(kindLabels[r.kind])} />
+                                    <b>{uiText(names.label(r.id, r.name))}</b>
                                   </span>
                                 </td>
                                 <td className="player-wins">{r.wins}</td>
                                 <td>{r.battles}</td>
-                                <td>{r.winRate === null ? '—' : `${Math.round(r.winRate * 100)}%`}</td>
-                                <td>{r.pr ?? '—'}</td>
+                                <td>{uiText(r.winRate === null ? '—' : `${Math.round(r.winRate * 100)}%`)}</td>
+                                <td>{uiText(r.pr ?? '—')}</td>
                                 <td>{r.deaths}</td>
                                 <td>{r.air}</td>
                                 <td>{r.ground}</td>
@@ -403,21 +394,17 @@ export default function PlayerPage() {
                         </tbody>
                       </table>
                     </div>
-                    {!rows.length && <p className="player-note">没有符合筛选的载具。</p>}
+                    {!rows.length && <p className="player-note">{uiText("没有符合筛选的载具。")}</p>}
                     {profile.unassigned && (
-                      <p className="player-note">
-                        另有 {profile.unassigned.battles} 局未记录出击载具或用了多辆载具（击杀 {profile.unassigned.kills}、击杀 AI {profile.unassigned.aiKills}、死亡 {profile.unassigned.deaths}），只计入上方总数。
-                      </p>
+                      <p className="player-note">{uiText("另有 ")}{profile.unassigned.battles}{uiText(" 局未记录出击载具或用了多辆载具（击杀 ")}{profile.unassigned.kills}{uiText("、击杀 AI ")}{profile.unassigned.aiKills}{uiText("、死亡 ")}{profile.unassigned.deaths}{uiText("），只计入上方总数。")}</p>
                     )}
                   </>
                 )}
-                <p className="player-note">
-                  只统计本站读到过的对局：官网只保留约两周的回放，本站从首次查询起长期保存并定期同步；游戏内的生涯数据无法获取。空中、地面、海上击杀只计玩家，击杀 AI 单独统计。
-                </p>
+                <p className="player-note">{uiText("只统计本站读到过的对局：官网只保留约两周的回放，本站从首次查询起长期保存并定期同步；游戏内的生涯数据无法获取。空中、地面、海上击杀只计玩家，击杀 AI 单独统计。")}</p>
               </>
             )}
           </section>
-        )}
+        ))}
       </main>
     </div>
   );

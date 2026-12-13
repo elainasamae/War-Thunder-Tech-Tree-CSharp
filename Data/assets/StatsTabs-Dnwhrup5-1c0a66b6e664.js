@@ -1,0 +1,1 @@
+import{j as s}from"./SiteHeader-4JdmXRob-d5f49711b984.js";const n=[["/winrates/","各系胜率"],["/player/","玩家数据"]];function i({current:t}){return s.jsx("nav",{className:"stats-tabs","aria-label":"胜率统计",children:n.map(([a,r])=>s.jsx("a",{href:a,"aria-current":t===a?"page":void 0,children:r},a))})}export{i as S};
