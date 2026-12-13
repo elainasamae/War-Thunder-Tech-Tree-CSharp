@@ -83,13 +83,15 @@ for (const width of [320, 390, 768, 1024]) {
       const menu = page.locator('#site-menu-panel');
       await expect(page.locator('.site-header-nav')).toBeHidden();
       await button.click();
-      await expect(menu.getByRole('link')).toHaveText(labels);
+      // On phones the feedback link moves from the header into the menu.
+      const phone = width <= 420;
+      await expect(menu.getByRole('link')).toHaveText(phone ? [...labels, '反馈'] : labels);
       expect(
         await menu
-          .locator('a')
+          .locator('a:visible')
           .evaluateAll((links) => links.map((link) => link.getAttribute('href')).sort()),
-      ).toEqual(destinations);
-      await expect(menu.getByRole('link')).toHaveCount(11);
+      ).toEqual(phone ? [...destinations, '/feedback/'].sort() : destinations);
+      await expect(menu.getByRole('link')).toHaveCount(phone ? 12 : 11);
       const panel = (await menu.boundingBox())!;
       expect(panel.x).toBeGreaterThanOrEqual(0);
       expect(panel.x + panel.width).toBeLessThanOrEqual(width);
@@ -144,8 +146,9 @@ test('mobile menu survives page autofocus and closes when keyboard focus leaves 
     heading.tabIndex = -1;
     heading.focus();
   });
-  await expect(menu.getByRole('link')).toHaveCount(11);
-  await menu.getByRole('link', { name: '账户', exact: true }).focus();
+  // Eleven pages plus the feedback link, which moves into the menu on phones.
+  await expect(menu.getByRole('link')).toHaveCount(12);
+  await menu.getByRole('link', { name: '反馈', exact: true }).focus();
   await page.keyboard.press('Tab');
   await expect(menu).toBeHidden();
 });
