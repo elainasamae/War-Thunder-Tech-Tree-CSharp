@@ -1,4 +1,4 @@
-import { siteLanguage } from './site-language';
+import { siteLanguage, siteLanguageTag } from './site-language';
 
 type Timestamp = string | number | Date | null | undefined;
 
@@ -11,7 +11,7 @@ function format(value: Timestamp, options: Intl.DateTimeFormatOptions, fallback:
   if (value === null || value === undefined || value === '') return fallback;
   const date = value instanceof Date ? value : new Date(value);
   if (!Number.isFinite(date.getTime())) return fallback;
-  return new Intl.DateTimeFormat(siteLanguage === 'en' ? 'en-GB' : 'zh-CN', { ...options, timeZone: deviceTimeZone() }).format(date);
+  return new Intl.DateTimeFormat(siteLanguage === 'en' ? 'en-GB' : siteLanguageTag, { ...options, timeZone: deviceTimeZone() }).format(date);
 }
 
 const dateOptions: Intl.DateTimeFormatOptions = {
