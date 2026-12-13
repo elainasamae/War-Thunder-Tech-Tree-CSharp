@@ -66,6 +66,9 @@ test('home fits phone and desktop layouts, preserves the night theme, and suppor
     expect(columns).toBe(width <= 600 ? 1 : width <= 950 ? 2 : 3);
   }
   await page.reload();
+  // Start tabbing once the page has mounted: before that the plain fallback list (hidden while
+  // the script loads) is all there is, and React replaces it.
+  await expect(page.getByRole('link', { name: 'WTWIKI 首页' })).toBeVisible();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'WTWIKI 首页' })).toBeFocused();
   await page.keyboard.press('Tab');
