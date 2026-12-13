@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { computeNormals, connectedPieces, falloff, rasterTriangle, triangleSet, TriangleGrid } from '../src/paint/raster';
 import { Painter, parseColour, colourHex, type Layer } from '../src/paint/painter';
 import { crc32, readZip, writeZip } from '../src/paint/zip';
+import { readSkin } from '../src/paint/export';
 
 // A 2 m × 2 m square in the XZ plane, facing up, mapped onto the whole of a 64 × 64 layer.
 function square(size = 64) {
@@ -141,6 +142,45 @@ test('erasing removes paint', () => {
   assert.equal(painter.layers[0].data[3], 255);
 });
 
+test('erasing and clearing remove paint everywhere, even outside the paint mask', () => {
+  const mask = new Uint8Array(64 * 64);
+  mask.fill(255, 0, 32 * 64); // top half paintable
+  mask.fill(128, 32 * 64, 40 * 64); // a half-strength edge
+  const painter = new Painter([layer(64, mask)], square(), new Set([0]));
+  // Paint laid with the limit off reaches the unmasked half too.
+  painter.maskOnly = false;
+  painter.fillAll([200, 0, 0], 1);
+  painter.commit();
+  painter.maskOnly = true;
+  const alpha = (x: number, y: number) => painter.layers[0].data[(y * 64 + x) * 4 + 3];
+  assert.equal(alpha(10, 50), 255);
+  // The eraser takes it off the unmasked half and the half-strength edge completely.
+  painter.brush([1, 0, 1.15], [0, 1, 0], 0.3, undefined, 1, 1);
+  painter.commit();
+  assert.equal(alpha(32, 36), 0);
+  // Clearing the vehicle leaves nothing anywhere.
+  painter.fillAll(undefined, 1);
+  painter.commit();
+  assert.ok(painter.layers[0].data.every((value, index) => index % 4 !== 3 || value === 0));
+  // Undo brings the paint back.
+  painter.undo();
+  assert.equal(alpha(10, 50), 255);
+});
+
+test('cancelling a stroke puts its pixels back and leaves nothing to undo', () => {
+  const painter = new Painter([layer()], square(), new Set());
+  painter.brush([1, 0, 1], [0, 1, 0], 0.3, [255, 0, 0], 1, 1);
+  painter.commit();
+  const kept = painter.layers[0].data.slice();
+  painter.brush([0.5, 0, 0.5], [0, 1, 0], 0.3, [0, 0, 255], 1, 1);
+  assert.notDeepEqual(painter.layers[0].data, kept);
+  painter.cancel();
+  assert.deepEqual(painter.layers[0].data, kept);
+  assert.equal(painter.commit(), false);
+  painter.undo();
+  assert.ok(painter.layers[0].data.every(value => value === 0));
+});
+
 test('a decal stamps its own pixels, upright, at the given size', () => {
   const painter = new Painter([layer()], square(), new Set());
   // 2 × 2 decal: top row red, bottom row blue.
@@ -184,4 +224,9 @@ test('ZIP files round-trip and carry correct checksums', async () => {
   const back = await readZip(zip);
   assert.deepEqual(back.map(entry => entry.name), entries.map(entry => entry.name));
   assert.deepEqual([...back[1].data], [1, 2, 3, 4, 5]);
+});
+
+test('a file that is not a skin package is refused with one readable message', async () => {
+  for (const data of [new TextEncoder().encode('not a zip'), writeZip([{ name: 'skin.json', data: new TextEncoder().encode('{oops') }]), writeZip([{ name: 'other.txt', data: new Uint8Array(3) }])])
+    await assert.rejects(readSkin(new Blob([data as BlobPart])), { message: '不是 WTWIKI 涂装包' });
 });
