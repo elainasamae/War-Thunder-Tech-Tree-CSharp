@@ -15,6 +15,7 @@ const pages = [
   'missiles',
   'missiles/3d',
   'models',
+  'models/paint',
   'map',
   'gamedata',
   'blacklist',
