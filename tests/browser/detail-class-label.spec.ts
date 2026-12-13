@@ -43,7 +43,16 @@ for (const width of [1440, 390]) {
           'href',
           '/vehicle-class-icons/assault.svg#icon',
         );
-        await expect(badge.locator('.vehicle-class-icon')).toHaveCSS('color', 'rgb(189, 233, 181)');
+        // The game's pale #bde9b5 as is on the dark theme; darkened toward the text on the light one.
+        const iconColor = await page.evaluate((light) => {
+          const probe = document.createElement('span');
+          probe.style.color = light ? 'color-mix(in oklab, #bde9b5 45%, #1d2630)' : '#bde9b5';
+          document.body.append(probe);
+          const computed = getComputedStyle(probe).color;
+          probe.remove();
+          return computed;
+        }, theme === 'light');
+        await expect(badge.locator('.vehicle-class-icon')).toHaveCSS('color', iconColor);
         const geometry = await badge.evaluate((element) => {
           const badge = element.getBoundingClientRect();
           const icon = element.querySelector('svg')!.getBoundingClientRect();
