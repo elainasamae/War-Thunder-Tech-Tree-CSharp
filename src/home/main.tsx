@@ -12,7 +12,7 @@ const pages = [
   { href: '/market/', title: '市场行情', description: 'Gaijin 市场战雷商品价格走势与涨跌幅榜', icon: ChartLine },
   { href: '/missiles/', title: '导弹弹道', description: '导弹弹道计算、射程对比与三维模拟', icon: Radar },
   { href: '/models/', title: '载具模型', description: '预览地面车辆、飞机和直升机的三维模型', icon: Box },
-  { href: '/map/', title: '战场地图', description: '陆战地图、占领据点、出生点与网格', icon: Map },
+  { href: '/map/', title: '战场地图', description: '陆战与空战地图、机场、地面目标和战斗回放', icon: Map },
   { href: '/gamedata/', title: '拆包数据', description: '弹药参数、载具数据、飞行模型与爆反', icon: Database },
   { href: '/blacklist/', title: 'UID 黑名单', description: '战雷玩家 UID 查询、名单与添加申请', icon: ShieldCheck },
   { href: '/account/', title: '账户', description: '登录、注册与权限管理', icon: UserRound },
@@ -25,7 +25,7 @@ function HomePage() {
       <main className="home-main">
         <span className="home-eyebrow">WTWIKI // FIELD TOOLS</span>
         <h1>{uiText("战雷中文工具站")}</h1>
-        <p className="home-intro">{uiText("WTWIKI 战雷中文工具，为战争雷霆（War Thunder）玩家提供科技树研发计算器、玩家战绩查询、导弹弹道模拟、载具模型、陆战地图，以及弹药、载具和爆反拆包数据。")}</p>
+        <p className="home-intro">{uiText("用 WTWIKI 规划战争雷霆载具研发路线，查询玩家战绩、胜率和市场行情，在陆战和空战地图上查看战斗回放。")}</p>
         <a
           className="home-source"
           href="https://github.com/elainasamae/War-Thunder-Tech-Tree-CSharp"

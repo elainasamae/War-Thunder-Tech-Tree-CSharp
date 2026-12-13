@@ -1,4 +1,4 @@
-import { localizedName, uiText } from '../shared/site-language';
+import { dataLanguage, localizedName, uiText } from '../shared/site-language';
 import { useEffect, useMemo, useState, type ComponentProps, type ReactNode } from 'react';
 import { Search } from 'lucide-react';
 import { AirReplay } from './AirReplay';
@@ -54,7 +54,7 @@ export function AirBattleMaps({ replay, ratings, form, mapId, onSelect }: {
     return () => controller.abort();
   }, [url,retry]);
   const layouts = details?.url === url ? details?.layouts : undefined;
-  const missionLabels = useMemo(()=>selected ? airMissionLabels(selected,layouts) : [],[selected,layouts]);
+  const missionLabels = useMemo(()=>selected ? airMissionLabels(selected,layouts,dataLanguage,uiText) : [],[selected,layouts]);
   const mission = onBattle ? replay?.tracks.mission?.toLowerCase() : selected?.missions.includes(requested) ? requested
     : selected?.missions.find(id=>id.endsWith('_bfd_norespawn') && layouts?.[id]?.markers.length)
       ?? selected?.missions.find(id=>layouts?.[id]?.markers.length) ?? selected?.missions[0];
@@ -86,9 +86,9 @@ export function AirBattleMaps({ replay, ratings, form, mapId, onSelect }: {
   const stats=useMemo(()=>ratings && layouts && mission ? airRatingFor(ratings,layouts,mission) : undefined,[ratings,layouts,mission]);
   const sampleBr=stats && brLabel(stats);
   const ratingPanel=selected && <section className="maps-air-br" aria-label={uiText("空战对局权重")}>
-    <span>{uiText(layout && (modes[layout.mode]+' · '))}{uiText("对局权重")}</span>
+    <span>{layout && uiText(modes[layout.mode]) + ' · '}{uiText("对局权重")}</span>
     {stats ? <><strong>BR {uiText(sampleBr)}</strong>
-      <small>{uiText(stats.scope==='同图同模式'?'当前任务暂无样本，参考同图同模式':stats.scope)}{uiText(" · 近 ")}{ratings?.windowDays}{uiText(" 天 ")}{stats.n}{uiText(" 场回放实测")}</small></>
+      <small>{uiText(stats.scope==='同图同模式'?'当前任务暂无样本，参考同图同模式':stats.scope)} · {uiText(`近 ${ratings?.windowDays} 天 ${stats.n} 场回放实测`)}</small></>
       : <small>{uiText(ratings===null || layouts===null ? '权重数据暂时无法加载' : !ratings || (url && layouts===undefined) ? '正在加载权重…' : '近 '+ratings.windowDays+' 天暂无该任务和同图同模式的回放样本')}</small>}
     {rank!==undefined && <span>{uiText("本场 ")}<strong>BR {uiText(rankBr(rank))}</strong></span>}
   </section>;
@@ -118,7 +118,7 @@ export function AirBattleMaps({ replay, ratings, form, mapId, onSelect }: {
       {(selected || replay) && <div className="maps-toolbar">
         {selected && !onBattle && <strong>{localizedName(selected.name)}</strong>}
         {selected && !onBattle && selected.missions.length>1 && <label className="maps-air-mission">{uiText("任务")}<select value={mission} onChange={e=>setRequested(e.target.value)} aria-label={uiText("空战地图任务")}>
-            {selected.missions.map((id,i)=><option key={id} value={id}>{uiText(missionLabels[i])}</option>)}
+            {selected.missions.map((id,i)=><option key={id} value={id}>{missionLabels[i]}</option>)}
           </select>
         </label>}
         {uiText(mission && (onBattle ? showFields && !recordedFields?.length : showFields || showGround) && rank===undefined && bands.length>1 && <label className="maps-air-mission">{uiText("任务布局")}<select aria-label={uiText("任务布局权重")} value={band?.min} onChange={e=>setLayoutChoice({mission,min:Number(e.target.value)})}>
@@ -135,7 +135,7 @@ export function AirBattleMaps({ replay, ratings, form, mapId, onSelect }: {
       {url && layouts === null ? <p role="alert" className="maps-muted">{uiText("任务点位加载失败。")}<button type="button" className="maps-link" onClick={()=>setRetry(n=>n+1)}>{uiText("重试")}</button></p>
         : (showFields || showGround) && selected && <p className="maps-muted maps-object-key">
           <span><i className="side-one"/>{uiText("队伍 1")}</span><span><i className="side-two"/>{uiText("队伍 2")}</span><span><i/>{uiText("中立或未知")}</span>
-          {uiText(onBattle ? (recordedFields?.length ? '机场来自本场回放。' : '机场来自任务配置，可能包含候选位置。')+'地面目标随时间轴显示。' : '任务配置点位，含候选位置。放大可展开相邻目标。')}
+          {onBattle ? <>{uiText(recordedFields?.length ? '机场来自本场回放。' : '机场来自任务配置，可能包含候选位置。')} {uiText('地面目标随时间轴显示。')}</> : uiText('任务配置点位，含候选位置。放大可展开相邻目标。')}
           {uiText(!onBattle && layout?.mode==='historical' && preview.some(m=>m.kind==='base') && bombingBaseSummary(preview))}
           {uiText(layout && showFields && !fields.length && ' 此任务未收录机场。')}
         </p>}

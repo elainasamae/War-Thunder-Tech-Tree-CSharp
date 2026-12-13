@@ -2,7 +2,7 @@
 // bare address (/tree/); every other language is the same page under its prefix (/en/tree/).
 // Kept free of browser code so the build tools can import it too.
 
-/** localStorage key holding the visitor's language choice ('auto' or a language code). */
+/** Only an explicit override is stored. Otherwise follow the browser's ordered preferences. */
 export const languageStorageKey = 'wt-site-language';
 /** Search engine and link-preview crawlers keep the address they asked for. */
 export const crawlerPattern = /bot|crawl|spider|slurp|preview|facebookexternalhit/i;
@@ -54,10 +54,12 @@ export function isChineseLanguage(code: SiteLanguage) {
   return code === 'zh' || code === 'zh-TW';
 }
 
+export const traditionalChineseTag = /^zh[-_](?:hant|tw|hk|mo)(?:[-_]|$)/i;
+
 /** Best supported language for a browser language tag such as "pt-BR" or "zh-Hant-HK". */
 export function matchSiteLanguage(tag: string): SiteLanguage | undefined {
   const parts = tag.toLowerCase().split(/[-_]/);
-  if (parts[0] === 'zh') return parts.some((part) => ['tw', 'hk', 'mo', 'hant'].includes(part)) ? 'zh-TW' : 'zh';
+  if (parts[0] === 'zh') return traditionalChineseTag.test(tag) ? 'zh-TW' : 'zh';
   return siteLanguageCodes.find((code) => code === parts[0]);
 }
 

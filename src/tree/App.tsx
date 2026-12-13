@@ -1,4 +1,4 @@
-import { chineseVehicleNames, saveVehicleNameLanguage, uiText } from '../shared/site-language';
+import { chineseSite, chineseVehicleNames, saveVehicleNameLanguage, uiText } from '../shared/site-language';
 import { SiteHeader } from '../shared/SiteHeader';
 import { replayCountries } from '../replays/countries';
 import {
@@ -344,7 +344,7 @@ export default function App() {
                     key={item.code}
                     className="flag-button"
                     aria-pressed={countryCode === item.code}
-                    aria-label={uiText(`${item.name} ${item.name_en}`)}
+                    aria-label={chineseSite ? `${uiText(item.name)} ${item.name_en}` : uiText(item.name)}
                     title={uiText(item.name)}
                     onClick={() => {
                       setCountryCode(item.code);

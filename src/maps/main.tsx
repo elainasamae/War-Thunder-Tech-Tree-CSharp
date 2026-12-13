@@ -402,7 +402,7 @@ function MapsPage() {
                   ))}
                 </div>
               </div>}
-              <MapView variant={variant} level={level} layers={layers} tracks={[...others, ...lines]} kills={killMarkers} full={fullView ? { airfields: map.airfields ?? [], helipads: map.helipads ?? [] } : undefined} title={uiText(`${localizedName(map.name)} ${labels[map.missions.indexOf(mission)]} ${DIFFICULTY_LABELS[difficulty]} 战术地图`)}
+              <MapView variant={variant} level={level} layers={layers} tracks={[...others, ...lines]} kills={killMarkers} full={fullView ? { airfields: map.airfields ?? [], helipads: map.helipads ?? [] } : undefined} title={uiText(`${localizedName(map.name)} ${labels[map.missions.indexOf(mission)]} ${uiText(DIFFICULTY_LABELS[difficulty])} 战术地图`)}
                 corner={
                   <div className="maps-layers" role="group" aria-label={uiText("图层")}>
                     <button type="button" className="maps-full-toggle" aria-pressed={fullView} title={uiText("显示整张地图：固定翼机场与直升机停机坪")} onClick={() => setFullView((v) => !v)}>

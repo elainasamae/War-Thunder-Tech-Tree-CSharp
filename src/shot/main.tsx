@@ -232,7 +232,7 @@ function ShotPage({ switcher }: { switcher: ReactNode }) {
                 {!showExterior && result && <button onClick={() => { setResult(null); setStats(null); }}><RotateCcw size={15} />{uiText("清除")}</button>}
               </div>
               {showExterior && createElement('wt-vehicle-exterior', {
-                key: target.id, className: 'shot-scene', ref: exterior, src: exteriorUrl, damageHistory, 'aria-label': vehicleNames.label(target.id, target.name) + ' 游戏外观',
+                key: target.id, className: 'shot-scene', ref: exterior, src: exteriorUrl, damageHistory, 'aria-label': vehicleNames.label(target.id, target.name) + ' · ' + uiText('游戏外观'),
                 onreplaytier: (event: CustomEvent<number>) => setVisibleCrewGroups(event.detail), onexteriorshot: (event: CustomEvent<boolean>) => exteriorFired(event.detail),
               })}
               {!showExterior && <ShotScene ref={scene} vehicleId={target.id} skin={target.paint} colors={colors} model={model} result={result} xray={xray} onShoot={xray ? undefined : fire} onHover={setHover} />}

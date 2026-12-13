@@ -63,7 +63,7 @@ export default function TechTree({
     const status =
       kind === 'premium' ? '★ 金币' : kind === 'squadron' ? '联队' : kind === 'special' ? '活动' : null;
     const cardLabel = classification
-      ? status ? `${status} · ${classification}` : classification
+      ? status ? `${uiText(status)} · ${uiText(classification)}` : classification
       : status ?? (vehicle.research_rp === 0 ? '预备载具' : '研发载具');
     const groupedSelected = card.groupId
       ? tree.vehicles.filter((v) => v.group_id === card.groupId && selected.has(v.unit_id)).length

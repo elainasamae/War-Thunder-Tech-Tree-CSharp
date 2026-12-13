@@ -128,3 +128,83 @@ test('automatic language sends a visitor to their language address before the pa
     await crawler.close();
   }
 });
+
+test('language picker reflects each browser language and translated navigation fits the header', async ({ browser, baseURL }) => {
+  test.setTimeout(60000);
+  for (const locale of siteLocales) {
+    const context = await browser.newContext({ baseURL, locale: locale.tag, viewport: { width: 1600, height: 900 } });
+    try {
+      const page = await context.newPage();
+      await page.addInitScript(() => localStorage.setItem('wt-site-language', 'auto'));
+      await page.goto('/?from=home#tools');
+      const select = page.locator('.site-language-control select');
+      await expect(select).toHaveValue(locale.code);
+      await expect(select.locator('option')).toHaveCount(siteLocales.length);
+      await expect(select.locator('[value="auto"]')).toHaveCount(0);
+      expect(new URL(page.url()).pathname).toBe(locale.prefix + '/');
+      expect(new URL(page.url()).search + new URL(page.url()).hash).toBe('?from=home#tools');
+      await expect(page.locator('html')).toHaveAttribute('lang', locale.tag);
+      await expect(page.locator('.home-card')).toHaveCount(10);
+      await page.evaluate(() => document.fonts.ready.then(() => undefined));
+      const fits = await page.locator('.site-header-nav').evaluate(nav =>
+        nav.scrollWidth <= nav.clientWidth &&
+        nav.lastElementChild!.getBoundingClientRect().right <= document.querySelector('.site-header-actions')!.getBoundingClientRect().left
+      );
+      expect(fits, locale.code).toBe(true);
+      await page.setViewportSize({ width: 360, height: 760 });
+      await expect(select).toBeInViewport({ ratio: 1 });
+      await page.locator('.site-menu-button').click();
+      expect(await page.locator('.site-menu-panel').evaluate(el => el.scrollWidth <= el.clientWidth), locale.code).toBe(true);
+    } finally {
+      await context.close();
+    }
+  }
+});
+
+test('a manual choice persists until the browser language is selected again', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, locale: 'de-AT' });
+  try {
+    const page = await context.newPage();
+    const picker = page.locator('.site-language-control select');
+    await page.goto('/');
+    await expect(picker).toHaveValue('de');
+    await picker.selectOption('fr');
+    await expect(page).toHaveURL(/\/fr\/$/);
+    await page.goto('/');
+    await expect(picker).toHaveValue('fr');
+    await picker.selectOption('de');
+    await expect(page).toHaveURL(/\/de\/$/);
+    await expect(picker).toHaveValue('de');
+    expect(await page.evaluate(() => localStorage.getItem('wt-site-language'))).toBeNull();
+    await page.evaluate(() => {
+      Object.defineProperty(navigator, 'languages', { value: ['ja-JP'] });
+      window.dispatchEvent(new Event('languagechange'));
+    });
+    await expect(page).toHaveURL(/\/ja\/$/);
+    await expect(picker).toHaveValue('ja');
+    await expect(page.locator('.home-card[href="/account/?lang=ja"]')).toHaveCount(1);
+  } finally {
+    await context.close();
+  }
+});
+
+test('an explicit language survives navigation when preferences cannot be stored', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, locale: 'fr-CA' });
+  try {
+    await context.addInitScript(() => {
+      Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('Blocked', 'SecurityError'); } });
+    });
+    const page = await context.newPage();
+    await page.goto('/en/');
+    const picker = page.locator('.site-language-control select');
+    await expect(picker).toHaveValue('en');
+    await picker.selectOption('zh');
+    await expect(picker).toHaveValue('zh');
+    await expect(page.locator('.home-card[href="/map/?lang=zh"]')).toHaveCount(1);
+    await page.locator('.home-card[href="/map/?lang=zh"]').click();
+    await expect(page).toHaveURL(/\/map\/\?lang=zh/);
+    await expect(picker).toHaveValue('zh');
+  } finally {
+    await context.close();
+  }
+});

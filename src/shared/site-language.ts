@@ -12,17 +12,9 @@ import {
 } from './site-locales';
 
 export { siteLocales, type SiteLanguage } from './site-locales';
-export type LanguagePreference = SiteLanguage | 'auto';
-
-const languageKey = languageStorageKey;
 export const vehicleNameLanguageKey = 'wt-vehicle-name-language';
 
-function isPreference(value: string | null): value is LanguagePreference {
-  return value === 'auto' || isSiteLanguage(value);
-}
-
-export function resolveSiteLanguage(preference: LanguagePreference, languages: readonly string[]): SiteLanguage {
-  if (preference !== 'auto') return preference;
+export function resolveSiteLanguage(languages: readonly string[]): SiteLanguage {
   for (const language of languages) {
     const match = matchSiteLanguage(language);
     if (match) return match;
@@ -44,34 +36,32 @@ function localizedPath(path: string, language: SiteLanguage) {
   return siteLocale(language).prefix + canonical;
 }
 
-export function readLanguagePreference(): LanguagePreference {
-  if (typeof window === 'undefined') return 'auto';
-  const url = new URL(window.location.href);
-  const path = pagePath(url);
-  const addressed = splitLanguagePath(path);
-  if (addressed.language !== 'zh' && Object.hasOwn(publicPages, addressed.path)) return addressed.language;
+function preferredLanguage(url: URL): SiteLanguage | undefined {
   const requested = url.searchParams.get('lang');
-  if (isPreference(requested)) return requested;
+  if (isSiteLanguage(requested)) return requested;
+  if (requested === 'auto') return undefined; // Old bookmarks follow the browser.
   try {
-    const saved = window.localStorage.getItem(languageKey);
-    if (isPreference(saved)) return saved;
+    const saved = window.localStorage.getItem(languageStorageKey);
+    if (isSiteLanguage(saved)) return saved;
   } catch {
-    // Browsers that block storage can keep the preference in the page URL.
+    // Storage can be unavailable in private browsing.
   }
-  return 'auto';
 }
 
-function browserLanguages(): readonly string[] {
-  return navigator.languages?.length ? navigator.languages : [navigator.language];
+function browserLanguage(): SiteLanguage {
+  return resolveSiteLanguage(navigator.languages?.length ? navigator.languages : [navigator.language]);
 }
 
-// Crawlers read each address in its own language; visitors on "auto" follow their browser.
-export const siteLanguage: SiteLanguage =
-  typeof window === 'undefined'
-    ? 'zh'
-    : crawlerPattern.test(navigator.userAgent) && readLanguagePreference() === 'auto'
-      ? 'zh'
-      : resolveSiteLanguage(readLanguagePreference(), browserLanguages());
+function currentLanguage(): SiteLanguage {
+  if (typeof window === 'undefined') return 'zh';
+  const url = new URL(window.location.href);
+  const addressed = splitLanguagePath(pagePath(url));
+  if (addressed.language !== 'zh' && Object.hasOwn(publicPages, addressed.path)) return addressed.language;
+  if (crawlerPattern.test(navigator.userAgent)) return 'zh';
+  return preferredLanguage(url) ?? browserLanguage();
+}
+
+export const siteLanguage = currentLanguage();
 /** True for Simplified and Traditional Chinese, which show the Chinese data names. */
 export const chineseSite = isChineseLanguage(siteLanguage);
 /** Which of the data's two name languages (zh, en) this page shows. */
@@ -82,7 +72,17 @@ export const siteLanguageTag = siteLocale(siteLanguage).tag;
 export function localizedSiteHref(href: string) {
   const separator = href.search(/[?#]/);
   const path = separator === -1 ? href : href.slice(0, separator);
-  return localizedPath(path, siteLanguage) + (separator === -1 ? '' : href.slice(separator));
+  const destination = localizedPath(path, siteLanguage);
+  // The account page has no language prefix. A bare Chinese link also needs an
+  // explicit language when storage is blocked or the visitor arrived via ?lang.
+  if (typeof window !== 'undefined' && (path === '/account/' || (siteLanguage === 'zh' && Object.hasOwn(publicPages, path)))) {
+    const url = new URL(href, window.location.origin);
+    if ((preferredLanguage(url) ?? browserLanguage()) !== siteLanguage) {
+      url.searchParams.set('lang', siteLanguage);
+      return destination + url.search + url.hash;
+    }
+  }
+  return destination + (separator === -1 ? '' : href.slice(separator));
 }
 
 export function localizedName(name: { zh: string; en: string }) {
@@ -112,18 +112,18 @@ export function saveVehicleNameLanguage(chinese: boolean) {
   window.dispatchEvent(new CustomEvent('wt-name-language', { detail: chinese }));
 }
 
-export function saveLanguagePreference(preference: LanguagePreference) {
+export function saveLanguagePreference(language: SiteLanguage) {
   const url = new URL(window.location.href);
   const path = pagePath(url);
-  const language = resolveSiteLanguage(preference, browserLanguages());
   try {
-    window.localStorage.setItem(languageKey, preference);
+    // Selecting the browser language restores browser matching without a separate menu item.
+    if (language === browserLanguage()) window.localStorage.removeItem(languageStorageKey);
+    else window.localStorage.setItem(languageStorageKey, language);
     url.searchParams.delete('lang');
   } catch {
-    url.searchParams.set('lang', preference);
+    url.searchParams.set('lang', language);
   }
-  // Automatic goes to the Chinese address, where the browser language then picks the text.
-  const destination = localizedPath(path, preference === 'auto' ? 'zh' : preference);
+  const destination = localizedPath(path, language);
   if (destination !== path) {
     url.pathname = destination;
     window.location.assign(url);
@@ -197,10 +197,19 @@ export async function prepareSiteLanguage() {
     preparePatterns();
     if (title) document.title = path === '/' ? title : `${title} | WTWIKI`;
   }
-  window.addEventListener('languagechange', () => {
-    if (readLanguagePreference() === 'auto' && resolveSiteLanguage('auto', browserLanguages()) !== siteLanguage) {
-      window.location.reload();
-    }
-  });
+  const url = new URL(window.location.href);
+  if (!preferredLanguage(url) && browserLanguage() === siteLanguage && !crawlerPattern.test(navigator.userAgent)) {
+    window.addEventListener('languagechange', () => {
+      const next = browserLanguage();
+      const current = new URL(window.location.href);
+      if (next === siteLanguage || preferredLanguage(current)) return;
+      const path = pagePath(current);
+      const destination = localizedPath(path, next);
+      if (destination === path) window.location.reload();
+      else {
+        current.pathname = destination;
+        window.location.replace(current);
+      }
+    });
+  }
 }
-

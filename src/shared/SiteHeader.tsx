@@ -1,10 +1,9 @@
-import { localizedSiteHref, uiText } from './site-language';
+import { chineseSite, localizedSiteHref, saveLanguagePreference, siteLanguage, siteLocales, uiText, type SiteLanguage } from './site-language';
 import { Crosshair, Languages, Menu, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { SiteNavigation } from './SiteNavigation';
 import { ThemeControl } from './theme';
-import { chineseSite, readLanguagePreference, saveLanguagePreference, siteLocales, type LanguagePreference } from './site-language';
 import { useClickStars } from './useClickStars';
 import './site-header.css';
 import './header-feedback.css';
@@ -83,10 +82,9 @@ export function SiteHeader({ current }: { current: string }) {
             <Languages size={16} aria-hidden="true" />
             <select
               aria-label={uiText('网站语言')}
-              defaultValue={readLanguagePreference()}
-              onChange={(event) => saveLanguagePreference(event.target.value as LanguagePreference)}
+              value={siteLanguage}
+              onChange={(event) => saveLanguagePreference(event.target.value as SiteLanguage)}
             >
-              <option value="auto">{uiText('自动')}</option>
               {siteLocales.map((locale) => (
                 <option key={locale.code} value={locale.code} lang={locale.tag} aria-label={locale.name}>
                   {locale.short}

@@ -228,6 +228,15 @@ html {
     display: inline-flex;
   }
 }
+/* Compact spacing keeps translated links clear of the language and theme controls. */
+@media (min-width: 1600px) and (max-width: 1919px) {
+  :root:not([lang|='zh']) .site-header-nav { gap: 2px; }
+  :root[data-theme]:not([lang|='zh']) .site-header-nav a { padding-inline: 5px; }
+}
+:root[data-theme] .site-menu-panel .site-nav a {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 /* Every language but Chinese has longer link names, so their links collapse into the menu sooner. */
 @media (max-width: 1599px) {
   :root:not([lang|='zh']) .site-header-nav {

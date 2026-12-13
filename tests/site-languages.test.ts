@@ -18,9 +18,11 @@ test('browser languages pick the closest supported site language', () => {
   assert.equal(matchSiteLanguage('pt-BR'), 'pt');
   assert.equal(matchSiteLanguage('ru'), 'ru');
   assert.equal(matchSiteLanguage('it-IT'), undefined);
-  assert.equal(resolveSiteLanguage('auto', ['it-IT', 'de-AT', 'en']), 'de');
-  assert.equal(resolveSiteLanguage('auto', ['it-IT']), 'en');
-  assert.equal(resolveSiteLanguage('ja', ['zh-CN']), 'ja');
+  assert.equal(resolveSiteLanguage(['it-IT', 'de-AT', 'en']), 'de');
+  assert.equal(resolveSiteLanguage(['it-IT']), 'en');
+  assert.equal(resolveSiteLanguage(['ja', 'zh-CN']), 'ja');
+  assert.equal(resolveSiteLanguage(['zh-Hans-HK']), 'zh');
+  assert.equal(resolveSiteLanguage(['zh_Hant_TW']), 'zh-TW');
 });
 
 test('language prefixes map back to the Chinese source page', () => {

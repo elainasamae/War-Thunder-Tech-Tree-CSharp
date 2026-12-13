@@ -1,4 +1,4 @@
-import { uiText } from '../shared/site-language';
+import { chineseSite, uiText } from '../shared/site-language';
 import type { AirGroundUnit } from '../replays/air-ground-units';
 import { runwayLines, type MissionLayout, type MissionMarker, type RunwayLine, type RunwayModels } from './airReplayMap';
 import { AirTargetIcon, AirTargetSymbols, airTeamColors, targetSize } from './AirTargetSymbols';
@@ -199,22 +199,23 @@ export function AirMapObjects({markers, pixel, zoom, selected, onSelect}: {
     const {x,z} = first, key = keyOf(first), field = first.kind==='field';
     const team=first.team === 1 ? '队伍 1' : first.team === 2 ? '队伍 2' : '中立或阵营未知';
     const bands=first.bands ?? [];
-    const typeLabel = kinds ? [...kinds].map(k=>labels[k] ?? '地面目标').join('、') : labels[first.kind] ?? '地面目标';
-    const label = team+' · '+typeLabel+(first.name && !kinds ? ' · '+first.name : '')
-      +(bands.length ? ' · 点位配置 BR '+bands.join('、') : '');
+    const separator = chineseSite ? '、' : ', ';
+    const typeLabel = [...(kinds ?? [first.kind])].map(k => uiText(labels[k] ?? '地面目标')).join(separator);
+    const label = uiText(team)+' · '+typeLabel+(first.name && !kinds ? ' · '+first.name : '')
+      +(bands.length ? ' '+uiText('· 点位配置 BR')+' '+bands.join(separator) : '');
     const toggle = () => onSelect(selected===key ? null : key);
     const lines = first.runways ?? [];
     const side=first.team===1 || first.team===2 ? first.team : 0;
     const color=airTeamColors[side];
     return <g key={key} className={field?'maps-airfield-marker':'maps-ground-marker'} data-kind={first.kind} data-count={count} color={color} transform={`translate(${x} ${-z}) scale(${pixel})`}
-      role="button" tabIndex={0} data-replay-tip={first.name && first.id !== undefined ? true : undefined} aria-label={uiText(label)} aria-pressed={selected===key} onClick={toggle} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}}}>
-      {(!first.name || first.id === undefined) && <title>{uiText(label)}</title>}
+      role="button" tabIndex={0} data-replay-tip={first.name && first.id !== undefined ? true : undefined} aria-label={label} aria-pressed={selected===key} onClick={toggle} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}}}>
+      {(!first.name || first.id === undefined) && <title>{label}</title>}
       {field ? (lines.length ? lines.map(([ax,az,bx,bz])=>`M${(ax-x)/pixel} ${(z-az)/pixel} L${(bx-x)/pixel} ${(z-bz)/pixel}`) : ['M-6 0H6']).map((d,i)=>
         <g key={i} fill="none" strokeLinecap="square">
           <path d={d} stroke="transparent" strokeWidth="14"/><path d={d} stroke="white" strokeWidth="5.5"/>
           <path className="maps-runway-line" d={d} stroke="currentColor" strokeWidth="3"/>
         </g>) : <AirTargetIcon kind={first.kind} team={side} scale={scale}/>}
-      {selected===key && <text textAnchor="middle" y={field ? -14 : -21} className="maps-symbol-label" pointerEvents="none">{uiText(label)}</text>}
+      {selected===key && <text textAnchor="middle" y={field ? -14 : -21} className="maps-symbol-label" pointerEvents="none">{label}</text>}
     </g>;
   })}</g>;
 }

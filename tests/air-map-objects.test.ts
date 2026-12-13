@@ -10,9 +10,13 @@ import { airMapListRating, airMissionLabels, airRatingFor, runwayLines } from '.
 
 test('all air mission options have distinct localized labels and preserve their mission order', () => {
   const {maps}: {maps:AirBattleMap[]} = JSON.parse(readFileSync('Data/maps/air-replay.json','utf8'));
+  const english = JSON.parse(readFileSync('src/shared/site-messages.en.json', 'utf8'));
   for (const map of maps) {
     const layouts = JSON.parse(readFileSync('Data'+map.objects,'utf8'));
     const labels = airMissionLabels(map,layouts);
+    const translated = airMissionLabels(map, layouts, 'en', text => english[text] ?? text);
+    assert.equal(new Set(translated).size, map.missions.length, map.level);
+    for (const label of translated) assert.doesNotMatch(label, /\p{Script=Han}/u, map.level);
     assert.equal(new Set(labels).size,map.missions.length,map.level);
     for (const [i,id] of map.missions.entries()) {
       assert.match(map.missionNames?.[id] ?? '',/\p{Script=Han}/u,id);
