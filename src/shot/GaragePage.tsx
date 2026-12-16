@@ -1,4 +1,5 @@
 import { uiText } from '../shared/site-language';
+import { Paintbrush } from 'lucide-react';
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import { ALL_NATIONS, NationPicker, VehiclePicker } from './VehiclePicker';
 import { useVehicleNames, VehicleNamesProvider } from '../shared/vehicle-display-names';
@@ -140,10 +141,23 @@ export function GaragePage({ Ground, header }: { Ground: ComponentType<{ switche
     else history.replaceState(null, '', url);
     setState({ kind, id, nation: kind === 'ground' ? '' : nation });
   }
-  const switcher = <div className="shot-views air-kinds" role="group" aria-label={uiText("载具类型")}>
-    {(Object.keys(kinds) as Kind[]).map(kind => <button key={kind} type="button" aria-pressed={state.kind === kind}
-      onClick={() => { if (state.kind !== kind) change(kind, kind === 'ground' ? '' : remembered.current[kind] ?? defaults[kind], true, state.nation); }}>
-      {uiText(kinds[kind])}</button>)}
+  // The skin painter opens on the vehicle shown here.
+  const paintHref = () => {
+    const vehicle = state.kind === 'ground' ? new URLSearchParams(location.search).get('t') : state.id;
+    const query = new URLSearchParams();
+    if (state.kind !== 'ground') query.set('kind', state.kind);
+    if (vehicle) query.set('v', vehicle);
+    const search = query.toString();
+    return '/models/paint/' + (search ? '?' + search : '');
+  };
+  const switcher = <div className="garage-switcher">
+    <div className="shot-views air-kinds" role="group" aria-label={uiText("载具类型")}>
+      {(Object.keys(kinds) as Kind[]).map(kind => <button key={kind} type="button" aria-pressed={state.kind === kind}
+        onClick={() => { if (state.kind !== kind) change(kind, kind === 'ground' ? '' : remembered.current[kind] ?? defaults[kind], true, state.nation); }}>
+        {uiText(kinds[kind])}</button>)}
+    </div>
+    <a className="garage-paint-link" href="/models/paint/" onClick={event => { event.currentTarget.href = paintHref(); }}>
+      <Paintbrush size={15} aria-hidden="true" />{uiText("涂装制作")}</a>
   </div>;
   return <VehicleNamesProvider><style>{styles}</style>{state.kind === 'ground' ? <Ground switcher={switcher} /> :
     <div className="shot-page">{header}<main className="shot-main">
