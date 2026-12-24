@@ -5,7 +5,6 @@
 <p align="center">
   <a href="docs/images/mio.png"><img src="docs/images/mio.png" width="240" alt="WTWIKI 看板娘澪（Mio）挥手打招呼的全身立绘"></a>
   <br>
-  <strong>WTWIKI 看板娘 · 澪（Mio）</strong>
 </p>
 
 ## 中文
