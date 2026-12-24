@@ -1,3 +1,6 @@
+import { withoutMark } from '../shared/vehicle-display-names';
+import { marketKey } from '../shared/desktop-review';
+import { columnLabel, revealMarketDetail } from '../shared/tablet';
 import { uiText } from '../shared/site-language';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -236,7 +239,21 @@ function follow(chart: IChartApi, el: HTMLElement) {
   };
 }
 
-function IndexChart({ runs, up, colors }: { runs: Run[]; up: boolean; colors: string }) {
+/** The list also keeps items the last round did not find; the card says how many of them it did. */
+function Sampled({ found, listed }: { found: number; listed: number }) {
+  if (listed <= found) return <b>{found}</b>;
+  return (
+    <span
+      className="market-sampled"
+      title={uiText(`行情列表共 ${listed.toLocaleString('zh-CN')} 件：本轮在市场上采到 ${found.toLocaleString('zh-CN')} 件，其余 ${(listed - found).toLocaleString('zh-CN')} 件暂时没有人出售，保留上次的记录。`)}
+    >
+      <b>{found}</b> / {listed}
+    </span>
+  );
+}
+
+const INDEX_DAYS = 18;
+function IndexChart({ runs, colors }: { runs: Run[]; colors: string }) {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = box.current;
@@ -245,18 +262,22 @@ function IndexChart({ runs, up, colors }: { runs: Run[]; up: boolean; colors: st
       el,
       chartOptions(el, (p) => p.toFixed(2)),
     );
-    const color = css(up ? '--market-up' : '--market-down');
+    const color = css('--accent');
     const series = chart.addSeries(AreaSeries, {
       lineColor: color,
       topColor: `${color}44`,
       bottomColor: `${color}00`,
       lineWidth: 2,
       priceLineVisible: false,
+      lastValueVisible: false,
     });
     series.setData(runs.map((r) => ({ time: at(r.ts), value: r.idx })));
-    chart.timeScale().fitContent();
+    // The last weeks, whatever the width; older ones by dragging or zooming out.
+    chart.timeScale().applyOptions({ minBarSpacing: 0.05 });
+    const end = at(runs[runs.length - 1].ts) as number;
+    chart.timeScale().setVisibleRange({ from: Math.max(at(runs[0].ts) as number, end - INDEX_DAYS * 86400) as Time, to: end as Time });
     return follow(chart, el);
-  }, [runs, up, colors]);
+  }, [runs, colors]);
   return <div className="market-index-chart" ref={box} />;
 }
 
@@ -416,11 +437,11 @@ export default function MarketPage() {
     return { kinds, branches, showBranches, countries, filtered };
   }, [items, kind, branch, country]);
   const rows = useMemo(() => {
-    const q = search.trim().toLowerCase();
+    const q = marketKey(search);
     let list = filtered
       .filter(
         (it) =>
-          (!q || it.name.toLowerCase().includes(q) || it.searchNames?.toLowerCase().includes(q) || it.hash.toLowerCase().includes(q)) &&
+          (!q || marketKey(it.name).includes(q) || marketKey(it.searchNames).includes(q) || marketKey(it.hash).includes(q)) &&
           (tab !== 'fav' || fav.has(it.id)),
       )
       .map((it) => {
@@ -480,6 +501,7 @@ export default function MarketPage() {
   const span = firstRun ? Date.now() / 1000 - firstRun : 0;
   const short = firstRun && span < (period === 'change7d' ? 7 * 86400 : 86400);
   const colors = greenUp ? 'green' : 'red';
+  const loading = !overview && !error;
   const header = (key: SortKey, label: string) => (
     <th
       className={
@@ -516,16 +538,16 @@ export default function MarketPage() {
           </p>
         ))}
         <section className="market-top" aria-label={uiText("市场指数")}>
-          <div className="market-index">
+          <div className="market-index" aria-busy={loading}>
             <span>{uiText("市场指数")}</span>
-            <strong className={dir(indexChange)}>{uiText(latest ? latest.idx.toFixed(2) : '--')}</strong>
+            <strong className={loading ? 'loading' : dir(indexChange)}>{uiText(latest ? latest.idx.toFixed(2) : loading ? '加载中…' : '--')}</strong>
             <em className={dir(indexChange)}>
               {uiText(latest && dayBefore
                 ? `${latest.idx - dayBefore.idx >= 0 ? '+' : ''}${(latest.idx - dayBefore.idx).toFixed(2)}  ${arrow(indexChange)}`
-                : '等待首次抓取')}
+                : overview ? '等待首次抓取' : '\u00a0')}
             </em>
             {latest && (
-              <p className="market-breadth">{uiText("商品 ")}<b>{latest.items}</b>{' '}
+              <p className="market-breadth">{uiText("本轮采样 ")}<Sampled found={latest.items} listed={items?.length ?? 0} />{' '}
                 <span className="up">{uiText("上涨 ")}<b>{latest.up}</b>
                 </span>{' '}
                 <span className="down">{uiText("下跌 ")}<b>{latest.down}</b>
@@ -536,14 +558,14 @@ export default function MarketPage() {
             )}
             <p className="market-updated">
               {uiText(!overview
-                ? '加载中…'
+                ? '\u00a0'
                 : !overview.status.updating
                   ? '行情暂停更新' +
                     (overview.status.lastRun ? ` · 最后更新 ${ago(overview.status.lastRun)}` : '')
                   : `更新于 ${ago(overview.status.lastRun)}${overview.status.nextRun ? ` · 下次 ${clock(overview.status.nextRun)}` : ''}`)}
             </p>
           </div>
-          <IndexChart runs={runs} up={(indexChange ?? 0) >= 0} colors={colors} />
+          <IndexChart runs={runs} colors={colors} />
         </section>
         <div className="market-layout">
           <section className="market-board" aria-label={uiText("商品行情")}>
@@ -616,7 +638,7 @@ export default function MarketPage() {
                         }}
                       >
                         {uiText(k.label)}
-                        <small>{k.count}</small>
+                        {items && <small>{k.count}</small>}
                       </button>
                     ))}
                 </div>
@@ -660,6 +682,7 @@ export default function MarketPage() {
                 </div>
               )}
             </div>
+            <label className="market-columns"><input type="checkbox" />{columnLabel()}</label>
             <div className="market-table-wrap">
               <table className="market-table">
                 <thead>
@@ -682,7 +705,7 @@ export default function MarketPage() {
                       <tr
                         key={it.id}
                         className={selected === it.id ? 'selected' : ''}
-                        onClick={() => setSelected(it.id)}
+                        onClick={() => { setSelected(it.id); requestAnimationFrame(revealMarketDetail); }}
                       >
                         <td>
                           <button
@@ -697,7 +720,7 @@ export default function MarketPage() {
                             {uiText(fav.has(it.id) ? '★' : '☆')}
                           </button>
                         </td>
-                        <td className="market-name" title={uiText(it.name)}>
+                        <td className="market-name" title={withoutMark(uiText(it.name))}>
                           <Thumb id={it.id} color={it.color} />
                           {uiText(it.name)}
                         </td>

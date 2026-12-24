@@ -58,3 +58,17 @@ test('wiki unit pages give protection, optics per crew position and the main gun
   });
   assert.equal(parseUnitPage('<html>not a unit</html>'), null);
 });
+
+test('the main gun is found behind the missiles a page lists first', () => {
+  const weapon = (title, value) => `<div class="game-unit_weapon"><span class="game-unit_weapon-title">${title}</span>
+<div class="game-unit_chars-line"><span class="game-unit_chars-header">Ammunition</span><span class="game-unit_chars-value"> ${value} rounds </span></div><div class="game-unit_belts mt-2"></div></div>`;
+  const unit = (...weapons) => `<div id="specification"></div><div id="weapon" class="block">${weapons.join('')}</div><div id="economy">${weapon('75 mm cannon of another section', 1)}</div>`;
+  const missile = weapon('SS.11 anti-tank guided missile', 4), coaxial = weapon('7.5 mm MAC 31 machine gun', 3600);
+  const carrier = unit(missile, weapon('100 mm ZPL04 cannon', 38), weapon('30 mm ZPL02 cannon', 500), coaxial);
+  // The weapon the game calls the main gun, else the first gun, else (missile carriers) the first weapon.
+  assert.equal(parseUnitPage(carrier, '30 mm ZPL02 cannon').main_gun.ammunition, 500);
+  assert.equal(parseUnitPage(carrier, 'a name the page does not have').main_gun.ammunition, 38);
+  assert.equal(parseUnitPage(carrier).main_gun.ammunition, 38);
+  assert.equal(parseUnitPage(unit(missile, coaxial)).main_gun.name, 'SS.11 anti-tank guided missile');
+  assert.equal(parseUnitPage('<div id="specification"></div>').main_gun, null);
+});

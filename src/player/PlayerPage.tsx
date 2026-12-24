@@ -1,3 +1,4 @@
+import { reviewLabel } from '../shared/desktop-review';
 import { uiText } from '../shared/site-language';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDown, ArrowUp, Helicopter, Plane, RefreshCw, Search, Ship, UserRound } from 'lucide-react';
@@ -89,6 +90,8 @@ export default function PlayerPage() {
   const [error, setError] = useState('');
   const [sync, setSync] = useState('');
   const [syncing, setSyncing] = useState(false);
+  // The nickname the official replay list had no battle for: reading the whole two weeks would find none either.
+  const [unlisted, setUnlisted] = useState('');
   const [kind, setKind] = useState<VehicleKind | 'all'>('all');
   const [country, setCountry] = useState('');
   const [filter, setFilter] = useState('');
@@ -118,6 +121,7 @@ export default function PlayerPage() {
       const read = (update.value.battlePerformances ?? []).filter((p) => p?.status === 'available').length;
       setSync(`正在同步最近 ${update.value.items.length} 局：已读取 ${read} 局战绩…`);
     });
+    setUnlisted(result.items.length ? '' : name);
     const items = new Map(result.items.map((i) => [i.id, i]));
     return (result.battlePerformances ?? [])
       .filter((p): p is Available => p?.status === 'available')
@@ -153,6 +157,7 @@ export default function PlayerPage() {
     setLoading(true);
     setError('');
     setSync('');
+    setUnlisted('');
     if (trimmed !== player) setBattles([]);
     setPlayer(trimmed);
     setRecent(rememberNickname(trimmed));
@@ -167,9 +172,10 @@ export default function PlayerPage() {
       const fresh = await syncRecent(trimmed, limit, controller.signal);
       const again = await readHistory(trimmed, controller.signal).catch(() => stored);
       setBattles(merge(again, fresh));
-      setSync(`已同步最近 ${limit} 局。`);
+      setSync(fresh.length ? `已同步最近 ${fresh.length} 局。` : "");
     } catch (e) {
       if (controller.signal.aborted) return;
+      setSync('');
       setError((e as Error).message || '查询失败，请稍后重试。');
     } finally {
       if (!controller.signal.aborted) {
@@ -185,6 +191,7 @@ export default function PlayerPage() {
 
   // No replay parsing here: vehicles come from what each stored battle already records.
   const all = useMemo(() => playerProfile(battles), [battles]);
+  const nothingToSync = !!player && unlisted === player && all.battles === 0;
   const profile = useMemo(() => {
     if (range === 'all') return all;
     const [start, end] = rangeWindow(range, from, to);
@@ -273,7 +280,7 @@ export default function PlayerPage() {
             <button className="uid-primary" type="submit" disabled={loading}>
               <Search size={18} />{uiText("查询")}</button>
             {uiText(player && (
-              <button className="uid-secondary" type="button" disabled={loading || syncing} title={uiText("读取官网仍保留的全部回放（约两周），较慢")} onClick={() => void load(player, 1000)}>
+              <button className="uid-secondary" type="button" disabled={loading || syncing || nothingToSync} title={nothingToSync ? reviewLabel(2) : uiText("读取官网仍保留的全部回放（约两周），较慢")} onClick={() => void load(player, 1000)}>
                 <RefreshCw size={16} />{uiText("同步近两周全部对局")}</button>
             ))}
           </div>
@@ -299,11 +306,11 @@ export default function PlayerPage() {
           <section className="player-data" aria-label={uiText("玩家数据")}>
             <h2>
               {uiText(player)}
-              <small>{uiText("本站保存 ")}{all.battles}{uiText(" 局 · ")}{uiText(day(all.since))}{uiText(" 至 ")}{uiText(day(all.until))}
-              </small>
+              {all.battles > 0 && <small>{uiText("本站保存 ")}{all.battles}{uiText(" 局 · ")}{uiText(day(all.since))}{uiText(" 至 ")}{uiText(day(all.until))}
+              </small>}
             </h2>
             {all.battles === 0 ? (
-              <p className="player-note">{uiText(syncing ? '正在从官网同步…' : '本站还没有这名玩家的对局。官网只保留约两周的回放；请确认昵称完整。')}</p>
+              !error && !syncing && <p role="status" className="player-note">{reviewLabel(2)}</p>
             ) : (
               <>
                 <div className="player-range">

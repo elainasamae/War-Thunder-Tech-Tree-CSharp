@@ -67,9 +67,9 @@ test('enrichment is idempotent and preserves launch range, release speed, icons 
   ]);
   assert.equal(weapon.parameters.find(item => item.label === 'Launch range').value, '23 km');
   assert.equal(weapon.release_limit_by_slot['2'].mach, 1.4);
-  assert.equal(loadouts.vehicles.f_15e.weapons.length, 63);
+  assert.equal(loadouts.vehicles.f_15e.weapons.length, 51);
   assert.equal(loadouts.vehicles.f_15e.slot_count, 13);
-  assert.equal(weapon.icon_url, 'https://static.encyclopedia.warthunder.com/gui_skin/missile_air_to_uni.png');
+  assert.equal(weapon.icon_url, '/weapon-icons/cache/887672a9c3e8a7af-missile_air_to_uni.png');
   const triple = loadouts.vehicles.f_15e.weapons.find(item => item.name === '3 × AGM-65D air-to-ground missile');
   assert.deepEqual(triple.seeker_ranges, weapon.seeker_ranges);
 });

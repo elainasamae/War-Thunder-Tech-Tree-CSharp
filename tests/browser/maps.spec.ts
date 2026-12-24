@@ -13,7 +13,7 @@ test('ground maps: pick a map, mode and difficulty; the address keeps the select
   await expect(panel.getByRole('heading', { level: 2 })).toHaveText('波兰 • 镜湖');
   await expect(panel).toContainText('1900 × 1900 米');
   await expect(page.locator('.maps-capture')).toHaveCount(3);
-  await expect(page.locator('.maps-svg image')).toHaveAttribute('href', '/maps/ground/avg_poland.webp');
+  await expect(page.locator('.maps-svg > image')).toHaveAttribute('href', '/maps/ground/avg_poland.webp');
 
   await page.getByRole('group', { name: '难度' }).getByRole('button', { name: '历史' }).click();
   await expect(panel).toContainText('2700 × 2700 米');
@@ -26,14 +26,45 @@ test('ground maps: pick a map, mode and difficulty; the address keeps the select
   await page.getByRole('searchbox', { name: '搜索地图' }).fill('富尔达');
   await page.getByRole('button', { name: /富尔达/ }).click();
   await expect(panel.getByRole('heading', { level: 2 })).toHaveText('富尔达');
-  await expect(page.locator('.maps-svg image')).toHaveAttribute('href', '/maps/ground/avg_fulda.webp');
+  await expect(page.locator('.maps-svg > image')).toHaveAttribute('href', '/maps/ground/avg_fulda.webp');
   await page.getByRole('checkbox', { name: '底图' }).uncheck();
-  await expect(page.locator('.maps-svg image')).toHaveCount(0);
+  await expect(page.locator('.maps-svg > image')).toHaveCount(0);
+  await expect(page.locator('.maps-spawn').first()).toBeVisible();
 
   await page.getByRole('button', { name: '放大地图' }).click();
   await expect(page.locator('.maps-zoom span')).toHaveText('140%');
   await page.getByRole('button', { name: '重置视图' }).click();
   await expect(page.locator('.maps-zoom span')).toHaveText('100%');
+});
+
+test('ground briefing symbols stay centered and retain their size on zoom', async ({ page }) => {
+  await page.goto('/map/?map=soviet_range&mission=soviet_range_dom&d=arcade');
+  const zones = page.locator('.maps-zone-icon');
+  const spawns = page.locator('.maps-spawn');
+  await expect(zones).toHaveCount(3);
+  await expect(spawns).toHaveCount(4);
+  expect(new Set(await zones.evaluateAll(nodes => nodes.map(n => n.getAttribute('href')))).size).toBe(3);
+  for (const team of [1, 2]) {
+    const icons = page.locator(`.maps-spawn.team-${team} image[filter]`);
+    await expect(icons).toHaveCount(2);
+    await expect(icons.first()).toHaveAttribute('filter', `url(#ground-tint-${team})`);
+  }
+  const width = async () => (await zones.first().boundingBox())!.width;
+  await expect.poll(width).toBeCloseTo(21, 0);
+  const ring = page.locator('.maps-capture circle').first();
+  const initial = (await ring.boundingBox())!.width;
+  await page.getByRole('button', { name: '放大地图' }).click();
+  await expect.poll(width).toBeCloseTo(21, 0);
+  const area = (await ring.boundingBox())!;
+  const icon = (await zones.first().boundingBox())!;
+  expect(area.width).toBeGreaterThan(initial);
+  expect(area.x + area.width / 2).toBeCloseTo(icon.x + icon.width / 2, 1);
+  expect(area.y + area.height / 2).toBeCloseTo(icon.y + icon.height / 2, 1);
+  await page.getByRole('checkbox', { name: '出生点' }).uncheck();
+  await expect(spawns).toHaveCount(0);
+  await expect(zones).toHaveCount(3);
+  await page.getByRole('checkbox', { name: '据点' }).uncheck();
+  await expect(zones).toHaveCount(0);
 });
 
 test('the whole-level view shows airfields and helipads instead of zones and spawns', async ({ page }) => {
@@ -48,7 +79,7 @@ test('the whole-level view shows airfields and helipads instead of zones and spa
   await expect(toggle).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.maps-airbase')).toHaveCount(8);
   await expect(page.locator('.maps-capture')).toHaveCount(0);
-  await expect(page.locator('.maps-svg image')).toHaveAttribute('href', '/maps/ground/avg_poland-full.webp');
+  await expect(page.locator('.maps-svg > image')).toHaveAttribute('href', '/maps/ground/avg_poland-full.webp');
   await expect(panel).toContainText('空军基地');
   await expect(panel).toContainText('队伍 1 直升机');
   await expect(page.getByRole('checkbox', { name: '网格' })).toBeDisabled();
@@ -57,7 +88,7 @@ test('the whole-level view shows airfields and helipads instead of zones and spa
   await expect(page.locator('.maps-zoom span')).not.toHaveText('100%');
   await toggle.click();
   await expect(page.locator('.maps-capture')).toHaveCount(3);
-  await expect(page.locator('.maps-svg image')).toHaveAttribute('href', '/maps/ground/avg_poland.webp');
+  await expect(page.locator('.maps-svg > image')).toHaveAttribute('href', '/maps/ground/avg_poland.webp');
   expect(errors).toEqual([]);
 });
 
@@ -204,10 +235,73 @@ test('aircraft and helicopter lives are dashed and can be followed on the whole 
   expect(errors).toEqual([]);
 });
 
+test('air maps use separate protection and attack glyphs and retain both sides on mobile', async ({ page }) => {
+  await page.setViewportSize({width:390,height:900});
+  await page.goto('/map/?type=air-replay&map=air_afghan');
+  const map = page.locator('.maps-svg');
+  await expect(map.locator('use[href="#air-symbol-protect"]')).toHaveCount(4);
+  await expect(map.locator('use[href="#air-symbol-base"]')).toHaveCount(4);
+  await expect(map.locator('.maps-runway-line').first()).toHaveAttribute('stroke-width','2');
+  const marker = map.locator('.maps-ground-marker:not([data-kind="base"])').first();
+  await marker.press('Enter');
+  // Selection lifts the marker above the other symbols in SVG paint order.
+  await expect(map.locator('.maps-ground-marker[aria-pressed="true"] .maps-target-highlight')).toHaveCount(1);
+  await map.click({position:{x:20,y:20}});
+  await expect(map.locator('.maps-target-highlight')).toHaveCount(0);
+});
+
+test('Denmark pillboxes keep a square glyph under the cursor on a wide map', async ({ page }) => {
+  await page.setViewportSize({width:1640,height:920});
+  await page.goto('/map/?type=air-replay&map=air_denmark');
+  const map=page.locator('.maps-svg');
+  const icon=(kind:string)=>map.locator('#air-symbol-'+kind+' image').getAttribute('href');
+  const square=await icon('fort');
+  expect(square).toBeTruthy();
+  expect(await icon('lightPillbox')).toEqual(square);
+  expect(await icon('howitzer')).not.toEqual(square);
+  const point=map.locator('.maps-ground-marker[data-kind="lightPillbox"]').first();
+  await expect(point).toBeVisible();
+  await map.scrollIntoViewIfNeeded();
+  const center=()=>point.evaluate(el=>{
+    const {x,y}=new DOMPoint().matrixTransform((el as SVGGraphicsElement).getScreenCTM()!);
+    return {x,y};
+  });
+  const start=await center();
+  await map.dispatchEvent('wheel',{deltaY:-100,clientX:start.x,clientY:start.y});
+  await expect(page.locator('.maps-zoom span')).toHaveText('120%');
+  const end=await center();
+  expect(Math.hypot(end.x-start.x,end.y-start.y)).toBeLessThan(1);
+});
+
+test('simulator map shows aircraft carriers and expands each airfield into four game module icons', async ({ page }) => {
+  await page.setViewportSize({width:1440,height:920});
+  await page.goto('/map/?type=air&map=air_denmark&br=12.0');
+  const map=page.locator('.maps-svg');
+  await expect(map.locator('.air-carrier image')).toHaveCount(2);
+  await expect(map.locator('.air-airfield-mark')).toHaveCount(10);
+  const top = (await map.boundingBox())!.y;
+  for(const sel of ['.maps-corner','.maps-zoom']) {
+    const box = (await page.locator(sel).boundingBox())!;
+    expect(box.y+box.height).toBeLessThanOrEqual(top+1);
+  }
+  await page.getByRole('checkbox',{name:'航母'}).uncheck();
+  await expect(map.locator('.air-carrier')).toHaveCount(0);
+  const zoom=page.getByRole('button',{name:'放大地图'});
+  for(let i=0;i<13;i++) await zoom.click();
+  const points=map.locator('.air-airfield').first().locator('.air-ccrp image');
+  await expect(points).toHaveCount(4);
+  const images=await points.evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href')));
+  expect(new Set(images).size).toBe(4);
+  expect(images).toEqual(await page.locator('.air-ccrp-legend img').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('src'))));
+  await page.getByRole('button',{name:'重置视图'}).click();
+  await expect(map.locator('.air-airfield-mark')).toHaveCount(10);
+});
+
 test('air replay filters missile trails relative to the selected player and follows the clock', async ({ page }) => {
   const life = { vehicle: 'su_30mk2v_venezuela', vehicleName: '苏-30MK2 AMV', kind: 'aircraft', startMs: 1000, endMs: 9000, died: false, points: [10, 0, 0, 90, 2000, -850] };
   const result = {
     replayId: '12345678', level: 'unlisted_air_level', battleKind: 'air', durationMs: 10000, complete: true,
+    groundUnits: [{ id: 1, kind: 'base', team: 2, points: [0, 500, 0] }],
     players: [{ slot: 0, name: 'Alpha', team: 2 }, { slot: 1, name: 'Bravo', team: 2 }, { slot: 2, name: 'Charlie', team: 1 }].map(p => ({ ...p, lives: [life] })),
     missiles: [0, 1, 2, undefined].map((slot, index) => ({ slot, points: [20 + index, 0, 0, 60, 1100, -200] })),
   };
@@ -231,6 +325,10 @@ test('air replay filters missile trails relative to the selected player and foll
   await page.getByRole('button', { name: '全部导弹' }).click();
   await expect(map.locator('.is-enemy')).toHaveCount(2);
   await page.locator('.maps-launches button').first().click();
+  await expect(map.locator('.air-player')).toHaveCount(1);
+  await expect(map.locator('use[href="#air-symbol-base"]')).toHaveCount(1);
+  await page.getByLabel('选择玩家').selectOption('0');
+  await expect(map.locator('use[href="#air-symbol-protect"]')).toHaveCount(1);
   await expect(map.locator('.maps-missile')).toHaveCount(1);
   await expect(map.locator(':scope > image')).toHaveCount(0);
 });

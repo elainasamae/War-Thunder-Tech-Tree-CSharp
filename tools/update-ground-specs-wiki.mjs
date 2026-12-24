@@ -51,8 +51,24 @@ function tableRow(html, label) {
   return Object.fromEntries(crew.map((who, i) => [who, cells[i] ?? null]));
 }
 
+/**
+ * The part of the page about the main gun. Vehicles with missiles or rockets list those first, so it is the
+ * weapon called `name` (the game's main gun), else the first gun, else the first weapon (missile carriers).
+ */
+export function mainWeapon(html, name) {
+  const start = html.search(/<div id="weapon"[\s>]/);
+  if (start < 0) return '';
+  const end = html.slice(start + 10).search(/<div id="(?:specification|weapon|economy)"[\s>]/);
+  const weapons = html.slice(start, end < 0 ? undefined : start + 10 + end).split('<div class="game-unit_weapon">').slice(1)
+    .map((part) => part.split('<div class="game-unit_belts')[0]);
+  const title = (weapon) => strip(weapon.match(/game-unit_weapon-title">([\s\S]*?)<\/span>/)?.[1] ?? '');
+  return (name && weapons.find((weapon) => title(weapon) === name))
+    || weapons.find((weapon) => /\b(?:cannon|gun|howitzer|mortar)\b/i.test(title(weapon)) && !/machine ?gun/i.test(title(weapon)))
+    || weapons[0] || '';
+}
+
 /** The extra details of one wiki unit page, or null when the page has no specification section. */
-export function parseUnitPage(html) {
+export function parseUnitPage(html, gunName) {
   const specStart = html.indexOf('<div id="specification">');
   if (specStart < 0) return null;
   const weaponStart = html.indexOf('<div id="weapon"', specStart);
@@ -89,9 +105,8 @@ export function parseUnitPage(html) {
     : null;
   let mainGun = null;
   if (weaponStart >= 0) {
-    const first = html.slice(weaponStart).split('<div class="game-unit_weapon">')[1];
-    if (first) {
-      const weapon = first.split('<div class="game-unit_belts')[0];
+    const weapon = mainWeapon(html, gunName);
+    if (weapon) {
       const title = weapon.match(/game-unit_weapon-title">([\s\S]*?)<\/span>/);
       const weaponChars = chars(weapon);
       mainGun = {
@@ -142,7 +157,7 @@ async function main() {
         const id = ids[cursor++];
         try {
           const html = await page(id);
-          const extra = html && parseUnitPage(html);
+          const extra = html && parseUnitPage(html, data.vehicles[id]?.main_gun?.name);
           if (extra) Object.assign(data.vehicles[id], extra);
           else failed.push(`${id}: no specification`);
         } catch (error) {

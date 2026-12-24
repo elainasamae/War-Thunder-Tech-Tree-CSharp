@@ -32,6 +32,9 @@ interface Props {
   analyze?: (origin: Vec3, direction: Vec3) => ShotAnalysis | null;
   /** Colour the vehicle by it, as the game's protection analysis does (hidden while a shot is shown). */
   overlay?: boolean;
+  ammo?: string;
+  caliber?: number;
+  shellType?: string;
 }
 // The game's protection analysis: a grid of 128 columns across the view, filled coarse to fine (protectionmap.blk).
 const ANALYSIS_GRID = 128, ANALYSIS_PASSES = [8, 4, 2, 1], ANALYSIS_ALPHA = 0.5;
@@ -287,7 +290,11 @@ export const ShotScene = forwardRef<ShotSceneHandle, Props>(function ShotScene(p
     // ---- Slow-motion replay of the shot: paths grow from their start, bursts swell and fade, modules
     // take their damage colour when the first fragment reaches them, fires keep flickering.
     const reduceMotion = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const tracks = createClassicTracks();
+    const tracks = createClassicTracks(() => ({
+      ammo: latest.current.ammo,
+      caliber: latest.current.caliber,
+      shellType: latest.current.shellType,
+    }));
     const flameGeometry = new THREE.ConeGeometry(0.12, 0.5, 8);
     const flameMaterials = [0xff5a1f, 0xffa23a, 0xffd36b].map((color) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending }));
     const white = new THREE.Color(0xffffff);
@@ -686,7 +693,7 @@ export const ShotScene = forwardRef<ShotSceneHandle, Props>(function ShotScene(p
   useEffect(() => {
     if (!props.gameMeshOnly) void paint.current?.select(props.vehicleId, props.skin);
   }, [props.vehicleId, props.skin, props.gameMeshOnly]);
-  useEffect(() => { api.current?.update(); }, [props.result, props.xray, props.colors]);
+  useEffect(() => { api.current?.update(); }, [props.result, props.xray, props.colors, props.ammo, props.caliber, props.shellType]);
   useEffect(() => { api.current?.analysis(); }, [props.analyze, props.overlay, props.result, props.model]);
 
   return (

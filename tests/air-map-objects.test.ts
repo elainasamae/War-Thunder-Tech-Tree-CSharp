@@ -5,14 +5,19 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { AirGroundUnits, replayAirfield } from '../src/replays/air-ground-units';
 import { AirMapObjects, missionLayoutBands, bombingBaseSummary, groundRepresentatives, layoutMarkers, limitBombingBases, replayMarkers } from '../src/maps/AirMapObjects';
+import { targetSize } from '../src/maps/AirTargetSymbols';
 import type { AirBattleMap, MissionLayout } from '../src/maps/airReplayMap';
 import { airMapListRating, airMissionLabels, airRatingFor, runwayLines } from '../src/maps/airReplayMap';
 
 test('all air mission options have distinct localized labels and preserve their mission order', () => {
   const {maps}: {maps:AirBattleMap[]} = JSON.parse(readFileSync('Data/maps/air-replay.json','utf8'));
+  const english = JSON.parse(readFileSync('src/shared/site-messages.en.json', 'utf8'));
   for (const map of maps) {
     const layouts = JSON.parse(readFileSync('Data'+map.objects,'utf8'));
     const labels = airMissionLabels(map,layouts);
+    const translated = airMissionLabels(map, layouts, 'en', text => english[text] ?? text);
+    assert.equal(new Set(translated).size, map.missions.length, map.level);
+    for (const label of translated) assert.doesNotMatch(label, /\p{Script=Han}/u, map.level);
     assert.equal(new Set(labels).size,map.missions.length,map.level);
     for (const [i,id] of map.missions.entries()) {
       assert.match(map.missionNames?.[id] ?? '',/\p{Script=Han}/u,id);
@@ -68,7 +73,8 @@ test('Denmark keeps its central contacts legible at 173% and exposes unit types 
   assert.ok(groundCount(intermediate)>=groundCount(overview) && groundCount(intermediate)<=16);
   assert.ok(groundCount(detail)>groundCount(intermediate));
   for (const s of [overview,intermediate,detail]) {
-    assert.equal((s.match(/href="#air-symbol-base"/g) ?? []).length,8);
+    assert.equal((s.match(/href="#air-symbol-base"/g) ?? []).length,4);
+    assert.equal((s.match(/href="#air-symbol-protect"/g) ?? []).length,4);
     for(const team of [1,2]) assert.match(s,new RegExp('队伍 '+team+' · (轻型碉堡|榴弹炮|自行防空炮)'));
   }
   for(const kind of ['lightPillbox','howitzer','spaa']) assert.ok(detail.includes('href="#air-symbol-'+kind+'"'));
@@ -115,9 +121,18 @@ test('in-match ground glyphs keep their HUD dimensions as the map zooms', () => 
       /href="#air-symbol-([^"]+)"/.exec(use)?.[1],
       /width="(\d+)"/.exec(use)?.[1], /height="(\d+)"/.exec(use)?.[1],
     ]);
-    assert.deepEqual(icons,[['armor','9','6'],['aaa','10','9'],['vehicle','8','8'],['lightPillbox','10','9'],
-      ['howitzer','10','9'],['spaa','13','11'],['sam','13','11'],['fort','9','9'],['base','21','27']]);
+    assert.deepEqual(icons,[['armor','9','6'],['aaa','10','9'],['vehicle','8','8'],['lightPillbox','9','9'],
+      ['howitzer','10','9'],['spaa','13','11'],['sam','13','11'],['fort','9','9'],['protect','21','27']]);
   }
+});
+
+test('every pillbox uses the square structure icon and matching highlight, distinct from nearby guns', () => {
+  const square = readFileSync('src/maps/air-symbols/pix_structure_radar.svg','utf8');
+  const highlight = readFileSync('src/maps/air-symbols/pix_structure_radar_target.svg','utf8');
+  for (const kind of ['lightPillbox','pillbox','heavyPillbox']) {
+    assert.deepEqual(targetSize(kind), { image:square, selected:highlight, width:9, height:9 });
+  }
+  for (const kind of ['howitzer','aaa','spaa']) assert.notEqual(targetSize(kind).image,square);
 });
 
 test('Denmark distinguishes targetable units from trench scenery in the mission and cached replays', () => {
@@ -154,9 +169,22 @@ test('screen overlap hides crowded contacts and reveals their original positions
   const draw = (pixel:number) => renderToStaticMarkup(createElement('svg',null,createElement(AirMapObjects,{markers,pixel,selected:null,onSelect:()=>{}})));
   const overview = draw(300), detail = draw(30);
   assert.equal((overview.match(/href="#air-symbol-armor"/g) ?? []).length,3);
-  assert.equal((overview.match(/href="#air-symbol-base"/g) ?? []).length,2);
+  assert.equal((overview.match(/href="#air-symbol-protect"/g) ?? []).length,2);
   assert.equal((detail.match(/href="#air-symbol-armor"/g) ?? []).length,4);
   assert.ok(detail.includes('translate(1200 0)'));
+});
+
+test('the perspective changes the base symbol, not the mission position or team', () => {
+  const markers = [{kind:'base',team:2,x:40,z:60},{kind:'field',team:1,x:-40,z:0}];
+  for (const blueTeam of [1,2]) {
+    const svg=renderToStaticMarkup(createElement('svg',null,createElement(AirMapObjects,{
+      markers,blueTeam,pixel:1,selected:null,onSelect:()=>{},
+    })));
+    assert.match(svg,/translate\(40 -60\).*队伍 2 · 基地/);
+    assert.match(svg,/class="air-airfield-mark"/);
+    assert.ok(svg.includes(blueTeam===2 ? 'href="#air-symbol-protect"' : 'href="#air-symbol-base"'));
+    assert.equal(bombingBaseSummary(markers,blueTeam),blueTeam===2?'蓝方战区 1 个，红方战区 0 个。':'蓝方战区 0 个，红方战区 1 个。');
+  }
 });
 
 test('Vietnam previews only the ground formations for the selected BR including the default layout',()=>{

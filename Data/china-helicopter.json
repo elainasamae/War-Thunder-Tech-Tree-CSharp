@@ -13,7 +13,7 @@
     "premium_vehicle_count": 3,
     "group_count": 0,
     "total_research_rp": 3250000,
-    "total_purchase_sl": 10047650,
+    "total_purchase_sl": 10030000,
     "missing_research_count": 0
   },
   "groups": {},
@@ -108,9 +108,9 @@
       "research_rp": 360000,
       "purchase_display": "980,000",
       "purchase_sl": 980000,
-      "battle_rating_ab": "9.3",
-      "battle_rating_rb": "9.3",
-      "battle_rating_sb": "8.7",
+      "battle_rating_ab": "9.7",
+      "battle_rating_rb": "9.7",
+      "battle_rating_sb": "9.7",
       "fetch_status": "OK",
       "classification": {
         "code": "type_attack_helicopter",
@@ -118,6 +118,18 @@
         "name_zh": "攻击直升机",
         "icon": "assault",
         "color": "#f2f266"
+      },
+      "dynamic_battle_rating": {
+        "base_ranks": {
+          "ab": 26,
+          "rb": 26,
+          "sb": 26,
+          "trb": 26,
+          "tsb": 26
+        },
+        "modifications": {
+          "cn_ty_90": 3
+        }
       }
     },
     {
@@ -176,9 +188,9 @@
       "research_rp": 380000,
       "purchase_display": "1,000,000",
       "purchase_sl": 1000000,
-      "battle_rating_ab": "11.3",
-      "battle_rating_rb": "11.3",
-      "battle_rating_sb": "9.7",
+      "battle_rating_ab": "10.3",
+      "battle_rating_rb": "10.3",
+      "battle_rating_sb": "10.3",
       "fetch_status": "OK",
       "classification": {
         "code": "type_attack_helicopter",
@@ -186,6 +198,19 @@
         "name_zh": "攻击直升机",
         "icon": "assault",
         "color": "#f2f266"
+      },
+      "dynamic_battle_rating": {
+        "base_ranks": {
+          "ab": 28,
+          "rb": 28,
+          "sb": 28,
+          "trb": 28,
+          "tsb": 28
+        },
+        "modifications": {
+          "cn_akd_9": 3,
+          "cn_ty_90": 2
+        }
       }
     },
     {
@@ -210,9 +235,9 @@
       "research_rp": 390000,
       "purchase_display": "1,010,000",
       "purchase_sl": 1010000,
-      "battle_rating_ab": "11.0",
-      "battle_rating_rb": "11.0",
-      "battle_rating_sb": "10.7",
+      "battle_rating_ab": "10.3",
+      "battle_rating_rb": "10.3",
+      "battle_rating_sb": "10.3",
       "fetch_status": "OK",
       "classification": {
         "code": "type_attack_helicopter",
@@ -220,6 +245,21 @@
         "name_zh": "攻击直升机",
         "icon": "assault",
         "color": "#f2f266"
+      },
+      "dynamic_battle_rating": {
+        "base_ranks": {
+          "ab": 28,
+          "rb": 28,
+          "sb": 28,
+          "trb": 28,
+          "tsb": 28
+        },
+        "modifications": {
+          "ah_1_AGM_114_8": 2,
+          "ah_1_AGM_114_16": 2,
+          "us_apkws": 2,
+          "us_aim_9l": 2
+        }
       }
     },
     {
@@ -244,9 +284,9 @@
       "research_rp": 390000,
       "purchase_display": "1,010,000",
       "purchase_sl": 1010000,
-      "battle_rating_ab": "12.3",
-      "battle_rating_rb": "12.3",
-      "battle_rating_sb": "10.3",
+      "battle_rating_ab": "11.0",
+      "battle_rating_rb": "11.0",
+      "battle_rating_sb": "11.0",
       "fetch_status": "OK",
       "classification": {
         "code": "type_attack_helicopter",
@@ -254,6 +294,18 @@
         "name_zh": "攻击直升机",
         "icon": "assault",
         "color": "#f2f266"
+      },
+      "dynamic_battle_rating": {
+        "base_ranks": {
+          "ab": 30,
+          "rb": 30,
+          "sb": 30,
+          "trb": 30,
+          "tsb": 30
+        },
+        "modifications": {
+          "cn_ty_90": 4
+        }
       }
     },
     {
@@ -279,8 +331,8 @@
       "battle_rating_rb": "11.0",
       "battle_rating_sb": "10.3",
       "tree_order": 8,
-      "purchase_display": "9,090",
-      "purchase_sl": 9090,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_attack_helicopter",
@@ -288,7 +340,8 @@
         "name_zh": "攻击直升机",
         "icon": "assault",
         "color": "#f2f266"
-      }
+      },
+      "purchase_ge": 9090
     },
     {
       "rank": "VI",
@@ -309,12 +362,12 @@
       "url": "https://wiki.warthunder.com/unit/z_19e",
       "research_display": "0",
       "research_rp": 0,
-      "battle_rating_ab": "12.3",
-      "battle_rating_rb": "12.3",
-      "battle_rating_sb": "10.3",
+      "battle_rating_ab": "11.0",
+      "battle_rating_rb": "11.0",
+      "battle_rating_sb": "11.0",
       "tree_order": 9,
-      "purchase_display": "8,560",
-      "purchase_sl": 8560,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_attack_helicopter",
@@ -322,7 +375,20 @@
         "name_zh": "攻击直升机",
         "icon": "assault",
         "color": "#f2f266"
-      }
+      },
+      "dynamic_battle_rating": {
+        "base_ranks": {
+          "ab": 30,
+          "rb": 30,
+          "sb": 30,
+          "trb": 30,
+          "tsb": 30
+        },
+        "modifications": {
+          "cn_ty_90": 4
+        }
+      },
+      "purchase_ge": 8560
     },
     {
       "rank": "VII",
@@ -390,6 +456,18 @@
         "name_zh": "攻击直升机",
         "icon": "assault",
         "color": "#f2f266"
+      },
+      "dynamic_battle_rating": {
+        "base_ranks": {
+          "ab": 37,
+          "rb": 37,
+          "sb": 30,
+          "trb": 37,
+          "tsb": 30
+        },
+        "modifications": {
+          "atgm_spike_nlos_mitl": 1
+        }
       }
     },
     {
@@ -424,6 +502,18 @@
         "name_zh": "攻击直升机",
         "icon": "assault",
         "color": "#f2f266"
+      },
+      "dynamic_battle_rating": {
+        "base_ranks": {
+          "ab": 37,
+          "rb": 37,
+          "sb": 30,
+          "trb": 37,
+          "tsb": 30
+        },
+        "modifications": {
+          "cn_cm_502kg_mitl": 1
+        }
       }
     },
     {
@@ -462,7 +552,16 @@
       "squadron_research_rp": 520000
     }
   ],
-  "game_data_version": "2.60.0.29",
+  "game_data_version": "2.63.0.32",
   "game_data_source": "War Thunder shop.blkx / wpcost.blkx",
-  "game_data_synced_at": "2026-11-04T12:08:03.072Z"
+  "game_data_synced_at": "2026-12-22T14:03:56.026Z",
+  "unlock_requirements": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 1
+  },
+  "game_data_commit": "b25b9c9d0532a8ebd95bdc891fac4b81439c524c"
 }

@@ -1,0 +1,632 @@
+{
+  "version": "2.63.0.13",
+  "sensors": {
+    "gamedata/sensors/cn_rwr_esm.blkx": {
+      "name": "ESM",
+      "bands": "C–J（0.5–20 GHz）",
+      "range": 100000,
+      "maximum": 250000,
+      "scales": [
+        200000
+      ],
+      "targetLimit": 100,
+      "targets": [
+        "groundVehicles",
+        "ships"
+      ],
+      "ranging": true,
+      "iff": true,
+      "scans": [
+        {
+          "key": "searchWide",
+          "horizontal": [
+            -30,
+            30
+          ],
+          "vertical": [
+            -30,
+            30
+          ],
+          "period": 0.5
+        }
+      ]
+    },
+    "gamedata/sensors/fr_as37_armat_esm.blkx": {
+      "name": "AS-37 ARMAT ESM",
+      "bands": "C–I（0.5–10 GHz）",
+      "range": 100000,
+      "maximum": 250000,
+      "scales": [
+        200000
+      ],
+      "targetLimit": 100,
+      "targets": [
+        "groundVehicles",
+        "ships"
+      ],
+      "ranging": false,
+      "iff": true,
+      "scans": [
+        {
+          "key": "search",
+          "horizontal": [
+            -15,
+            15
+          ],
+          "vertical": [
+            -15,
+            0
+          ],
+          "period": 12
+        }
+      ]
+    },
+    "gamedata/sensors/su_kh_27ps_viuga_esm.blkx": {
+      "name": "Kh-27PS ESM",
+      "bands": "I（8–10 GHz）",
+      "range": 100000,
+      "maximum": 250000,
+      "scales": [
+        200000
+      ],
+      "targetLimit": 100,
+      "targets": [
+        "groundVehicles",
+        "ships"
+      ],
+      "ranging": false,
+      "iff": true,
+      "scans": [
+        {
+          "key": "searchNarrow",
+          "horizontal": [
+            -20,
+            20
+          ],
+          "vertical": [
+            -12,
+            0
+          ],
+          "period": 16
+        },
+        {
+          "key": "searchWide",
+          "horizontal": [
+            -20,
+            20
+          ],
+          "vertical": [
+            -12,
+            0
+          ],
+          "period": 32
+        }
+      ]
+    },
+    "gamedata/sensors/su_kh_31p_111_esm.blkx": {
+      "name": "Kh-31 L-111 ESM",
+      "bands": "I（8–10 GHz）",
+      "range": 100000,
+      "maximum": 250000,
+      "scales": [
+        200000
+      ],
+      "targetLimit": 100,
+      "targets": [
+        "groundVehicles",
+        "ships"
+      ],
+      "ranging": false,
+      "iff": true,
+      "scans": [
+        {
+          "key": "searchNarrow",
+          "horizontal": [
+            -20,
+            20
+          ],
+          "vertical": [
+            -12,
+            0
+          ],
+          "period": 16
+        },
+        {
+          "key": "searchWide",
+          "horizontal": [
+            -20,
+            20
+          ],
+          "vertical": [
+            -12,
+            0
+          ],
+          "period": 32
+        }
+      ]
+    },
+    "gamedata/sensors/su_kh_31p_112_esm.blkx": {
+      "name": "Kh-31 L-112 ESM",
+      "bands": "D–F（1–4 GHz）",
+      "range": 100000,
+      "maximum": 250000,
+      "scales": [
+        200000
+      ],
+      "targetLimit": 100,
+      "targets": [
+        "groundVehicles",
+        "ships"
+      ],
+      "ranging": false,
+      "iff": true,
+      "scans": [
+        {
+          "key": "searchNarrow",
+          "horizontal": [
+            -20,
+            20
+          ],
+          "vertical": [
+            -12,
+            0
+          ],
+          "period": 16
+        },
+        {
+          "key": "searchWide",
+          "horizontal": [
+            -20,
+            20
+          ],
+          "vertical": [
+            -12,
+            0
+          ],
+          "period": 32
+        }
+      ]
+    },
+    "gamedata/sensors/su_kh_31p_113_esm.blkx": {
+      "name": "Kh-31 L-113 ESM",
+      "bands": "G–H（4–8 GHz）",
+      "range": 100000,
+      "maximum": 250000,
+      "scales": [
+        200000
+      ],
+      "targetLimit": 100,
+      "targets": [
+        "groundVehicles",
+        "ships"
+      ],
+      "ranging": false,
+      "iff": true,
+      "scans": [
+        {
+          "key": "searchNarrow",
+          "horizontal": [
+            -20,
+            20
+          ],
+          "vertical": [
+            -12,
+            0
+          ],
+          "period": 16
+        },
+        {
+          "key": "searchWide",
+          "horizontal": [
+            -20,
+            20
+          ],
+          "vertical": [
+            -12,
+            0
+          ],
+          "period": 32
+        }
+      ]
+    },
+    "gamedata/sensors/su_kh_58_a_viuga_esm.blkx": {
+      "name": "Kh-58 A ESM",
+      "bands": "I（8–10 GHz）",
+      "range": 100000,
+      "maximum": 250000,
+      "scales": [
+        200000
+      ],
+      "targetLimit": 100,
+      "targets": [
+        "groundVehicles",
+        "ships"
+      ],
+      "ranging": false,
+      "iff": true,
+      "scans": [
+        {
+          "key": "searchNarrow",
+          "horizontal": [
+            -20,
+            20
+          ],
+          "vertical": [
+            -12,
+            0
+          ],
+          "period": 16
+        },
+        {
+          "key": "searchWide",
+          "horizontal": [
+            -20,
+            20
+          ],
+          "vertical": [
+            -12,
+            0
+          ],
+          "period": 32
+        }
+      ]
+    },
+    "gamedata/sensors/su_kh_58_b_viuga_esm.blkx": {
+      "name": "Kh-58 B ESM",
+      "bands": "F（3–4 GHz）",
+      "range": 100000,
+      "maximum": 250000,
+      "scales": [
+        200000
+      ],
+      "targetLimit": 100,
+      "targets": [
+        "groundVehicles",
+        "ships"
+      ],
+      "ranging": false,
+      "iff": true,
+      "scans": [
+        {
+          "key": "searchNarrow",
+          "horizontal": [
+            -20,
+            20
+          ],
+          "vertical": [
+            -12,
+            0
+          ],
+          "period": 16
+        },
+        {
+          "key": "searchWide",
+          "horizontal": [
+            -20,
+            20
+          ],
+          "vertical": [
+            -12,
+            0
+          ],
+          "period": 32
+        }
+      ]
+    },
+    "gamedata/sensors/su_kh_58_c_viuga_esm.blkx": {
+      "name": "Kh-58 C ESM",
+      "bands": "D（1–2 GHz）",
+      "range": 100000,
+      "maximum": 250000,
+      "scales": [
+        200000
+      ],
+      "targetLimit": 100,
+      "targets": [
+        "groundVehicles",
+        "ships"
+      ],
+      "ranging": false,
+      "iff": true,
+      "scans": [
+        {
+          "key": "searchNarrow",
+          "horizontal": [
+            -20,
+            20
+          ],
+          "vertical": [
+            -12,
+            0
+          ],
+          "period": 16
+        },
+        {
+          "key": "searchWide",
+          "horizontal": [
+            -20,
+            20
+          ],
+          "vertical": [
+            -12,
+            0
+          ],
+          "period": 32
+        }
+      ]
+    },
+    "gamedata/sensors/su_kh_58_phantasmagoria_a_esm.blkx": {
+      "name": "Phantasmagoria A ESM",
+      "bands": "I（8–10 GHz）",
+      "range": 100000,
+      "maximum": 250000,
+      "scales": [
+        200000
+      ],
+      "targetLimit": 100,
+      "targets": [
+        "aircraft",
+        "groundVehicles",
+        "ships"
+      ],
+      "ranging": false,
+      "iff": true,
+      "scans": [
+        {
+          "key": "searchWide",
+          "horizontal": [
+            -32,
+            32
+          ],
+          "vertical": [
+            -16,
+            0
+          ],
+          "period": 0.5
+        }
+      ]
+    },
+    "gamedata/sensors/su_kh_58_phantasmagoria_b_esm.blkx": {
+      "name": "Phantasmagoria B ESM",
+      "bands": "F–H（3–8 GHz）",
+      "range": 100000,
+      "maximum": 250000,
+      "scales": [
+        200000
+      ],
+      "targetLimit": 100,
+      "targets": [
+        "aircraft",
+        "groundVehicles",
+        "ships"
+      ],
+      "ranging": false,
+      "iff": true,
+      "scans": [
+        {
+          "key": "searchWide",
+          "horizontal": [
+            -32,
+            32
+          ],
+          "vertical": [
+            -16,
+            0
+          ],
+          "period": 0.5
+        }
+      ]
+    },
+    "gamedata/sensors/su_kh_58_phantasmagoria_c_esm.blkx": {
+      "name": "Phantasmagoria C ESM",
+      "bands": "D–E（1–3 GHz）",
+      "range": 100000,
+      "maximum": 250000,
+      "scales": [
+        200000
+      ],
+      "targetLimit": 100,
+      "targets": [
+        "aircraft",
+        "groundVehicles",
+        "ships"
+      ],
+      "ranging": false,
+      "iff": true,
+      "scans": [
+        {
+          "key": "searchWide",
+          "horizontal": [
+            -32,
+            32
+          ],
+          "vertical": [
+            -16,
+            0
+          ],
+          "period": 0.5
+        }
+      ]
+    },
+    "gamedata/sensors/su_spo_150_esm.blkx": {
+      "name": "SPO-150 ESM",
+      "bands": "C–J（0.5–20 GHz）",
+      "range": 100000,
+      "maximum": 250000,
+      "scales": [
+        200000
+      ],
+      "targetLimit": 100,
+      "targets": [
+        "groundVehicles",
+        "ships"
+      ],
+      "ranging": true,
+      "iff": true,
+      "scans": [
+        {
+          "key": "searchWide",
+          "horizontal": [
+            -30,
+            30
+          ],
+          "vertical": [
+            -30,
+            30
+          ],
+          "period": 0.5
+        }
+      ]
+    },
+    "gamedata/sensors/uk_alarm_esm.blkx": {
+      "name": "ALARM ESM",
+      "bands": "E–J（2–20 GHz）",
+      "range": 100000,
+      "maximum": 250000,
+      "scales": [
+        200000
+      ],
+      "targetLimit": 100,
+      "targets": [
+        "groundVehicles",
+        "ships"
+      ],
+      "ranging": false,
+      "iff": true,
+      "scans": [
+        {
+          "key": "searchNarrow",
+          "horizontal": [
+            -10,
+            10
+          ],
+          "vertical": [
+            -15,
+            5
+          ],
+          "period": 8
+        }
+      ]
+    },
+    "gamedata/sensors/us_an_apg_81_esm.blkx": {
+      "name": "AN/APG-81 ESM",
+      "bands": "C–J（0.5–20 GHz）",
+      "range": 100000,
+      "maximum": 250000,
+      "scales": [
+        200000
+      ],
+      "targetLimit": 100,
+      "targets": [
+        "groundVehicles",
+        "ships"
+      ],
+      "ranging": true,
+      "iff": true,
+      "scans": [
+        {
+          "key": "searchWide",
+          "horizontal": [
+            -30,
+            30
+          ],
+          "vertical": [
+            -30,
+            30
+          ],
+          "period": 0.5
+        }
+      ]
+    },
+    "gamedata/sensors/us_an_asq_213_esm.blkx": {
+      "name": "AN/ASQ-213",
+      "bands": "C–J（0.5–20 GHz）",
+      "range": 100000,
+      "maximum": 250000,
+      "scales": [
+        200000
+      ],
+      "targetLimit": 100,
+      "targets": [
+        "groundVehicles",
+        "ships"
+      ],
+      "ranging": false,
+      "iff": true,
+      "scans": [
+        {
+          "key": "searchNarrow",
+          "horizontal": [
+            -30,
+            30
+          ],
+          "vertical": [
+            -20,
+            5
+          ],
+          "period": 10
+        }
+      ]
+    },
+    "gamedata/sensors/us_harm_a_esm.blkx": {
+      "name": "AGM-88 HAS",
+      "bands": "E–J（2–20 GHz）",
+      "range": 100000,
+      "maximum": 250000,
+      "scales": [
+        200000
+      ],
+      "targetLimit": 100,
+      "targets": [
+        "groundVehicles",
+        "ships"
+      ],
+      "ranging": false,
+      "iff": true,
+      "scans": [
+        {
+          "key": "searchNarrow",
+          "horizontal": [
+            -10,
+            10
+          ],
+          "vertical": [
+            -20,
+            5
+          ],
+          "period": 10
+        }
+      ]
+    },
+    "gamedata/sensors/us_harm_c_esm.blkx": {
+      "name": "AGM-88 HAS",
+      "bands": "C–J（0.5–20 GHz）",
+      "range": 100000,
+      "maximum": 250000,
+      "scales": [
+        200000
+      ],
+      "targetLimit": 100,
+      "targets": [
+        "groundVehicles",
+        "ships"
+      ],
+      "ranging": false,
+      "iff": true,
+      "scans": [
+        {
+          "key": "searchNarrow",
+          "horizontal": [
+            -10,
+            10
+          ],
+          "vertical": [
+            -20,
+            5
+          ],
+          "period": 10
+        }
+      ]
+    }
+  }
+}

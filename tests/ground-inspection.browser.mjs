@@ -80,12 +80,12 @@ try {
   await canvas.click({ position: { x: .66 * t72Box.width, y: .59 * t72Box.height } });
   await expect(outside).toHaveValue(String(t72Mesh.parts.findIndex(part => part.n === 'ex_decor_r_21_dm')));
   await expect(details.locator('h3')).toHaveText('右侧爆反模块');
-  await expect(details.locator('dl')).toContainText('Relikt 爆反');
+  await expect(details.locator('dl')).toContainText('“化石”爆炸反应装甲');
   await expectProtection(t72Mesh.parts.find(part => part.n === 'ex_era_hull_16_dm'));
   await expect(details.locator('dl')).not.toContainText('橡胶织物');
   await expect(details).not.toContainText(/_dm\b|\bERA_\w+|t_90_rubber_fabric_screens/);
   await outside.selectOption(String(t72Mesh.parts.findIndex(part => part.n === 'ex_era_hull_01_dm')));
-  await expect(details.locator('dl')).toContainText('接触-5（Kontakt-5）');
+  await expect(details.locator('dl')).toContainText('“接触”-5 嵌入式爆炸反应装甲');
   const t90 = 'ussr_t_90m_2020';
   await page.goto(origin + '/models/?t=' + t90);
   await button('装甲').click();
@@ -105,7 +105,7 @@ try {
   const moduleId = await modules.inputValue();
   const { parts: t90Parts } = JSON.parse(await readFile(`Data${path}/mesh/${t90}.json`, 'utf8'));
   await expect(modules).toHaveValue(String(t90Parts.findIndex(part => part.n === 'ex_era_hull_09_dm')));
-  await expect(details.locator('dl')).toContainText('Relikt 爆反');
+  await expect(details.locator('dl')).toContainText('“化石”爆炸反应装甲');
   await expectProtection(t90Parts.find(part => part.n === 'ex_era_hull_09_dm'));
   await button('隐藏此部件').click();
   await expect(modules.locator('option[value="' + moduleId + '"]')).toHaveCount(0);
@@ -122,7 +122,7 @@ try {
   await expect(button('隐藏外罩')).toHaveAttribute('aria-pressed', 'false');
   await expect(exterior).toBeVisible();
   for (const [vehicle, part, label] of [
-    ['ussr_t_80bvm', 'ex_armor_turret_r_03_dm', 'Relikt 爆反'],
+    ['ussr_t_80bvm', 'ex_armor_turret_r_03_dm', '“化石”爆炸反应装甲'],
     ['cn_oplot_t', 'ex_armor_body_r_23_dm', 'Duplet 爆反'],
     ['us_m1a2_sep2_abrams', 'ex_decor_r_08_dm', 'ARAT 爆反'],
     ['uk_challenger_2_tes', 'ex_era_hull_34_dm', 'Armor Shield R'],
@@ -135,7 +135,7 @@ try {
     await button('装甲').click();
     await outside.selectOption(String(index), { timeout: 45000 });
     await expect(details.locator('dl'), vehicle).toContainText(label);
-    await expect(details, vehicle).not.toContainText(/_dm\b|\bERA_\w+|M60 爆反/);
+    await expect(details, vehicle).not.toContainText(/_dm\b|\bERA_\w+|爆炸反应装甲（M60）/);
   }
   const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await phone.goto(origin + '/models/?t=' + fixture.id);

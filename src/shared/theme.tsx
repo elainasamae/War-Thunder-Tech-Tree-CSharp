@@ -1,8 +1,10 @@
-import { uiText } from './site-language';
-import { Monitor, Moon, Sun } from 'lucide-react';
+import { chineseSite, uiText } from './site-language';
+import { Moon, Sun } from 'lucide-react';
 import { useSyncExternalStore } from 'react';
 import './theme.css';
 import './mobile.css';
+import './tablet.css';
+import './desktop-review.css';
 import './navigation.css';
 import './tactical.css';
 
@@ -13,8 +15,8 @@ const listeners = new Set<() => void>();
 function stored(): Preference {
   try {
     const value = localStorage.getItem(key);
-    // First visit (nothing stored) opens in the dark tactical theme.
-    return value === 'light' || value === 'dark' || value === 'system' ? value : 'dark';
+    // First visit (nothing stored) opens in the light theme.
+    return value === 'light' || value === 'dark' || value === 'system' ? value : 'light';
   } catch {
     return 'system';
   }
@@ -45,29 +47,34 @@ const subscribe = (listener: () => void) => {
   };
 };
 
+/** One button: each click switches between the light and the dark theme. The icon and the label show
+ *  the theme in use (a stored "follow the system" preference keeps working until the first click). */
 export function ThemeControl() {
   const current = useSyncExternalStore(subscribe, () => preference);
-  const Icon = current === 'system' ? Monitor : current === 'dark' ? Moon : Sun;
+  const theme = current === 'system' ? (media.matches ? 'dark' : 'light') : current;
+  const Icon = theme === 'dark' ? Moon : Sun;
+  const name = uiText(theme === 'dark' ? '夜间模式' : '浅色模式');
+  const label = `${uiText('页面主题')}${chineseSite ? '：' : ': '}${name}`;
   return (
-    <label className="theme-control" title={uiText("选择页面外观，跟随系统会自动切换昼夜主题")}>
+    <button
+      type="button"
+      className="theme-control"
+      aria-label={label}
+      title={label}
+      data-theme-choice={theme}
+      onClick={() => {
+        preference = theme === 'dark' ? 'light' : 'dark';
+        try {
+          localStorage.setItem(key, preference);
+        } catch {
+          /* Still works when storage is unavailable. */
+        }
+        apply();
+      }}
+    >
       <Icon size={17} aria-hidden="true" />
-      <select
-        aria-label={uiText("页面主题")}
-        value={current}
-        onChange={(event) => {
-          preference = event.target.value as Preference;
-          try {
-            localStorage.setItem(key, preference);
-          } catch {
-            /* Still works when storage is unavailable. */
-          }
-          apply();
-        }}
-      >
-        <option value="system">{uiText("跟随系统")}</option>
-        <option value="light">{uiText("浅色模式")}</option>
-        <option value="dark">{uiText("夜间模式")}</option>
-      </select>
-    </label>
+      {/* Shown in the sidebar only. */}
+      <span className="theme-control-name" aria-hidden="true">{name}</span>
+    </button>
   );
 }

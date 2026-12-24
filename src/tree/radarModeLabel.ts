@@ -1,3 +1,4 @@
+import { chineseSite } from '../shared/site-language';
 /** Display-only cleanup: game mode capabilities remain untouched in the source data. */
 export function radarModeLabel(name: string): string {
   const label = name.replace(/\s+search\s*$/i, '').trim();
@@ -39,6 +40,6 @@ export function radarScanExtent(pattern: RadarScanDimensions): string {
 
 /** Prefer verified game Chinese localization; preserve game-authored identifiers. */
 export function radarModelLabel(radar: { model: string; modelZh?: string | null; modelSourceKey?: string | null }): string {
-  const zh = radar.modelZh?.trim();
+  const zh = chineseSite ? radar.modelZh?.trim() : undefined;
   return zh && radar.modelSourceKey?.startsWith('sensors/') && /[\u3400-\u9fff]/.test(zh) ? zh : radar.model || '名称未提供';
 }

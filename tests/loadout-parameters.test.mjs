@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {projectileParameters,projectileGuidance,rowProjectile,applyParameters,battleZoneDamage} from '../tools/update-loadout-parameters.mjs';
+import {projectileParameters,projectileGuidance,rowProjectile,applyParameters,battleZoneDamage,flightParameters,loadoutFacts,fixedMissile} from '../tools/update-loadout-parameters.mjs';
 import {releaseLimitsForWeapon} from '../tools/loadout-release-limits.mjs';
 const explosives={explosiveTypes:{comp_h6:{strengthEquivalent:1.35,brisanceEquivalent:1.35}}};
 const bomb={mass:289.72,caliber:0.273,explosiveMass:87.1,explosiveType:'comp_h6',guidanceType:'laser',timeLife:500,guidance:{inertialNavigation:true,lockOnAfterLaunch:true,laserSeeker:{rangeMax:4876.8}}};
@@ -8,6 +8,49 @@ const file='aces.vromfs.bin_u/gamedata/weapons/bombguns/bomb.blkx';
 const doc={bombGun:true,bomb};
 const makeModel=()=>({WeaponSlots:{WeaponSlot:[{index:10,tier:5,WeaponPreset:[{name:'four',Weapon:{blk:'gamedata/weapons/bombguns/bomb.blk',bullets:4,machLimit:1.01}}]}]}});
 const makeRow=()=>({name:'4 × GBU-62 LJDAM-ER guided bomb',weight:'1158.88 kg',available_slots:[6],parameters:[],game_options:[{slot:10,display_slot:6,option:'four'}]});
+
+test('ejection and default racks share only matching facts, never another missile',async()=>{
+ const model=makeModel(),row=makeRow();
+ model.WeaponSlots.WeaponSlot[0].WeaponPreset.push({name:'other',Weapon:{blk:'gamedata/weapons/rocketguns/other.blk'}});
+ row.game_options.push({slot:10,display_slot:6,option:'other'});
+ const missile={bulletType:'aam',bulletName:'fr_mica_ir',mass:112,caliber:0.16,hasProximityFuse:true,
+   proximityFuse:{timeOut:1.8,radius:12},guidanceType:'optical',guidance:{opticalSeeker:{rangeBand0:12000,rangeBand1:6765}},loadFactorMax:50};
+ const variant={...missile,machMax:3};
+ const read=async f=>({rocketGun:true,rocket:f===file?missile:variant});
+ const facts=await loadoutFacts(model,row,read);
+ assert.equal(facts.files.length,2);
+ const values=Object.fromEntries(facts.parameters.map(p=>[p.label,p.value]));
+ assert.equal(values['近炸引信解保时间'],'1.8 s');
+ assert.equal(values['近炸半径'],'12 m');
+ assert.equal(values['近炸引信解保距离'],undefined);
+ assert.equal(values['Maximum speed'],undefined);
+ assert.equal(values['Maximum overload'],'50 G');
+ assert.equal(values['Lock range in all-aspect'],'6.765 km');
+ variant.bulletName='other';
+ assert.equal(await loadoutFacts(model,row,read),null);
+});
+test('arming distance is independent of fuse radius, contact delay and release speed',()=>{
+ const p={hasProximityFuse:true,proximityFuse:{armDistance:200},fuseDelayDist:0.4,machMax:2};
+ assert.deepEqual(flightParameters(p).map(x=>x.value),[true,'200 m','2 M']);
+ assert.deepEqual(flightParameters({...p,hasProximityFuse:false}).map(x=>x.value),['2 M']);
+});
+test('fixed missiles require an exact aircraft preset, tier counts and unambiguous file',()=>{
+ const w={blk:'gamedata/weapons/rocketguns/sample.blk',tier:[{amountPerTier:2},{amountPerTier:2}]};
+ const m={weapon_presets:{preset:{weaponConfig:{Weapon:w}}}};
+ const r={name:'4 × Sample missiles',preset_names:['Setup 1']};
+ const l=new Map([['weapons/sample',{en:'Sample missiles'}]]);
+ assert.equal(fixedMissile(m,r,l),w.blk);
+ assert.equal(fixedMissile(m,{...r,name:'3 × Sample missiles'},l),null);
+ assert.equal(fixedMissile(m,r,new Map()),null);
+ assert.deepEqual(flightParameters({guidanceType:'saclos',guidance:{lineOfSightAutopilot:{},beaconBand:5}},4),[{label:'IRCCM',value:true}]);
+});
+test('dispensers count all emitters without borrowing an individual projectile',async()=>{
+ const m=makeModel(),w={trigger:'countermeasures',blk:'gamedata/weapons/rocketguns/cm.blk',bullets:80};
+ m.WeaponSlots.WeaponSlot[0].WeaponPreset[0].Weapon=[w,w];
+ const facts=await loadoutFacts(m,makeRow(),async()=>({bullets:90,bullet:{mass:0.1}}));
+ assert.equal(facts.scope,'equipment');
+ assert.deepEqual(facts.parameters,[{label:'干扰弹数量',value:'160'}]);
+});
 
 test('battle-zone damage uses exact single-store references and omits ambiguous counts',()=>{
  const model=makeModel(),row=makeRow(),costs={bombguns_bomb:{weaponDamage:2464}};

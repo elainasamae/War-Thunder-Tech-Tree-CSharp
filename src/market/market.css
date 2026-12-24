@@ -121,6 +121,32 @@
   flex: 1;
   min-width: 140px;
 }
+@media (min-width: 801px) and (max-width: 1400px) {
+  .market-toolbar > select,
+  .market-toolbar > input[type="search"],
+  .market-toolbar > .market-colors {
+    box-sizing: border-box;
+    height: 36px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background-color: var(--surface-soft);
+    color: var(--text);
+  }
+  .market-toolbar > input[type="search"] {
+    -webkit-appearance: none;
+    appearance: none;
+    padding-inline: 12px;
+    min-width: 120px;
+  }
+  .market-toolbar > select {
+    padding-inline: 10px;
+    flex: none;
+  }
+  .market-toolbar > :is(select, input):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+}
 /* The kinds, and below them the branches of the chosen kind. */
 .market-filters {
   display: flex;

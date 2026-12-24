@@ -105,7 +105,12 @@ test('every released tree vehicle has every tab of the detail card', () => {
       released++;
       const id = vehicle.unit_id;
       if (!specifications[id]) missing.push(`${id}: specifications`);
-      if (!mods[id]?.categories?.length && !(vehicle.group_id && mods[vehicle.group_id])) missing.push(`${id}: modifications`);
+      if (id === 'ju_88g_1_mistel' && !mods[id]?.categories?.length) {
+        // 2.63 lists the unmanned lower Mistel separately from its carrier.
+        assert.equal(loadouts[id].slot_count, 0);
+        assert.deepEqual(loadouts[id].weapons, []);
+        assert.ok(mods.fw_190a_8_mistel.categories.length);
+      } else if (!mods[id]?.categories?.length && !(vehicle.group_id && mods[vehicle.group_id])) missing.push(`${id}: modifications`);
       if (type === 'aviation' || type === 'helicopter') {
         if (!loadouts[id]) missing.push(`${id}: loadouts`);
       } else if (!ammunition[id] || (type === 'ground' && !ammunition[id].weapons?.length && !ammunition[id].no_weapons)) missing.push(`${id}: ammunition`);

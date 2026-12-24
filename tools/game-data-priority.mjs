@@ -20,8 +20,10 @@ function put(value, keys, exists, next) {
 /** Game values win. Keep the original Wiki value separately so a removed/unavailable game
  * field can fall back to Wiki instead of accidentally retaining an old game-generated value.
  * A newly refreshed Wiki record has no generated source marker and is a fresh baseline.
+ * `gaps` ([{ path, value }]) are game values for fields the Wiki normally gives: each fills its field
+ * only while nothing else does. They are recorded like the others, so every run decides anew.
  */
-export function mergeGameRecord(previous = {}, generated = {}, priorOverrides = []) {
+export function mergeGameRecord(previous = {}, generated = {}, priorOverrides = [], gaps = []) {
   const value = structuredClone(previous);
   if (['datamine', 'game+wiki'].includes(previous.source)) {
     for (const entry of priorOverrides) {
@@ -51,6 +53,13 @@ export function mergeGameRecord(previous = {}, generated = {}, priorOverrides = 
     }
   };
   merge(generated);
+  for (const { path, value: next } of gaps) {
+    const before = at(value, path);
+    if (next == null || (before != null && before !== '')) continue;
+    overrides.push({ path, hadPrevious: before !== undefined,
+      ...(before !== undefined ? { previous: before } : {}), value: structuredClone(next) });
+    put(value, path, true, next);
+  }
   for (const key of ['vehicle', 'source_url', 'fetch_status']) if (generated[key] != null) value[key] = generated[key];
   const wiki = Object.keys(previous).length > 0 && previous.source !== 'datamine';
   value.source = wiki ? 'game+wiki' : 'datamine';

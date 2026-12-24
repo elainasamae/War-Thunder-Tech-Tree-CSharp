@@ -1,7 +1,25 @@
 import { readFileSync } from 'node:fs';
+import { createCanvas, loadImage } from '@napi-rs/canvas';
 import { expect, test, type Page } from '@playwright/test';
 
 test.use({ launchOptions: { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] } });
+
+// WebGL compositing can shift channels by one on otherwise identical frames.
+async function changedPixels(before: Buffer, after: Buffer) {
+  const [a, b] = await Promise.all([loadImage(before), loadImage(after)]);
+  expect([a.width, a.height]).toEqual([b.width, b.height]);
+  const ctx = createCanvas(a.width, a.height).getContext('2d');
+  const pixels = (image: typeof a) => {
+    ctx.drawImage(image, 0, 0);
+    return ctx.getImageData(0, 0, a.width, a.height).data;
+  };
+  const left = pixels(a), right = pixels(b);
+  let changed = 0;
+  for (let i = 0; i < left.length; i += 4) {
+    if (Math.abs(left[i] - right[i]) > 2 || Math.abs(left[i+1] - right[i+1]) > 2 || Math.abs(left[i+2] - right[i+2]) > 2) changed++;
+  }
+  return changed;
+}
 
 // The published shot data may name a newer datamine snapshot than the local one: vehicle files keep their
 // names across snapshots, so they are served from the local snapshot.
@@ -15,7 +33,8 @@ async function localVehicleFiles(page: Page) {
 }
 
 test('changing attacker or target clears the previous exterior shot', async ({ page }) => {
-  await page.goto('/models/?t=us_m60_120s');
+  // These switches cross national trees. The picker defaults to one nation.
+  await page.goto('/models/?t=us_m60_120s&aNation=all&tNation=all');
   const canvas = page.locator('wt-vehicle-exterior[data-ready="true"] > canvas');
   const shot = page.locator('.exterior-shot-result');
   for (const [label, id] of [['攻击车辆', 'us_m1a2_abrams'], ['目标车辆', 'germ_leopard_2a6']]) {
@@ -44,24 +63,37 @@ test('classic tracks play on the clicked model, stay when it rotates, replay and
   const position = { x: b.width * .52, y: b.height * .53 };
   await canvas.click({ position });
   await expect(exterior).toHaveAttribute('data-effect', 'done');
-  await expect(page.getByRole('list', { name: '命中轨迹' })).toBeVisible();
+  await expect(page.getByRole('list', { name: '命中轨迹' })).toContainText('弹道');
+  await expect(page.getByRole('button', { name: '透视', exact: true })).toHaveAttribute('aria-pressed', 'false');
   await expect(page.getByRole('list', { name: '乘员情况' }).getByRole('listitem')).toHaveCount(4);
   await expect(page.locator('wt-hit-playback, .shot-scene[data-hit-inspection]')).toHaveCount(0);
   expect(await canvas.evaluate((node, ref) => node === ref, original)).toBe(true);
   const final = await canvas.screenshot();
+  const now = Date.now();
+  await page.clock.install({ time: new Date(now) });
+  await page.clock.pauseAt(new Date(now + 1000));
   await replay.click();
   await expect(exterior).toHaveAttribute('data-effect', 'playing');
+  // Verify the canvas keeps changing after contact, even if the status panel is updating.
+  await page.clock.fastForward(650);
+  const contact = await canvas.screenshot();
+  await page.clock.fastForward(310);
+  const continuation = await canvas.screenshot();
+  expect(await changedPixels(contact, continuation)).toBeGreaterThan(50);
+  expect(await changedPixels(continuation, final)).toBeGreaterThan(50);
+  await page.clock.fastForward(700);
+  await page.clock.resume();
   await expect(exterior).toHaveAttribute('data-effect', 'done');
-  expect(await canvas.screenshot()).toEqual(final);
+  expect(await changedPixels(final, await canvas.screenshot())).toBe(0);
   await page.getByRole('button', { name: '正面', exact: true }).click();
-  await expect.poll(async () => !(await canvas.screenshot()).equals(final)).toBe(true);
+  await expect.poll(async () => changedPixels(final, await canvas.screenshot())).toBeGreaterThan(50);
   await expect(exterior).toHaveAttribute('data-effect', 'done');
   await clear.click();
   await expect(exterior).not.toHaveAttribute('data-effect', /.+/);
   await expect(replay).toHaveCount(0);
   await expect(page.getByRole('list', { name: '乘员情况' })).toHaveCount(0);
   await page.getByRole('button', { name: '侧面', exact: true }).click();
-  expect(await canvas.screenshot()).not.toEqual(final);
+  expect(await changedPixels(final, await canvas.screenshot())).toBeGreaterThan(50);
   await canvas.click({ position });
   await canvas.click({ position });
   await expect(page.locator('.exterior-shot-result')).toContainText('第 2 发');
@@ -71,9 +103,9 @@ test('classic tracks play on the clicked model, stay when it rotates, replay and
   await expect(exterior).not.toHaveAttribute('data-effect', /.+/);
 });
 
-test('vehicles without interior data still show classic tracks; reduced motion opens the final frame', async ({ page }) => {
+test('vehicles without interior data still show classic tracks and reduced motion opens the final frame', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/models/?t=germ_leopard_2a8');
+  await page.goto('/models/?t=germ_leopard_2a8&tNation=all');
   const exterior = page.locator('wt-vehicle-exterior[data-ready="true"]');
   const canvas = exterior.locator('canvas');
   await expect(canvas).toBeVisible({ timeout: 45000 });
@@ -98,7 +130,7 @@ test('all selectable targets have an exterior and switching vehicles loads the m
   const catalogue: Record<string, string> = JSON.parse(readFileSync('Data/shot/exterior/index.json', 'utf8'));
   const targets: { id: string; rank?: number }[] = JSON.parse(readFileSync('Data/shot/targets.json', 'utf8')).targets;
   expect(Object.keys(catalogue).sort()).toEqual(targets.filter(t => (t.rank ?? 0) >= 7).map(t => t.id).sort());
-  await page.goto('/models/?t=us_m1a2_abrams');
+  await page.goto('/models/?t=us_m1a2_abrams&tNation=all');
   const exterior = page.locator('wt-vehicle-exterior[data-ready="true"]');
   await expect(exterior).toHaveAttribute('src', '/shot/exterior/' + catalogue.us_m1a2_abrams);
   const picker = page.getByRole('combobox', { name: '目标车辆' });
@@ -137,7 +169,7 @@ test.describe('mobile interior inspection', () => {
 
 test('vehicle pickers list every vehicle when opened and filter as you type', async ({ page }) => {
   await page.route(/^https:\/\//, (route) => route.abort());
-  await page.goto('/models/?a=ussr_t_90m_2020&t=germ_leopard_2a6&r=1000');
+  await page.goto('/models/?a=ussr_t_90m_2020&t=germ_leopard_2a6&r=1000&tNation=all');
   const picker = page.getByRole('combobox', { name: '目标车辆' });
   await expect(picker).toHaveValue(/豹 2A6/);
   await picker.click();
@@ -153,7 +185,7 @@ test('vehicle pickers list every vehicle when opened and filter as you type', as
 });
 
 test('protection keeps the exterior and the current view, and follows the selected vehicle', async ({ page }) => {
-  await page.goto('/models/?t=sw_leopard_2a6nl');
+  await page.goto('/models/?t=sw_leopard_2a6nl&tNation=all');
   const exterior = page.locator('wt-vehicle-exterior[data-ready="true"]');
   const toggle = page.getByRole('button', { name: '保护分析' });
   const overview = page.getByRole('region', { name: '防护概览' });

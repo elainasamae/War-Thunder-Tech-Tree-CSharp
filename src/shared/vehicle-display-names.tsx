@@ -4,6 +4,9 @@ import { loadNames } from '../tree/data';
 import type { NameIndex } from '../tree/types';
 import { chineseVehicleNames, vehicleNameLanguageKey } from './site-language';
 
+/** For a tooltip of the browser, which has no font for the game's marks: "◍T-80U-E1" → "T-80U-E1". */
+export const withoutMark = (name: string) => name.replace(/^[\u22c4-\u22f1\u2409-\u2422\u2509-\u25ee\u2622\uf059]+/u, '');
+
 export function vehicleDisplayNames(index: NameIndex | null, chinese: boolean) {
   function lookup(table: Record<string, string> | undefined, id: string) {
     return table && Object.hasOwn(table, id) ? table[id] : '';

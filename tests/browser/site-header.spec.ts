@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test';
+import { siteLocales } from '../../src/shared/site-locales';
+import { setTheme } from './theme-helper';
 
 test.use({ launchOptions: { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] } });
 
@@ -56,7 +58,7 @@ test('every page lists every destination side by side and marks the current one'
 });
 
 for (const width of [1200, 1280, 1366, 1920]) {
-  test(`all links fit between the brand and the theme control at ${width}px`, async ({ page }) => {
+  test(`all links stand between the brand and the theme control at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 700 });
     await page.goto('/market/');
     const nav = page.locator('.site-header-nav');
@@ -65,11 +67,36 @@ for (const width of [1200, 1280, 1366, 1920]) {
     const theme = (await page.locator('.site-header .theme-control').boundingBox())!;
     for (const link of await nav.getByRole('link').all()) {
       const box = (await link.boundingBox())!;
-      expect(box.x).toBeGreaterThan(brand.x + brand.width);
-      expect(box.x + box.width).toBeLessThan(theme.x);
+      expect(box.y).toBeGreaterThanOrEqual(brand.y + brand.height);
+      expect(box.y + box.height).toBeLessThanOrEqual(theme.y);
+      expect(box.x + box.width).toBeLessThanOrEqual(216);
     }
   });
 }
+
+test('the header has the same layout in every language at the same width', async ({ page }) => {
+  test.setTimeout(120000);
+  for (const locale of siteLocales) {
+    for (const width of [390, 768, 1024, 1279, 1280, 1366, 1440, 1600, 1920]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(locale.prefix + '/market/');
+      await page.locator('.site-header-actions').waitFor();
+      await page.evaluate(() => document.fonts.ready.then(() => undefined));
+      const layout = await page.evaluate(() => {
+        const nav = document.querySelector('.site-header-nav') as HTMLElement;
+        const actions = document.querySelector('.site-header-actions')!.getBoundingClientRect();
+        const side = getComputedStyle(nav).display !== 'none';
+        return {
+          side,
+          menu: getComputedStyle(document.querySelector('.site-menu-button')!).display !== 'none',
+          fits: !side || (nav.scrollWidth <= nav.clientWidth && nav.lastElementChild!.getBoundingClientRect().bottom <= actions.top),
+          inside: actions.right <= document.documentElement.clientWidth,
+        };
+      });
+      expect(layout, `${locale.code} ${width}`).toEqual({ side: width >= 1280, menu: width < 1280, fits: true, inside: true });
+    }
+  }
+});
 
 for (const width of [320, 390, 768, 1024]) {
   test(`narrow header collapses links into a dismissible menu at ${width}px`, async ({ page }) => {
@@ -111,7 +138,7 @@ test('header stays pinned while scrolling and remains clickable', async ({ page 
       await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
       await expect.poll(async () => (await page.locator('.site-header').boundingBox())!.y).toBe(0);
     }
-    await page.getByRole('combobox', { name: '页面主题' }).selectOption('dark');
+    await setTheme(page, 'dark');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     await page.getByRole('button', { name: '页面导航', exact: true }).click();
     await page.locator('#site-menu-panel').getByRole('link', { name: '首页', exact: true }).click();
@@ -153,12 +180,29 @@ test('mobile menu survives page autofocus and closes when keyboard focus leaves 
   await expect(menu).toBeHidden();
 });
 
-test('the tech tree fills the space below the header on desktop', async ({ page }) => {
+test('the tech tree fills the space beside the sidebar on desktop', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/tree/');
   await expect(page.locator('.vehicle-card').first()).toBeVisible();
   const header = (await page.locator('.site-header').boundingBox())!;
   const shell = (await page.locator('.app-shell').boundingBox())!;
-  expect(Math.abs(shell.y - (header.y + header.height))).toBeLessThanOrEqual(1);
+  expect(Math.abs(shell.x - (header.x + header.width))).toBeLessThanOrEqual(1);
+  expect(shell.y).toBe(0);
   expect(Math.abs(shell.y + shell.height - 900)).toBeLessThanOrEqual(1);
+});
+
+test('the sidebar folds to icons, names them on hover and stays folded on the next page', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/winrates/');
+  const sidebar = page.locator('#site-header-root'), toggle = page.locator('.site-sidebar-toggle');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect.poll(async () => (await sidebar.boundingBox())?.width).toBe(60);
+  await page.locator('.site-header-nav a[href$="/market/"]').hover();
+  await expect(page.locator('.site-sidebar-tip')).toBeVisible();
+  await page.goto('/feedback/');
+  await expect.poll(async () => (await sidebar.boundingBox())?.width).toBe(60);
+  await page.setViewportSize({ width: 1000, height: 900 });
+  await expect(toggle).toBeHidden();
 });

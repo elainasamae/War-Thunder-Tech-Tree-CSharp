@@ -13,7 +13,7 @@
 //   node tools/update-new-vehicles-wiki.mjs [unit_id ...]
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
-import { page, parseUnitPage } from './update-ground-specs-wiki.mjs';
+import { mainWeapon, page, parseUnitPage } from './update-ground-specs-wiki.mjs';
 import { parseAircraftPage, belts } from './update-aircraft-specs-wiki.mjs';
 import { parseLoadouts } from './update-aircraft-loadouts-wiki.mjs';
 import { parseMods } from './update-missing-mods-wiki.mjs';
@@ -65,9 +65,9 @@ const reload = (text) => {
   return m ? { basic: Number(m[1]), aces: Number(m[2] ?? m[1]), unit: m[3].trim() } : text;
 };
 
-/** Mobility, gun handling, protection, optics and main gun of a ground vehicle page. */
-export function parseGroundPage(html) {
-  const extra = parseUnitPage(html);
+/** Mobility, gun handling, protection, optics and main gun (`gunName`: as the game calls it) of a ground vehicle page. */
+export function parseGroundPage(html, gunName) {
+  const extra = parseUnitPage(html, gunName);
   if (!extra) return null;
   const out = {};
   const spec = lines(section(html, 'specification'));
@@ -80,9 +80,8 @@ export function parseGroundPage(html) {
     else if (line.header === 'Engine power') out.engine_power = range(line.value);
     else if (line.header === 'Power-to-weight ratio') out.power_to_weight = range(line.value);
   });
-  // Gun handling of the main gun (the first weapon).
-  const weapon = section(html, 'weapon').split('<div class="game-unit_weapon">')[1]?.split('<div class="game-unit_belts')[0] ?? '';
-  const gun = lines(weapon);
+  // Gun handling of the main gun.
+  const gun = lines(mainWeapon(html, gunName));
   gun.forEach((line, i) => {
     const parent = gun.slice(0, i).reverse().find((l) => l.kind === 'line')?.header;
     const value = line.value == null ? null : strip(line.value);
@@ -193,7 +192,7 @@ async function main() {
     const base = { vehicle: name, source_url: `https://wiki.warthunder.com/unit/${id}`, fetch_status: 'OK' };
     const got = [];
     if (type === 'ground') {
-      const spec = parseGroundPage(html);
+      const spec = parseGroundPage(html, specs.vehicles[id]?.main_gun?.name);
       if (spec) {
         if (spec.main_gun?.name && zh(spec.main_gun.name)) spec.main_gun.name_zh = zh(spec.main_gun.name);
         specs.vehicles[id] = { ...base, ...spec };

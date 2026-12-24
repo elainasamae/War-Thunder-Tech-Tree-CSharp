@@ -1,0 +1,117 @@
+/* Desktop air maps. Allocate the remaining height to the SVG, never to the controls. */
+@media (min-width: 1101px) {
+  .maps-page:has(.maps-air-layout) { min-height: 0 }
+  .maps-page .maps-main:has(.maps-air-layout) {
+    display: flex;
+    flex-direction: column;
+    height: calc(100dvh - var(--site-header-height, 60px) - env(safe-area-inset-top, 0px));
+    padding-bottom: 10px;
+  }
+  .maps-page .maps-air-layout {
+    flex: 1;
+    min-height: 0;
+    grid-template-rows: minmax(0,1fr);
+    align-items: stretch;
+  }
+  .maps-page .maps-air-layout > .maps-list { min-height: 0; max-height: 100%; height: 100% }
+  .maps-page .maps-air-layout .maps-stage {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    height: 100%;
+    gap: 6px;
+  }
+  .maps-air-layout .maps-stage > * { flex: none }
+  .maps-air-layout .maps-stage > .maps-air-replay {
+    flex: 1;
+    min-height: 0;
+    grid-template-rows: minmax(0,1fr);
+    align-items: stretch;
+  }
+  .maps-air-layout .maps-air-replay > .maps-panel { overflow: auto; min-height: 0 }
+  .maps-page .maps-air-layout .maps-view {
+    display: flex;
+    flex: 1 0 230px;
+    flex-flow: column nowrap;
+    align-items: stretch;
+    min-height: 0;
+    height: auto;
+  }
+  .maps-page .maps-air-layout .maps-view > :is(.maps-zoom,.maps-overlay,.maps-corner) { flex: none; position: static; margin: 0 }
+  .maps-page .maps-air-layout .maps-view .maps-svg {
+    flex: 1 1 0;
+    min-height: 140px;
+    height: 0;
+    width: 100%;
+  }
+  .maps-page .maps-air-layout .maps-view .maps-zoom { margin-inline: auto; justify-content: center }
+  .maps-page .maps-air-layout .maps-air-br { margin-top: 0; padding-block: 7px }
+  .maps-air-layout .maps-object-key { margin: 0 }
+}
+
+/* The tree can use the full window without changing browser fullscreen state. */
+@media (max-width: 1100px) { :root .app-shell .tree-bottom .zoom-controls button.tree-expand { display: none !important } }
+@media (min-width:1101px) {
+  :root .app-shell .tree-bottom .tree-expand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent-line, var(--line));
+    border-radius: 5px;
+    padding: 0 9px;
+    margin-left: 8px;
+    font-size: 12px; font-weight: 600; line-height: 1.2;
+    width: auto;
+    height: 26px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  :root:has(.app-shell[data-expanded=true]) .site-header,
+  :root .app-shell[data-expanded=true] .main > :is(.page-header,.plan-bar) { display: none !important }
+  :root .app-shell[data-expanded=true] { height: 100dvh; min-height: 0 }
+  :root .app-shell[data-expanded=true] .main { padding: 0; max-width: none }
+  :root .app-shell[data-expanded=true] .workspace { margin: 0; border-radius: 0 }
+  :root .app-shell[data-expanded=true] .tree-bottom { padding-right: 86px }
+}
+
+/* Use the normal two-column layout as the boundary for sticky positioning. */
+@media (min-width:1101px) {
+  :root[data-theme] .market-layout > .market-detail {
+    position: sticky;
+    top: calc(var(--site-header-height,60px) + 12px);
+    align-self: start;
+    max-height: calc(100dvh - var(--site-header-height,60px) - 24px);
+    overflow-y: auto;
+  }
+}
+:root .market-table tbody tr.selected > td { background: color-mix(in srgb, var(--accent) 15%, transparent) }
+:root .market-table tbody tr.selected > td:first-child { box-shadow: inset 3px 0 var(--accent) }
+
+.wr-heat-view .wr-heat th[data-br=all] { width: 92px }
+.wr-heat-view .wr-heat [data-br=all] small { white-space: nowrap }
+@media (min-width: 1220px) {
+  :root .wr-heat-view .wr-heat { min-width: 100% }
+  .wr-heat-view .wr-heat th[data-br] button { font-size: clamp(11px, .9vw, 12px); white-space: nowrap; padding-inline: 0 }
+  .wr-heat-view .wr-heat td small { white-space: nowrap; font-variant-numeric: tabular-nums }
+  .wr-heat-view .wr-heat td strong { font-size: clamp(13px,1vw,14px) }
+  .wr-heat-view .wr-heat td sup { margin-left: 0 }
+}
+
+:root .datamine-page .datamine-field-scroll { height: auto; max-height: none; overflow: visible; overscroll-behavior: auto }
+.datamine-list-heading { scroll-margin-top: calc(var(--site-header-height,60px) + 10px) }
+@media (min-width:1101px) {
+  .uid-list-panel .uid-record { padding: 12px 0 }
+  .uid-record .uid-record-top { gap: 10px }
+  .uid-record .uid-avatar { width: 36px; height: 36px; font-size: 16px }
+  .uid-record .uid-identity { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 18px }
+  .uid-record .uid-identity h3 { margin: 0 }
+  .uid-record .uid-reason { display: flex; align-items: baseline; gap: 12px; margin-top: 5px; padding: 6px 10px }
+  .uid-record .uid-reason > span { flex: none }
+  .uid-record .uid-reason p { margin: 0; min-width: 0; line-height: 1.5 }
+  .uid-record .uid-aliases { margin: 5px 0 }
+  .uid-record .uid-evidence { display: inline-flex; margin-top: 6px; flex-wrap: wrap; gap: 8px }
+  .uid-record .uid-record-date { margin-top: 6px; float: right }
+  .uid-record::after { content: ''; display: block; clear: both }
+}

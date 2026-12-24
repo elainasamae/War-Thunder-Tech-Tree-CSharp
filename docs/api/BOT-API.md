@@ -265,7 +265,7 @@ GET https://wtwiki.pw/api/vehicles/search?q=大和&type=naval
 - `man_in_the_loop: true`：人在回路，投放后可切换弹体视角，通过数据链手动选择或修正目标（参数表里也有一行 `Man-in-the-loop`）
 - `seeker_ranges`：电视 / 红外对地导引头的锁定距离（米）
 
-挂载表是「每个挂点能挂什么」，不是一套可以同时装上的方案：每个挂点同时只能选其中一项，总重受 `maximum_load`、单侧机翼受 `wing_load_maximum`、左右差受 `maximum_imbalance` 限制。没有自定义挂载的老式飞机没有挂载表，而是 `fixed_armament`（固定武装）和 `presets`（游戏内的挂载方案，`items` 为方案内容，`required_mod` 为需要的改装件）。
+挂载表是「每个挂点能挂什么」，不是一套可以同时装上的方案：每个挂点同时只能选其中一项，总重受 `maximum_load`、单侧机翼受 `wing_load_maximum`、左右差受 `maximum_imbalance` 限制。只有现成方案的老式飞机（B-17、B-29 等）没有这些上限，它们的 `maximum_load` 是最重一套方案的重量，此时带 `maximum_load_source: "heaviest_preset"` 和 `maximum_load_preset`（`name`、`name_zh`、`mass_kg`）。没有自定义挂载的老式飞机没有挂载表，而是 `fixed_armament`（固定武装）和 `presets`（游戏内的挂载方案，`items` 为方案内容，`required_mod` 为需要的改装件）。
 
 有挂载表的飞机另有（来自拆包）：
 
@@ -390,6 +390,7 @@ GET https://wtwiki.pw/api/stats/nation-winrates?mode=air&month=2026-10
 - 国家代码：`usa` 美国、`germany` 德国、`ussr` 苏联、`britain` 英国、`japan` 日本、`china` 中国、`italy` 意大利、`france` 法国、`sweden` 瑞典、`israel` 以色列
 - 服务器负载不高时每 3 分钟抽 1 局，繁忙时最多每 10 分钟 1 局；样本少（`games` 少于 300）的系仅供参考
 - `tanks`：12.0 及以上主战坦克（中型、重型坦克；不含轻型坦克、坦克歼击车和防空车）的胜率排行。抽到 12.0 以上的对局时，网站另外读取整局回放，玩家这局出击过的每辆主战坦克各计一次该局胜负（同一辆车多次出击只算一次）。`battles` 计入的对局数；`vehicles` 按胜率从高到低：`id` 载具代码，`name` 中文名，`nation` 所属国家，`br` 最近一次统计到的匹配权重，`image` 官方百科载具小图（可能缺失），`wins` 获胜局数，`games` 出击局数，`winRate` = wins / games。网页只给 `games` 不少于 30 的坦克排名
+- `premiums.vehicles`：11.7 及以上金币（礼包）陆战车辆的胜率排行，字段与 `tanks.vehicles` 相同，另有英文名 `english`；包括所有车型，不含活动载具和联队载具。RDF/LT、BMPT-72 等 11.7 或非主战坦克的车辆从 2026-12-24 起开始统计。
 
 ## 错误
 

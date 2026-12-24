@@ -8,7 +8,10 @@
 //   rounds with an armour-power table that table; shaped charges and HESH their fixed power;
 //   angles            the plate T with T · slopeEffect(angle, calibre / T) = power (shaped charges: cos).
 // The files give no formula for sub-calibre cores (APCR, APDS): those keep the official wiki's table
-// for the same round (bullet name, mass and velocity), or show none. These are the formulas of the
+// for the same round (bullet name, mass and velocity), or show none. A belt shows its best round, so one
+// with such a core takes the official table of the same belt: from this vehicle's entry, from another
+// vehicle whose belt has the same rounds, else from the official pages (official-ammunition-tables.mjs);
+// without one it shows none, never the lower value of its other rounds. These are the formulas of the
 // shot simulator (src/shot/game.ts), checked against the stat cards; tests compare the two.
 // Replaces the ground entries of Data/vehicle-ammunition.json. Ships and boats keep their wiki entries
 // (every armament with its shells); the ones the wiki has no page for get theirs here the same way.
@@ -20,6 +23,8 @@ import { weaponLocales } from './missile-catalog.mjs';
 import { TREE_FILES } from './update-tech-trees.mjs';
 import { groundSeekerRanges } from './loadout-seeker-ranges.mjs';
 import { seekerIrccm } from './update-ground-missile-irccm.mjs';
+import { page } from './update-ground-specs-wiki.mjs';
+import { beltTable, complete, decides, kinds, officialTables, pagesFor, plausible, signature } from './official-ammunition-tables.mjs';
 
 const REPO = 'gszabi99/War-Thunder-Datamine';
 export const DISTANCES = [10, 100, 500, 1000, 1500, 2000];
@@ -198,7 +203,8 @@ export function guidanceText(r) {
   return [seeker, inertial && 'IOG', inertial?.gnss && 'GNSS', (inertial?.datalink || g.datalink) && 'DL'].filter(Boolean).join('+');
 }
 
-export async function main(only = new Set()) {
+/** `readPage` gives the HTML of a unit's official page (null without one); at most `pageLimit` pages are read. */
+export async function main(only = new Set(), { readPage = page, pageLimit = 120 } = {}) {
   const read = async (file) => JSON.parse(await fs.readFile(file, 'utf8'));
   const vehiclesIndex = await read('Data/datamine/vehicles/index.json');
   const ammoIndex = await read('Data/datamine/ammunition/index.json');
@@ -274,15 +280,29 @@ export async function main(only = new Set()) {
   const wikiTable = (name, b) => (wikiRounds.get(name) ?? []).find((r) => close(r, b))?.profile;
   /**
    * A belt's wiki table (the best round at each distance) on the vehicle's previous entry: same name and
-   * the same round types (their order and count do not change the best round).
+   * the same round types; with `key`, also the same rounds (mass and velocity as the game has them now).
    */
-  const kinds = (type) => [...new Set(String(type).split('/'))].sort().join('/');
-  const wikiBelt = (previous, name, type) => {
-    const found = roundsOf(previous).find((r) => r.name === name && kinds(r.type) === kinds(type) && (previous.source !== 'datamine' || r.penetration_source === 'wiki'));
-    return found?.penetration_profiles?.find((p) => p.penetration_mm?.length);
+  const wikiBelt = (previous, name, type, key) => {
+    const found = roundsOf(previous).find((r) => r.name === name && kinds(r.type) === kinds(type) && (previous.source !== 'datamine' || r.penetration_source === 'wiki')
+      && (!key || !r.rounds?.length || signature(r.rounds) === key));
+    return found?.penetration_profiles?.find((p) => p.penetration_mm?.length)?.penetration_mm;
   };
+  // The official table of a belt by its rounds, from every vehicle that has one (the most common, should
+  // pages of different age differ).
+  const official = new Map(), seen = new Map();
+  for (const vehicle of Object.values(ammunition.vehicles))
+    for (const belt of roundsOf(vehicle)) {
+      const table = belt.penetration_source === 'wiki' && belt.rounds?.length ? belt.penetration_profiles?.[0]?.penetration_mm : undefined;
+      if (!complete(table)) continue;
+      const key = signature(belt.rounds), text = JSON.stringify(table), counts = seen.get(key) ?? seen.set(key, new Map()).get(key);
+      counts.set(text, (counts.get(text) ?? 0) + 1);
+      if (!official.has(key) || counts.get(text) > counts.get(JSON.stringify(official.get(key)))) official.set(key, table);
+    }
+  // Belts and sub-calibre shells that still need an official table: { round (the entry), id, weapon, name, type,
+  // key, computed, missing, previous, bullet }.
+  const open = [];
 
-  const stats = { vehicles: 0, weapons: 0, rounds: 0, wikiTables: 0, noTable: new Set() };
+  const stats = { vehicles: 0, weapons: 0, rounds: 0, wikiTables: 0, pages: 0, fromPages: 0, unread: [], unfit: new Set(), noTable: new Set() };
   const BANDS = 'ABCDEFGHIJKLMNOP';
   /** One bullet (or a launcher's missile) as a round of the tab. */
   function roundOf(raw, extra = {}) {
@@ -350,7 +370,7 @@ export async function main(only = new Set()) {
       if (wiki) {
         profiles = [{ ...wiki, angles_deg: ANGLES }];
         source = 'wiki';
-      } else if (subCalibre(b) && !extra.inBelt) stats.noTable.add(name.en);
+      }
     }
     const tnt = tntOf(b, tables);
     stats.rounds++;
@@ -368,24 +388,29 @@ export async function main(only = new Set()) {
     };
   }
   /** A belt: its rounds in firing order, the table of its best round at each distance and angle. */
-  function beltOf(bullets, name, previous, extra) {
+  function beltOf(bullets, name, previous, owner, extra) {
     const rounds = bullets.map((raw) => roundOf(raw, { inBelt: true }));
     const type = rounds.map((round) => round.type).join('/');
-    const tablesOf = rounds.map((round) => round.penetration_profiles.find((p) => p.penetration_mm.length)?.penetration_mm).filter(Boolean);
+    const tableOf = (round) => round.penetration_profiles.find((p) => p.penetration_mm.length)?.penetration_mm;
+    const tablesOf = rounds.map(tableOf).filter(Boolean);
     let best = tablesOf.length
       ? DISTANCES.map((distance, i) => ({ distance_m: distance, by_angle: Object.fromEntries(ANGLES.map((angle) => [String(angle), Math.max(...tablesOf.map((t) => t[i]?.by_angle[angle] ?? 0))])) }))
       : [];
     let source;
     // A round without a table (sub-calibre) or with an approximate one may decide the belt's best: the
-    // wiki's table of the same belt on this vehicle, if it has one.
-    if (rounds.some((round) => round.unsure)) {
-      const wiki = wikiBelt(previous, name.en, type);
-      if (wiki) {
-        best = wiki.penetration_mm;
-        source = 'wiki';
-      } else if (rounds.some((round) => round.unsure && !round.penetration_profiles.length)) stats.noTable.add(`${name.en} (${type})`);
-    }
-    return {
+    // wiki's table of the same belt. Until there is one, the other rounds alone say nothing about a belt
+    // with a round left out.
+    const unsure = rounds.some((round) => round.unsure), missing = rounds.some((round) => round.unsure && !round.penetration_profiles.length);
+    const key = signature(rounds), computed = best;
+    const wiki = unsure ? wikiBelt(previous, name.en, type, key) ?? official.get(key) : undefined;
+    if (wiki) {
+      best = wiki;
+      source = 'wiki';
+    } else if (missing) best = [];
+    // The official table of a single round that decides the belt: marked as well, so a later run finds it
+    // by the belt's rounds when that round is gone or changed elsewhere.
+    else if (rounds.some((round) => round.penetration_source === 'wiki' && decides(tableOf(round), best))) source = 'wiki';
+    const belt = {
       name: name.en, name_zh: name.zh, type,
       projectile_mass: null, muzzle_velocity: null, characteristics: [], fragmentation_penetration_mm: null,
       penetration_profiles: best.length ? [{ mechanism: 'Armor penetration (max.)', angles_deg: ANGLES, penetration_mm: best }] : [],
@@ -395,6 +420,66 @@ export async function main(only = new Set()) {
         ({ name: en, name_zh, type: kind, projectile_mass, muzzle_velocity, characteristics: characteristics.filter((c) => c.label !== 'Caliber') })),
       ...extra,
     };
+    if (unsure && !wiki) open.push({ round: belt, ...owner, name: name.en, type, key, computed, missing, previous: wikiBelt(previous, name.en, type) });
+    return belt;
+  }
+
+  /** Reads the official pages for what is still open: one page for every belt, the vehicles with the most of them first. */
+  async function readOfficialPages() {
+    if (open.length) await fs.mkdir('artifacts/wiki-units', { recursive: true });
+    const take = () => {
+      for (const item of open.splice(0)) {
+        const table = official.get(item.key);
+        if (!table) { open.push(item); continue; }
+        item.round.penetration_profiles = [{ mechanism: item.bullet ? 'Kinetic' : 'Armor penetration (max.)', angles_deg: ANGLES, penetration_mm: table }];
+        item.round.penetration_source = 'wiki';
+        stats.wikiTables++;
+        stats.fromPages++;
+      }
+    };
+    const carried = new Map(), tried = new Set();
+    for (const { id, key } of open) (carried.get(id) ?? carried.set(id, new Set()).get(id)).add(key);
+    let failures = 0;
+    // A page may lack a belt (another weapon variant, an older page): then other vehicles are tried, twice.
+    for (let attempt = 0; attempt < 3 && open.length && failures < 4; attempt++) {
+      const ids = pagesFor(carried, open.map((item) => item.key), tried).slice(0, Math.max(0, pageLimit - tried.size));
+      if (!ids.length) break;
+      let cursor = 0;
+      await Promise.all(Array.from({ length: 4 }, async () => {
+        while (cursor < ids.length && failures < 4) {
+          const id = ids[cursor++];
+          tried.add(id);
+          let html;
+          try {
+            html = await readPage(id);
+          } catch (error) {
+            // The wiki is only a help here: without it approximate tables stay and missing ones stay empty.
+            failures++;
+            stats.unread.push(error.message);
+          }
+          if (!html) continue;
+          stats.pages++;
+          const tables = officialTables(html);
+          for (const item of open) {
+            if (item.id !== id || official.has(item.key)) continue;
+            const table = item.bullet
+              ? tables.find((t) => !t.belt && t.name === item.name && close({ mass: kilograms(t.mass), speed: number(t.speed), massText: t.mass, speedText: t.speed }, item.bullet))?.table
+              : beltTable(tables, item);
+            if (!table) continue;
+            if (plausible(table, item.computed, item.missing)) official.set(item.key, table);
+            else stats.unfit.add(`${id} ${item.name} (${item.type}): official ${table.map((r) => r.by_angle[0]).join('/')}, computed ${item.computed.map((r) => r.by_angle[0]).join('/')}`);
+          }
+        }
+      }));
+      take();
+    }
+    // A belt whose rounds changed keeps the table it had when no page has a newer one.
+    for (const item of open)
+      if (item.previous && plausible(item.previous, item.computed, item.missing)) {
+        item.round.penetration_profiles = [{ mechanism: 'Armor penetration (max.)', angles_deg: ANGLES, penetration_mm: item.previous }];
+        item.round.penetration_source = 'wiki';
+        stats.wikiTables++;
+      } else if (item.missing) stats.noTable.add(`${item.name} (${item.type})`);
   }
 
   /**
@@ -479,8 +564,13 @@ export async function main(only = new Set()) {
         // The weapon's own default belt is "Default".
         const first = bullets[0].bulletName;
         const own = set.key ? locale(`${set.key}/name`) ?? (belts ? beltKind(set.key) : undefined) : undefined;
-        if (belts) rounds.push(beltOf(bullets, own ?? (set.key ? locale(`${first}/name`, first) ?? { en: first, zh: first } : { en: 'Default', zh: '默认' }), previous, { weapon_index: index }));
-        else rounds.push(roundOf(bullets[0], { weapon_index: index }));
+        if (belts) rounds.push(beltOf(bullets, own ?? (set.key ? locale(`${first}/name`, first) ?? { en: first, zh: first } : { en: 'Default', zh: '默认' }), previous, { id, weapon: name.en }, { weapon_index: index }));
+        else {
+          const round = roundOf(bullets[0], { weapon_index: index }), bullet = bulletParams(bullets[0]);
+          rounds.push(round);
+          if (!round.penetration_profiles.length && subCalibre(bullet))
+            open.push({ round, id, weapon: name.en, name: round.name, type: round.type, key: `shell ${signature([round])}`, computed: [], missing: true, bullet });
+        }
         added++;
       }
       if (!added) continue;
@@ -509,9 +599,13 @@ export async function main(only = new Set()) {
     };
     stats.vehicles++;
   }
+  await readOfficialPages();
   ammunition.ground_source = { repository: `https://github.com/${REPO}`, commit, version: vehiclesIndex.version, generated_at: new Date().toISOString(), vehicles: stats.vehicles };
   await fs.writeFile('Data/vehicle-ammunition.json', JSON.stringify(ammunition, null, 2) + '\n');
   console.log(`ground ammunition from the game files: ${stats.vehicles} vehicles, ${stats.weapons} weapons, ${stats.rounds} rounds; sub-calibre tables from the wiki ${stats.wikiTables}, without a table ${stats.noTable.size}`);
+  if (stats.unread.length) console.log(`official pages not read: ${stats.unread.join('; ')}`);
+  if (stats.pages) console.log(`official pages read: ${stats.pages}, tables from them ${stats.fromPages}`);
+  if (stats.unfit.size) console.log(`official tables that do not fit the game's rounds: ${[...stats.unfit].sort().join('; ')}`);
   if (stats.noTable.size) console.log(`no penetration table: ${[...stats.noTable].sort().join(', ')}`);
   return stats;
 }

@@ -88,7 +88,11 @@ export async function displayExterior(host: ExteriorView, url: string, signal: A
     const x = event.clientX - bounds.left, y = event.clientY - bounds.top;
     picker.setFromCamera(new THREE.Vector2(2 * x / bounds.width - 1, 1 - 2 * y / bounds.height), camera);
     const hit = picker.intersectObject(model, true)[0];
-    host.damageHistory.hit = hit ? { point: hit.point.clone(), orientation: camera.quaternion.clone() } : undefined;
+    // Freeze the camera position at click time. The next pick reuses the ray
+    // and OrbitControls can move the camera while the replay is playing.
+    host.damageHistory.hit = hit ? {
+      point: hit.point.clone(), origin: picker.ray.origin.clone(), orientation: camera.quaternion.clone(),
+    } : undefined;
     host.dispatchEvent(new CustomEvent('exteriorshot', { detail: !!hit }));
     playEffect();
   }, tapOptions);

@@ -2,7 +2,7 @@
 // bare address (/tree/); every other language is the same page under its prefix (/en/tree/).
 // Kept free of browser code so the build tools can import it too.
 
-/** localStorage key holding the visitor's language choice ('auto' or a language code). */
+/** Only an explicit override is stored. Otherwise follow the browser's ordered preferences. */
 export const languageStorageKey = 'wt-site-language';
 /** Search engine and link-preview crawlers keep the address they asked for. */
 export const crawlerPattern = /bot|crawl|spider|slurp|preview|facebookexternalhit/i;
@@ -22,20 +22,22 @@ export interface SiteLocale {
   tag: string;
   /** Open Graph locale. */
   og: string;
+  /** Flag shown beside the language in the header's language picker: src/shared/flags/<flag>.svg. */
+  flag: string;
 }
 
 export const siteLocales: readonly SiteLocale[] = [
-  { code: 'zh', name: '简体中文', short: '简中', prefix: '', tag: 'zh-CN', og: 'zh_CN' },
-  { code: 'zh-TW', name: '繁體中文', short: '繁中', prefix: '/zh-tw', tag: 'zh-TW', og: 'zh_TW' },
-  { code: 'en', name: 'English', short: 'EN', prefix: '/en', tag: 'en', og: 'en_US' },
-  { code: 'ru', name: 'Русский', short: 'RU', prefix: '/ru', tag: 'ru', og: 'ru_RU' },
-  { code: 'de', name: 'Deutsch', short: 'DE', prefix: '/de', tag: 'de', og: 'de_DE' },
-  { code: 'fr', name: 'Français', short: 'FR', prefix: '/fr', tag: 'fr', og: 'fr_FR' },
-  { code: 'es', name: 'Español', short: 'ES', prefix: '/es', tag: 'es', og: 'es_ES' },
-  { code: 'pt', name: 'Português', short: 'PT', prefix: '/pt', tag: 'pt-BR', og: 'pt_BR' },
-  { code: 'pl', name: 'Polski', short: 'PL', prefix: '/pl', tag: 'pl', og: 'pl_PL' },
-  { code: 'ja', name: '日本語', short: 'JA', prefix: '/ja', tag: 'ja', og: 'ja_JP' },
-  { code: 'ko', name: '한국어', short: 'KO', prefix: '/ko', tag: 'ko', og: 'ko_KR' },
+  { code: 'zh', name: '简体中文', short: '简中', prefix: '', tag: 'zh-CN', og: 'zh_CN', flag: 'cn' },
+  { code: 'zh-TW', name: '繁體中文', short: '繁中', prefix: '/zh-tw', tag: 'zh-TW', og: 'zh_TW', flag: 'hk' },
+  { code: 'en', name: 'English', short: 'EN', prefix: '/en', tag: 'en', og: 'en_US', flag: 'gb' },
+  { code: 'ru', name: 'Русский', short: 'RU', prefix: '/ru', tag: 'ru', og: 'ru_RU', flag: 'ru' },
+  { code: 'de', name: 'Deutsch', short: 'DE', prefix: '/de', tag: 'de', og: 'de_DE', flag: 'de' },
+  { code: 'fr', name: 'Français', short: 'FR', prefix: '/fr', tag: 'fr', og: 'fr_FR', flag: 'fr' },
+  { code: 'es', name: 'Español', short: 'ES', prefix: '/es', tag: 'es', og: 'es_ES', flag: 'es' },
+  { code: 'pt', name: 'Português', short: 'PT', prefix: '/pt', tag: 'pt-BR', og: 'pt_BR', flag: 'br' },
+  { code: 'pl', name: 'Polski', short: 'PL', prefix: '/pl', tag: 'pl', og: 'pl_PL', flag: 'pl' },
+  { code: 'ja', name: '日本語', short: 'JA', prefix: '/ja', tag: 'ja', og: 'ja_JP', flag: 'jp' },
+  { code: 'ko', name: '한국어', short: 'KO', prefix: '/ko', tag: 'ko', og: 'ko_KR', flag: 'kr' },
 ];
 
 /** Languages served under an address prefix. */
@@ -54,10 +56,12 @@ export function isChineseLanguage(code: SiteLanguage) {
   return code === 'zh' || code === 'zh-TW';
 }
 
+export const traditionalChineseTag = /^zh[-_](?:hant|tw|hk|mo)(?:[-_]|$)/i;
+
 /** Best supported language for a browser language tag such as "pt-BR" or "zh-Hant-HK". */
 export function matchSiteLanguage(tag: string): SiteLanguage | undefined {
   const parts = tag.toLowerCase().split(/[-_]/);
-  if (parts[0] === 'zh') return parts.some((part) => ['tw', 'hk', 'mo', 'hant'].includes(part)) ? 'zh-TW' : 'zh';
+  if (parts[0] === 'zh') return traditionalChineseTag.test(tag) ? 'zh-TW' : 'zh';
   return siteLanguageCodes.find((code) => code === parts[0]);
 }
 

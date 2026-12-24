@@ -1,6 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseRadar, parseLocalization } from '../tools/aircraft-radars.mjs';
+import { parseRadar, parseLocalization, parseEsm } from '../tools/aircraft-radars.mjs';
+test('passive radar intercept uses receiver distances and only selected search patterns', () => {
+  const common = { targetSignatureType: 'radarIntercept', active: false, receiver: {range: 100000, rangeMax: 250000} };
+  const sensor = {type: 'radar', transivers: { common }, scopeRangeSets: { search: { range1: 200000 } },
+    scanPatternSets: { search: {scanPattern1:'searchWide'} },
+    scanPatterns: {searchWide: {azimuthLimits:[-30,30],elevationLimits:[-30,30],period:0.5}, track:{}},
+    fsms: {actions: {updateTargetOfInterest: {limit:100}}}};
+  const data = parseEsm(sensor);
+  assert.deepEqual([data.range, data.maximum, data.scales, data.targetLimit], [100000,250000,[200000],100]);
+  assert.deepEqual(data.scans.map(x=>x.key), ['searchWide']);
+  common.active = true;
+  assert.equal(parseEsm(sensor), null);
+});
 const fixture = () => ({
   type: 'radar',
   name: 'Test radar',

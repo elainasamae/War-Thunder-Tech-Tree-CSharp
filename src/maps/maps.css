@@ -10,6 +10,8 @@ button[aria-pressed='true'] { color: var(--accent); background: var(--accent-sof
 button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 .maps-page {
+  --map-team-1: #2897ff;
+  --map-team-2: #ff4c28;
   --team-1: light-dark(#2f6fd0, #5b9cf0);
   --team-2: light-dark(#c7382d, #ef6a5a);
   --map-ground: light-dark(#dfe2d6, #1a2027);
@@ -34,7 +36,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .maps-search { display: flex; align-items: center; gap: 8px; margin: 10px; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--radius); color: var(--muted); background: var(--surface-soft); }
 .maps-search input { flex: 1; min-width: 0; border: 0; background: transparent; padding: 8px 0; outline: none; font-size: 13px; }
 .maps-select { display: none; }
-.maps-items { overflow: auto; padding: 0 6px 6px; display: grid; gap: 2px; align-content: start; }
+.maps-items { overflow: auto; padding: 0 6px 6px; display: grid; grid-auto-rows: max-content; gap: 2px; align-content: start; }
 .maps-item { justify-content: space-between; text-align: left; border-color: transparent; background: transparent; padding: 7px 9px; color: var(--muted); }
 .maps-item span { display: grid; gap: 1px; min-width: 0; }
 .maps-item b { font-weight: 500; font-size: 13px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -69,13 +71,17 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .maps-grid line { stroke: rgba(255, 255, 255, 0.28); }
 :root[data-theme='light'] .maps-grid line { stroke: rgba(30, 36, 44, 0.25); }
 .maps-grid-label text { fill: var(--accent); font-family: var(--font-mono); font-weight: 600; paint-order: stroke; stroke: var(--map-label-halo); stroke-width: 0.35%; }
-.maps-capture circle, .maps-capture rect, .maps-capture ellipse { fill: rgba(224, 165, 38, 0.25); stroke: #e0a526; }
-.maps-capture text { fill: #fff; font-weight: 700; paint-order: stroke; stroke: rgba(0, 0, 0, 0.7); stroke-width: 0.4%; }
-.maps-capture.team-1 circle, .maps-capture.team-1 rect, .maps-capture.team-1 ellipse { fill: color-mix(in srgb, var(--team-1) 25%, transparent); stroke: var(--team-1); }
-.maps-capture.team-2 circle, .maps-capture.team-2 rect, .maps-capture.team-2 ellipse { fill: color-mix(in srgb, var(--team-2) 25%, transparent); stroke: var(--team-2); }
-.maps-spawn > rect { stroke: rgba(255, 255, 255, 0.9); }
-.maps-spawn.team-1 > rect { fill: var(--team-1); }
-.maps-spawn.team-2 > rect { fill: var(--team-2); }
+.maps-capture { color: white; }
+.maps-capture.team-1 { color: var(--map-team-1); }
+.maps-capture.team-2 { color: var(--map-team-2); }
+.maps-capture :is(circle, rect, ellipse) {
+  fill: currentColor;
+  fill-opacity: 0.125;
+  stroke: currentColor;
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 1px #0009);
+}
 .maps-track path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .maps-track-halo { stroke: rgba(10, 12, 14, 0.75); }
 .maps-track-start { stroke: rgba(10, 12, 14, 0.75); }
@@ -107,7 +113,6 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .maps-track.team-2 .maps-track-head { fill: var(--team-2); }
 .maps-replay-toggle { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--text-secondary); white-space: nowrap; cursor: pointer; }
 .maps-replay-toggle input { accent-color: var(--accent); }
-.maps-spawn-tank { fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; }
 
 .maps-zoom { position: absolute; right: 10px; top: 10px; display: flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-floating); }
 .maps-zoom button { border: 0; background: transparent; padding: 5px; }
@@ -171,9 +176,9 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .maps-points small { color: var(--muted); }
 .maps-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 12px; color: var(--text-secondary); }
 .maps-legend i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; vertical-align: -1px; border-radius: 50%; }
-.lg-capture { background: #e0a526; }
-.lg-team-1 { background: var(--team-1); }
-.lg-team-2 { background: var(--team-2); }
+.maps-legend .lg-capture { background: #fff; border: 1px solid #0008; transform: rotate(45deg); border-radius: 0; }
+.lg-team-1 { background: var(--map-team-1); }
+.lg-team-2 { background: var(--map-team-2); }
 .maps-legend .lg-outside { border-radius: 2px; background: rgba(10, 12, 14, 0.5); border: 1px solid var(--accent); }
 .maps-note { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.7; color: var(--muted); }
 
@@ -195,6 +200,9 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
   .maps-segment button { flex: 1; min-height: 40px; }
   .maps-view { height: auto; min-height: 0; }
   .maps-svg { aspect-ratio: 1; height: auto; }
+  /* Keep the top row of icons clear on narrow maps. */
+  .maps-view { display: flex; flex-direction: column; }
+  .maps-zoom { position: static; order: -1; align-self: flex-end; margin: 5px; }
   /* On phones the controls sit under the map instead of over it. */
   .maps-overlay, .maps-corner { position: static; margin-top: 8px; }
   .maps-layers { display: flex; flex-wrap: wrap; gap: 4px 14px; }
@@ -220,12 +228,19 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .maps-kind button { padding: 4px 14px; font-size: 13px; }
 
 /* Air simulator maps */
+@media (min-width: 801px) {
+  .maps-sim-layout .maps-view { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr); }
+  .maps-sim-layout .maps-svg { grid-area: 2 / 1 / 3 / -1; min-height: 0; }
+  .maps-sim-layout .maps-corner, .maps-sim-layout .maps-zoom { position: static; align-self: center; margin: 5px; }
+  .maps-sim-layout .maps-layers { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; }
+}
 .air-mode { font-size: 12px; color: var(--text-secondary); }
-.maps-airbase .air-ccrp circle { fill: #e0a526; stroke: rgba(0, 0, 0, 0.8); }
-.maps-airbase .air-ccrp text { fill: #111; stroke: none; font-weight: 800; }
+.maps-airbase .air-ccrp circle { fill: #15202e; stroke: currentColor; }
+.maps-airbase .air-ccrp text { stroke: #15202e; stroke-width: 3px; font-weight: 800; }
 .air-ccrp-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; margin: 0; padding: 0; list-style: none; font-size: 13px; }
 .air-ccrp-legend li { display: flex; align-items: center; gap: 8px; }
-.air-ccrp-legend b { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #e0a526; color: #111; font-size: 12px; }
+.air-ccrp-legend b { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; }
+.air-ccrp-legend img { border-radius: 50%; background: #15202e; }
 .air-fields { margin: 0 0 8px; padding: 6px 10px; border-left: 3px solid var(--line); border-radius: var(--radius); background: var(--surface-soft); font-size: 12px; }
 .air-fields.team-1 { border-left-color: var(--team-1); }
 .air-fields.team-2 { border-left-color: var(--team-2); }
@@ -233,14 +248,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .air-fields p { margin: 2px 0; color: var(--text-secondary); font-family: var(--font-mono); overflow-wrap: anywhere; }
 .air-fields p span { display: inline-block; min-width: 3em; color: var(--text); font-family: var(--font-sans, inherit); }
 .air-fields-note { margin: 0 0 8px; font-size: 11px; }
-.air-airfield-halo { fill: none; stroke: rgba(0, 0, 0, 0.75); stroke-linecap: round; }
-.air-airfield-mark { fill: none; stroke-linecap: round; }
-.air-airfield.team-1 .air-airfield-mark { stroke: var(--team-1); }
-.air-airfield.team-2 .air-airfield-mark { stroke: var(--team-2); }
-.air-carrier path, .air-carrier rect { stroke: rgba(0, 0, 0, 0.75); }
-.air-carrier.team-1 path { fill: var(--team-1); }
-.air-carrier.team-2 path { fill: var(--team-2); }
-.air-carrier rect { fill: #e8edf2; }
+.air-carrier, .air-contact, .air-ccrp { filter: drop-shadow(0 1px 1px #000d); }
 .air-ccrp-legend { grid-template-columns: minmax(0, 1fr); }
 .air-ccrp-legend li { align-items: flex-start; }
 .air-ccrp-legend b { flex: none; }
@@ -290,8 +298,8 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .maps-object-key { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .85rem; margin: 0 0 .4rem; }
 .maps-object-key span { display: inline-flex; align-items: center; gap: .3rem; }
 .maps-object-key i { width: .6rem; height: .6rem; border-radius: 50%; background:#536169; }
-.maps-object-key .side-one { background:#1662ad; }
-.maps-object-key .side-two { background:#b63430; }
+.maps-object-key .side-one { background:var(--map-team-1); }
+.maps-object-key .side-two { background:var(--map-team-2); }
 .maps-air-objects [role="button"] { cursor: pointer; }
 .maps-symbol-label { font: 700 13px system-ui,sans-serif; fill: white; stroke: #22303b; stroke-width: 2.5px; paint-order: stroke; }
 .maps-air-br { display:flex; align-items:baseline; flex-wrap:wrap; gap:5px 12px; margin-top:8px; padding:10px 12px; border:1px solid var(--line); border-radius:6px; background:var(--surface); font-size:14px; }

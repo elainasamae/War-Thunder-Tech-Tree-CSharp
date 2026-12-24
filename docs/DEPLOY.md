@@ -4,7 +4,7 @@
 
 ## 当前部署
 
-- 访问地址：`http://43.167.4.4/`
+- 访问地址：`http://site.example.invalid/`
 - 服务器：Rocky Linux，使用已有 Nginx。
 - 发布目录：`/var/www/war-thunder-tech-tree/releases/20261001T095850Z`。
 - 上一版保留于：`/var/www/war-thunder-tech-tree/releases/20261001T094548Z`，可用于回退。
@@ -59,10 +59,10 @@ WTWIKI 主站上的 `/shot/` 由 34 的 `/srv/model-data/wtwiki-models` 提供�
 ```sh
 nginx -t
 systemctl reload nginx
-curl -I http://127.0.0.1/ -H 'Host: 43.167.4.4'
+curl -I http://127.0.0.1/ -H 'Host: site.example.invalid'
 ```
 
-最后从外部访问 `http://43.167.4.4/`，验证主页、国家切换、搜索、详情、改装件和挂载浮层。发布前记录原 `current` 指向；需要回退时将链接原子切换到该旧版本即可。
+最后从外部访问 `http://site.example.invalid/`，验证主页、国家切换、搜索、详情、改装件和挂载浮层。发布前记录原 `current` 指向；需要回退时将链接原子切换到该旧版本即可。
 
 ## 更新日志（每日自动汇总）
 

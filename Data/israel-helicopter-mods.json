@@ -295,7 +295,7 @@
       "mod_count": 14,
       "total_research_rp": 295000,
       "total_purchase_sl": 437000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "ah_1g_iaf": {
       "vehicle": "Tzefa A",
@@ -595,7 +595,7 @@
       "mod_count": 13,
       "total_research_rp": 112500,
       "total_purchase_sl": 208500,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "ah_1q_iaf": {
       "vehicle": "Tzefa B",
@@ -842,7 +842,7 @@
       "mod_count": 12,
       "total_research_rp": 278000,
       "total_purchase_sl": 427000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "ah_60_iaf": {
       "vehicle": "AH-60",
@@ -1136,7 +1136,7 @@
               "ge_cost": 350,
               "stores": {
                 "options": [
-                  "长钉 ER 反坦克导弹"
+                  "长钉 ER 空对地导弹"
                 ]
               }
             },
@@ -1185,17 +1185,35 @@
               "ge_cost": 1300,
               "stores": {
                 "options": [
-                  "长钉 ER 反坦克导弹"
+                  "长钉 ER 空对地导弹"
+                ]
+              }
+            },
+            {
+              "mod_id": "atgm_spike_x4_mitl",
+              "name": "Spike ER /4 (MITL)",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/atgm_heli_preset.png",
+              "tier": 4,
+              "column": 3,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "stores": {
+                "options": [
+                  "长钉 ER (MITL) 空对地导弹"
                 ]
               }
             }
           ]
         }
       ],
-      "mod_count": 18,
+      "mod_count": 19,
       "total_research_rp": 306000,
       "total_purchase_sl": 453000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "ah_64a_iaf": {
       "vehicle": "Peten",
@@ -1443,7 +1461,7 @@
       "mod_count": 14,
       "total_research_rp": 302000,
       "total_purchase_sl": 444000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "ah_64a_peten_iaf": {
       "vehicle": "AH-64A Peten",
@@ -1691,7 +1709,7 @@
       "mod_count": 14,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "ah_64d_i_saraph": {
       "vehicle": "Saraph",
@@ -1923,29 +1941,46 @@
             {
               "mod_id": "atgm_spike_nlos",
               "name": "Spike NLOS",
-              "name_zh": "长钉 NLOS",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/atgm_heli_preset.png",
               "tier": 4,
+              "column": 1,
               "research_display": "49,000",
               "research_rp": 49000,
               "purchase_display": "72,000",
               "purchase_sl": 72000,
               "ge_display": "or 1,000",
               "ge_cost": 1000,
-              "column": 1,
               "stores": {
                 "options": [
                   "长钉 NLOS 空对地导弹"
+                ]
+              }
+            },
+            {
+              "mod_id": "atgm_spike_nlos_mitl",
+              "name": "Spike NLOS (MITL)",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/atgm_heli_preset.png",
+              "tier": 4,
+              "column": 2,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "stores": {
+                "options": [
+                  "长钉 NLOS (MITL) 空对地导弹"
                 ]
               }
             }
           ]
         }
       ],
-      "mod_count": 14,
+      "mod_count": 15,
       "total_research_rp": 301000,
       "total_purchase_sl": 444000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "md_500_tow_late": {
       "vehicle": "Lahatut",
@@ -2066,7 +2101,7 @@
       "mod_count": 7,
       "total_research_rp": 267000,
       "total_purchase_sl": 417000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     }
   }
 }

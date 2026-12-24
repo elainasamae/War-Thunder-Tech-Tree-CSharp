@@ -33,6 +33,8 @@ export interface Rocket {
   distFromCmToStab?: number;
   thrustVectoringAngle?: number;
   CxK?: number;
+  /** Thrust multiplier by outside pressure: [pressure Pa, multiplier, …], linear in pressure. */
+  extPressureToThrustMult?: number[];
   force: number;
   force1?: number;
   force2?: number;
@@ -55,19 +57,13 @@ export interface Rocket {
   guidanceType?: string;
   controlSensitivity?: number;
   guidance?: {
-    guidanceAutopilot?: {
-      reqAccelMax?: number;
-      propNavMult?: number;
-      timeOut?: number;
-      loftEnabled?: boolean;
-      loftElevation?: number;
-      loftTargetElevation?: number;
-      loftAngleToAccelMult?: number;
-      loftTargetOmegaMax?: number;
-    };
+    guidanceAutopilot?: Autopilot;
+    /** Newer game data name for the same block (with gain schedules and AoA limits). */
+    selfHomingAutopilot?: Autopilot;
     propulsionAutopilot?: Record<string, IgnitionConditions & Record<string, unknown>>;
     radarSeeker?: {
       active?: boolean;
+      semiActive?: boolean;
       angleMax?: number;
       lockAngleMax?: number;
       receiver?: { range?: number };
@@ -81,6 +77,35 @@ export interface Rocket {
     opticalSeeker?: { targetSignatureType?: string; lockAngleMax?: number; angleMax?: number };
     laserSeeker?: unknown;
   };
+}
+export interface Autopilot {
+  reqAccelMax?: number;
+  propNavMult?: number;
+  timeOut?: number;
+  loftEnabled?: boolean;
+  loftElevation?: number;
+  loftTargetElevation?: number;
+  loftAngleToAccelMult?: number;
+  loftTargetOmegaMax?: number;
+  limitAoa?: boolean;
+  aoaMax?: number;
+  /** timeToHitToGainN / timeToGainN: [time to hit or flight time s, gain]. */
+  [schedule: string]: unknown;
+}
+/** A gain schedule of the autopilot (`timeToHitToGain` or `timeToGain` points), linear between points. */
+export function gainSchedule(ap: Autopilot | undefined, prefix: string, x: number) {
+  const points: [number, number][] = [];
+  for (let i = 0; ap && Array.isArray(ap[prefix + i]); i++) points.push(ap[prefix + i] as [number, number]);
+  if (!points.length) return 1;
+  points.sort((a, b) => a[0] - b[0]);
+  if (!(x > points[0][0])) return x === Infinity ? points[points.length - 1][1] : points[0][1];
+  if (x >= points[points.length - 1][0]) return points[points.length - 1][1];
+  for (let i = 1; i < points.length; i++)
+    if (x <= points[i][0]) {
+      const [a, fa] = points[i - 1], [b, fb] = points[i];
+      return fa + ((fb - fa) * (x - a)) / (b - a);
+    }
+  return 1;
 }
 export type MissileCategory = 'air-to-ground' | 'air-to-air' | 'surface-to-air';
 export interface Missile {
@@ -224,7 +249,8 @@ export function guidance(m: Missile) {
   if (signature === 'infrared' || r.guidanceType === 'ir' || r.guidanceType === 'infrared')
     return '红外';
   if (r.guidanceType === 'optical') return m.category === 'air-to-ground' ? '光学' : '红外';
-  if (r.guidance?.radarSeeker?.active) return '主动雷达';
+  // Current game data marks an active seeker with semiActive: false (older data: active: true).
+  if (r.guidance?.radarSeeker?.active || r.guidance?.radarSeeker?.semiActive === false) return '主动雷达';
   if (r.guidanceType === 'radar')
     return m.category === 'air-to-ground' ? '雷达 / 反辐射' : '半主动雷达';
   if (r.guidanceType === 'saclos') return '半自动指令';
@@ -247,6 +273,23 @@ export function atmosphere(height: number) {
     density: pressure / (287.05 * temperature),
     sound: Math.sqrt(1.4 * 287.05 * temperature),
   };
+}
+/** The game's thrust multiplier at the outside pressure of `air` (extPressureToThrustMult; 1 without it). */
+export function thrustMultiplier(r: Rocket, air: { density: number; sound: number }) {
+  const table = r.extPressureToThrustMult;
+  if (!Array.isArray(table) || table.length < 4) return 1;
+  const pressure = (air.density * air.sound * air.sound) / 1.4;
+  const points: [number, number][] = [];
+  for (let i = 0; i + 1 < table.length; i += 2) points.push([table[i], table[i + 1]]);
+  points.sort((a, b) => a[0] - b[0]);
+  if (pressure <= points[0][0]) return points[0][1];
+  if (pressure >= points[points.length - 1][0]) return points[points.length - 1][1];
+  for (let i = 1; i < points.length; i++)
+    if (pressure <= points[i][0]) {
+      const [a, fa] = points[i - 1], [b, fb] = points[i];
+      return fa + ((fb - fa) * (pressure - a)) / (b - a);
+    }
+  return 1;
 }
 /**
  * Propulsions after the first that wait for ignition conditions (the game's dual-pulse motors): the
@@ -372,7 +415,8 @@ export function simulate(missile: Missile, c: Conditions, dt = 0.02): Flight {
   const gimbal = r.guidance?.radarSeeker?.angleMax ?? r.guidance?.opticalSeeker?.angleMax;
   let seen = false,
     lockLost = false;
-  const ap = r.guidance?.guidanceAutopilot;
+  // Current game data calls the block selfHomingAutopilot; older data guidanceAutopilot.
+  const ap = r.guidance?.guidanceAutopilot ?? r.guidance?.selfHomingAutopilot;
   // Missiles with inertial navigation (often with a launcher datalink) can be fired off the target's
   // bearing: until the target first comes within the seeker's field of view they turn toward it at full
   // command, after which proportional navigation takes over. Others rely on proportional navigation only.
@@ -435,6 +479,7 @@ export function simulate(missile: Missile, c: Conditions, dt = 0.02): Flight {
       }
     }
     const mot = motor(r, t, ignitions);
+    mot.thrust *= thrustMultiplier(r, air);
     // Closest approach over the last step, not only at its ends (20 m pass at Mach 3 per step).
     let stepClosest = distance,
       k = 1;
@@ -491,7 +536,9 @@ export function simulate(missile: Missile, c: Conditions, dt = 0.02): Flight {
       const omega = cross(rel, rv).map((x) => x / (distance * distance)) as V;
       const closing = Math.max(0, -dot(rel, rv) / distance);
       const turn = cross(omega, v.map((x) => x / speed) as V);
-      steering = turn.map((x) => x * (ap?.propNavMult ?? 3) * closing) as V;
+      // Gain schedules of the game data: by time to hit and by flight time (our reading of them).
+      const gain = gainSchedule(ap, 'timeToHitToGain', closing > 0 ? distance / closing : Infinity) * gainSchedule(ap, 'timeToGain', t);
+      steering = turn.map((x) => x * (ap?.propNavMult ?? 3) * closing * gain) as V;
       if (lofting && ap) {
         const deg = 180 / Math.PI;
         const elevation = Math.atan2(rel[1], Math.hypot(rel[0], rel[2])) * deg;
@@ -620,7 +667,7 @@ export function simulate(missile: Missile, c: Conditions, dt = 0.02): Flight {
   }
   if (outcome !== 'hit') {
     outcome = lockLost && reason.startsWith('脱锁') ? 'lockLost' : 'miss';
-    const nearest = `最近 ${closest < 1000 ? `${closest.toFixed(0)} m` : `${(closest / 1000).toFixed(1)} km`}`;
+    const nearest = `最近距离 ${closest < 1000 ? `${closest.toFixed(0)} m` : `${(closest / 1000).toFixed(1)} km`}`;
     reason = outcome === 'lockLost' ? `${reason}（${nearest}）` : `未命中：${reason}（${nearest}）`;
   }
   return {

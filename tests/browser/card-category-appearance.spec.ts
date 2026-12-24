@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 const cards = [
   { id: 'kfir_canard', kind: 'premium', category: '★ 金币', name: '幼狮 (鸭翼)', br: '11.3' },
   { id: 'kfir_c2', kind: 'special', category: '活动', name: '幼狮 C.2', br: '11.7' },
-  { id: 'mig_21_2000_iaf', kind: 'squadron', category: '联队', name: '米格-21 2000', br: '11.7' },
+  { id: 'mig_21_2000_iaf', kind: 'squadron', category: '联队', name: '\uf059米格-21 2000', br: '11.7' },
 ];
 const palettes = {
   light: {
@@ -48,8 +48,13 @@ for (const width of [1440, 390]) {
         );
         await expect(card.locator('.vehicle-name')).toHaveText(data.name);
         await expect(card.locator('.card-top b')).toHaveText(data.br);
-        await expect(card.locator('.card-cost')).toContainText('SL');
-        expect(await card.evaluate((el) => (el as HTMLElement).offsetHeight)).toBe(98);
+        if (data.kind === 'special') {
+          await expect(card.locator('.card-cost')).toHaveCount(0);
+        } else {
+          await expect(card.locator('.wt-card-sl [aria-label="SL"]')).toBeVisible();
+          await expect(card.locator('.wt-card-rp')).toHaveCount(data.kind === 'squadron' ? 0 : 1);
+        }
+        expect(await card.evaluate((el) => (el as HTMLElement).offsetHeight)).toBe(76);
         const background = await card.evaluate((el) => getComputedStyle(el).backgroundImage);
         if (data.kind === 'special' || data.kind === 'squadron') {
           for (const color of palettes[theme][data.kind]) expect(background).toContain(color);
@@ -66,7 +71,12 @@ for (const width of [1440, 390]) {
         });
         await card.locator('.vehicle-select').click();
         await expect(card.locator('.vehicle-select')).toHaveAttribute('aria-pressed', 'true');
+        if (data.kind === 'squadron') {
+          await expect(page.locator('.wt-squad-stat strong')).toHaveText('550,000');
+          await expect(page.locator('.rp-total')).toHaveText('0');
+        }
         await card.locator('.vehicle-select').click();
+        await expect(page.locator('.wt-squad-stat')).toHaveCount(0);
         await expect(card.locator('.vehicle-select')).toHaveAttribute('aria-pressed', 'false');
         expect(await card.evaluate((el) => getComputedStyle(el).backgroundImage)).toBe(background);
         await card.locator('.card-info').click();

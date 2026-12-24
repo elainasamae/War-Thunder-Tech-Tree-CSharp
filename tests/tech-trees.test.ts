@@ -154,6 +154,31 @@ test('new vehicles are placed where the game shows them, moved ones follow their
   );
 });
 
+test('event rewards and gifts shown only once bought are added, test units and race copies are not', () => {
+  const { tree, costs } = setup();
+  const branch = {
+    range: [
+      { t_a: { rank: 1 } },
+      {
+        t_p: { rank: 1, reqAir: '' },
+        t_reward: { rank: 2, reqAir: '', showOnlyWhenBought: true, event: 'winter_event', gift: 'event' },
+        t_pack: { rank: 2, reqAir: '', showOnlyWhenBought: true, gift: 'pack' },
+        t_reward_race: { rank: 2, reqAir: '', showOnlyWhenBought: true, gift: 'event' },
+        t_killstreak: { rank: 2, reqAir: '', showOnlyWhenBought: true },
+      },
+    ],
+  };
+  for (const id of ['t_reward', 't_pack', 't_reward_race', 't_killstreak']) costs.set(id, cost(4, 0, 0, { costGold: 3000, gift: 'pack', showOnlyWhenBought: true }));
+  const result = syncTree(tree, branch, costs, names, '9.9.9');
+  assert.deepEqual(result.added, ['t_reward', 't_pack']);
+  const reward = tree.vehicles.find((v) => v.unit_id === 't_reward')!;
+  assert.equal(reward.tree_section, 'premium');
+  assert.equal(reward.requirement_id, null);
+  // Kind as for the gifts already listed; a pack price is no direct Golden Eagle offer.
+  assert.equal(reward.premium_kind, 'premium');
+  assert.equal(reward.purchase_ge, null);
+});
+
 test('a tree in step with the game stays as it is', () => {
   const { branch, tree, costs } = setup();
   syncTree(tree, branch, costs, names, '9.9.9');

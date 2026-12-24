@@ -59,7 +59,7 @@ export const CCRP_EFFECTS = [
   '受损越重，维修越慢（最多 10 倍）',
   '受损越重，整个机场回血越慢（最多 10 倍）',
 ];
-export const ROW_LABELS: Record<number, string> = { 1: '底线', 2: '中段', 3: '前沿' };
+export const ROW_LABELS: Record<number, string> = { 1: '底线', 2: '中线', 3: '前沿' };
 export const ROW_KEYS: AirRow[] = ['far', 'mid', 'near'];
 
 export const tierLabel = (tier: AirTier) =>

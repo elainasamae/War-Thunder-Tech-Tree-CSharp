@@ -83,7 +83,7 @@ export const Scene3D = forwardRef<SceneHandle, Props>(function Scene3D(props, re
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setClearColor(0xe9ebe4);
-    renderer.domElement.setAttribute('aria-label', '三维弹道场景，拖动彩色箭头移动点位');
+    renderer.domElement.setAttribute('aria-label', uiText('三维弹道场景，拖动彩色箭头移动点位'));
     renderer.domElement.dataset.testid = 'scene-canvas';
     element.prepend(renderer.domElement);
     const scene = new THREE.Scene();

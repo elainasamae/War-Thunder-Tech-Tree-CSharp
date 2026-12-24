@@ -9,7 +9,10 @@ CREATE TABLE IF NOT EXISTS winrate_monthly (
   -- YYYY-MM, London time
   month CHAR(7) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
   -- battles: battles per whole room BR (in games); nation: wins and games per nation and whole room BR;
+  -- br_battles and br_nation: separate counters for known individual BRs (bracket = BR * 10).
+  -- Never add these to the whole-BR totals. Older samples may have only whole-BR counters.
   -- tank: wins and games per main battle tank from 12.0 (bracket 0); tank_battles: battles with one
+  -- premium: the same per premium vehicle from 11.7 that is not counted as a tank (since 2026-12-24)
   kind VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
   bracket TINYINT UNSIGNED NOT NULL,
   -- Nation code or vehicle id; empty for battle counts.

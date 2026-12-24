@@ -5,6 +5,30 @@ import { gunzipSync } from 'node:zlib';
 import { readVehicleDetail } from '../src/tree/detailData';
 import type { JsonObject } from '../src/tree/types';
 
+test('each released tech tree vehicle has a usable performance record and matching detail file', () => {
+  const read = (file: string) => JSON.parse(readFileSync(`Data/${file}`, 'utf8'));
+  const { countries } = read('countries.json');
+  const { vehicles } = read('vehicle-specifications.json');
+  const { tabs } = read('vehicle-details/index.json');
+  const metadata = new Set(['vehicle', 'source_url', 'source', 'fetch_status', 'aircraft', 'naval']);
+  for (const { code, types } of countries) {
+    for (const type of Object.keys(types)) {
+      const tree = read(`${code}-${type}.json`);
+      for (const { unit_id: id, in_development } of tree.vehicles) {
+        if (in_development) continue;
+        const record = vehicles[id];
+        assert.ok(record, `Missing performance record for ${id}`);
+        assert.ok(Object.entries(record).some(([key, value]) =>
+          !metadata.has(key) && value != null && (typeof value !== 'object' || Object.keys(value).length > 0)
+        ), `Empty performance record for ${id}`);
+        const file = `vehicle-details/specifications-${tabs.specifications}/${id}.json`;
+        assert.deepEqual(read(file), record, file);
+        assert.deepEqual(JSON.parse(gunzipSync(readFileSync(`Data/${file}.gz`)).toString()), record, file);
+      }
+    }
+  }
+});
+
 test('detail loads only the selected vehicle and does not request the full dataset', async () => {
   const requests: string[] = [];
   const expected = { slot_count: 15, weapons: [{ name: 'AIM-9L', available_slots: [1, 3] }] };
@@ -39,7 +63,7 @@ test('failed or incompatible manifests and unavailable shards fall back to exist
   }
 });
 
-test('generated F-15E and helicopter data preserve every weapon and hardpoint with cached PNGs', () => {
+test('generated F-15E and helicopter data preserve every weapon, hardpoint and cached or official icon', () => {
   const manifest = JSON.parse(readFileSync('Data/vehicle-details/index.json', 'utf8'));
   const original = JSON.parse(readFileSync('Data/aircraft-loadouts.json', 'utf8'));
   const icons = JSON.parse(readFileSync('Data/weapon-icons/cache/index.json', 'utf8')).icons;
@@ -52,6 +76,11 @@ test('generated F-15E and helicopter data preserve every weapon and hardpoint wi
     }
     assert.deepEqual(shard, expected, id);
     for (const weapon of shard.weapons as JsonObject[]) {
+      if (String(weapon.icon_url).startsWith('https://')) {
+        assert.match(String(weapon.icon_url), /^https:\/\/static\.encyclopedia\.warthunder\.com\/gui_skin\/[\w-]+\.png$/);
+        assert.equal(icons[String(weapon.icon_url)], undefined);
+        continue;
+      }
       assert.match(String(weapon.icon_url), /^\/weapon-icons\//);
       const png = readFileSync(`Data${weapon.icon_url}`);
       assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');

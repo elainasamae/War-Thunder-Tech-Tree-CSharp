@@ -22,7 +22,10 @@ for (const offline of [false, true])
       offline ? route.abort() : route.fulfill({ body: png, headers: { 'Content-Type': 'image/png', 'Access-Control-Allow-Origin': '*' } }),
     );
     await page.route(/https:\/\/fonts\./, (route) => route.abort());
+    await page.addInitScript((theme) => localStorage.setItem('wt-theme', theme), offline ? 'dark' : 'light');
     await page.goto('/tree/');
+    // A transparent body must not turn the theme's actual page colour black in the JPEG.
+    await page.addStyleTag({ content: 'body { background: transparent !important; }' });
     const plan = page.getByRole('region', { name: '研发计划' });
     const exportButton = plan.getByRole('button', { name: '导出图片' });
     // The whole tree exports even before anything is chosen.
@@ -42,7 +45,28 @@ for (const offline of [false, true])
     expect(size.width).toBeGreaterThanOrEqual(tree.w);
     expect(size.height).toBeGreaterThan(tree.h);
     expect(bytes.length).toBeLessThan(8 * 1048576);
+    const difference = await page.evaluate(async (jpeg) => {
+      const image = new Image();
+      image.src = 'data:image/jpeg;base64,' + jpeg;
+      await image.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 1;
+      const ctx = canvas.getContext('2d')!;
+      ctx.fillStyle = getComputedStyle(document.documentElement).backgroundColor;
+      ctx.fillRect(0, 0, 1, 1);
+      const expected = ctx.getImageData(0, 0, 1, 1).data;
+      if (expected[3] !== 255) throw new Error('Expected an opaque theme background');
+      const errors = [8, image.naturalHeight - 8].map((y) => {
+        ctx.drawImage(image, 8, y, 1, 1, 0, 0, 1, 1);
+        const actual = ctx.getImageData(0, 0, 1, 1).data;
+        return Math.max(...[0, 1, 2].map((i) => Math.abs(actual[i] - expected[i])));
+      });
+      return Math.max(...errors);
+    }, bytes.toString('base64'));
+    expect(difference).toBeLessThan(6);
     // The live tree is left as it was (lazy pictures, stylesheet-coloured lines).
+    await expect(page.locator('.tree-canvas')).toHaveCount(1);
+    await expect(page.locator('.plan-bar')).toHaveCount(1);
     expect(await page.locator('.tree-lines > path[stroke]').count()).toBe(0);
     await expect(exportButton).toBeEnabled();
     expect(errors).toEqual([]);

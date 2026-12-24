@@ -8,12 +8,12 @@
   "vehicle_type_name": "空军",
   "scope": "Researchable and premium/special vehicles",
   "summary": {
-    "vehicle_count": 165,
-    "researchable_vehicle_count": 116,
-    "premium_vehicle_count": 49,
+    "vehicle_count": 167,
+    "researchable_vehicle_count": 117,
+    "premium_vehicle_count": 50,
     "group_count": 28,
-    "total_research_rp": 9533700,
-    "total_purchase_sl": 30400710,
+    "total_research_rp": 9954600,
+    "total_purchase_sl": 31424900,
     "missing_research_count": 0
   },
   "groups": {
@@ -217,9 +217,9 @@
       "image_url": "https://static.encyclopedia.warthunder.com/slots/gladiator_mk2_france.png",
       "url": "https://wiki.warthunder.com/unit/gladiator_mk2_france",
       "tree_order": 3,
-      "research_display": "0",
-      "research_rp": 0,
-      "fetch_status": "Research field not found; stored as 0",
+      "research_display": "4,000",
+      "research_rp": 4000,
+      "fetch_status": "OK",
       "battle_rating_ab": "1.7",
       "battle_rating_rb": "1.3",
       "battle_rating_sb": "1.3",
@@ -229,7 +229,9 @@
         "name_zh": "战斗机",
         "icon": "fighter",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_sl": 2100,
+      "purchase_display": "2,100"
     },
     {
       "rank": "I",
@@ -317,9 +319,9 @@
       "image_url": "https://static.encyclopedia.warthunder.com/slots/hp_12.png",
       "url": "https://wiki.warthunder.com/unit/hp_12",
       "tree_order": 6,
-      "research_display": "0",
-      "research_rp": 0,
-      "fetch_status": "Research field not found; stored as 0",
+      "research_display": "2,900",
+      "research_rp": 2900,
+      "fetch_status": "OK",
       "battle_rating_ab": "1.0",
       "battle_rating_rb": "1.0",
       "battle_rating_sb": "1.0",
@@ -329,7 +331,9 @@
         "name_zh": "轰炸机",
         "icon": "bomber",
         "color": "#a3b1ff"
-      }
+      },
+      "purchase_sl": 700,
+      "purchase_display": "700"
     },
     {
       "rank": "I",
@@ -349,9 +353,9 @@
       "image_url": "https://static.encyclopedia.warthunder.com/slots/gladiator_mk2_silver.png",
       "url": "https://wiki.warthunder.com/unit/gladiator_mk2_silver",
       "tree_order": 7,
-      "research_display": "0",
-      "research_rp": 0,
-      "fetch_status": "Research field not found; stored as 0",
+      "research_display": "4,000",
+      "research_rp": 4000,
+      "fetch_status": "OK",
       "battle_rating_ab": "1.7",
       "battle_rating_rb": "1.3",
       "battle_rating_sb": "1.3",
@@ -361,7 +365,9 @@
         "name_zh": "战斗机",
         "icon": "fighter",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_sl": 2100,
+      "purchase_display": "2,100"
     },
     {
       "rank": "I",
@@ -492,7 +498,6 @@
       "fetch_status": "OK",
       "tree_order": 11,
       "added_from_game": "2.60.0.21",
-      "in_development": true,
       "classification": {
         "code": "type_fighter",
         "name": "Fighter",
@@ -694,8 +699,8 @@
       "battle_rating_rb": "1.0",
       "battle_rating_sb": "1.3",
       "tree_order": 17,
-      "purchase_display": "250",
-      "purchase_sl": 250,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_fighter",
@@ -703,7 +708,8 @@
         "name_zh": "战斗机",
         "icon": "fighter",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 250
     },
     {
       "rank": "I",
@@ -737,7 +743,8 @@
         "name_zh": "轰炸机",
         "icon": "bomber",
         "color": "#a3b1ff"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "I",
@@ -762,8 +769,8 @@
       "battle_rating_rb": "1.3",
       "battle_rating_sb": "1.3",
       "tree_order": 19,
-      "purchase_display": "480",
-      "purchase_sl": 480,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_assault",
@@ -771,7 +778,8 @@
         "name_zh": "攻击机",
         "icon": "assault",
         "color": "#bde9b5"
-      }
+      },
+      "purchase_ge": 480
     },
     {
       "rank": "I",
@@ -796,8 +804,8 @@
       "battle_rating_rb": "1.7",
       "battle_rating_sb": "2.0",
       "tree_order": 20,
-      "purchase_display": "880",
-      "purchase_sl": 880,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_bomber",
@@ -805,7 +813,8 @@
         "name_zh": "轰炸机",
         "icon": "bomber",
         "color": "#a3b1ff"
-      }
+      },
+      "purchase_ge": 880
     },
     {
       "rank": "II",
@@ -1578,8 +1587,8 @@
       "battle_rating_rb": "1.7",
       "battle_rating_sb": "2.0",
       "tree_order": 43,
-      "purchase_display": "1,000",
-      "purchase_sl": 1000,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_bomber",
@@ -1587,7 +1596,8 @@
         "name_zh": "轰炸机",
         "icon": "bomber",
         "color": "#a3b1ff"
-      }
+      },
+      "purchase_ge": 1000
     },
     {
       "rank": "II",
@@ -1621,7 +1631,8 @@
         "name_zh": "轰炸机",
         "icon": "bomber",
         "color": "#a3b1ff"
-      }
+      },
+      "purchase_ge": 700
     },
     {
       "rank": "II",
@@ -1655,7 +1666,8 @@
         "name_zh": "轰炸机",
         "icon": "bomber",
         "color": "#a3b1ff"
-      }
+      },
+      "purchase_ge": 700
     },
     {
       "rank": "II",
@@ -1689,7 +1701,8 @@
         "name_zh": "攻击机",
         "icon": "assault",
         "color": "#bde9b5"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "II",
@@ -1758,7 +1771,8 @@
         "name_zh": "轰炸机",
         "icon": "bomber",
         "color": "#a3b1ff"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "II",
@@ -1783,8 +1797,8 @@
       "battle_rating_rb": "2.7",
       "battle_rating_sb": "3.3",
       "tree_order": 49,
-      "purchase_display": "1,150",
-      "purchase_sl": 1150,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_fighter",
@@ -1792,7 +1806,8 @@
         "name_zh": "战斗机",
         "icon": "fighter",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 1150
     },
     {
       "rank": "II",
@@ -1826,7 +1841,8 @@
         "name_zh": "轰炸机",
         "icon": "bomber",
         "color": "#a3b1ff"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "II",
@@ -1851,8 +1867,8 @@
       "battle_rating_rb": "3.3",
       "battle_rating_sb": "3.0",
       "tree_order": 51,
-      "purchase_display": "1,150",
-      "purchase_sl": 1150,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_fighter",
@@ -1860,7 +1876,8 @@
         "name_zh": "战斗机",
         "icon": "fighter",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 1150
     },
     {
       "rank": "II",
@@ -1894,7 +1911,8 @@
         "name_zh": "战斗机",
         "icon": "fighter",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 850
     },
     {
       "rank": "II",
@@ -1928,7 +1946,8 @@
         "name_zh": "战斗机",
         "icon": "fighter",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "II",
@@ -1962,7 +1981,8 @@
         "name_zh": "战斗机",
         "icon": "fighter",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "II",
@@ -2021,8 +2041,8 @@
       "battle_rating_rb": "3.0",
       "battle_rating_sb": "2.7",
       "tree_order": 56,
-      "purchase_display": "1,150",
-      "purchase_sl": 1150,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_fighter",
@@ -2030,7 +2050,8 @@
         "name_zh": "战斗机",
         "icon": "fighter",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 1150
     },
     {
       "rank": "II",
@@ -2064,7 +2085,8 @@
         "name_zh": "战斗机",
         "icon": "fighter",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "II",
@@ -2098,7 +2120,8 @@
         "name_zh": "战斗机",
         "icon": "fighter",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 1320
     },
     {
       "rank": "III",
@@ -2701,8 +2724,8 @@
       "battle_rating_rb": "3.3",
       "battle_rating_sb": "3.7",
       "tree_order": 76,
-      "purchase_display": "1,300",
-      "purchase_sl": 1300,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_fighter",
@@ -2710,7 +2733,8 @@
         "name_zh": "战斗机",
         "icon": "fighter",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 1300
     },
     {
       "rank": "III",
@@ -2770,8 +2794,8 @@
       "battle_rating_rb": "3.7",
       "battle_rating_sb": "3.7",
       "tree_order": 78,
-      "purchase_display": "1,600",
-      "purchase_sl": 1600,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_fighter",
@@ -2779,7 +2803,8 @@
         "name_zh": "战斗机",
         "icon": "fighter",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 1600
     },
     {
       "rank": "III",
@@ -2813,7 +2838,8 @@
         "name_zh": "战斗机",
         "icon": "fighter",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "III",
@@ -2838,8 +2864,8 @@
       "battle_rating_rb": "3.7",
       "battle_rating_sb": "4.0",
       "tree_order": 80,
-      "purchase_display": "1,850",
-      "purchase_sl": 1850,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_fighter",
@@ -2847,7 +2873,8 @@
         "name_zh": "战斗机",
         "icon": "fighter",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 1850
     },
     {
       "rank": "III",
@@ -2881,7 +2908,8 @@
         "name_zh": "战斗机",
         "icon": "fighter",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "III",
@@ -2915,7 +2943,8 @@
         "name_zh": "战斗机",
         "icon": "fighter",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 1930
     },
     {
       "rank": "IV",
@@ -3484,8 +3513,8 @@
       "battle_rating_rb": "5.0",
       "battle_rating_sb": "4.7",
       "tree_order": 99,
-      "purchase_display": "3,850",
-      "purchase_sl": 3850,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_fighter",
@@ -3493,7 +3522,8 @@
         "name_zh": "战斗机",
         "icon": "fighter",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 3850
     },
     {
       "rank": "IV",
@@ -3527,7 +3557,8 @@
         "name_zh": "攻击机",
         "icon": "assault",
         "color": "#bde9b5"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "IV",
@@ -3552,8 +3583,8 @@
       "battle_rating_rb": "6.0",
       "battle_rating_sb": "5.7",
       "tree_order": 101,
-      "purchase_display": "4,880",
-      "purchase_sl": 4880,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_fighter",
@@ -3561,7 +3592,8 @@
         "name_zh": "战斗机",
         "icon": "fighter",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 4880
     },
     {
       "rank": "IV",
@@ -3586,8 +3618,8 @@
       "battle_rating_rb": "5.7",
       "battle_rating_sb": "5.3",
       "tree_order": 102,
-      "purchase_display": "6,090",
-      "purchase_sl": 6090,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_fighter",
@@ -3595,7 +3627,8 @@
         "name_zh": "战斗机",
         "icon": "fighter",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 6090
     },
     {
       "rank": "IV",
@@ -3629,7 +3662,8 @@
         "name_zh": "战斗机",
         "icon": "fighter",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 6090
     },
     {
       "rank": "IV",
@@ -3663,7 +3697,8 @@
         "name_zh": "战斗机",
         "icon": "fighter",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 6090
     },
     {
       "rank": "IV",
@@ -3697,7 +3732,8 @@
         "name_zh": "攻击机",
         "icon": "assault",
         "color": "#bde9b5"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "V",
@@ -4232,8 +4268,8 @@
       "battle_rating_rb": "8.0",
       "battle_rating_sb": "8.0",
       "tree_order": 121,
-      "purchase_display": "8,380",
-      "purchase_sl": 8380,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_fighter",
@@ -4241,7 +4277,8 @@
         "name_zh": "战斗机",
         "icon": "fighter",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 8380
     },
     {
       "rank": "V",
@@ -4275,7 +4312,8 @@
         "name_zh": "战斗机",
         "icon": "fighter",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 8020
     },
     {
       "rank": "V",
@@ -4300,8 +4338,8 @@
       "battle_rating_rb": "9.0",
       "battle_rating_sb": "8.3",
       "tree_order": 123,
-      "purchase_display": "8,560",
-      "purchase_sl": 8560,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_fighter",
@@ -4309,7 +4347,8 @@
         "name_zh": "战斗机",
         "icon": "fighter",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 8560
     },
     {
       "rank": "V",
@@ -4649,7 +4688,8 @@
         "name_zh": "战斗机",
         "icon": "fighter",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 9090
     },
     {
       "rank": "VI",
@@ -4708,8 +4748,8 @@
       "battle_rating_rb": "9.7",
       "battle_rating_sb": "9.7",
       "tree_order": 135,
-      "purchase_display": "9,090",
-      "purchase_sl": 9090,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_assault",
@@ -4717,7 +4757,8 @@
         "name_zh": "攻击机",
         "icon": "assault",
         "color": "#bde9b5"
-      }
+      },
+      "purchase_ge": 9090
     },
     {
       "rank": "VI",
@@ -4751,7 +4792,8 @@
         "name_zh": "战斗机",
         "icon": "fighter",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 8910
     },
     {
       "rank": "VII",
@@ -4911,9 +4953,9 @@
       "research_rp": 210000,
       "purchase_display": "580,000",
       "purchase_sl": 580000,
-      "battle_rating_ab": "10.7",
-      "battle_rating_rb": "10.7",
-      "battle_rating_sb": "10.7",
+      "battle_rating_ab": "9.7",
+      "battle_rating_rb": "9.7",
+      "battle_rating_sb": "9.7",
       "fetch_status": "OK",
       "classification": {
         "code": "type_assault",
@@ -4921,6 +4963,20 @@
         "name_zh": "攻击机",
         "icon": "assault",
         "color": "#bde9b5"
+      },
+      "dynamic_battle_rating": {
+        "base_ranks": {
+          "ab": 26,
+          "rb": 26,
+          "sb": 26,
+          "trb": 30,
+          "tsb": 30
+        },
+        "modifications": {
+          "fr_aj_168": 2,
+          "us_aim_9l": 2,
+          "us_arm": 2
+        }
       }
     },
     {
@@ -5185,8 +5241,8 @@
       "battle_rating_rb": "12.0",
       "battle_rating_sb": "12.0",
       "tree_order": 149,
-      "purchase_display": "9,450",
-      "purchase_sl": 9450,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_fighter",
@@ -5194,7 +5250,8 @@
         "name_zh": "战斗机",
         "icon": "fighter",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 9450
     },
     {
       "rank": "VII",
@@ -5219,8 +5276,8 @@
       "battle_rating_rb": "11.3",
       "battle_rating_sb": "11.3",
       "tree_order": 150,
-      "purchase_display": "9,620",
-      "purchase_sl": 9620,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_assault",
@@ -5228,7 +5285,8 @@
         "name_zh": "攻击机",
         "icon": "assault",
         "color": "#bde9b5"
-      }
+      },
+      "purchase_ge": 9620
     },
     {
       "rank": "VIII",
@@ -5491,8 +5549,8 @@
       "battle_rating_rb": "12.3",
       "battle_rating_sb": "12.3",
       "tree_order": 158,
-      "purchase_display": "9,980",
-      "purchase_sl": 9980,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_fighter",
@@ -5500,7 +5558,20 @@
         "name_zh": "战斗机",
         "icon": "fighter",
         "color": "#ffac6f"
-      }
+      },
+      "dynamic_battle_rating": {
+        "base_ranks": {
+          "ab": 34,
+          "rb": 34,
+          "sb": 34,
+          "trb": 32,
+          "tsb": 32
+        },
+        "modifications": {
+          "mig_21_bison_r_77e": 3
+        }
+      },
+      "purchase_ge": 9980
     },
     {
       "rank": "VIII",
@@ -5534,7 +5605,44 @@
         "name_zh": "战斗机",
         "icon": "fighter",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": null
+    },
+    {
+      "rank": "VIII",
+      "rank_number": 8,
+      "tree_section": "premium",
+      "tree_row": 3,
+      "tree_column": 1,
+      "group_id": null,
+      "group_name": null,
+      "group_image_url": null,
+      "group_position": null,
+      "unit_id": "mig_29k_india",
+      "vehicle": "▄MiG-29K",
+      "requirement_id": null,
+      "requirement_name": null,
+      "image_url": "https://static.encyclopedia.warthunder.com/slots/mig_29k_india.png",
+      "url": "https://wiki.warthunder.com/unit/mig_29k_india",
+      "premium_kind": "premium",
+      "research_rp": 0,
+      "research_display": "0",
+      "purchase_sl": null,
+      "purchase_display": null,
+      "battle_rating_ab": "14.0",
+      "battle_rating_rb": "14.0",
+      "battle_rating_sb": "14.0",
+      "fetch_status": "Non-researchable vehicle; stored as 0",
+      "tree_order": 160,
+      "added_from_game": "2.63.0.9",
+      "classification": {
+        "code": "type_fighter",
+        "name": "Fighter",
+        "name_zh": "战斗机",
+        "icon": "fighter",
+        "color": "#ffac6f"
+      },
+      "purchase_ge": null
     },
     {
       "rank": "IX",
@@ -5553,14 +5661,14 @@
       "requirement_name": "▄JAS39C",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ef_2000_fgr4.png",
       "url": "https://wiki.warthunder.com/unit/ef_2000_fgr4",
-      "tree_order": 160,
+      "tree_order": 161,
       "research_display": "400,000",
       "research_rp": 400000,
       "purchase_display": "1,080,000",
       "purchase_sl": 1080000,
-      "battle_rating_ab": "14.7",
-      "battle_rating_rb": "14.7",
-      "battle_rating_sb": "14.7",
+      "battle_rating_ab": "15.0",
+      "battle_rating_rb": "15.0",
+      "battle_rating_sb": "15.0",
       "fetch_status": "OK",
       "classification": {
         "code": "type_fighter",
@@ -5568,6 +5676,18 @@
         "name_zh": "战斗机",
         "icon": "fighter",
         "color": "#ffac6f"
+      },
+      "dynamic_battle_rating": {
+        "base_ranks": {
+          "ab": 42,
+          "rb": 42,
+          "sb": 42,
+          "trb": 39,
+          "tsb": 36
+        },
+        "modifications": {
+          "uk_aim132": 1
+        }
       }
     },
     {
@@ -5587,15 +5707,62 @@
       "requirement_name": "Sea Harrier FA 2",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/fa_18f_block_2_raaf.png",
       "url": "https://wiki.warthunder.com/unit/fa_18f_block_2_raaf",
-      "tree_order": 161,
+      "tree_order": 162,
       "research_display": "400,000",
       "research_rp": 400000,
       "purchase_display": "1,080,000",
       "purchase_sl": 1080000,
-      "battle_rating_ab": "14.7",
-      "battle_rating_rb": "14.7",
-      "battle_rating_sb": "14.7",
+      "battle_rating_ab": "15.0",
+      "battle_rating_rb": "15.0",
+      "battle_rating_sb": "15.0",
       "fetch_status": "OK",
+      "classification": {
+        "code": "type_fighter",
+        "name": "Fighter",
+        "name_zh": "战斗机",
+        "icon": "fighter",
+        "color": "#ffac6f"
+      },
+      "dynamic_battle_rating": {
+        "base_ranks": {
+          "ab": 42,
+          "rb": 42,
+          "sb": 42,
+          "trb": 39,
+          "tsb": 36
+        },
+        "modifications": {
+          "us_aim_9x_block_2": 1
+        }
+      }
+    },
+    {
+      "rank": "IX",
+      "rank_number": 9,
+      "tree_section": "researchable",
+      "tree_row": 2,
+      "tree_column": 3,
+      "group_id": null,
+      "group_name": null,
+      "group_image_url": null,
+      "group_position": null,
+      "unit_id": "f_35a_raaf",
+      "vehicle": "▄F-35A",
+      "requirement_id": "fa_18f_block_2_raaf",
+      "requirement_name": "▄F/A-18F",
+      "image_url": "https://static.encyclopedia.warthunder.com/slots/f_35a_raaf.png",
+      "url": "https://wiki.warthunder.com/unit/f_35a_raaf",
+      "premium_kind": null,
+      "research_rp": 410000,
+      "research_display": "410,000",
+      "purchase_sl": 1100000,
+      "purchase_display": "1,100,000",
+      "battle_rating_ab": "15.3",
+      "battle_rating_rb": "15.3",
+      "battle_rating_sb": "15.3",
+      "fetch_status": "OK",
+      "tree_order": 163,
+      "added_from_game": "2.63.0.9",
       "classification": {
         "code": "type_fighter",
         "name": "Fighter",
@@ -5621,14 +5788,14 @@
       "requirement_name": "Typhoon FGR.4",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ef_2000_typhoon_aesa.png",
       "url": "https://wiki.warthunder.com/unit/ef_2000_typhoon_aesa",
-      "tree_order": 162,
+      "tree_order": 164,
       "research_display": "410,000",
       "research_rp": 410000,
       "purchase_display": "1,100,000",
       "purchase_sl": 1100000,
-      "battle_rating_ab": "15.0",
-      "battle_rating_rb": "15.0",
-      "battle_rating_sb": "15.0",
+      "battle_rating_ab": "15.3",
+      "battle_rating_rb": "15.3",
+      "battle_rating_sb": "15.3",
       "fetch_status": "OK",
       "classification": {
         "code": "type_fighter",
@@ -5662,8 +5829,8 @@
       "battle_rating_ab": "9.3",
       "battle_rating_rb": "9.3",
       "battle_rating_sb": "9.3",
-      "fetch_status": "Game data; official Wiki tree not yet updated",
-      "tree_order": 163,
+      "fetch_status": "OK",
+      "tree_order": 165,
       "classification": {
         "code": "type_fighter",
         "name": "Fighter",
@@ -5696,8 +5863,8 @@
       "battle_rating_ab": "7.3",
       "battle_rating_rb": "7.3",
       "battle_rating_sb": "7.3",
-      "fetch_status": "Game data; official Wiki tree not yet updated",
-      "tree_order": 164,
+      "fetch_status": "OK",
+      "tree_order": 166,
       "classification": {
         "code": "type_assault",
         "name": "Attacker",
@@ -5731,17 +5898,29 @@
       "battle_rating_rb": "7.3",
       "battle_rating_sb": "7.3",
       "fetch_status": "Game data; official Wiki tree not yet updated",
-      "tree_order": 165,
+      "tree_order": 167,
       "classification": {
         "code": "type_assault",
         "name": "Attacker",
         "name_zh": "攻击机",
         "icon": "assault",
         "color": "#bde9b5"
-      }
+      },
+      "purchase_ge": null
     }
   ],
-  "game_data_version": "2.60.0.29",
+  "game_data_version": "2.63.0.32",
   "game_data_source": "War Thunder shop.blkx / wpcost.blkx",
-  "game_data_synced_at": "2026-11-04T12:08:03.072Z"
+  "game_data_synced_at": "2026-12-22T14:03:56.026Z",
+  "unlock_requirements": {
+    "1": 6,
+    "2": 6,
+    "3": 6,
+    "4": 6,
+    "5": 5,
+    "6": 5,
+    "7": 5,
+    "8": 3
+  },
+  "game_data_commit": "b25b9c9d0532a8ebd95bdc891fac4b81439c524c"
 }

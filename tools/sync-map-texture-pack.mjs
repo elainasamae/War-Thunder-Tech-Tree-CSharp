@@ -11,6 +11,63 @@ const PATCH = 'patch/' + BASE;
 const hash = (buffer, algorithm = 'sha256') => createHash(algorithm).update(buffer).digest('hex');
 const assert = (condition, message) => { if (!condition) throw Error(message); };
 
+/**
+ * The web seeds that serve this release, fastest first. Seeds come and go: on 2026-12-16 the first ones
+ * in the launcher's list (seed-gc-lx-*, seed-sv-us-*) refused connections from everywhere and the CDN
+ * mirrors (gcore, akamai, cf, cachefly) had no 2.63.0.9 files, so trying the first few in list order
+ * failed every download while seed-av-ru-rt-02 served them. `probePath` is a file of the release
+ * relative to the seed root (warthunder/<version>/<folder>/<file>); with no seed answering the list is
+ * returned unchanged so callers report the real error.
+ */
+export async function rankSeeds(seeds, probePath, fetcher = fetch) {
+  const answers = await Promise.all(seeds.map(async (seed) => {
+    const started = Date.now();
+    try {
+      const response = await fetcher(seed + probePath, { headers: { Range: 'bytes=0-0' }, signal: AbortSignal.timeout(10000) });
+      try { await response.body?.cancel(); } catch { /* already consumed */ }
+      return response.status === 206 || response.status === 200 ? { seed, ms: Date.now() - started } : null;
+    } catch { return null; }
+  }));
+  const working = answers.filter(Boolean).sort((a, b) => a.ms - b.ms).map((a) => a.seed);
+  return working.length ? working : seeds;
+}
+
+/**
+ * Downloads `file` of a release to `dest` from the answering seeds, resuming with Range from what is on disk
+ * (each chunk is awaited, so the file length is exact), and checks size and SHA-1. Attempts go round all the
+ * seeds: on 2026-12-17 the gcore mirrors cut every response at 10 MB, while akamai, cf and others sent whole files.
+ */
+export async function resumableDownload({ seeds, release, file, size, sha1 }, dest, { attempts = 30, timeout = 600000, fetcher = fetch } = {}) {
+  await fs.mkdir(path.dirname(dest), { recursive: true });
+  await fs.rm(dest, { force: true });
+  let last;
+  for (let attempt = 0; attempt < attempts; attempt++) {
+    const done = await fs.stat(dest).then((s) => s.size, () => 0);
+    if (done >= size) break;
+    const url = `${seeds[attempt % seeds.length]}${release}/${file}`;
+    let out;
+    try {
+      const response = await fetcher(url, { headers: done ? { Range: `bytes=${done}-` } : {}, signal: AbortSignal.timeout(timeout) });
+      if (done ? response.status !== 206 : !response.ok) { last = Error(`HTTP ${response.status}`); await response.body?.cancel().catch(() => {}); continue; }
+      out = await fs.open(dest, done ? 'a' : 'w');
+      let written = done;
+      for await (const chunk of response.body) {
+        if (written + chunk.length > size) throw Error('Download exceeds expected size');
+        await out.write(chunk); written += chunk.length;
+      }
+    } catch (error) { last = error; } finally { await out?.close(); }
+  }
+  const length = await fs.stat(dest).then((s) => s.size, () => 0);
+  if (length === size) {
+    const digest = createHash('sha1');
+    for await (const chunk of (await fs.open(dest)).createReadStream()) digest.update(chunk);
+    if (digest.digest('hex') === sha1) return size;
+    last = Error(`SHA-1 mismatch ${file}`);
+  }
+  await fs.rm(dest, { force: true });
+  throw last ?? Error(`Download incomplete ${file}`);
+}
+
 /** YUP is bencoded. Keep binary strings intact, notably the per-file SHA-1s. */
 export function parseYup(bytes) {
   const input = Buffer.from(bytes); let offset = 0;
@@ -145,23 +202,37 @@ export async function syncMapTexturePack({ version, cacheDir = 'artifacts/map-te
     if (!verified) {
       if (!seeds) {
         const response = await masterRequest('/launcher/cdn_conf.php', 256 * 1024, fetcher);
-        seeds = webSeeds(JSON.parse(response.bytes));
+        seeds = await rankSeeds(webSeeds(JSON.parse(response.bytes)), `warthunder/${version}/${folder}/${entry.file}`, fetcher);
       }
-      let last;
-      for (const seed of seeds.slice(0, 12)) {
-        const url = `${seed}warthunder/${version}/${folder}/${entry.file}`;
-        const temporary = destination + '.' + randomUUID() + '.part';
-        try {
-          const response = await fetcher(url, { signal: AbortSignal.timeout(180000) });
-          const bytes = await limitedBody(response, entry.size);
-          assert(bytes.length === entry.size && bytes.toString('ascii', 0, 4) === 'DxP2' && hash(bytes, 'sha1') === entry.sha1, 'Game map pack integrity mismatch');
-          await fs.writeFile(temporary, bytes, { flag: 'wx' });
-          await fs.rename(temporary, destination);
-          verified = { ...entry, path: path.resolve(destination), sha256: hash(bytes), downloadedFrom: url };
-          break;
-        } catch (error) { last = error; } finally { await fs.rm(temporary, { force: true }); }
-      }
-      if (!verified) throw last ?? Error('Map pack download failed');
+      // Streamed to a part file and resumed with Range requests across the answering seeds: the ~100 MB
+      // pack from a far seed was cut off mid-transfer ("terminated", 2026-12-16), and holding it in
+      // memory twice pushed the updater to its 768 MB limit.
+      let last, done = 0, from;
+      const temporary = destination + '.' + randomUUID() + '.part';
+      try {
+        for (let attempt = 0; attempt < 24 && done < entry.size; attempt++) {
+          const seed = seeds[attempt % Math.min(seeds.length, 12)];
+          const url = `${seed}warthunder/${version}/${folder}/${entry.file}`;
+          try {
+            const response = await fetcher(url, { headers: done ? { Range: `bytes=${done}-` } : {}, signal: AbortSignal.timeout(900000) });
+            assert(done ? response.status === 206 : response.ok, `Map source HTTP ${response.status}`);
+            assert(response.body, 'Map source sent no body');
+            const out = await fs.open(temporary, done ? 'a' : 'w');
+            try {
+              for await (const chunk of response.body) {
+                assert(done + chunk.length <= entry.size, 'Map source exceeds expected size');
+                await out.write(chunk); done += chunk.length;
+              }
+            } finally { await out.close(); }
+            from = url;
+          } catch (error) { last = error; }
+        }
+        if (done !== entry.size) throw last ?? Error('Map pack download incomplete');
+        const bytes = await fs.readFile(temporary);
+        assert(bytes.toString('ascii', 0, 4) === 'DxP2' && hash(bytes, 'sha1') === entry.sha1, 'Game map pack integrity mismatch');
+        await fs.rename(temporary, destination);
+        verified = { ...entry, path: path.resolve(destination), sha256: hash(bytes), downloadedFrom: from };
+      } finally { await fs.rm(temporary, { force: true }); }
     }
     packs.push(verified);
   }

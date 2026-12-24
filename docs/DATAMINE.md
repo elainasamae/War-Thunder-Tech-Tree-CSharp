@@ -64,6 +64,20 @@
 
 维护已有快照时可执行 `node tools/update-modifications.mjs --layout-only --data-dir <数据目录>`，只修正分类与列位置，保留等级、价格、名称和依赖。需要该目录的 `datamine/vehicles/index.json`；不匹配的载具会列入 `skipped` 供检查，发布前必须核实。日常自动更新仍运行完整更新步骤。
 
+### 外语页面的改装件与武器名称（2026-12-22）
+
+`Data/mod-names-<语言>.json`（10 种外语，中文仍用 `mod-names-zh.json`）由 `tools/build-mod-names.mjs` 从游戏的 `units_modifications.csv`、`units_weaponry.csv` 生成，全部是官方译名：`mods` 按英文名、`ids` 按改装件 ID（同名但译名不同时）、`terms` 按中文名（改装件详情里的武器、弹链、弹种和挂载，数据中只有中文）。同一弹种名常被多种口径的舰炮共用，生成时按口径匹配并去掉名称自带的口径。没有官方译名的保留英文。出现新种类的改装件后手动运行：`node tools/build-mod-names.mjs [CSV 所在目录]`。
+
+界面词条在 `src/shared/site-messages.<语言>.json`。`uiText` 找不到整句时，会把用“、”“，”“；”“ · ”“ + ”“（）”等连接的内容拆开逐段翻译。`tests/site-text.test.ts` 检查 `vehicle-auxiliary-equipment.json` 的每段文字都有译文：辅助设备步骤加入新的中文文字时，要同时补词条。
+
+### 繁体页面的载具与武器名称（2026-12-22）
+
+`Data/names-<语言>.json`（en、de、es、fr、ja、ko、pl、pt、ru）由 `tools/build-language-names.mjs` 生成（每晚站点数据步骤，可选），取自游戏语言表 `units*.csv`、`missions*.csv`、`menu.csv` 的对应列：`vehicles` 按载具 ID，`names` 按英文名（en 只收中文名）。拒收的译名：指向另一型号的（HJ-8L → HJ-8H）、文字体系不对的（德文列里的西里尔字母）、会让两辆载具重名的；这些显示英文名。页面端 `src/shared/site-names.ts`。市场物品名由后端 `src/self-host/market-names.ts` 每天按语言向 Gaijin 市场查询，`GET /api/market/names?lang=ru` 返回 `{ names: { 物品编号: 名称 } }`。
+
+`Data/names-zh-TW.json` 由 `tools/build-traditional-names.mjs` 生成（每晚站点数据步骤，可选步骤，失败时保留线上文件），名称取自游戏语言表 `units.csv`、`units_weaponry.csv`、`units_modifications.csv`（地图名另取 `missions_*.csv`）的 `TChinese` 列：`names` 按简体名，`vehicles` 按载具 ID（简体名不含汉字或同名的，如 B-17E → B-17E 空中堡壘），`countries` 用于“名称（瑞典）”，`characters` 用于把繁体搜索词换回简体再请求接口。规则：国籍符号沿用简体名的；纯字母型号不变（官方两列只差点号和空格，偶有错误）；同一棵树里会变成重名的，改为按字转换以保留区别；官方没有的名称按字转换，单字对应限定在 `tools/traditional-characters.json` 之内。`KEEP` 是页面代码用来比较的词，不能替换。
+
+页面端 `src/shared/traditional-names.ts` 只在繁体页运行：读取 JSON 时把名称换成繁体，因此列表、搜索和弹窗一致；数据里没有的名称保持简体。
+
 ### 自定义挂载（2026-11-11）
 
 `tools/update-custom-loadouts.mjs` 从与载具索引相同的游戏快照生成 `custom-loadouts/index.json` 及按内容哈希命名的单车文件。页面只读取当前载具的规则，不把全部挂载详情合并进新的全量 JSON。自动更新在现成挂载方案之后生成这些文件，先写完整单车文件再发布索引；失败时保留已有索引。
@@ -72,9 +86,22 @@
 
 方案保存在当前浏览器，载入时按当前游戏数据重新校验。全部相关改装件视为已解锁，不读取游戏账号的库存或解锁状态。原有挂载资料与武器参数仍可切换查看。
 
+### 固定方案的最大挂载（2026-12-22）
+
+有自定义挂载的飞机，最大挂载是游戏写明的上限（`maxloadMass`）。只有现成方案的飞机（B-17E、B-29A 等 434 架）没有这个上限，由 `tools/update-preset-maximum-load.mjs` 按游戏客户端的算法累加每套方案的弹药、挂架和容器重量，取最重的一套：`maximum_load`（整数千克）、`maximum_load_source: "heaviest_preset"`、`maximum_load_preset`（方案与精确重量）。方案表每行的 `weight` 同时补上，并标 `weight_source: "game_preset"`。某套方案有重量未知的武器时，该机整体保持原样，避免给出偏低的“最大值”。没有任何外挂方案的飞机（257 架）不填。
+
 ### 挂载图标（2026-10-22）
 
 Wiki 上老式飞机只有“预设方案”（Setup 1 …），没有武器图标。`tools/update-loadout-icons.mjs`（每晚站点数据步骤，在挂载相关步骤之后）给 `aircraft-loadouts.json` 里缺图标的武器补游戏的挂载图标（`gui_skin/<iconType>.png`）：优先用其他飞机上同名武器的图标（数量相同的优先，因为“2 ×”可能是成对图标）；没有同名武器时按名称判断类别：炸弹按重量（≤113 kg 小、≤340 kg 中、≤500 kg 大、≤1000 kg 重中、更重为重型）、火箭、鱼雷、水雷、空空 / 反坦克 / 空地导弹、机炮（按 1/2/4 门）、机枪。补上的图标带 `icon_inferred`（“same weapon” / “weapon kind”），看不出类别的保持无图标。
+
+### 载具折扣（2026-12-23）
+
+`tools/update-sales.mjs` 每半小时（`wt-sales.timer`）生成 `/sales.json`，科技树卡片和资料卡据此划掉原价、显示现价。来源：
+
+- **Gaijin 商店**：礼包的原价、现价和截止时间。服务器看到的是日元价，所以只取折扣百分比，再按 `storePacks.json` 的美元原价计算（分位四舍五入，与商店一致）。`storePacks.json` 始终保存原价。
+- **官方公告（英文新闻）**：单车金鹰折扣和“全场折扣”。游戏内商店需要登录，没有公开接口。单车折扣必须同时满足：公告点名、国家和兵种一致、公告价＝原价×（1−折扣）；对不上的不显示，只写进日志（`journalctl -u wt-sales`）。全场折扣按公告排除联队载具和最近几个大版本的载具（上线日期取自 `unittags.blkx` 的 `releaseDate`，一天新增 20 辆以上视为大版本）。
+
+研发计划的银狮总数也按现价计算（`silverTotal`）。全场折扣包含改装件时（`all.mods`），改装件的购买费用和合计同样按现价；“金鹰替代费用”（`openCostGold`）不打折。每条折扣都带起止时间，页面按当前时间判断，到期自动恢复原价；读取失败时保留上次结果。测试：`tests/sales.test.ts`。
 
 ### 科技树同步（2026-10-22）
 
@@ -97,10 +124,16 @@ Wiki 上老式飞机只有“预设方案”（Setup 1 …），没有武器图�
 
 - `tools/update-aircraft-ground-ratings.mjs`（科技树同步之后）：飞机的陆战权重 TRB / TSB 取 wpcost 的 `economicRankTankHistorical` / `economicRankTankSimulation`，没有时同空战权重；原文件来自 Wiki 列表，233 架已过时、新飞机缺失。
 - `tools/update-ground-ammunition.mjs`：每辆地面载具的全部武器（主炮、机炮、导弹发射器、机枪；跳过 dummy 和烟雾发射器）及可用弹药——武器文件的默认弹药（`notUseDefaultBulletInGui` 时不列，除非没有别的）加上载具改装件（坦克文件 ∪ wpcost，后者含 NATO_APDS_FS 等免费弹药）对应的弹药块；发射器的导弹在顶层 `rocket`。弹药组名称取 `units_modifications.csv` 的 `<改装件>/name`（".50 API"），弹链类别取后缀的 `<后缀>/name/short`（"Universal"），否则取首发弹名；自动武器（`bulletsCartridge` 且射速 ≥ 1 发/秒）按弹链显示，列出每发弹。穿深按数据卡公式：长杆弹 Lanz-Odermatt，全口径弹 de Marre（装药系数），带 armorpower 表的用表，破甲 / 碎甲为固定值，倾角穿深为 T·slope(T)=P 的根（二分法；不动点迭代在 APBC 表上会振荡）。游戏文件没有给出计算方式的情况——次口径弹（APCR / APDS）、没有或有两个阻力系数的弹、2 km 内降到约 1.3 马赫以下的慢速弹（数据卡的阻力随马赫数减小）、导弹的动能穿深——采用官方 Wiki 同一发弹（名称、质量、初速一致）的表，没有时不显示。与原 Wiki 表对照 4093 张中 3926 张误差 ≤ 1 mm；碎甲弹现在显示碎甲穿深（原解析只保留了弹体动能穿深）。没有 Wiki 页面的舰船也用这一脚本生成；TADS 雷达车标 `no_weapons`。
+  - 弹链显示其中最强一发的穿深，所以含次口径弹芯的弹链必须用官方的表（2026-12-22）。依次取：本车条目里的官方表、子弹组合（名称、弹种、质量、初速）完全相同的其他车的表、官方 Wiki 页面（`official-ammunition-tables.mjs`，读取页面上的全部武器；BMP-2、布雷德利的第一件武器是导弹，以前只读第一件）。同一组合只需读一页，读到后写入数据，之后不再重复读取。官方表必须与游戏文件能算出的部分相符才采用；都没有时弹链不显示穿深，不会用同一弹链里高爆弹的数值代替。Wiki 打不开时更新照常完成。
+  - `build-weapon-usage.mjs` 按名称给单种炮弹找穿深时，混合弹链的数值只归其中穿甲能力最强的那种弹（`ownTable`）。
 - `tools/update-modifications.mjs`：所有载具改装件的层级与研发点 / 银狮 / 金鹰价格按 wpcost（修正 949 处价格、71 处层级），补上游戏新增的、去掉游戏已删除的；没有 Wiki 页面的载具按 modifications.blkx 的类别和 wpcost 的顺序与前置关系生成整棵树（中文名取游戏本地化，界面优先显示）。前置关系写入 `modification-dependencies.json`。
 - `tools/update-missing-specifications.mjs`（辅助设备之后）：没有 Wiki 页面的载具的性能页。与树内某车物理 / 飞行模型完全相同的直接沿用其性能（`performance_from`）；否则只写游戏文件能精确给出、并已与全部 Wiki 条目核对过的项目：地面——战斗全重（TakeOff）、满改功率、由变速箱算出的前进 / 倒车极速、炮塔转速、俯仰角、乘员、炮手镜倍率（74° / 视场，取一位小数截断）、热成像、主武器；飞机——乘员、机长、翼展、起落架限速；舰船——最高航速、武器。只有历史 / 全真模式数值，街机模式下界面注明。
 - `update-tech-trees.mjs` 给游戏文件里用占位图（`image_in_progress`）的载具标 `in_development`（开发服载具，尚未上线），资料卡显示“未上线”；舰船不写全真权重。`update-new-vehicles-wiki.mjs` 把 `source: "datamine"` 的条目视为缺失，Wiki 有页面后替换。`update-missile-thrust-vectoring.mjs` 跳过游戏文件生成的条目（推力矢量已直接读导弹文件）。`update-loadout-names.mjs` 遇到游戏改名的武器保留原译名，不再整步失败。
 - 击穿模拟（`build-shot-data.mjs`）随之得到各车全部武器的弹药（步枪口径机枪除外，除非只有机枪）；阻力系数为数组的弹取第一个（原先算出 NaN）。
+- 地面载具缺口（2026-12-22）：Wiki 没给的装甲与装填由游戏文件补，只填空缺（`mergeGameRecord` 的 `gaps`），Wiki 有值后自动让位。
+  - 装甲取 `char.vromfs.bin_u/config/unittags.blkx` 的 `Shop.armorThicknessHull` / `armorThicknessTurret`，截成整数毫米；与 2093 处官方卡片全部一致。没有这张表的载具（卡车、雪橇车）才读损伤模型，且只在同一面的装甲厚度唯一时采用；结构钢、木板、玻璃不算装甲（官方卡片也记为 0）。
+  - 装填是单发主炮射速（载具自己的 `shotFreq`，否则武器文件的）的倒数，且必须与 `wpcost.blkx` 的 `reloadTime_cannon` 一致才采用，借此排除导弹发射架和弹链机炮；基础乘员为王牌的 1.3 倍，自动装弹机（`autoLoader`）两者相同。
+  - Wiki 页面会把导弹、火箭弹排在主炮前面，`mainWeapon` 按游戏里的主炮名找对应武器，找不到时取第一门炮。以前读的是第一件武器，所以这类载具缺装填，或把导弹的装填写在主炮旁边；读错武器的旧条目（65 辆）和 6 辆数值过时的已在当天重读改正。弹药全在弹链或弹舱里的武器（BMPT、2S6 等）官方不给装填时间，留空。
 - 测试：`tests/detail-card-datamine.test.ts` 核对弹药公式与击穿模拟一致、APBC 倾角、导弹制导写法、改装件价格与布局，以及“每辆已上线载具的每个标签页都有数据”。
 
 
