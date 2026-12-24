@@ -7,6 +7,27 @@ import { aircraftEquipment, countermeasureFiles, infraredEquipment, infraredType
 type Item = { id: string; label: string; present: boolean; quantity?: unknown };
 const present = (e: { equipment: Item[] }) => Object.fromEntries(e.equipment.filter((q) => q.present).map((q) => [q.id, q.quantity ?? q.label]));
 
+test('DAS follows MLWS world markers and separates marker distance from range finding', () => {
+  const model = { modifications: { MAW: { blk: 'gameData/sensors/example.blk' } } };
+  const card = (fields: object) => aircraftEquipment(model,
+    () => ({ type: 'mlws', name: 'MLWS', ...fields }), 'aviation')
+    .equipment.find((e: Item) => e.id === 'distributed-aperture-system');
+  assert.equal(card({}), undefined);
+  assert.equal(card({ showWorldMarkers: false }), undefined);
+  const flags = (fields: object) => Object.fromEntries(card(fields).specs[0].rows.slice(0, 4));
+  const limits = (fields: object) => Object.fromEntries(card({ showWorldMarkers: true, ...fields }).specs[0].rows.slice(4));
+  assert.deepEqual(limits({ range: 30000, displayDistance: 10000, targetsMax: 32 }),
+    { '探测距离': '30 公里', '标记显示距离': '10 公里', '最大同时跟踪目标数': '32 个' });
+  assert.deepEqual(limits({ range: 9200, displayDistance: 10000, targetRange: [100, 10000] }),
+    { '探测距离': '9.2 公里', '标记显示距离': '10 公里', '最大同时跟踪目标数': '未标明' });
+  assert.deepEqual(flags({ showWorldMarkers: true, displayDistance: 10000, aircraftAsTarget: true, friendFoeId: true }),
+    { '导弹识别': '支持', '飞机识别': '支持', '敌我识别': '支持', '目标距离显示': '不支持' });
+  assert.deepEqual(flags({ showWorldMarkers: [true, true], targetRangeFinder: true }),
+    { '导弹识别': '支持', '飞机识别': '不支持', '敌我识别': '不支持', '目标距离显示': '支持' });
+  assert.deepEqual(flags({ showWorldMarkers: true, aircraftAsTarget: false }),
+    { '导弹识别': '支持', '飞机识别': '不支持', '敌我识别': '不支持', '目标距离显示': '不支持' });
+});
+
 test('Yak-9UT cockpit instruments and explicit sight configuration reach its equipment cards', () => {
   const root = 'Data';
   const index = JSON.parse(readFileSync(root + '/datamine/vehicles/index.json','utf8'));

@@ -5,7 +5,7 @@
 export type Difficulty = 'arcade' | 'realistic' | 'simulator';
 export interface Label { en: string; zh: string }
 export interface Area { x: number; z: number; w: number; h: number; angle: number }
-export interface Capture { x: number; z: number; r: number; team: number; label: string; shape?: 'box' | 'ellipse'; w?: number; h?: number; rx?: number; rz?: number; angle?: number }
+export interface Capture { x: number; z: number; r: number; team: number; label: string; index?: number; shape?: 'box' | 'ellipse'; w?: number; h?: number; rx?: number; rz?: number; angle?: number }
 export interface Spawn { x: number; z: number; team: number; angle: number }
 export interface Variant { area: Area; captures: Capture[]; spawns: Spawn[] }
 export interface LevelInfo {

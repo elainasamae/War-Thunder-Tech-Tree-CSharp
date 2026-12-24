@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { setTheme } from './theme-helper';
 
 const cases = [
   ['usa', 'ah_1f', 'ircm', '普通红外对抗系统（IRCM）'],
@@ -59,7 +60,7 @@ for (const width of [1440, 390]) {
       })).toBe(true);
       await page.screenshot({ path: `artifacts/infrared-countermeasures-20261111/${id}-${width}.png` });
       await page.getByRole('button', { name: '关闭载具详情', exact: true }).click();
-      await page.getByRole('combobox', { name: '页面主题' }).selectOption('light');
+      await setTheme(page, 'light');
       await open();
       await tab.click();
       await expect(card).toContainText(label);

@@ -273,7 +273,7 @@
       "mod_count": 16,
       "total_research_rp": 10400,
       "total_purchase_sl": 13860,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_17_pdr_m10_achilles_norfolk_yeomanry": {
       "vehicle": "Achilles (65 Rg.)",
@@ -545,7 +545,7 @@
       "mod_count": 16,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_3_inch_gun_carrier": {
       "vehicle": "Gun Carrier (3-in)",
@@ -726,7 +726,7 @@
       "mod_count": 12,
       "total_research_rp": 8460,
       "total_purchase_sl": 9580,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_9a33bm2": {
       "vehicle": "Osa-AK",
@@ -920,7 +920,7 @@
       "mod_count": 13,
       "total_research_rp": 240900,
       "total_purchase_sl": 410000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_9a35_m": {
       "vehicle": "Strela-10M",
@@ -1140,7 +1140,7 @@
       "mod_count": 15,
       "total_research_rp": 272100,
       "total_purchase_sl": 459000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_a_12_mk_2_matilda_2": {
       "vehicle": "Matilda III",
@@ -1412,7 +1412,7 @@
       "mod_count": 16,
       "total_research_rp": 8430,
       "total_purchase_sl": 9430,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_a_13_mk1": {
       "vehicle": "A13 Mk I",
@@ -1697,7 +1697,7 @@
       "mod_count": 17,
       "total_research_rp": 3770,
       "total_purchase_sl": 170,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_a_13_mk1_3rd_rtr": {
       "vehicle": "A13 Mk I (3rd R.T.R.)",
@@ -1982,7 +1982,7 @@
       "mod_count": 17,
       "total_research_rp": 5140,
       "total_purchase_sl": 515,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_a_13_mk2": {
       "vehicle": "A13 Mk II",
@@ -2267,7 +2267,7 @@
       "mod_count": 17,
       "total_research_rp": 2975,
       "total_purchase_sl": 900,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_a_13_mk2_1939": {
       "vehicle": "A13 Mk II 1939",
@@ -2552,7 +2552,7 @@
       "mod_count": 17,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_a_22_mk_1_churchill_1941": {
       "vehicle": "Churchill I",
@@ -2850,7 +2850,7 @@
       "mod_count": 17,
       "total_research_rp": 10440,
       "total_purchase_sl": 13960,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_a_22b_mk_3_churchill_1942": {
       "vehicle": "Churchill III",
@@ -3096,7 +3096,7 @@
       "mod_count": 15,
       "total_research_rp": 19450,
       "total_purchase_sl": 32000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_a_22f_mk_7_churchill_1944": {
       "vehicle": "Churchill VII",
@@ -3355,7 +3355,7 @@
       "mod_count": 16,
       "total_research_rp": 29600,
       "total_purchase_sl": 57600,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_a_22f_mk_7_churchill_crocodile": {
       "vehicle": "Churchill Crocodile",
@@ -3601,7 +3601,7 @@
       "mod_count": 15,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_a_33_excelsior": {
       "vehicle": "Excelsior",
@@ -3847,7 +3847,7 @@
       "mod_count": 15,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_a_34_comet": {
       "vehicle": "Comet I",
@@ -4132,7 +4132,7 @@
       "mod_count": 17,
       "total_research_rp": 34800,
       "total_purchase_sl": 67900,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_a_34_comet_iron_duke": {
       "vehicle": "Comet I \"Iron Duke IV\"",
@@ -4417,7 +4417,7 @@
       "mod_count": 17,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_a_43_black_prince": {
       "vehicle": "Black Prince",
@@ -4715,7 +4715,7 @@
       "mod_count": 17,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_a17_mk_1_tetrarch": {
       "vehicle": "Tetrarch I",
@@ -5000,7 +5000,7 @@
       "mod_count": 17,
       "total_research_rp": 3770,
       "total_purchase_sl": 170,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_a1e1_independent": {
       "vehicle": "Independent",
@@ -5181,7 +5181,7 @@
       "mod_count": 12,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_a25_mk_8": {
       "vehicle": "Harry Hopkins I",
@@ -5492,7 +5492,7 @@
       "mod_count": 19,
       "total_research_rp": 8470,
       "total_purchase_sl": 9540,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_a27m_cromwell_1": {
       "vehicle": "Cromwell I",
@@ -5777,7 +5777,7 @@
       "mod_count": 17,
       "total_research_rp": 10390,
       "total_purchase_sl": 13700,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_a27m_cromwell_5": {
       "vehicle": "Cromwell V",
@@ -6036,7 +6036,7 @@
       "mod_count": 16,
       "total_research_rp": 19910,
       "total_purchase_sl": 32700,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_a27m_cromwell_5_rp3": {
       "vehicle": "Cromwell V (RP-3)",
@@ -6295,7 +6295,7 @@
       "mod_count": 16,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_a30_challenger": {
       "vehicle": "Challenger",
@@ -6606,7 +6606,7 @@
       "mod_count": 18,
       "total_research_rp": 29600,
       "total_purchase_sl": 57400,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_a30_sp_avenger": {
       "vehicle": "Avenger",
@@ -6878,7 +6878,7 @@
       "mod_count": 16,
       "total_research_rp": 24600,
       "total_purchase_sl": 44600,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_a30_sp_avenger_kit_3rank": {
       "vehicle": "Avenger (Overlord)",
@@ -7163,7 +7163,7 @@
       "mod_count": 17,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_a39_tortoise": {
       "vehicle": "Tortoise",
@@ -7357,7 +7357,7 @@
       "mod_count": 13,
       "total_research_rp": 52800,
       "total_purchase_sl": 91000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_ac1_sentinel": {
       "vehicle": "A.C.I",
@@ -7603,7 +7603,7 @@
       "mod_count": 15,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_ac4_thunderbolt": {
       "vehicle": "A.C.IV",
@@ -7875,7 +7875,7 @@
       "mod_count": 16,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_adats_m113a3": {
       "vehicle": "ADATS (M113)",
@@ -8095,7 +8095,7 @@
       "mod_count": 15,
       "total_research_rp": 278900,
       "total_purchase_sl": 474000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_ajax": {
       "vehicle": "Ajax",
@@ -8419,7 +8419,7 @@
       "mod_count": 21,
       "total_research_rp": 214400,
       "total_purchase_sl": 353000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_alecto_mk_1": {
       "vehicle": "Alecto I",
@@ -8626,7 +8626,7 @@
       "mod_count": 13,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_armored_car_aec_mk_2": {
       "vehicle": "AEC Mk II",
@@ -8911,7 +8911,7 @@
       "mod_count": 18,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_armored_car_mk_2_aa": {
       "vehicle": "AEC AA",
@@ -9159,7 +9159,7 @@
       "mod_count": 15,
       "total_research_rp": 8410,
       "total_purchase_sl": 9400,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_as_90_mk_2": {
       "vehicle": "AS90",
@@ -9431,7 +9431,7 @@
       "mod_count": 16,
       "total_research_rp": 52700,
       "total_purchase_sl": 90700,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_badger": {
       "vehicle": "Badger",
@@ -9755,7 +9755,7 @@
       "mod_count": 21,
       "total_research_rp": 134100,
       "total_purchase_sl": 225400,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_bosvark": {
       "vehicle": "Bosvark",
@@ -10007,7 +10007,7 @@
       "mod_count": 15,
       "total_research_rp": 29600,
       "total_purchase_sl": 57700,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_boxer_crv_block2": {
       "vehicle": "CRV Block 2",
@@ -10357,7 +10357,7 @@
       "mod_count": 22,
       "total_research_rp": 217700,
       "total_purchase_sl": 356000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_centurion_action_x": {
       "vehicle": "Centurion Action X",
@@ -10616,7 +10616,7 @@
       "mod_count": 16,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_centurion_mk_1": {
       "vehicle": "Centurion Mk 1",
@@ -10927,7 +10927,7 @@
       "mod_count": 18,
       "total_research_rp": 40200,
       "total_purchase_sl": 78200,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_centurion_mk_10": {
       "vehicle": "Centurion Mk 10",
@@ -11134,7 +11134,7 @@
       "mod_count": 14,
       "total_research_rp": 87300,
       "total_purchase_sl": 147000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_centurion_mk_2": {
       "vehicle": "Centurion Mk.2",
@@ -11445,7 +11445,7 @@
       "mod_count": 18,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_centurion_mk_3": {
       "vehicle": "Centurion Mk 3",
@@ -11704,7 +11704,7 @@
       "mod_count": 16,
       "total_research_rp": 61500,
       "total_purchase_sl": 102300,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_centurion_mk_3_ss11": {
       "vehicle": "Strv 81 (RB 52)",
@@ -11963,7 +11963,7 @@
       "mod_count": 16,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_centurion_mk_5_avre_era": {
       "vehicle": "Centurion Mk.5 AVRE",
@@ -12183,7 +12183,7 @@
       "mod_count": 15,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_centurion_mk_5_raac": {
       "vehicle": "Centurion Mk.5/1",
@@ -12429,7 +12429,7 @@
       "mod_count": 15,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_centurion_shot_kal_d": {
       "vehicle": "Sho't Kal Dalet",
@@ -12753,7 +12753,7 @@
       "mod_count": 20,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_challenger_1": {
       "vehicle": "Challenger Mk.2",
@@ -13025,7 +13025,7 @@
       "mod_count": 18,
       "total_research_rp": 210300,
       "total_purchase_sl": 351000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_challenger_1_mk_3_gulf": {
       "vehicle": "Challenger DS",
@@ -13323,7 +13323,7 @@
       "mod_count": 19,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_challenger_2_bn": {
       "vehicle": "Black Night",
@@ -13621,7 +13621,7 @@
       "mod_count": 19,
       "total_research_rp": 296400,
       "total_purchase_sl": 480000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_challenger_2_dorchester": {
       "vehicle": "Challenger 2 (2F)",
@@ -13945,7 +13945,7 @@
       "mod_count": 20,
       "total_research_rp": 279500,
       "total_purchase_sl": 461000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_challenger_2_lep": {
       "vehicle": "Challenger 3 TD",
@@ -14243,7 +14243,7 @@
       "mod_count": 19,
       "total_research_rp": 293100,
       "total_purchase_sl": 476000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_challenger_2_megatron": {
       "vehicle": "Challenger 2 OES",
@@ -14567,7 +14567,7 @@
       "mod_count": 20,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_challenger_2_megatron_sm": {
       "vehicle": "Challenger 2 OES",
@@ -14891,7 +14891,7 @@
       "mod_count": 20,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_challenger_2_tes": {
       "vehicle": "Challenger 2 TES",
@@ -15215,7 +15215,7 @@
       "mod_count": 20,
       "total_research_rp": 279500,
       "total_purchase_sl": 461000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_challenger_2e": {
       "vehicle": "Challenger 2E",
@@ -15513,7 +15513,7 @@
       "mod_count": 19,
       "total_research_rp": 299300,
       "total_purchase_sl": 487000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_challenger_ii": {
       "vehicle": "Challenger 2",
@@ -15849,7 +15849,8 @@
       ],
       "mod_count": 21,
       "total_research_rp": 281900,
-      "total_purchase_sl": 463000
+      "total_purchase_sl": 463000,
+      "game_version": "2.63.0.32"
     },
     "uk_challenger_ii_yt_cup_2019": {
       "vehicle": "Challenger 2",
@@ -16185,7 +16186,8 @@
       ],
       "mod_count": 21,
       "total_research_rp": 212200,
-      "total_purchase_sl": 350000
+      "total_purchase_sl": 350000,
+      "game_version": "2.63.0.32"
     },
     "uk_challenger_mk_3": {
       "vehicle": "Challenger Mk.3",
@@ -16483,7 +16485,7 @@
       "mod_count": 19,
       "total_research_rp": 242000,
       "total_purchase_sl": 411000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_charioteer_mk_7": {
       "vehicle": "Charioteer Mk VII",
@@ -16742,7 +16744,7 @@
       "mod_count": 16,
       "total_research_rp": 46600,
       "total_purchase_sl": 84600,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_chieftain_900": {
       "vehicle": "Chieftain 900",
@@ -16936,7 +16938,7 @@
                     {
                       "name": "尾翼稳定脱壳穿甲",
                       "rounds": [
-                        "L23"
+                        "L23A1"
                       ]
                     }
                   ]
@@ -17014,7 +17016,7 @@
       "mod_count": 17,
       "total_research_rp": 180200,
       "total_purchase_sl": 303000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_chieftain_marksman": {
       "vehicle": "Chieftain Marksman",
@@ -17318,7 +17320,7 @@
       "mod_count": 18,
       "total_research_rp": 113000,
       "total_purchase_sl": 193000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_chieftain_mk_10": {
       "vehicle": "Chieftain Mk 10",
@@ -17512,7 +17514,7 @@
                     {
                       "name": "尾翼稳定脱壳穿甲",
                       "rounds": [
-                        "L23"
+                        "L23A1"
                       ]
                     }
                   ]
@@ -17590,7 +17592,7 @@
       "mod_count": 17,
       "total_research_rp": 153700,
       "total_purchase_sl": 261000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_chieftain_mk_3": {
       "vehicle": "Chieftain Mk 3",
@@ -17849,7 +17851,7 @@
       "mod_count": 17,
       "total_research_rp": 110000,
       "total_purchase_sl": 191000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_chieftain_mk_5": {
       "vehicle": "Chieftain Mk 5",
@@ -18095,7 +18097,7 @@
       "mod_count": 16,
       "total_research_rp": 129200,
       "total_purchase_sl": 228000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_churchill_avre": {
       "vehicle": "Churchill AVRE Petard",
@@ -18289,7 +18291,7 @@
       "mod_count": 13,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_churchill_na75": {
       "vehicle": "Churchill NA75",
@@ -18535,7 +18537,7 @@
       "mod_count": 15,
       "total_research_rp": 24900,
       "total_purchase_sl": 45100,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_concept3_ngac": {
       "vehicle": "Concept 3",
@@ -18807,7 +18809,7 @@
       "mod_count": 17,
       "total_research_rp": 19500,
       "total_purchase_sl": 31800,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_conqueror_mk_2": {
       "vehicle": "Conqueror",
@@ -19027,7 +19029,7 @@
       "mod_count": 15,
       "total_research_rp": 76400,
       "total_purchase_sl": 127400,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_cruiser_ram_1": {
       "vehicle": "Ram I",
@@ -19273,7 +19275,7 @@
       "mod_count": 15,
       "total_research_rp": 8380,
       "total_purchase_sl": 9450,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_crusader_aa_mk_1": {
       "vehicle": "Crusader AA Mk I",
@@ -19519,7 +19521,7 @@
       "mod_count": 15,
       "total_research_rp": 6940,
       "total_purchase_sl": 6730,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_crusader_aa_mk_2": {
       "vehicle": "Crusader AA Mk II",
@@ -19767,7 +19769,7 @@
       "mod_count": 15,
       "total_research_rp": 24700,
       "total_purchase_sl": 44900,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_crusader_aa_mk_2_kit_3rank": {
       "vehicle": "Crusader AA (Overlord)",
@@ -20028,7 +20030,7 @@
       "mod_count": 16,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_crusader_mk_2": {
       "vehicle": "Crusader II",
@@ -20339,7 +20341,7 @@
       "mod_count": 19,
       "total_research_rp": 6930,
       "total_purchase_sl": 6740,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_crusader_mk_2_the_saint": {
       "vehicle": "Crusader \"The Saint\"",
@@ -20650,7 +20652,7 @@
       "mod_count": 19,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_crusader_mk_3": {
       "vehicle": "Crusader III",
@@ -20961,7 +20963,7 @@
       "mod_count": 19,
       "total_research_rp": 8470,
       "total_purchase_sl": 9540,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_daimler_mk_2": {
       "vehicle": "Daimler Mk II",
@@ -21246,7 +21248,7 @@
       "mod_count": 17,
       "total_research_rp": 2975,
       "total_purchase_sl": 900,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_desert_warrior": {
       "vehicle": "Desert Warrior",
@@ -21612,7 +21614,7 @@
       "mod_count": 22,
       "total_research_rp": 213100,
       "total_purchase_sl": 349000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_eland_90_mk_7": {
       "vehicle": "Eland 90 Mk.7",
@@ -21871,7 +21873,7 @@
       "mod_count": 17,
       "total_research_rp": 52700,
       "total_purchase_sl": 90600,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_falcon": {
       "vehicle": "Falcon",
@@ -22123,7 +22125,7 @@
       "mod_count": 15,
       "total_research_rp": 88400,
       "total_purchase_sl": 146600,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_fv102_striker": {
       "vehicle": "Striker",
@@ -22317,7 +22319,7 @@
       "mod_count": 12,
       "total_research_rp": 125600,
       "total_purchase_sl": 225000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_fv107_scimitar": {
       "vehicle": "Scimitar",
@@ -22576,7 +22578,7 @@
       "mod_count": 17,
       "total_research_rp": 68600,
       "total_purchase_sl": 116100,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_fv107_scimitar_mk2": {
       "vehicle": "Scimitar Mk.2",
@@ -22901,7 +22903,7 @@
       "mod_count": 21,
       "total_research_rp": 112200,
       "total_purchase_sl": 191700,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_fv221_caernarvon": {
       "vehicle": "Caernarvon",
@@ -23147,7 +23149,7 @@
       "mod_count": 15,
       "total_research_rp": 68700,
       "total_purchase_sl": 117600,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_fv4004_conway": {
       "vehicle": "Conway",
@@ -23354,7 +23356,7 @@
       "mod_count": 14,
       "total_research_rp": 52900,
       "total_purchase_sl": 91200,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_fv4005": {
       "vehicle": "FV4005",
@@ -23535,7 +23537,7 @@
       "mod_count": 12,
       "total_research_rp": 40700,
       "total_purchase_sl": 79000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_fv4202": {
       "vehicle": "FV4202",
@@ -23807,7 +23809,7 @@
       "mod_count": 17,
       "total_research_rp": 52700,
       "total_purchase_sl": 90800,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_fv438_swingfire": {
       "vehicle": "Swingfire",
@@ -23957,7 +23959,7 @@
       "mod_count": 10,
       "total_research_rp": 84700,
       "total_purchase_sl": 147000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_fv510_isv": {
       "vehicle": "Warrior",
@@ -24268,7 +24270,7 @@
       "mod_count": 21,
       "total_research_rp": 113200,
       "total_purchase_sl": 194600,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_fv721_fox": {
       "vehicle": "Fox",
@@ -24527,7 +24529,7 @@
       "mod_count": 17,
       "total_research_rp": 76700,
       "total_purchase_sl": 129200,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_g6_spg": {
       "vehicle": "G6",
@@ -24773,7 +24775,7 @@
       "mod_count": 15,
       "total_research_rp": 46900,
       "total_purchase_sl": 85500,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_khalid": {
       "vehicle": "Khalid",
@@ -24980,7 +24982,7 @@
                     {
                       "name": "尾翼稳定脱壳穿甲",
                       "rounds": [
-                        "L23"
+                        "L23A1"
                       ]
                     }
                   ]
@@ -25045,7 +25047,7 @@
       "mod_count": 17,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_m109a1": {
       "vehicle": "M109A1",
@@ -25278,7 +25280,7 @@
       "mod_count": 14,
       "total_research_rp": 47000,
       "total_purchase_sl": 85900,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_m1a1_aim_abrams": {
       "vehicle": "M1A1",
@@ -25589,7 +25591,7 @@
       "mod_count": 20,
       "total_research_rp": 279400,
       "total_purchase_sl": 462000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_m1a2_sep3_abrams": {
       "vehicle": "M1A2",
@@ -25913,7 +25915,7 @@
       "mod_count": 21,
       "total_research_rp": 301400,
       "total_purchase_sl": 485000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_m3_stuart": {
       "vehicle": "Stuart I",
@@ -26133,7 +26135,7 @@
       "mod_count": 14,
       "total_research_rp": 2970,
       "total_purchase_sl": 890,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_m3a1_stuart": {
       "vehicle": "Stuart III",
@@ -26353,7 +26355,7 @@
       "mod_count": 14,
       "total_research_rp": 5940,
       "total_purchase_sl": 4500,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_m44": {
       "vehicle": "M44",
@@ -26560,7 +26562,7 @@
       "mod_count": 13,
       "total_research_rp": 19860,
       "total_purchase_sl": 32600,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_m4a5_ram_2": {
       "vehicle": "Ram II",
@@ -26845,7 +26847,7 @@
       "mod_count": 17,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_mark_v": {
       "vehicle": "Mark V",
@@ -27039,7 +27041,7 @@
       "mod_count": 13,
       "total_research_rp": 2970,
       "total_purchase_sl": 890,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_marmon_herrington_mk_6_2pdr": {
       "vehicle": "SARC MkVI (2pdr)",
@@ -27350,7 +27352,7 @@
       "mod_count": 19,
       "total_research_rp": 6980,
       "total_purchase_sl": 6760,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_marmon_herrington_mk_6_6pdr": {
       "vehicle": "SARC MkVI (6pdr)",
@@ -27661,7 +27663,7 @@
       "mod_count": 19,
       "total_research_rp": 10420,
       "total_purchase_sl": 13820,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_matilda_hedgehog": {
       "vehicle": "Matilda Hedgehog",
@@ -27920,7 +27922,7 @@
       "mod_count": 15,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_mk1_grant": {
       "vehicle": "Grant I",
@@ -28205,7 +28207,7 @@
       "mod_count": 17,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_olifant_mk_1a": {
       "vehicle": "Olifant Mk.1A",
@@ -28503,7 +28505,7 @@
       "mod_count": 18,
       "total_research_rp": 132100,
       "total_purchase_sl": 228000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_olifant_mk_2": {
       "vehicle": "Olifant Mk.2",
@@ -28710,7 +28712,7 @@
                     {
                       "name": "尾翼稳定脱壳穿甲",
                       "rounds": [
-                        "M111"
+                        "FS Mk.1"
                       ]
                     }
                   ]
@@ -28801,7 +28803,7 @@
                     {
                       "name": "尾翼稳定脱壳穿甲",
                       "rounds": [
-                        "DM63"
+                        "FS Mk.3"
                       ]
                     }
                   ]
@@ -28814,7 +28816,7 @@
       "mod_count": 20,
       "total_research_rp": 185100,
       "total_purchase_sl": 307000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_ram_90mm_aa": {
       "vehicle": "QF 3.7 Ram",
@@ -28995,7 +28997,7 @@
       "mod_count": 12,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_ratel_20": {
       "vehicle": "Ratel 20",
@@ -29284,7 +29286,7 @@
       "mod_count": 18,
       "total_research_rp": 47600,
       "total_purchase_sl": 86700,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_ratel_90": {
       "vehicle": "Ratel 90",
@@ -29543,7 +29545,7 @@
       "mod_count": 17,
       "total_research_rp": 40100,
       "total_purchase_sl": 77300,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_ratel_zt3": {
       "vehicle": "ZT3A2",
@@ -29776,7 +29778,7 @@
       "mod_count": 15,
       "total_research_rp": 128100,
       "total_purchase_sl": 227000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_rooikat_105_td": {
       "vehicle": "Rooikat 105",
@@ -30139,7 +30141,7 @@
       "mod_count": 23,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_rooikat_76": {
       "vehicle": "Rooikat Mk.1D",
@@ -30411,7 +30413,7 @@
       "mod_count": 19,
       "total_research_rp": 130800,
       "total_purchase_sl": 222000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_rooikat_mttd": {
       "vehicle": "Rooikat MTTD",
@@ -30761,7 +30763,7 @@
       "mod_count": 22,
       "total_research_rp": 187200,
       "total_purchase_sl": 301000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_rooikat_za_35": {
       "vehicle": "ZA-35",
@@ -31039,7 +31041,7 @@
       "mod_count": 17,
       "total_research_rp": 132900,
       "total_purchase_sl": 226000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_sarc_mk4_a": {
       "vehicle": "SARC MkIVa",
@@ -31324,7 +31326,7 @@
       "mod_count": 17,
       "total_research_rp": 2975,
       "total_purchase_sl": 900,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_sherman_ic_firefly": {
       "vehicle": "Sherman IC \"Trzyniec\"",
@@ -31622,7 +31624,7 @@
       "mod_count": 18,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_sherman_ii": {
       "vehicle": "Sherman II",
@@ -31893,7 +31895,8 @@
       ],
       "mod_count": 16,
       "total_research_rp": 13840,
-      "total_purchase_sl": 20250
+      "total_purchase_sl": 20250,
+      "game_version": "2.63.0.32"
     },
     "uk_sherman_vc_firefly": {
       "vehicle": "Sherman Firefly",
@@ -32191,7 +32194,7 @@
       "mod_count": 18,
       "total_research_rp": 24400,
       "total_purchase_sl": 44600,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_sherman_vc_firefly_kit_3rank": {
       "vehicle": "Firefly (Overlord)",
@@ -32489,7 +32492,7 @@
       "mod_count": 18,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_shir_2": {
       "vehicle": "FV4030/3",
@@ -32722,7 +32725,7 @@
                     {
                       "name": "尾翼稳定脱壳穿甲",
                       "rounds": [
-                        "L23"
+                        "L23A1"
                       ]
                     }
                   ]
@@ -32761,7 +32764,7 @@
       "mod_count": 17,
       "total_research_rp": 181600,
       "total_purchase_sl": 304000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_skink_aa": {
       "vehicle": "Skink",
@@ -33009,7 +33012,7 @@
       "mod_count": 15,
       "total_research_rp": 40400,
       "total_purchase_sl": 78400,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_sky_sabre_fcs": {
       "vehicle": "Sky Sabre (TADS)",
@@ -33229,7 +33232,7 @@
       "mod_count": 15,
       "total_research_rp": 278500,
       "total_purchase_sl": 474000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_sp_17_pdr_valentine": {
       "vehicle": "Archer",
@@ -33488,7 +33491,7 @@
       "mod_count": 15,
       "total_research_rp": 6940,
       "total_purchase_sl": 6730,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_stormer_air_defence": {
       "vehicle": "Stormer AD",
@@ -33803,7 +33806,7 @@
       "mod_count": 19,
       "total_research_rp": 207700,
       "total_purchase_sl": 350000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_stormer_hvm": {
       "vehicle": "Stormer HVM",
@@ -34036,7 +34039,7 @@
       "mod_count": 16,
       "total_research_rp": 239900,
       "total_purchase_sl": 408000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_t_90s_bheeshma": {
       "vehicle": "Bhishma TWMP",
@@ -34347,7 +34350,7 @@
       "mod_count": 20,
       "total_research_rp": 209000,
       "total_purchase_sl": 349000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_t17e2": {
       "vehicle": "Staghound AA",
@@ -34623,7 +34626,7 @@
       "mod_count": 16,
       "total_research_rp": 5950,
       "total_purchase_sl": 4480,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_tog_2": {
       "vehicle": "TOG II",
@@ -34817,7 +34820,7 @@
       "mod_count": 13,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_tracked_rapier": {
       "vehicle": "Rapier",
@@ -35076,7 +35079,7 @@
       "mod_count": 17,
       "total_research_rp": 179300,
       "total_purchase_sl": 307000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_ttd": {
       "vehicle": "TTD",
@@ -35374,7 +35377,7 @@
       "mod_count": 19,
       "total_research_rp": 209300,
       "total_purchase_sl": 348000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_valentine_mk_1": {
       "vehicle": "Valentine I",
@@ -35659,7 +35662,7 @@
       "mod_count": 17,
       "total_research_rp": 6940,
       "total_purchase_sl": 6740,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_valentine_mk_11": {
       "vehicle": "Valentine XI",
@@ -35918,7 +35921,7 @@
       "mod_count": 16,
       "total_research_rp": 8430,
       "total_purchase_sl": 9430,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_valentine_mk_9": {
       "vehicle": "Valentine IX",
@@ -36203,7 +36206,7 @@
       "mod_count": 17,
       "total_research_rp": 10330,
       "total_purchase_sl": 13810,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_vfm_5": {
       "vehicle": "VFM5",
@@ -36540,7 +36543,7 @@
       "mod_count": 21,
       "total_research_rp": 158100,
       "total_purchase_sl": 264000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_vickers_gbt_155": {
       "vehicle": "GBT 155",
@@ -36812,7 +36815,7 @@
       "mod_count": 16,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_vickers_mbt_mk_1": {
       "vehicle": "Vickers Mk.1",
@@ -37019,7 +37022,7 @@
       "mod_count": 14,
       "total_research_rp": 87300,
       "total_purchase_sl": 147000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_vickers_mbt_mk_3": {
       "vehicle": "Vickers Mk.3",
@@ -37265,7 +37268,7 @@
       "mod_count": 16,
       "total_research_rp": 110500,
       "total_purchase_sl": 196000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_vickers_mk_11": {
       "vehicle": "Vickers Mk.11",
@@ -37576,7 +37579,7 @@
       "mod_count": 20,
       "total_research_rp": 112900,
       "total_purchase_sl": 193600,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_vickers_mk_6_aa_mk_1": {
       "vehicle": "Light AA Mk I",
@@ -37857,7 +37860,7 @@
       "mod_count": 16,
       "total_research_rp": 4440,
       "total_purchase_sl": 2690,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_vickers_mk7": {
       "vehicle": "Vickers Mk.7",
@@ -38142,7 +38145,7 @@
       "mod_count": 18,
       "total_research_rp": 243000,
       "total_purchase_sl": 409000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_vijayanta": {
       "vehicle": "Vijayanta",
@@ -38375,7 +38378,7 @@
       "mod_count": 15,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_ystervark_spaa": {
       "vehicle": "Ystervark",
@@ -38625,7 +38628,7 @@
       "mod_count": 15,
       "total_research_rp": 19810,
       "total_purchase_sl": 32500,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_arjun_mk1": {
       "vehicle": "Arjun Mk 1",
@@ -38910,12 +38913,11 @@
       "mod_count": 18,
       "total_research_rp": 277600,
       "total_purchase_sl": 462000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_olifant_optimering": {
       "vehicle": "Optimering",
       "source_url": "https://wiki.warthunder.com/unit/uk_olifant_optimering",
-      "source": "datamine",
       "categories": [
         {
           "name": "Mobility",
@@ -38923,86 +38925,80 @@
             {
               "mod_id": "new_tank_tracks",
               "name": "Tracks",
-              "name_zh": "履带",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_traks.png",
               "tier": 1,
+              "column": 1,
               "research_display": null,
               "research_rp": null,
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null,
-              "column": 1
+              "ge_cost": null
             },
             {
               "mod_id": "new_tank_suspension",
               "name": "Suspension",
-              "name_zh": "悬挂系统",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_suspension.png",
               "tier": 2,
+              "column": 1,
               "research_display": null,
               "research_rp": null,
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null,
-              "column": 1
+              "ge_cost": null
             },
             {
               "mod_id": "new_tank_brakes",
               "name": "Brake System",
-              "name_zh": "刹车装置",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_break.png",
               "tier": 2,
+              "column": 2,
               "research_display": null,
               "research_rp": null,
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null,
-              "column": 2
+              "ge_cost": null
             },
             {
               "mod_id": "new_tank_filter",
               "name": "Filters",
-              "name_zh": "滤清器",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_filter.png",
               "tier": 3,
+              "column": 1,
               "research_display": null,
               "research_rp": null,
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null,
-              "column": 1
+              "ge_cost": null
             },
             {
               "mod_id": "new_tank_transmission",
               "name": "Transmission",
-              "name_zh": "传动装置",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_transmission.png",
               "tier": 4,
+              "column": 1,
               "research_display": null,
               "research_rp": null,
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null,
-              "column": 1
+              "ge_cost": null
             },
             {
               "mod_id": "new_tank_engine",
               "name": "Engine",
-              "name_zh": "发动机",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_engine.png",
               "tier": 4,
+              "column": 2,
               "research_display": null,
               "research_rp": null,
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null,
-              "column": 2
+              "ge_cost": null
             }
           ]
         },
@@ -39012,72 +39008,80 @@
             {
               "mod_id": "tank_tool_kit",
               "name": "Improved Parts",
-              "name_zh": "进阶维修套件",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_tool_kit.png",
               "tier": 1,
+              "column": 1,
               "research_display": null,
               "research_rp": null,
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null,
-              "column": 1
+              "ge_cost": null
             },
             {
               "mod_id": "manual_extinguisher",
               "name": "Improved FPE",
-              "name_zh": "进阶灭火套件",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/extinguisher.png",
               "tier": 2,
+              "column": 1,
               "research_display": null,
               "research_rp": null,
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null,
-              "column": 1
+              "ge_cost": null
             },
             {
               "mod_id": "tank_medical_kit",
               "name": "Crew Replenishment",
-              "name_zh": "补充乘员",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_reinforcement_uk.png",
               "tier": 3,
+              "column": 1,
               "research_display": null,
               "research_rp": null,
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null,
-              "column": 1
+              "ge_cost": null
+            },
+            {
+              "mod_id": "tank_engine_smoke_screen_system",
+              "name": "ESS",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/engine_smoke_screen_system.png",
+              "tier": 3,
+              "column": 2,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null
             },
             {
               "mod_id": "tank_smoke_screen_system_mod",
               "name": "Smoke grenade",
-              "name_zh": "烟雾弹",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/smoke_screen.png",
               "tier": 4,
+              "column": 1,
               "research_display": null,
               "research_rp": null,
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null,
-              "column": 1
+              "ge_cost": null
             },
             {
               "mod_id": "mine_protection_improvement",
               "name": "Mine protection",
-              "name_zh": "地雷防护",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_additional_armor.png",
               "tier": 4,
+              "column": 2,
               "research_display": null,
               "research_rp": null,
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null,
-              "column": 2
+              "ge_cost": null
             }
           ]
         },
@@ -39087,122 +39091,140 @@
             {
               "mod_id": "new_tank_horizontal_aiming",
               "name": "Horizontal Drive",
-              "name_zh": "方向机",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_horizontal_aiming.png",
               "tier": 1,
+              "column": 1,
               "research_display": null,
               "research_rp": null,
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null,
-              "column": 1
+              "ge_cost": null
             },
             {
               "mod_id": "105mm_NATO_APDS_FS_ammo_pack",
-              "name": "105mm_NATO_APDS_FS_ammo_pack",
-              "name_zh": "105mm_NATO_APDS_FS_ammo_pack",
+              "name": "FS Mk.1",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_ammo.png",
               "tier": 1,
+              "column": 2,
               "research_display": null,
               "research_rp": null,
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
               "ge_cost": null,
-              "column": 2
+              "ammunition": [
+                {
+                  "weapon": "105 毫米 GT 8 坦克炮",
+                  "belts": [
+                    {
+                      "name": "尾翼稳定脱壳穿甲",
+                      "rounds": [
+                        "FS Mk.1"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_new_gun",
               "name": "Adjustment of Fire",
-              "name_zh": "校准主炮",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_cannon.png",
               "tier": 2,
+              "column": 1,
               "research_display": null,
               "research_rp": null,
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null,
-              "column": 1
+              "ge_cost": null
             },
             {
               "mod_id": "night_vision_system",
               "name": "NVD",
-              "name_zh": "夜视仪",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/thermal_sight.png",
               "tier": 2,
+              "column": 2,
               "research_display": null,
               "research_rp": null,
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null,
-              "column": 2
+              "ge_cost": null
             },
             {
               "mod_id": "new_tank_vertical_aiming",
               "name": "Elevation Mechanism",
-              "name_zh": "高低机",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_vertical_aiming.png",
               "tier": 3,
+              "column": 1,
               "research_display": null,
               "research_rp": null,
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null,
-              "column": 1
+              "ge_cost": null
             },
             {
               "mod_id": "modern_tank_laser_rangefinder",
               "name": "Laser rangefinder",
-              "name_zh": "激光测距仪",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_laser_rangefinder.png",
               "tier": 3,
+              "column": 2,
               "research_display": null,
               "research_rp": null,
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null,
-              "column": 2
+              "ge_cost": null
             },
             {
               "mod_id": "art_support",
               "name": "Artillery Support",
-              "name_zh": "火炮支援",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/art_support.png",
               "tier": 4,
+              "column": 1,
               "research_display": null,
               "research_rp": null,
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null,
-              "column": 1
+              "ge_cost": null
             },
             {
               "mod_id": "105mm_DM33_APDS_FS_ammo_pack",
-              "name": "105mm_DM33_APDS_FS_ammo_pack",
-              "name_zh": "105mm_DM33_APDS_FS_ammo_pack",
+              "name": "FS Mk.3",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_ammo.png",
               "tier": 4,
+              "column": 2,
               "research_display": null,
               "research_rp": null,
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
               "ge_cost": null,
-              "column": 2
+              "ammunition": [
+                {
+                  "weapon": "105 毫米 GT 8 坦克炮",
+                  "belts": [
+                    {
+                      "name": "尾翼稳定脱壳穿甲",
+                      "rounds": [
+                        "FS Mk.3"
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
       ],
-      "mod_count": 19,
+      "mod_count": 20,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "uk_sky_sabre_launcher": {
       "vehicle": "Sky Sabre (TADS)",
@@ -39435,7 +39457,7 @@
       "mod_count": 15,
       "total_research_rp": 278500,
       "total_purchase_sl": 474000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     }
   }
 }

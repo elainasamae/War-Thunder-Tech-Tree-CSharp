@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { searchEntries, resolveBlock, flattenFields, numberValue, fieldLabel, findEntry, weaponCount, type AmmoIndex } from '../src/datamine/core';
+import { searchEntries, resolveBlock, flattenFields, numberValue, fieldGroups, fieldLabel, findEntry, singleTypePacks, weaponCount, weaponUses, type AmmoEntry, type AmmoIndex } from '../src/datamine/core';
 import { setOfficialTypeNames, typeLabel, valueLabel } from '../src/datamine/translations';
 // @ts-expect-error Shared data-import utility uses native ESM.
 import { projectileBlocks, projectileType } from '../tools/datamine-ammunition.mjs';
@@ -90,4 +90,32 @@ test('identical projectiles are merged once, keep every use and resolve their ol
   setOfficialTypeNames(index.typeNames);
   assert.equal(typeLabel('slap'), '次口径脱壳穿甲弹');
   setOfficialTypeNames({});
+});
+test('fields are grouped by the first part of their path, plain values and single fields first', () => {
+  const fields = flattenFields({ Mass: { Empty: 1, Fuel: 2 }, model: 'a', alone: { deep: { x: 1 } }, sound: { a: 1, b: 2 }, type: 'b' });
+  const groups = fieldGroups(fields);
+  assert.deepEqual(groups.map(group => [group.key, group.fields.map(field => field.path)]), [
+    ['', ['model', 'type', 'alone.deep.x']], ['Mass', ['Mass.Empty', 'Mass.Fuel']], ['sound', ['sound.a', 'sound.b']]]);
+  assert.equal(groups.flatMap(group => group.fields).length, fields.length);
+  assert.deepEqual(fieldGroups([]), []);
+});
+test('field explanations read the owner and the number of a name where it says too little alone', () => {
+  assert.equal(fieldLabel('collisionSphere1'), '碰撞球（中心坐标与半径）');
+  assert.equal(fieldLabel('cockpit.devices.fuel1'), '燃油表');
+  assert.equal(fieldLabel('modifications.new_engine.tier'), '改装等级');
+  assert.equal(fieldLabel('Engine0.Main.Power'), '功率参数');
+  assert.equal(fieldLabel('proximityFuse.power'), '功率');
+  assert.equal(fieldLabel('Engine0'), '发动机 1');
+  assert.equal(fieldLabel('hasExpl'), '');
+});
+test('the same gun from several files is one row; a pack named after its shell carries the shell type name', () => {
+  const use = (file: string, belt: string, path: (string | number)[], group = 'ground') => ({ id: `${file}${path}`, weapon: 'M256', group, belt, file, path });
+  const shell = (type: string, usedBy: ReturnType<typeof use>[]) => ({ type, weapon: 'M256', usedBy }) as unknown as AmmoEntry;
+  const apfsds = shell('apds_fs_long_tank', [use('a.blkx', '尾翼稳定脱壳穿甲', ['x', 'bullet']), use('a.blkx', '尾翼稳定脱壳穿甲', ['y', 'bullet']), use('b.blkx', '尾翼稳定脱壳穿甲', ['x', 'bullet'])]);
+  const ap = shell('ap_t', [use('c.blkx', '穿甲', ['ap', 'bullet', 0]), use('d.blkx', '通用', ['all', 'bullet', 0]), use('e.blkx', '曳光', ['t', 'bullet'], 'aircraft')]);
+  const heat = shell('heat', [use('c.blkx', '穿甲', ['ap', 'bullet', 1])]);
+  const single = singleTypePacks([apfsds, ap, heat]);
+  assert.deepEqual(weaponUses(apfsds, single, '尾翼稳定脱壳穿甲弹'), [{ weapon: 'M256', files: ['a.blkx', 'b.blkx'], belts: ['尾翼稳定脱壳穿甲弹'], count: 3 }]);
+  // Belts that mix types and the belts of aircraft guns keep their own names.
+  assert.deepEqual(weaponUses(ap, single, '穿甲曳光弹').map(row => row.belts), [['穿甲'], ['通用'], ['曳光']]);
 });

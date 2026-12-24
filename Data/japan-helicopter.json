@@ -186,7 +186,8 @@
         "name_zh": "攻击直升机",
         "icon": "assault",
         "color": "#f2f266"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "VII",
@@ -254,6 +255,18 @@
         "name_zh": "攻击直升机",
         "icon": "assault",
         "color": "#f2f266"
+      },
+      "dynamic_battle_rating": {
+        "base_ranks": {
+          "ab": 37,
+          "rb": 37,
+          "sb": 30,
+          "trb": 37,
+          "tsb": 30
+        },
+        "modifications": {
+          "atgm_spike_nlos_mitl": 1
+        }
       }
     },
     {
@@ -288,10 +301,20 @@
         "name_zh": "攻击直升机",
         "icon": "assault",
         "color": "#f2f266"
-      }
+      },
+      "purchase_ge": 9270
     }
   ],
-  "game_data_version": "2.60.0.29",
+  "game_data_version": "2.63.0.32",
   "game_data_source": "War Thunder shop.blkx / wpcost.blkx",
-  "game_data_synced_at": "2026-11-04T12:08:03.072Z"
+  "game_data_synced_at": "2026-12-22T14:03:56.026Z",
+  "unlock_requirements": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 1
+  },
+  "game_data_commit": "b25b9c9d0532a8ebd95bdc891fac4b81439c524c"
 }

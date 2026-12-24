@@ -729,6 +729,24 @@
   .replay-search .replay-chip {
     min-height: 34px;
   }
+  .replay-filters, .replay-filter-row {
+    min-width: 0;
+  }
+  .replay-filter-row > .replay-chips {
+    flex: 0 0 100%;
+    min-width: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .replay-filter-row > .replay-chips::-webkit-scrollbar {
+    display: none;
+  }
+  .replay-filter-row > .replay-chips > .replay-chip {
+    flex: none;
+    white-space: nowrap;
+  }
 }
 /* Narrow phones: mode and count take a full row each, so "全部可用（约两周）" is never cut short. */
 @media (max-width: 480px) {

@@ -61,10 +61,6 @@
     min-width: 40px;
     min-height: 42px;
   }
-  .app-shell .special-filter {
-    font-size: 13px;
-    min-height: 44px;
-  }
   .app-shell .tree-bottom {
     flex-wrap: wrap;
     gap: 5px;

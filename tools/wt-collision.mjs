@@ -92,15 +92,25 @@ function readNodeMesh(r, frame) {
   return { tris, vertCount, subtree, leavesRef: () => leaves, edgeFlags: ioFlagsEdge };
 }
 
-/** Parses the `<name>_collision` resource of a pack into named nodes with triangle meshes. */
-export function readCollision(file) {
-  const buf = fs.readFileSync(file);
-  const res = readGrp(buf).find((r) => r.name.endsWith('_collision'));
+/**
+ * Parses the `<model>_collision` resource of a pack (path or Buffer) into named nodes with triangle meshes.
+ * Shared packs (tanks.grp) hold many models, so the vehicle's own resource is taken when the model is given;
+ * otherwise the first collision resource, as in a one-vehicle pack.
+ */
+export function readCollision(file, model) {
+  const buf = Buffer.isBuffer(file) ? file : fs.readFileSync(file);
+  const all = readGrp(buf).filter((r) => r.name.endsWith('_collision'));
+  const res = (model && all.find((r) => r.name === `${model}_collision`)) ?? all[0];
   if (!res) throw Error('no collision resource');
   const label = buf.readUInt32LE(res.offset);
   if ((label & 0xffff0000) >>> 0 !== COLLRES_LABEL || (label & 0xffff) !== COLLRES_VERSION) throw Error(`unsupported collision label 0x${label.toString(16)}`);
-  const block = buf.readUInt32LE(res.offset + 4), size = block & 0x3fffffff;
-  const body = zlib.zstdDecompressSync(buf.subarray(res.offset + 8, res.offset + 8 + size));
+  // Block header: size in the low 30 bits, packing in the top two (1 zstd; small resources of shared packs are stored, 0).
+  // The zstd frame magic decides, so a zstd block is read whatever its flag says.
+  const block = buf.readUInt32LE(res.offset + 4), size = block & 0x3fffffff, packing = block >>> 30;
+  const raw = buf.subarray(res.offset + 8, res.offset + 8 + size);
+  const zstd = raw.length >= 4 && raw.readUInt32LE(0) === 0xfd2fb528;
+  if (!zstd && packing !== 0) throw Error(`unsupported collision packing ${packing}`);
+  const body = zstd ? zlib.zstdDecompressSync(raw) : raw;
   const r = new Reader(body);
   r.f32s(8); // bounding / bind spheres
   const bbox = r.f32s(6); r.f32(); r.u32();

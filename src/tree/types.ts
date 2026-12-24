@@ -28,6 +28,8 @@ export interface DynamicBattleRating {
 export interface Vehicle {
   unit_id: string;
   vehicle: string;
+  /** The English name, where `vehicle` was put into the page's language (site-names.ts). */
+  vehicle_en?: string;
   rank: string;
   rank_number: number;
   tree_section: string;
@@ -47,6 +49,7 @@ export interface Vehicle {
   squadron_research_rp?: number;
   research_display: string | null;
   purchase_sl: number | null;
+  purchase_ge?: number | null;
   purchase_display: string | null;
   battle_rating_ab: string | null;
   battle_rating_rb: string | null;
@@ -77,6 +80,10 @@ export type JsonObject = { [key: string]: Json };
 export type DetailTab =
   'basic' | 'equipment' | 'specifications' | 'ammunition' | 'loadouts' | 'modifications';
 export interface ModNames {
-  categories: Record<string, string>;
+  categories?: Record<string, string>;
   mods: Record<string, string>;
+  /** Other languages than Chinese: names that differ from the usual translation of the English name, by mod_id. */
+  ids?: Record<string, string>;
+  /** Weapons, belts, rounds and stores by their Chinese name. */
+  terms?: Record<string, string>;
 }

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
-import { enrichGroundSpecifications, enrichNavalSpecifications, navalCrew, uniformNavalArmour } from '../tools/missing-ground-naval-specs.mjs';
+import { damageModelArmour, enrichGroundSpecifications, enrichNavalSpecifications, groundArmour, gunReload, navalCrew, uniformNavalArmour } from '../tools/missing-ground-naval-specs.mjs';
 const fixture = JSON.parse(fs.readFileSync(new URL('./fixtures/missing-ground-naval-specs.json', import.meta.url), 'utf8'));
 
 test('ground and naval enrichers never modify real Wiki specifications', () => {
@@ -91,4 +91,37 @@ test('enrichment preserves existing values and is idempotent', () => {
   const { doc, equipment } = fixture.germ_leopard_2a8;
   const ground = enrichGroundSpecifications({ source: 'datamine' }, doc, equipment);
   assert.deepEqual(enrichGroundSpecifications(ground, doc, equipment), ground);
+});
+
+test('ground armour is the shop table in whole millimetres, as on the official card', () => {
+  assert.deepEqual(groundArmour({}, { armorThicknessHull: [25.4, 38.1, 25.4], armorThicknessTurret: [57.15, 25.4, 0] }), { hull: '25 / 38 / 25', turret: '57 / 25 / 0' });
+  // A table without the turret does not mean that the damage model may be asked for it.
+  assert.deepEqual(groundArmour({ DamageParts: { t: { armorClass: 'RHA_tank', armorThickness: 9, turret_front_dm: {}, turret_side_dm: {}, turret_back_dm: {} } } }, { armorThicknessHull: [76, 51, 38] }), { hull: '76 / 51 / 38', turret: null });
+  assert.deepEqual(groundArmour({}, undefined), { hull: null, turret: null });
+});
+
+test('the damage model stands in only where it can be read in one way', () => {
+  // NKL-26: a 5 mm plate in front of a plywood hull on sheet metal.
+  const sled = { DamageParts: {
+    hull: { armorClass: 'tank_structural_steel', armorThickness: 2, body_back_dm: {}, turret_back_dm: {}, turret_front_dm: {}, turret_01_side_dm: { armorThickness: 10 } },
+    wood_parts: { armorClass: 'ship_wood', armorThickness: 9, body_front_dm: {}, body_side_dm: {}, superstructure_side_dm: {}, superstructure_back_dm: {} },
+    armour_part: { armorClass: 'RHA_tank', superstructure_front_dm: { armorThickness: 5 } },
+  } };
+  assert.deepEqual(groundArmour(sled), { hull: '5 / 0 / 0', turret: '0 / 0 / 0' });
+  const plate = (front) => ({ DamageParts: { hull: { armorClass: 'RHA_tank', armorThickness: 10, body_side_dm: {}, body_back_dm: {}, ...front } } });
+  assert.equal(damageModelArmour(plate({ body_front_dm: {} }), 'body|superstructure'), '10 / 10 / 10');
+  assert.equal(damageModelArmour(plate({ body_front_dm: {}, superstructure_front_dm: { armorThickness: 14 } }), 'body|superstructure'), null);
+  assert.equal(damageModelArmour(plate({}), 'body|superstructure'), null);
+});
+
+test('a single-shot gun reloads in the interval of its fire rate, a launcher or a belt does not', () => {
+  // Strv 81 (RB 52): the vehicle's own rate, slower with a basic crew. T-80BV-RM: an autoloader.
+  assert.deepEqual(gunReload({ shotFreq: 0.16 }, { shotFreq: 0.13 }, 6.3), { basic: 8.1, aces: 6.3, unit: 's' });
+  assert.deepEqual(gunReload({ autoLoader: true }, { shotFreq: 1 / 6 }, 6), { basic: 6, aces: 6, unit: 's' });
+  // 12.5 s x 1.3 is 16.25: the card shows 16.2.
+  assert.deepEqual(gunReload({}, { shotFreq: 0.08 }, 12.5), { basic: 16.2, aces: 12.5, unit: 's' });
+  assert.equal(gunReload({}, { shotFreq: 2, bulletsCartridge: 2 }, 10), null);
+  assert.equal(gunReload({}, { shotFreq: 0.45 }, 1), null);
+  assert.equal(gunReload({}, { shotFreq: 0.2 }, undefined), null);
+  assert.equal(gunReload({}, undefined, 5), null);
 });

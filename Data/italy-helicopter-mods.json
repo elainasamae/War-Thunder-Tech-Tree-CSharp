@@ -270,7 +270,7 @@
       "mod_count": 11,
       "total_research_rp": 297000,
       "total_purchase_sl": 435000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "a_129_a": {
       "vehicle": "A-129 International (p)",
@@ -666,7 +666,7 @@
       "mod_count": 16,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "a_129_cbt": {
       "vehicle": "A129CBT",
@@ -1180,7 +1180,7 @@
       "mod_count": 22,
       "total_research_rp": 302900,
       "total_purchase_sl": 444000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "a_129_d": {
       "vehicle": "AH-129D",
@@ -1606,7 +1606,7 @@
               "ge_cost": 440,
               "stores": {
                 "options": [
-                  "长钉 ER 反坦克导弹"
+                  "长钉 ER 空对地导弹"
                 ]
               }
             },
@@ -1684,17 +1684,35 @@
               "ge_cost": 680,
               "stores": {
                 "options": [
-                  "长钉 ER 反坦克导弹"
+                  "长钉 ER 空对地导弹"
+                ]
+              }
+            },
+            {
+              "mod_id": "atgm_spike_x4_mitl",
+              "name": "Spike ER /4 (MITL)",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/atgm_heli_preset.png",
+              "tier": 4,
+              "column": 4,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "stores": {
+                "options": [
+                  "长钉 ER (MITL) 空对地导弹"
                 ]
               }
             }
           ]
         }
       ],
-      "mod_count": 22,
+      "mod_count": 23,
       "total_research_rp": 308000,
       "total_purchase_sl": 454000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "ab_205a_1": {
       "vehicle": "AB 205 A-1",
@@ -1860,7 +1878,7 @@
       "mod_count": 9,
       "total_research_rp": 114300,
       "total_purchase_sl": 212000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "mi_24d_hungary": {
       "vehicle": "Mi-24D",
@@ -2210,21 +2228,21 @@
                   "weapon": "23 毫米 GSh-23L 机炮",
                   "belts": [
                     {
+                      "name": "穿甲",
+                      "rounds": [
+                        "23 毫米 高爆破片燃烧弹",
+                        "23 毫米 穿甲燃烧弹",
+                        "23 毫米 穿甲燃烧弹",
+                        "23 毫米 穿甲燃烧弹"
+                      ]
+                    },
+                    {
                       "name": "对空",
                       "rounds": [
                         "23 毫米 高爆破片燃烧曳光弹",
                         "23 毫米 高爆破片燃烧弹",
                         "23 毫米 高爆破片燃烧曳光弹",
                         "23 毫米 高爆破片燃烧弹",
-                        "23 毫米 穿甲燃烧弹"
-                      ]
-                    },
-                    {
-                      "name": "穿甲",
-                      "rounds": [
-                        "23 毫米 高爆破片燃烧弹",
-                        "23 毫米 穿甲燃烧弹",
-                        "23 毫米 穿甲燃烧弹",
                         "23 毫米 穿甲燃烧弹"
                       ]
                     },
@@ -2246,7 +2264,7 @@
       "mod_count": 17,
       "total_research_rp": 266000,
       "total_purchase_sl": 416000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "mi_24p_hungary": {
       "vehicle": "Mi-24P",
@@ -2722,21 +2740,21 @@
                   "weapon": "23 毫米 GSh-23L 机炮",
                   "belts": [
                     {
+                      "name": "穿甲",
+                      "rounds": [
+                        "23 毫米 高爆破片燃烧弹",
+                        "23 毫米 穿甲燃烧弹",
+                        "23 毫米 穿甲燃烧弹",
+                        "23 毫米 穿甲燃烧弹"
+                      ]
+                    },
+                    {
                       "name": "对空",
                       "rounds": [
                         "23 毫米 高爆破片燃烧曳光弹",
                         "23 毫米 高爆破片燃烧弹",
                         "23 毫米 高爆破片燃烧曳光弹",
                         "23 毫米 高爆破片燃烧弹",
-                        "23 毫米 穿甲燃烧弹"
-                      ]
-                    },
-                    {
-                      "name": "穿甲",
-                      "rounds": [
-                        "23 毫米 高爆破片燃烧弹",
-                        "23 毫米 穿甲燃烧弹",
-                        "23 毫米 穿甲燃烧弹",
                         "23 毫米 穿甲燃烧弹"
                       ]
                     },
@@ -2809,7 +2827,7 @@
       "mod_count": 24,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "mi_24v_hungary": {
       "vehicle": "Mi-24V",
@@ -3306,21 +3324,21 @@
                   "weapon": "23 毫米 GSh-23L 机炮",
                   "belts": [
                     {
+                      "name": "穿甲",
+                      "rounds": [
+                        "23 毫米 高爆破片燃烧弹",
+                        "23 毫米 穿甲燃烧弹",
+                        "23 毫米 穿甲燃烧弹",
+                        "23 毫米 穿甲燃烧弹"
+                      ]
+                    },
+                    {
                       "name": "对空",
                       "rounds": [
                         "23 毫米 高爆破片燃烧曳光弹",
                         "23 毫米 高爆破片燃烧弹",
                         "23 毫米 高爆破片燃烧曳光弹",
                         "23 毫米 高爆破片燃烧弹",
-                        "23 毫米 穿甲燃烧弹"
-                      ]
-                    },
-                    {
-                      "name": "穿甲",
-                      "rounds": [
-                        "23 毫米 高爆破片燃烧弹",
-                        "23 毫米 穿甲燃烧弹",
-                        "23 毫米 穿甲燃烧弹",
                         "23 毫米 穿甲燃烧弹"
                       ]
                     },
@@ -3393,7 +3411,7 @@
       "mod_count": 24,
       "total_research_rp": 300200,
       "total_purchase_sl": 440000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "t_129_atak": {
       "vehicle": "T129",
@@ -3718,12 +3736,11 @@
       "mod_count": 16,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "aw_249_pre_serie": {
       "vehicle": "AW249 Fenice",
       "source_url": "https://wiki.warthunder.com/unit/aw_249_pre_serie",
-      "source": "datamine",
       "categories": [
         {
           "name": "Flight performance",
@@ -3731,72 +3748,67 @@
             {
               "mod_id": "new_compressor_heli",
               "name": "Compressor",
-              "name_zh": "压缩机",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/jet_compressor.png",
               "tier": 1,
+              "column": 1,
               "research_display": "20,000",
               "research_rp": 20000,
               "purchase_display": "30,000",
               "purchase_sl": 30000,
               "ge_display": "or 450",
-              "ge_cost": 450,
-              "column": 1
+              "ge_cost": 450
             },
             {
               "mod_id": "cd_98_main_rotor",
               "name": "Replacing helicopter blades",
-              "name_zh": "更换旋翼桨叶",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/cd_98_main_rotor.png",
               "tier": 2,
+              "column": 1,
               "research_display": "23,000",
               "research_rp": 23000,
               "purchase_display": "34,000",
               "purchase_sl": 34000,
               "ge_display": "or 520",
-              "ge_cost": 520,
-              "column": 1
+              "ge_cost": 520
             },
             {
               "mod_id": "hp_105_jet",
               "name": "Engine",
-              "name_zh": "发动机",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/jet_engine.png",
               "tier": 3,
+              "column": 1,
               "research_display": "15,000",
               "research_rp": 15000,
               "purchase_display": "22,000",
               "purchase_sl": 22000,
               "ge_display": "or 340",
-              "ge_cost": 340,
-              "column": 1
+              "ge_cost": 340
             },
             {
               "mod_id": "heli_structure",
               "name": "Helicopter frame",
-              "name_zh": "机体翻新",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/heli_structure.png",
               "tier": 3,
+              "column": 2,
               "research_display": "15,000",
               "research_rp": 15000,
               "purchase_display": "22,000",
               "purchase_sl": 22000,
               "ge_display": "or 340",
-              "ge_cost": 340,
-              "column": 2
+              "ge_cost": 340
             },
             {
               "mod_id": "new_heli_cover",
               "name": "Cover",
-              "name_zh": "蒙皮",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/armor_cover.png",
               "tier": 4,
+              "column": 1,
               "research_display": "33,000",
               "research_rp": 33000,
               "purchase_display": "49,000",
               "purchase_sl": 49000,
               "ge_display": "or 740",
-              "ge_cost": 740,
-              "column": 1
+              "ge_cost": 740
             }
           ]
         },
@@ -3806,44 +3818,54 @@
             {
               "mod_id": "heli_flak_jacket",
               "name": "Flak jacket",
-              "name_zh": "防破片衣",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/heli_flak_jacket.png",
               "tier": 1,
+              "column": 1,
               "research_display": "20,000",
               "research_rp": 20000,
               "purchase_display": "30,000",
               "purchase_sl": 30000,
               "ge_display": "or 450",
-              "ge_cost": 450,
-              "column": 1
+              "ge_cost": 450
             },
             {
               "mod_id": "MAW_system_heli_false_thermal_targets_large_dircm",
               "name": "MAWS/DIRCM",
-              "name_zh": "MAWS/DIRCM",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/heli_false_thermal_targets.png",
               "tier": 2,
+              "column": 1,
               "research_display": "23,000",
               "research_rp": 23000,
               "purchase_display": "34,000",
               "purchase_sl": 34000,
               "ge_display": "or 520",
               "ge_cost": 520,
-              "column": 1
+              "ammunition": [
+                {
+                  "weapon": "干扰弹",
+                  "belts": [
+                    {
+                      "name": "箔条",
+                      "rounds": [
+                        "26 毫米 干扰箔"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "air_extinguisher",
               "name": "EFS",
-              "name_zh": "引擎灭火系统",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/jet_engine_extinguisher.png",
               "tier": 4,
+              "column": 1,
               "research_display": "33,000",
               "research_rp": 33000,
               "purchase_display": "49,000",
               "purchase_sl": 49000,
               "ge_display": "or 740",
-              "ge_cost": 740,
-              "column": 1
+              "ge_cost": 740
             }
           ]
         },
@@ -3852,95 +3874,176 @@
           "mods": [
             {
               "mod_id": "t_160_belt_pack",
-              "name": "t_160_belt_pack",
-              "name_zh": "t_160_belt_pack",
+              "name": "Offensive 20 mm belts",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/ammo.png",
               "tier": 1,
+              "column": 1,
               "research_display": "20,000",
               "research_rp": 20000,
               "purchase_display": "30,000",
               "purchase_sl": 30000,
               "ge_display": "or 450",
               "ge_cost": 450,
-              "column": 1
+              "ammunition": [
+                {
+                  "weapon": "20 毫米 TM197B 机炮",
+                  "belts": [
+                    {
+                      "name": "通用",
+                      "rounds": [
+                        "20 毫米 高爆燃烧曳光弹",
+                        "20 毫米 穿甲燃烧弹",
+                        "20 毫米 高爆破片燃烧弹",
+                        "20 毫米 穿甲燃烧弹"
+                      ]
+                    },
+                    {
+                      "name": "对空",
+                      "rounds": [
+                        "20 毫米 高爆燃烧曳光弹",
+                        "20 毫米 高爆破片燃烧弹",
+                        "20 毫米 高爆破片燃烧弹",
+                        "20 毫米 穿甲燃烧弹"
+                      ]
+                    },
+                    {
+                      "name": "穿甲",
+                      "rounds": [
+                        "20 毫米 高爆燃烧曳光弹",
+                        "20 毫米 穿甲燃烧弹",
+                        "20 毫米 穿甲燃烧弹",
+                        "20 毫米 穿甲燃烧弹"
+                      ]
+                    },
+                    {
+                      "name": "匿踪",
+                      "rounds": [
+                        "20 毫米 高爆破片燃烧弹",
+                        "20 毫米 穿甲燃烧弹",
+                        "20 毫米 高爆破片燃烧弹",
+                        "20 毫米 穿甲燃烧弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "t_160_new_gun",
-              "name": "t_160_new_gun",
-              "name_zh": "t_160_new_gun",
+              "name": "New 20 mm cannons",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/weapon.png",
               "tier": 2,
+              "column": 1,
               "research_display": "23,000",
               "research_rp": 23000,
               "purchase_display": "34,000",
               "purchase_sl": 34000,
               "ge_display": "or 520",
               "ge_cost": 520,
-              "column": 1
+              "ammunition": [
+                {
+                  "weapon": "20 毫米 TM197B 机炮",
+                  "belts": [
+                    {
+                      "name": "武器默认",
+                      "rounds": [
+                        "20 毫米 高爆燃烧曳光弹",
+                        "20 毫米 高爆破片燃烧弹",
+                        "20 毫米 高爆破片燃烧弹",
+                        "20 毫米 穿甲燃烧弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "stinger_aam",
               "name": "AIM-92 Stinger",
-              "name_zh": "AIM-92",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/air_to_air_missile.png",
               "tier": 3,
+              "column": 1,
               "research_display": "15,000",
               "research_rp": 15000,
               "purchase_display": "22,000",
               "purchase_sl": 22000,
               "ge_display": "or 340",
               "ge_cost": 340,
-              "column": 1
+              "stores": {
+                "options": [
+                  "空对空毒刺 (AIM-92) 空对空导弹"
+                ]
+              }
             },
             {
               "mod_id": "atgm_spike_x2",
               "name": "Spike ER",
-              "name_zh": "长钉 ER",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/atgm_heli_preset.png",
               "tier": 3,
+              "column": 2,
               "research_display": "15,000",
               "research_rp": 15000,
               "purchase_display": "22,000",
               "purchase_sl": 22000,
               "ge_display": "or 340",
-              "ge_cost": 340,
-              "column": 2
+              "ge_cost": 340
             },
             {
               "mod_id": "heli_night_vision_system",
               "name": "NVD",
-              "name_zh": "夜视仪",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/thermal_sight.png",
               "tier": 3,
+              "column": 3,
               "research_display": "15,000",
               "research_rp": 15000,
               "purchase_display": "22,000",
               "purchase_sl": 22000,
               "ge_display": "or 340",
-              "ge_cost": 340,
-              "column": 3
+              "ge_cost": 340
             },
             {
               "mod_id": "atgm_spike_x4",
               "name": "Spike ER /4",
-              "name_zh": "长钉 ER×4",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/atgm_heli_preset.png",
               "tier": 4,
+              "column": 2,
               "research_display": "33,000",
               "research_rp": 33000,
               "purchase_display": "49,000",
               "purchase_sl": 49000,
               "ge_display": "or 740",
               "ge_cost": 740,
-              "column": 2
+              "stores": {
+                "options": [
+                  "长钉 ER 空对地导弹"
+                ]
+              }
+            },
+            {
+              "mod_id": "atgm_spike_x4_mitl",
+              "name": "Spike ER /4 (MITL)",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/atgm_heli_preset.png",
+              "tier": 4,
+              "column": 3,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "stores": {
+                "options": [
+                  "长钉 ER (MITL) 空对地导弹"
+                ]
+              }
             }
           ]
         }
       ],
-      "mod_count": 14,
+      "mod_count": 15,
       "total_research_rp": 303000,
       "total_purchase_sl": 449000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     }
   }
 }

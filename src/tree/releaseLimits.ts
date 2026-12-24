@@ -14,9 +14,9 @@ export function releaseMachBySlot(weapon: JsonObject): Record<string, number> {
 export function releaseSpeedLabel(weapon: JsonObject, slot?: number): string {
   const limits = releaseMachBySlot(weapon);
   const values = Object.values(limits);
-  if (slot != null && limits[slot] != null) return `Mach ${limits[slot]}`;
+  if (slot != null && limits[slot] != null) return `${limits[slot]} 马赫`;
   if (!values.length) return '—';
-  if (new Set(values).size === 1) return `Mach ${values[0]}`;
+  if (new Set(values).size === 1) return `${values[0]} 马赫`;
   return slot != null ? '—' : '按挂点查看';
 }
 
@@ -25,11 +25,11 @@ export function releaseSpeedDetails(weapon: JsonObject, slot?: number): string {
   const limits = releaseMachBySlot(weapon);
   const values = Object.values(limits);
   if (!values.length) return '—';
-  if (new Set(values).size === 1) return `Mach ${values[0]}`;
+  if (new Set(values).size === 1) return `${values[0]} 马赫`;
   const available = Array.isArray(weapon.available_slots) ? weapon.available_slots : Object.keys(limits);
   const groups = new Map<string, string[]>();
   for (const mount of available) {
-    const label = limits[String(mount)] != null ? `Mach ${limits[String(mount)]}` : '—';
+    const label = limits[String(mount)] != null ? `${limits[String(mount)]} 马赫` : '—';
     groups.set(label, [...(groups.get(label) ?? []), String(mount)]);
   }
   if (groups.size <= 1) return groups.keys().next().value ?? '—';

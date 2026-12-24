@@ -8,9 +8,9 @@
   "vehicle_type_name": "近海舰队",
   "scope": "Researchable and premium/special vehicles",
   "summary": {
-    "vehicle_count": 35,
+    "vehicle_count": 37,
     "researchable_vehicle_count": 24,
-    "premium_vehicle_count": 11,
+    "premium_vehicle_count": 13,
     "group_count": 0,
     "total_research_rp": 2221000,
     "total_purchase_sl": 6492900,
@@ -197,7 +197,8 @@
         "name_zh": "鱼雷艇",
         "icon": "gun_boat",
         "color": "#00d5e2"
-      }
+      },
+      "purchase_ge": 250
     },
     {
       "rank": "II",
@@ -372,7 +373,8 @@
         "name_zh": "猎潜艇",
         "icon": "heavy_gun_boat",
         "color": "#a3b1ff"
-      }
+      },
+      "purchase_ge": 1150
     },
     {
       "rank": "II",
@@ -407,7 +409,8 @@
         "name_zh": "鱼雷艇",
         "icon": "gun_boat",
         "color": "#00d5e2"
-      }
+      },
+      "purchase_ge": 850
     },
     {
       "rank": "II",
@@ -442,7 +445,8 @@
         "name_zh": "鱼雷艇",
         "icon": "gun_boat",
         "color": "#00d5e2"
-      }
+      },
+      "purchase_ge": 1150
     },
     {
       "rank": "II",
@@ -477,7 +481,8 @@
         "name_zh": "鱼雷艇",
         "icon": "gun_boat",
         "color": "#00d5e2"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "III",
@@ -687,7 +692,8 @@
         "name_zh": "装甲炮艇",
         "icon": "heavy_gun_boat",
         "color": "#a3b1ff"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "III",
@@ -722,7 +728,8 @@
         "name_zh": "鱼雷艇",
         "icon": "gun_boat",
         "color": "#00d5e2"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "III",
@@ -757,7 +764,8 @@
         "name_zh": "鱼雷艇",
         "icon": "gun_boat",
         "color": "#00d5e2"
-      }
+      },
+      "purchase_ge": 1600
     },
     {
       "rank": "III",
@@ -792,6 +800,78 @@
         "name_zh": "炮艇",
         "icon": "gun_boat",
         "color": "#00d5e2"
+      },
+      "purchase_ge": null
+    },
+    {
+      "rank": "IV",
+      "rank_number": 4,
+      "tree_section": "premium",
+      "tree_row": 1,
+      "tree_column": 2,
+      "group_id": null,
+      "group_name": null,
+      "group_image_url": null,
+      "group_position": null,
+      "unit_id": "us_mark6",
+      "vehicle": "Mark VI",
+      "requirement_id": null,
+      "requirement_name": null,
+      "image_url": "https://static.encyclopedia.warthunder.com/slots/us_mark6.png",
+      "url": "https://wiki.warthunder.com/unit/us_mark6",
+      "premium_kind": "premium",
+      "research_rp": 0,
+      "research_display": "0",
+      "purchase_sl": null,
+      "purchase_display": null,
+      "battle_rating_ab": "3.7",
+      "battle_rating_rb": "3.7",
+      "battle_rating_sb": null,
+      "fetch_status": "Non-researchable vehicle; stored as 0",
+      "tree_order": 23,
+      "added_from_game": "2.63.0.9",
+      "classification": {
+        "code": "type_gun_boat",
+        "name": "Motor Gun Boat",
+        "name_zh": "炮艇",
+        "icon": "gun_boat",
+        "color": "#00d5e2"
+      },
+      "purchase_ge": 4880
+    },
+    {
+      "rank": "IV",
+      "rank_number": 4,
+      "tree_section": "premium",
+      "tree_row": 2,
+      "tree_column": 2,
+      "group_id": null,
+      "group_name": null,
+      "group_image_url": null,
+      "group_position": null,
+      "unit_id": "us_pce_842_class",
+      "vehicle": "PCE-842",
+      "requirement_id": null,
+      "requirement_name": null,
+      "image_url": "https://static.encyclopedia.warthunder.com/slots/us_pce_842_class.png",
+      "url": "https://wiki.warthunder.com/unit/us_pce_842_class",
+      "premium_kind": "special",
+      "research_rp": 0,
+      "research_display": "0",
+      "purchase_sl": null,
+      "purchase_display": null,
+      "battle_rating_ab": "3.0",
+      "battle_rating_rb": "3.0",
+      "battle_rating_sb": null,
+      "fetch_status": "Non-researchable vehicle; stored as 0",
+      "tree_order": 24,
+      "added_from_game": "2.61.0.33",
+      "classification": {
+        "code": "type_frigate",
+        "name": "Frigate",
+        "name_zh": "护卫舰",
+        "icon": "destroyer",
+        "color": "#ffac6f"
       }
     },
     {
@@ -812,7 +892,7 @@
       "role": "Boat",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/us_tucumcari_pgh2.png",
       "url": "https://wiki.warthunder.com/unit/us_tucumcari_pgh2",
-      "tree_order": 23,
+      "tree_order": 25,
       "research_display": "89,000",
       "research_rp": 89000,
       "purchase_display": "300,000",
@@ -847,7 +927,7 @@
       "role": "Heavy boat",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/us_ashville_class.png",
       "url": "https://wiki.warthunder.com/unit/us_ashville_class",
-      "tree_order": 24,
+      "tree_order": 26,
       "research_display": "75,000",
       "research_rp": 75000,
       "purchase_display": "250,000",
@@ -882,7 +962,7 @@
       "role": "Heavy boat",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/us_pgm_9_class.png",
       "url": "https://wiki.warthunder.com/unit/us_pgm_9_class",
-      "tree_order": 25,
+      "tree_order": 27,
       "research_display": "89,000",
       "research_rp": 89000,
       "purchase_display": "300,000",
@@ -917,7 +997,7 @@
       "role": "Boat",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/us_pt812.png",
       "url": "https://wiki.warthunder.com/unit/us_pt812",
-      "tree_order": 26,
+      "tree_order": 28,
       "research_display": "120,000",
       "research_rp": 120000,
       "purchase_display": "360,000",
@@ -952,7 +1032,7 @@
       "role": "Heavy boat",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/us_admirable_class.png",
       "url": "https://wiki.warthunder.com/unit/us_admirable_class",
-      "tree_order": 27,
+      "tree_order": 29,
       "research_display": "89,000",
       "research_rp": 89000,
       "purchase_display": "300,000",
@@ -987,7 +1067,7 @@
       "role": "Boat",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/us_pt811.png",
       "url": "https://wiki.warthunder.com/unit/us_pt811",
-      "tree_order": 28,
+      "tree_order": 30,
       "research_display": "0",
       "research_rp": 0,
       "purchase_display": null,
@@ -1002,7 +1082,8 @@
         "name_zh": "鱼雷艇",
         "icon": "gun_boat",
         "color": "#00d5e2"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "IV",
@@ -1022,7 +1103,7 @@
       "role": "Heavy boat",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/us_ashville_class_douglas.png",
       "url": "https://wiki.warthunder.com/unit/us_ashville_class_douglas",
-      "tree_order": 29,
+      "tree_order": 31,
       "research_display": "0",
       "research_rp": 0,
       "purchase_display": null,
@@ -1037,7 +1118,8 @@
         "name_zh": "炮艇",
         "icon": "heavy_gun_boat",
         "color": "#a3b1ff"
-      }
+      },
+      "purchase_ge": 6090
     },
     {
       "rank": "V",
@@ -1057,7 +1139,7 @@
       "role": "Boat",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/us_pt810.png",
       "url": "https://wiki.warthunder.com/unit/us_pt810",
-      "tree_order": 30,
+      "tree_order": 32,
       "research_display": "220,000",
       "research_rp": 220000,
       "purchase_display": "640,000",
@@ -1092,7 +1174,7 @@
       "role": "Heavy boat",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/us_lcs_l_3.png",
       "url": "https://wiki.warthunder.com/unit/us_lcs_l_3",
-      "tree_order": 31,
+      "tree_order": 33,
       "research_display": "250,000",
       "research_rp": 250000,
       "purchase_display": "700,000",
@@ -1127,7 +1209,7 @@
       "role": "Heavy boat",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/us_cyclone_class_cyclone.png",
       "url": "https://wiki.warthunder.com/unit/us_cyclone_class_cyclone",
-      "tree_order": 32,
+      "tree_order": 34,
       "research_display": "250,000",
       "research_rp": 250000,
       "purchase_display": "700,000",
@@ -1162,7 +1244,7 @@
       "role": "Frigate",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/us_frigate_tacoma.png",
       "url": "https://wiki.warthunder.com/unit/us_frigate_tacoma",
-      "tree_order": 33,
+      "tree_order": 35,
       "research_display": "250,000",
       "research_rp": 250000,
       "purchase_display": "700,000",
@@ -1197,7 +1279,7 @@
       "role": "Frigate",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/us_frigate_buckley_class_coolbaugh.png",
       "url": "https://wiki.warthunder.com/unit/us_frigate_buckley_class_coolbaugh",
-      "tree_order": 34,
+      "tree_order": 36,
       "research_display": "280,000",
       "research_rp": 280000,
       "purchase_display": "780,000",
@@ -1232,7 +1314,7 @@
       "role": "Frigate",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/us_frigate_dealey.png",
       "url": "https://wiki.warthunder.com/unit/us_frigate_dealey",
-      "tree_order": 35,
+      "tree_order": 37,
       "research_display": "280,000",
       "research_rp": 280000,
       "purchase_display": "780,000",
@@ -1250,7 +1332,8 @@
       }
     }
   ],
-  "game_data_version": "2.60.0.29",
+  "game_data_version": "2.63.0.32",
   "game_data_source": "War Thunder shop.blkx / wpcost.blkx",
-  "game_data_synced_at": "2026-11-04T12:08:03.072Z"
+  "game_data_synced_at": "2026-12-22T14:03:56.026Z",
+  "game_data_commit": "b25b9c9d0532a8ebd95bdc891fac4b81439c524c"
 }

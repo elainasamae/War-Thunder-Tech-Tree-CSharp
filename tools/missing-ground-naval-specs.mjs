@@ -56,6 +56,57 @@ export function enrichNavalSpecifications(spec, doc = {}) {
   return result;
 }
 
+/** "front / side / rear" in whole millimetres, cut off as on the official card (38.1 is 38). */
+const plates = (values) => Array.isArray(values) && values.length === 3 && values.every((v) => typeof v === 'number' && Number.isFinite(v) && v >= 0)
+  ? values.map((v) => Math.floor(v + 1e-9)).join(' / ') : null;
+// Materials the official card does not count as armour (sheet metal, wood, screens …).
+const NOT_ARMOUR = /structural|wood|glass|rubber|screen|nera|special|composite|textolite/i;
+
+/** One part's armour from the damage model, only where every side has plates and those of a side agree; else null. */
+export function damageModelArmour(doc, part) {
+  const damage = doc?.DamageParts ?? {};
+  const thickness = (side) => {
+    const name = new RegExp(`^(?:${part})(?:_\\d+)?_${side}(?:_\\d+)?_dm$`);
+    const found = [];
+    for (const group of Object.values(damage).filter(object))
+      for (const [, values] of dmParts(group).filter(([key]) => name.test(key)))
+        for (const plate of list(values).filter(object)) {
+          const mm = plate.armorThickness ?? group.armorThickness ?? damage.armorThickness;
+          if (typeof mm === 'number' && Number.isFinite(mm)) found.push({ mm: Math.floor(mm), material: plate.armorClass ?? group.armorClass ?? damage.armorClass ?? '' });
+        }
+    if (!found.length) return null;
+    const armour = new Set(found.filter((plate) => !NOT_ARMOUR.test(plate.material)).map((plate) => plate.mm));
+    return armour.size > 1 ? null : [...armour][0] ?? 0;
+  };
+  const sides = ['front', 'side', 'back'].map(thickness);
+  return sides.includes(null) ? null : sides.join(' / ');
+}
+
+/**
+ * Hull and turret armour as the official card shows it. `shop` is the vehicle's unittags Shop block, the
+ * game's own source of these figures (equal on all 2093 cards compared 2026-12-22). Vehicles without one
+ * (trucks, sleds) are read from the damage model where it leaves no doubt.
+ */
+export function groundArmour(doc, shop) {
+  const hull = plates(shop?.armorThicknessHull), turret = plates(shop?.armorThicknessTurret);
+  if (hull || turret) return { hull, turret };
+  return { hull: damageModelArmour(doc, 'body|superstructure'), turret: damageModelArmour(doc, 'turret') };
+}
+
+/**
+ * Reload of a single-shot main gun: the interval of its fire rate (`weapon`, the vehicle's own, else its
+ * `gun` file's), taken only when the shop's reload time (wpcost reloadTime_cannon) is the same. That leaves
+ * out launchers and belt-fed guns, whose interval is not their reload. A basic crew takes 1.3 times as long
+ * as an ace crew (single precision, as the card rounds it); an autoloader is as fast with any crew.
+ */
+export function gunReload(weapon, gun, shopReload) {
+  const rate = weapon?.shotFreq ?? gun?.shotFreq;
+  if (!positive(rate) || !positive(shopReload) || positive(gun?.bulletsCartridge)) return null;
+  const seconds = 1 / rate, tenths = (n) => Math.round(n * 10) / 10;
+  if (Math.abs(seconds - shopReload) > 0.06) return null;
+  return { basic: tenths(weapon?.autoLoader === true ? seconds : seconds * Math.fround(1.3)), aces: tenths(seconds), unit: 's' };
+}
+
 export function enrichGroundSpecifications(spec, doc = {}, equipment = {}) {
   if (spec?.source !== 'datamine') return spec;
   const all = layers(doc);

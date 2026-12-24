@@ -21,8 +21,7 @@ import { useRemoteReplayReader } from '../replays/performance';
 // @ts-expect-error The account service is a native JavaScript package.
 import { connectDatabase } from '../../services/accounts/db.mjs';
 const pool = connectDatabase();
-// Replay files are downloaded and read on the replay download server when one is configured
-// (16.18.177.78 since 2026-11-07, through an SSH tunnel); here only when it cannot be asked.
+// Use a remote replay reader when configured and the local reader as fallback.
 if (process.env.REPLAY_WORKER_URL && process.env.REPLAY_WORKER_TOKEN)
   useRemoteReplayReader(
     createRemoteReplayReader({ url: process.env.REPLAY_WORKER_URL, token: process.env.REPLAY_WORKER_TOKEN }),
@@ -75,7 +74,7 @@ const stopMarket = market.start();
 // Players' public profiles (avatar, title, level) from the companion app backend, with the admin's token.
 const officialPlayerProfiles = createOfficialPlayerProfiles();
 const playerProfiles = createPlayerProfiles({ tokenFile: process.env.PLAYER_PROFILE_TOKEN_FILE || '/var/lib/wt-site/player-profile-token.json' });
-/** The sync helper's market token (same paired grant as the replay login; user 2026-11-07). */
+/** The sync helper's market token (same paired grant as the replay login). */
 async function marketSync(request: Request) {
   const gate = replaySession.syncGate(request, ['GET', 'POST']);
   return 'refused' in gate ? gate.refused : gate.cors(await market.sync(request));
@@ -89,6 +88,7 @@ const treeImage = createTreeImageHandler({
   dataDir: process.env.TREE_DATA_DIR || '/var/www/war-thunder-tech-tree/current',
   fontDirs: [process.env.TREE_FONT_DIR || '/opt/wt-accounts/fonts'],
   pictureDir: process.env.TREE_PICTURE_DIR || '/var/lib/wt-site/tree-slots',
+  salesFile: process.env.SALES_FILE || '/var/lib/wt-sales/sales.json',
 });
 // Vehicle and weapon lookups for bots, from the same release.
 const squadronNames = createSquadronNames(process.env.SQUADRONS_FILE || '/var/lib/wt-site/squadrons.json');

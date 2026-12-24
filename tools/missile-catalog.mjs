@@ -193,17 +193,81 @@ export function weaponNames(locales, file, id) {
       )
       .replace(/\s*(?:空对空|空对地|空对面|空地|空空|反舰)?\s*(?:导弹|火箭弹)$/, '')
       .trim();
-  const fallback = id
-    .replace(/^(us|su|uk|fr|cn|il|it|jp|sw|swd|sws|sa|br|ir|de|ch|gr|is|rs)_/, '')
-    .replaceAll('_', ' ')
-    .toUpperCase();
+  if (!full && !short) {
+    // No game name: borrow one from a sibling that differs only in the variant letters
+    // (AGM-114A from "AGM-114B Hellfire" / "AGM-114B 地狱火"), else spell the designation from the id.
+    const sibling = siblingNames(locales, id.toLowerCase());
+    if (sibling) {
+      const en = strip(sibling.en), zh = strip(sibling.zh);
+      return { name: en, nameZh: zh || undefined, nameEn: en, nameSource: `units_weaponry.csv (${sibling.key})` };
+    }
+    const en = designation(id);
+    return { name: en, nameZh: chinesePrefixes(locales).get(en.split('-')[0]) ? en.replace(/^[^-]+/, (p) => chinesePrefixes(locales).get(p)) : undefined, nameEn: en, nameSource: undefined };
+  }
   return {
-    name: strip(short?.en || full?.en) || fallback,
+    name: strip(short?.en || full?.en),
     nameZh: strip(full?.zh || short?.zh) || undefined,
-    nameEn: strip(full?.en || short?.en) || fallback,
-    nameSource: full || short ? 'units_weaponry.csv' : undefined,
+    nameEn: strip(full?.en || short?.en),
+    nameSource: 'units_weaponry.csv',
   };
 }
+const NATION_PREFIX = /^(us|su|uk|fr|cn|il|it|jp|sw|swd|sws|sa|br|ir|de|ch|gr|is|rs|tr)_/;
+/** A designation spelled from the id when the game has no name: cn_pl9 → PL-9, cn_ba_7 → BA-7, tr_umtas_missile → UMTAS. */
+export function designation(id) {
+  const tokens = id.toLowerCase().replace(NATION_PREFIX, '').split('_').filter((t) => t && t !== 'missile');
+  const out = [];
+  for (let i = 0; i < tokens.length; i++) {
+    const t = tokens[i], next = tokens[i + 1];
+    if (/^[a-z]+$/.test(t) && next && /^\d/.test(next)) { out.push(`${t}-${next}`.toUpperCase()); i++; }
+    else if (/^[a-z]{1,3}\d/.test(t) && !t.includes('-')) out.push(t.replace(/^([a-z]+)(\d)/, '$1-$2').toUpperCase());
+    else if (/^[a-z]$/.test(t) && /\d$/.test(out.at(-1) ?? '')) out[out.length - 1] += t.toUpperCase();
+    else out.push(t.toUpperCase());
+  }
+  return out.join(' ').replace(/^KH-/, 'Kh-');
+}
+const prefixCache = new WeakMap();
+/** Chinese series names the game uses (PL → 霹雳, TY → 天燕), learned from names such as "PL-5B" / "霹雳-5B". */
+function chinesePrefixes(locales) {
+  if (prefixCache.has(locales)) return prefixCache.get(locales);
+  const map = new Map();
+  for (const [key, { en, zh }] of locales) {
+    if (!key.startsWith('weapons/') || !key.endsWith('/short')) continue;
+    const e = en.match(/^([A-Z][A-Za-z]*)-(\S+)$/), z = zh.match(/^([一-鿿]+)-(\S+)$/);
+    if (e && z && e[2] === z[2]) map.set(e[1], z[1]);
+  }
+  prefixCache.set(locales, map);
+  return map;
+}
+/** The game names of the closest weapon whose id differs in the trailing variant letters of one part, rewritten for this id. */
+function siblingNames(locales, id) {
+  const tokens = id.split('_');
+  let best;
+  for (const [key, names] of locales) {
+    if (!key.startsWith('weapons/') || key !== key.toLowerCase() || !names.en) continue;
+    const other = key.slice(8).split('_');
+    if (other.some((t) => t.includes('/')) || other.length !== tokens.length) continue;
+    const diff = tokens.flatMap((t, i) => (t === other[i] ? [] : [i]));
+    if (diff.length !== 1 || diff[0] === 0) continue;
+    const i = diff[0], mine = tokens[i], theirs = other[i];
+    let p = 0;
+    while (p < mine.length && p < theirs.length && mine[p] === theirs[p]) p++;
+    const add = mine.slice(p), drop = theirs.slice(p);
+    // Only variant letters may differ (AIM-54A/54B, Kh-31P/31PK); other digits are another missile (9M336 Verba ≠ 9M342).
+    if (!/^[a-z]*$/.test(add + drop) || (!p && !/\d$/.test(tokens[i - 1]))) continue;
+    const before = i > 1 ? `${escapeRe(tokens[i - 1])}[-\\s]?` : '(?<![A-Za-z0-9])';
+    const pattern = new RegExp(`${before}${escapeRe(theirs)}(?![A-Za-z0-9])`, 'i');
+    const rewrite = (name) => {
+      const m = name?.match(pattern);
+      return m ? name.slice(0, m.index) + m[0].slice(0, m[0].length - drop.length) + add.toUpperCase() + name.slice(m.index + m[0].length) : undefined;
+    };
+    const en = rewrite(names.en);
+    if (!en) continue;
+    const distance = Math.abs((add.charCodeAt(0) || 96) - (drop.charCodeAt(0) || 96)) * 10 + add.length + drop.length;
+    if (!best || distance < best.distance) best = { distance, key: key.slice(8), en, zh: rewrite(names.zh) };
+  }
+  return best;
+}
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\-]/g, '\\$&');
 export function groundMissileEntries(data) {
   const entries = [];
   const visit = (node, path = []) => {

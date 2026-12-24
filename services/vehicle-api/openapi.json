@@ -1,0 +1,1362 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "WTWIKI Data API",
+    "version": "1.1.0",
+    "description": "Read-only query API for wtwiki (War Thunder Chinese tool site). Vehicles: searchVehicles to resolve a name to an id, then getVehicle for specifications/ammunition. Missiles: searchMissiles then getMissile. Nation winrates: getNationWinrates (mode air=空战历史 / ground=陆战历史, optional month/bracket/nation). Market: searchMarketItems by name for current GJN prices, then getMarketItem for price history summary. Players: getPlayerStats by exact in-game nickname for saved-battle summary (win rate, KD, top vehicles). All /v1 endpoints require the X-API-Key request header. Winrate/player figures are based on battles recorded by wtwiki, not official full statistics; always state the month/sample when answering."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:11580",
+      "description": "Local development"
+    }
+  ],
+  "security": [
+    {
+      "ApiKeyAuth": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "vehicles",
+      "description": "Vehicle specifications, ammunition, loadouts and details"
+    },
+    {
+      "name": "search",
+      "description": "Fuzzy vehicle search"
+    },
+    {
+      "name": "meta",
+      "description": "Dataset metadata"
+    },
+    {
+      "name": "missiles",
+      "description": "Missile ballistics"
+    },
+    {
+      "name": "winrates",
+      "description": "Nation winrates by BR bracket"
+    },
+    {
+      "name": "market",
+      "description": "War Thunder market prices (GJN)"
+    },
+    {
+      "name": "players",
+      "description": "Player saved-battle statistics"
+    }
+  ],
+  "paths": {
+    "/v1/search": {
+      "get": {
+        "operationId": "searchVehicles",
+        "tags": [
+          "search"
+        ],
+        "summary": "Fuzzy search vehicles by name or id",
+        "description": "Fuzzy search War Thunder vehicles by Chinese name, English name or internal vehicle id. Matching is case-insensitive and ignores spaces/punctuation; it supports exact match, prefix match, substring match, token match and edit-distance fuzzy match. Use this first to obtain the vehicle id needed by the other endpoints.",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "description": "Search text: vehicle name (Chinese or English) or vehicle id, e.g. \"T-90M\", \"豹 2A6\", \"m1 abrams\", \"ussr_t_90m_2020\".",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "example": "T-90M"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of results (1-50, default 10).",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching vehicles ordered by relevance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResponse"
+                },
+                "example": {
+                  "query": "T-90M",
+                  "count": 1,
+                  "results": [
+                    {
+                      "id": "ussr_t_90m_2020",
+                      "name_zh": "T-90M",
+                      "name_en": "T-90M",
+                      "score": 1000.0,
+                      "matched": "name_zh"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/v1/vehicles/{id}": {
+      "get": {
+        "operationId": "getVehicle",
+        "tags": [
+          "vehicles"
+        ],
+        "summary": "Get vehicle parameters (specifications + ammunition by default)",
+        "description": "Returns the vehicle's wiki/datamine specifications (speed, weight, engine power, reload, protection, optics, main gun, etc.) and its ammunition / penetration data (weapons, shell types, penetration tables by distance and angle). By default loadouts are excluded because aircraft loadout lists can be large; pass include=loadouts to include them, or include=details for the per-tab detail documents.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Vehicle id from searchVehicles, e.g. \"ussr_t_90m_2020\" (case-insensitive).",
+            "schema": {
+              "type": "string"
+            },
+            "example": "ussr_t_90m_2020"
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "required": false,
+            "description": "Comma-separated list of sections to include. Allowed values: specifications, ammunition, loadouts, details. Default: \"specifications,ammunition\".",
+            "schema": {
+              "type": "string",
+              "default": "specifications,ammunition"
+            },
+            "example": "specifications,ammunition"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Vehicle record with requested sections",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VehicleRecord"
+                },
+                "example": {
+                  "id": "ussr_t_90m_2020",
+                  "name_zh": "T-90M",
+                  "name_en": "T-90M",
+                  "snapshot": "39293404c5102d498893290b00fe0fc3a8fd1788c095f8cd1b9d5a498341ddb2",
+                  "game_version": "2.63.0.21",
+                  "specifications": {
+                    "vehicle": "T-90M",
+                    "source_url": "https://wiki.warthunder.com/unit/ussr_t_90m_2020",
+                    "fetch_status": "Game data 2.63.0.21",
+                    "forward_speed": {
+                      "ab": 67,
+                      "rb": 60,
+                      "sb": 60,
+                      "unit": "km/h"
+                    },
+                    "weight": {
+                      "rb": {
+                        "minimum": 50,
+                        "maximum": 50
+                      },
+                      "unit": "t"
+                    },
+                    "reload": {
+                      "basic": 7,
+                      "aces": 7,
+                      "unit": "s"
+                    },
+                    "protection": {
+                      "hull": "176 / 80 / 40",
+                      "turret": "235 / 70 / 50",
+                      "crew": 3
+                    }
+                  },
+                  "ammunition": {
+                    "vehicle": "T-90M",
+                    "weapon": "125 mm 2A46M-5 cannon",
+                    "weapon_zh": "125 毫米 2A46M-5 坦克炮",
+                    "distances_m": [
+                      10,
+                      100,
+                      500,
+                      1000,
+                      1500,
+                      2000
+                    ],
+                    "weapons": [
+                      {
+                        "name": "125 mm 2A46M-5 cannon",
+                        "role": "main",
+                        "count": 1,
+                        "ammunition": 40
+                      }
+                    ],
+                    "ammunition": [
+                      {
+                        "name": "3BM60",
+                        "type": "APFSDS",
+                        "projectile_mass": "5.12 kg",
+                        "muzzle_velocity": "1,660 m/s",
+                        "penetration_profiles": [
+                          {
+                            "mechanism": "Long rod",
+                            "angles_deg": [
+                              0,
+                              30,
+                              60
+                            ],
+                            "penetration_mm": [
+                              {
+                                "distance_m": 10,
+                                "by_angle": {
+                                  "0": 580,
+                                  "30": 490,
+                                  "60": 335
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/v1/vehicles/{id}/specifications": {
+      "get": {
+        "operationId": "getVehicleSpecifications",
+        "tags": [
+          "vehicles"
+        ],
+        "summary": "Get only the vehicle specifications section",
+        "description": "Returns the specifications record of one vehicle (mobility, weight, engine, reload, guidance, protection, optics, main gun and other wiki/datamine parameters).",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Vehicle id, e.g. \"sw_leopard_2a6nl\".",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Specifications",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SectionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/v1/vehicles/{id}/ammunition": {
+      "get": {
+        "operationId": "getVehicleAmmunition",
+        "tags": [
+          "vehicles"
+        ],
+        "summary": "Get only the vehicle ammunition and penetration data",
+        "description": "Returns the ammunition record of one vehicle: weapons, shells with type, projectile mass, muzzle velocity, characteristics (caliber, fuze, explosive type/mass, TNT equivalent), fragmentation penetration and penetration tables (distance x angle).",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Vehicle id, e.g. \"ussr_t_90m_2020\".",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ammunition",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SectionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/v1/vehicles/{id}/loadouts": {
+      "get": {
+        "operationId": "getVehicleLoadouts",
+        "tags": [
+          "vehicles"
+        ],
+        "summary": "Get the aircraft / helicopter loadout data",
+        "description": "Returns the loadout record of an aircraft or helicopter (maximum load, weapons, slot grid, available options). Can be large (up to a few hundred KB for some aircraft). Returns 404 when the vehicle has no loadout data.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Vehicle id, e.g. \"a-20g\".",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Loadouts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SectionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/v1/vehicles/{id}/details/{tab}": {
+      "get": {
+        "operationId": "getVehicleDetail",
+        "tags": [
+          "vehicles"
+        ],
+        "summary": "Get a per-vehicle detail document for one tab",
+        "description": "Returns the per-vehicle detail document stored for one tab. Available tabs are listed in getMeta (detail_tabs); typically specifications, ammunition and loadouts. Returns 404 when that tab has no document for the vehicle.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Vehicle id.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tab",
+            "in": "path",
+            "required": true,
+            "description": "Detail tab name.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "specifications",
+                "ammunition",
+                "loadouts",
+                "equipment",
+                "radars"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Detail document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DetailResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/v1/meta": {
+      "get": {
+        "operationId": "getMeta",
+        "tags": [
+          "meta"
+        ],
+        "summary": "Dataset metadata",
+        "description": "Returns the active data snapshot id, game data version, dataset generation timestamps, record counts and available detail tabs.",
+        "responses": {
+          "200": {
+            "description": "Metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetaResponse"
+                },
+                "example": {
+                  "service": "wtwiki-vehicle-api",
+                  "api_version": "v1",
+                  "snapshot": "39293404c5102d498893290b00fe0fc3a8fd1788c095f8cd1b9d5a498341ddb2",
+                  "game_version": "2.63.0.21",
+                  "generated_at": {
+                    "specifications": "2026-09-16T12:07:53.381Z",
+                    "ammunition": "2026-09-16T12:41:07.302Z",
+                    "loadouts": "2026-09-16T12:41:07.302Z",
+                    "names": "2026-09-16T11:52:33.553Z"
+                  },
+                  "counts": {
+                    "vehicles": 3322,
+                    "specifications": 3322,
+                    "ammunition": 1854,
+                    "loadouts": 1468
+                  },
+                  "detail_tabs": [
+                    "ammunition",
+                    "loadouts",
+                    "specifications"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/healthz": {
+      "get": {
+        "operationId": "healthz",
+        "tags": [
+          "meta"
+        ],
+        "summary": "Health check (no API key required)",
+        "description": "Returns ok=true when the service is up and has loaded the dataset.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Healthy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "service": {
+                      "type": "string"
+                    },
+                    "snapshot": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/missiles/search": {
+      "get": {
+        "operationId": "searchMissiles",
+        "summary": "按名称模糊搜索导弹（空空/空地/地空），返回候选 id",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "tags": [
+          "missiles"
+        ]
+      }
+    },
+    "/v1/missiles/{id}": {
+      "get": {
+        "operationId": "getMissile",
+        "summary": "查询导弹弹道/性能详情",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "tags": [
+          "missiles"
+        ]
+      }
+    },
+    "/v1/winrates": {
+      "get": {
+        "operationId": "getNationWinrates",
+        "tags": [
+          "winrates"
+        ],
+        "summary": "查询各国胜率（空战/陆战历史，按 BR 分段与月份）",
+        "description": "Returns nation win rates sorted descending for one mode/month/BR bracket, based on battles recorded by wtwiki. Use nation (e.g. china or 中国) to also get a focus entry with that nation's rank/win rate/games. Default mode=ground, bracket=all, month=latest available. Brackets: all, 1-3 (1.0-3.7), 4-6 (4.0-6.7), 7-9 (7.0-9.7), 10+ (10.0+).",
+        "parameters": [
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "description": "air=空战历史, ground=陆战历史 (default ground)",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "air",
+                "ground"
+              ],
+              "default": "ground"
+            },
+            "example": "ground"
+          },
+          {
+            "name": "month",
+            "in": "query",
+            "required": false,
+            "description": "Month YYYY-MM; omit for latest available month",
+            "schema": {
+              "type": "string"
+            },
+            "example": "2026-12"
+          },
+          {
+            "name": "bracket",
+            "in": "query",
+            "required": false,
+            "description": "BR bracket: all, 1-3, 4-6, 7-9, 10+",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "1-3",
+                "4-6",
+                "7-9",
+                "10+"
+              ],
+              "default": "all"
+            },
+            "example": "10+"
+          },
+          {
+            "name": "nation",
+            "in": "query",
+            "required": false,
+            "description": "Optional nation id or Chinese name, e.g. china/中国, ussr/苏联, usa/美国, germany/德国",
+            "schema": {
+              "type": "string"
+            },
+            "example": "china"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Nation winrate ranking with focus nation if requested",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/v1/market/search": {
+      "get": {
+        "operationId": "searchMarketItems",
+        "tags": [
+          "market"
+        ],
+        "summary": "按名称模糊搜索战雷市场物品，返回当前价格摘要",
+        "description": "Fuzzy search War Thunder market items (vehicles, skins, keys, etc.) by Chinese/English name. Returns id, name, current lowest sell price and highest buy order price in GJN, 24h/7d change percent and order counts. Use the returned id with getMarketItem for history. If several similar items match, list them and ask which one.",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "description": "Item name text, e.g. F-16XL, 豹 2AV, 百宝箱钥匙",
+            "schema": {
+              "type": "string"
+            },
+            "example": "F-16XL"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Maximum results 1-50, default 10",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching market items with price summary",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/v1/market/item": {
+      "get": {
+        "operationId": "getMarketItem",
+        "tags": [
+          "market"
+        ],
+        "summary": "查询单个市场物品的价格详情与历史高低价摘要",
+        "description": "Returns one market item's current sell/buy price (GJN), 24h/7d change, order counts, and hourly-candle history summary (last 24h / 7d / all recorded high-low). Pass id from searchMarketItems (preferred) or q with an item name.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "description": "Market item id from searchMarketItems",
+            "schema": {
+              "type": "integer"
+            },
+            "example": 2
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "description": "Item name (alternative to id; best match is used)",
+            "schema": {
+              "type": "string"
+            },
+            "example": "F-16XL"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Market item price detail summary",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/v1/player": {
+      "get": {
+        "operationId": "getPlayerStats",
+        "tags": [
+          "players"
+        ],
+        "summary": "按游戏昵称查询玩家在本站收录的战绩摘要",
+        "description": "Returns a compact summary of battles wtwiki has recorded for the exact in-game nickname: total saved battles, overall and recent win rate / kills / deaths / KD / average score, top vehicles, countries, modes and the 5 most recent battles. found=false means no battles are recorded for that nickname (check spelling/case). This is recorded-battle data, not official lifetime stats.",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": true,
+            "description": "Exact in-game nickname, case-sensitive",
+            "schema": {
+              "type": "string"
+            },
+            "example": "popPower"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Recent battles to analyze: 1, 5, 10, 20, 50 or 100 (default 20)",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Player battle summary (found=false when not recorded)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/v1/tree": {
+      "get": {
+        "operationId": "getTechTree",
+        "summary": "查询某国某类科技树概览与载具列表（等级/BR/研发点/银狮/前置）。country 如 china/中国/ussr/苏联，type 如 ground/陆军/aviation/空军/helicopter/直升机/ship/海军，可选 rank 等级过滤。",
+        "parameters": [
+          {
+            "name": "country",
+            "in": "query",
+            "required": true,
+            "description": "国家 code 或中文名",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "description": "载具类别",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "rank",
+            "in": "query",
+            "required": false,
+            "description": "等级数字，如 8",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    },
+    "/v1/tree/vehicle": {
+      "get": {
+        "operationId": "getVehicleTechTree",
+        "summary": "查询单辆载具在科技树中的位置：国家/类别/等级/BR/研发与购买费用、前置研发链 research_chain_before、后续解锁 unlocks_next。id 为载具 ID，先用 searchVehicles 按名字拿 id。",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "description": "载具 ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    },
+    "/v1/mods": {
+      "get": {
+        "operationId": "getVehicleMods",
+        "summary": "查询载具配件/改装件：按类别列出配件（中英文名/层级/研发点/银狮/金鹰）、配件依赖 dependencies、每层解锁数量要求 tier_requirements。id 为载具 ID。",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "description": "载具 ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    },
+    "/v1/equipment": {
+      "get": {
+        "operationId": "getVehicleEquipment",
+        "summary": "查询载具雷达（型号/方位俯仰/探测距离/模式/敌我识别/脉冲多普勒/TWS）、主动防御 APS、辅助设备（稳定器/激光测距/烟雾/激光告警等）与热成像。id 为载具 ID。",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "description": "载具 ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    },
+    "/v1/maps/search": {
+      "get": {
+        "operationId": "searchMaps",
+        "summary": "搜索游戏地图（陆战/空战模拟）：按中文/英文名或 id 模糊搜索，不带 q 返回全部地图名单。",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "description": "地图名关键词",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "API key issued by the WTWIKI operator. Send it in the X-API-Key request header (Authorization: Bearer <key> is also accepted)."
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "Invalid or missing parameters",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "Missing or invalid API key",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "Vehicle or section not found",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "RateLimited": {
+        "description": "Rate limit exceeded",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Machine-readable error code: bad_request, unauthorized, not_found, method_not_allowed, rate_limited, internal_error."
+              },
+              "message": {
+                "type": "string",
+                "description": "Human-readable error description."
+              },
+              "retry_after_seconds": {
+                "type": "integer",
+                "description": "Present for rate_limited errors."
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "SearchResult": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Vehicle id used by the other endpoints."
+          },
+          "name_zh": {
+            "type": "string",
+            "description": "Chinese display name."
+          },
+          "name_en": {
+            "type": "string",
+            "description": "English display name."
+          },
+          "score": {
+            "type": "number",
+            "description": "Relevance score (higher is better)."
+          },
+          "matched": {
+            "type": "string",
+            "description": "Which field matched: id, name_zh, name_en, tokens or fuzzy."
+          }
+        }
+      },
+      "SearchResponse": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SearchResult"
+            }
+          }
+        }
+      },
+      "VehicleRecord": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name_zh": {
+            "type": "string"
+          },
+          "name_en": {
+            "type": "string"
+          },
+          "snapshot": {
+            "type": "string",
+            "description": "Active data snapshot id."
+          },
+          "game_version": {
+            "type": "string",
+            "description": "War Thunder game data version of the dataset."
+          },
+          "specifications": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Specifications record (speed, weight, engine, reload, protection, optics, main_gun, ...)."
+          },
+          "ammunition": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Ammunition record (weapons, shells, characteristics, penetration profiles). Null when the vehicle has no ammunition data."
+          },
+          "loadouts": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Aircraft/helicopter loadout record; only present when include=loadouts."
+          },
+          "details": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Per-tab detail documents; only present when include=details."
+          }
+        }
+      },
+      "SectionResponse": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name_zh": {
+            "type": "string"
+          },
+          "name_en": {
+            "type": "string"
+          },
+          "snapshot": {
+            "type": "string"
+          },
+          "game_version": {
+            "type": "string"
+          },
+          "specifications": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "ammunition": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "loadouts": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "DetailResponse": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name_zh": {
+            "type": "string"
+          },
+          "name_en": {
+            "type": "string"
+          },
+          "snapshot": {
+            "type": "string"
+          },
+          "game_version": {
+            "type": "string"
+          },
+          "tab": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "MetaResponse": {
+        "type": "object",
+        "properties": {
+          "service": {
+            "type": "string"
+          },
+          "api_version": {
+            "type": "string"
+          },
+          "snapshot": {
+            "type": "string"
+          },
+          "game_version": {
+            "type": "string"
+          },
+          "generated_at": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "counts": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "detail_tabs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

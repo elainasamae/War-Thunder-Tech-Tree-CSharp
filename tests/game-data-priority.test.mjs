@@ -31,3 +31,19 @@ test('removed game equipment overrides stale Wiki features but retains unrelated
   assert.deepEqual(result.value.protection.support,['ESS']);
   assert.deepEqual(mergeGameRecord(result.value,{protection:{features:null,support:['ESS']}},result.overrides),result);
 });
+test('gaps are filled only while nothing else gives the field', () => {
+  const gaps = [{ path: ['protection', 'hull'], value: '105 / 80 / 50' }, { path: ['reload'], value: { basic: 6, aces: 6, unit: 's' } }, { path: ['protection', 'turret'], value: null }];
+  const game = { source: 'datamine', protection: { crew: 3 } };
+  const first = mergeGameRecord({}, game, [], gaps);
+  assert.equal(first.value.protection.hull, '105 / 80 / 50');
+  assert.deepEqual(first.value.reload, { basic: 6, aces: 6, unit: 's' });
+  assert.equal('turret' in first.value.protection, false);
+  // The same input again gives the same record, and a value that is gone leaves with it.
+  assert.deepEqual(mergeGameRecord(first.value, game, first.overrides, gaps), first);
+  assert.equal(mergeGameRecord(first.value, game, first.overrides).value.reload, undefined);
+  // Once the Wiki has the page its values stand, also over an empty field of the older record.
+  const wiki = mergeGameRecord({ protection: { hull: '100 / 80 / 50' }, reload: null }, game, first.overrides, gaps);
+  assert.equal(wiki.value.protection.hull, '100 / 80 / 50');
+  assert.deepEqual(wiki.value.reload, { basic: 6, aces: 6, unit: 's' });
+  assert.equal(mergeGameRecord(wiki.value, game, wiki.overrides).value.reload, null);
+});

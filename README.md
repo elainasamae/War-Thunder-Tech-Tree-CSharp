@@ -6,6 +6,17 @@
 
 https://wtwiki.pw 的源码和数据。前端是 Vite + React 多页面网站，后端是部署在自建服务器上的 Node 服务。
 
+### 2026-12-24 源码整理版
+
+本分支使用游戏数据 **2.63.0.32**。可以在本地浏览科技树、计算研发路线、运行数据查询助手。详见 [本地运行与服务配置](docs/LOCAL-SERVICES.md)。
+
+| 用途 | 入口 |
+| --- | --- |
+| 浏览网页 | 安装 Node.js 22.12+，依次执行 `npm ci`、`npm run dev` |
+| 试用助手 | [无云凭据启动方式](docs/LOCAL-SERVICES.md#本地助手) |
+| 载具查询 | [独立 API](services/vehicle-api/server.py) 与 [OpenAPI](services/vehicle-api/openapi.json) |
+| 修改前端和服务 | [目录和数据范围](docs/LOCAL-SERVICES.md#源码范围) |
+
 ### 获取源码
 
 此仓库包含网站源码、构建配置和开发用数据索引。完整车辆模型、贴图、地图资源、拆包明细和历史发布文件由网站数据服务保存。本地若需完整的模型与地图功能，请将对应版本的资源放入 `Data/shot/`、`Data/maps/` 和 `Data/datamine/`。
@@ -97,6 +108,10 @@ npm.cmd run build:self-host  # 打包网站 API，输出 artifacts/self-host/ser
 ## English
 
 [WTWIKI](https://wtwiki.pw) is a community toolkit for War Thunder. The site uses a multi-page Vite and React frontend and a self-hosted Node.js backend.
+
+### December 24, 2026 source snapshot
+
+This branch includes public game tables for **2.63.0.32**, the [chat service](services/chat), a [read-only vehicle API](services/vehicle-api) and [local setup instructions](docs/LOCAL-SERVICES.md). The chat service can answer catalogue questions without cloud credentials. English instructions are included at the end of the setup guide.
 
 ### Source and data
 

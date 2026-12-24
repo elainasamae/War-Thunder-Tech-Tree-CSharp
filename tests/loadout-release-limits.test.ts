@@ -12,20 +12,20 @@ const model = (presets: unknown[]) => ({ WeaponSlots: { WeaponSlot: { index: 2, 
 
 test('release speed details merge identical limits and retain differing or unknown hardpoints in one value', () => {
   const data: JsonObject = { available_slots: [2, 12], release_limit_by_slot: { 2: { mach: 1.4 }, 12: { mach: 1.4 } } };
-  assert.equal(releaseSpeedDetails(data), 'Mach 1.4');
-  assert.equal(releaseSpeedDetails({ ...data, release_limit_by_slot: { 2: { mach: 1.4 }, 12: { mach: 1.1 } } }), 'Mach 1.4（挂点 2）；Mach 1.1（挂点 12）');
-  assert.equal(releaseSpeedDetails({ ...data, release_limit_by_slot: { 2: { mach: 1.4 } } }), 'Mach 1.4');
-  assert.equal(releaseSpeedDetails(data, 12), 'Mach 1.4');
+  assert.equal(releaseSpeedDetails(data), '1.4 马赫');
+  assert.equal(releaseSpeedDetails({ ...data, release_limit_by_slot: { 2: { mach: 1.4 }, 12: { mach: 1.1 } } }), '1.4 马赫（挂点 2）；1.1 马赫（挂点 12）');
+  assert.equal(releaseSpeedDetails({ ...data, release_limit_by_slot: { 2: { mach: 1.4 } } }), '1.4 马赫');
+  assert.equal(releaseSpeedDetails(data, 12), '1.4 马赫');
   assert.equal(releaseSpeedDetails({}), '—');
 });
 
 test('one uniform known release speed applies to every compatible hardpoint without changing raw data', () => {
   const data: JsonObject = { available_slots: [3, 5, 9, 11], release_limit_by_slot: { 3: { mach: 1.01 }, 5: { mach: 1.01 } } };
-  assert.equal(releaseSpeedLabel(data), 'Mach 1.01');
-  assert.equal(releaseSpeedDetails(data), 'Mach 1.01');
+  assert.equal(releaseSpeedLabel(data), '1.01 马赫');
+  assert.equal(releaseSpeedDetails(data), '1.01 马赫');
   for (const slot of [3, 5, 9, 11]) {
-    assert.equal(releaseSpeedLabel(data, slot), 'Mach 1.01');
-    assert.equal(releaseSpeedDetails(data, slot), 'Mach 1.01');
+    assert.equal(releaseSpeedLabel(data, slot), '1.01 马赫');
+    assert.equal(releaseSpeedDetails(data, slot), '1.01 马赫');
   }
   assert.deepEqual(releaseMachBySlot(data), { 3: 1.01, 5: 1.01 });
 });
@@ -59,7 +59,7 @@ test('ejection, projectile and guidance speeds never become aircraft release lim
 test('verified per-slot speeds remain separate and unknown slots remain unknown', () => {
   const data: JsonObject = { available_slots: [2, 7], release_limit_by_slot: { 2: { mach: 1.01 }, 7: { mach: 1.1 } } };
   assert.equal(releaseSpeedLabel(data), '按挂点查看');
-  assert.equal(releaseSpeedLabel(data, 2), 'Mach 1.01');
+  assert.equal(releaseSpeedLabel(data, 2), '1.01 马赫');
   assert.equal(releaseSpeedLabel(data, 12), '—');
   assert.equal(releaseSpeedLabel({ ...data, available_slots: [2, 7, 12] }), '按挂点查看');
   assert.deepEqual(releaseMachBySlot({ release_limit_by_slot: { 2: { mach: -1 }, 7: { mach: '1.1' }, 12: { mach: 1.1 } } }), { 12: 1.1 });
@@ -71,7 +71,7 @@ test('F-15E data reproduces GBU-62 and GBU-39 limits without changing weapons or
   const index = JSON.parse(readFileSync('Data/datamine/vehicles/index.json', 'utf8'));
   const source = index.entries.find((entry: { id: string }) => entry.id === 'f_15e');
   const raw = JSON.parse(readFileSync(`Data${source.detailUrl}`, 'utf8'));
-  assert.equal(loadout.weapons.length, 63);
+  assert.equal(loadout.weapons.length, 51);
   assert.equal(loadout.slot_count, 13);
   for (const [name, slots, speed] of [
     ['GBU-62 JDAM-ER guided bomb', [2, 7, 12], 1.01],
@@ -82,7 +82,7 @@ test('F-15E data reproduces GBU-62 and GBU-39 limits without changing weapons or
     assert.ok(entry, name);
     assert.deepEqual(entry.available_slots, slots);
     assert.deepEqual(entry.release_limit_by_slot, releaseLimitsForWeapon(raw, entry));
-    assert.equal(releaseSpeedLabel(entry), `Mach ${speed}`);
+    assert.equal(releaseSpeedLabel(entry), `${speed} 马赫`);
   }
   assert.equal(loadout.weapons.find((item: { name: string }) => item.name.includes('AIM-9L')).release_limit_by_slot, undefined);
 });

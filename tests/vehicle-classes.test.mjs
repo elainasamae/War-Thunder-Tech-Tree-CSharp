@@ -225,6 +225,20 @@ test('missing or changed game color sources fail before publishing an incorrect 
   assert.deepEqual(trees, before);
 });
 
+test('the inline submarine glyph is accepted only for the matching bluewater role', () => {
+  const labels = new Map([...locales, ['mainmenu/type_submarine', { en: 'Submarine', zh: '潜艇' }]]);
+  const unit = { type: 'ship', tags: { type_submarine: true } };
+  const appearance = { byTag: { type_submarine: 'submarineColor' }, palette: { submarineColor: '#c6a0ff' } };
+  const iconMap = { ...icons, type_submarine: 'submarine' };
+  const role = vehicleClassification(unit, 'ship', roles, labels, iconMap, appearance);
+  assert.equal(role.icon, 'submarine');
+  assert.equal(role.name_zh, '潜艇');
+  assert.throws(() => vehicleClassification(
+    { type: 'tank', tags: { type_light_tank: true } }, 'ground', roles, labels,
+    { ...iconMap, type_light_tank: 'submarine' }, colors,
+  ), /missing supported icon/);
+});
+
 test('icon lookup changes and unavailable assets fail explicitly before publication', () => {
   assert.throws(() => roleIconsFromScript('let other = {}'), /unitRoleFontIcons table not found/);
   assert.throws(() => roleIconsFromScript(script.replace('loc("icon/unitclass/fighter")', 'unknownFunction()')), /unsupported icon mapping/);

@@ -1,0 +1,722 @@
+/* Workbench theme (2026-12-23, the user picked 方向 C 工作台). Neutral white and grey, one blue accent, hairlines
+   instead of shadows, and the site links as a flat list in a left sidebar from 1280px. It replaces
+   glass-theme.css and is the last stylesheet of every page. */
+/* One font for every page and its fields; vehicle names add the game's marks (/fonts/vehicle-names.css). */
+:root[data-theme]{font-family:Inter,"Segoe UI","Microsoft YaHei",sans-serif}
+:where(button,input,select,textarea){font-family:inherit}
+:root[data-theme] :is(.app-shell .plan-stat small,.maps-count){font-family:inherit}
+:root[data-theme]{
+ --page:#fff;--page-grid:transparent;--side:#f5f5f7;--tile:#f5f5f7;--raise:#fff;
+ --text:#1d1d1f;--text-secondary:#5c5c63;--muted:#6c6c74;
+ --line:#e4e4e8;--line-strong:#cfcfd6;
+ --accent:#0a66d8;--accent-hover:#0854b3;--accent-soft:#e8f1fd;--accent-line:#a9cbf5;--accent-contrast:#fff;
+ --surface:#fff;--surface-soft:#f5f5f7;--surface-hover:#ececf0;--surface-floating:#fff;--nav-surface:#f5f5f7;
+ --chip:#e9e9ed;--shadow-chip:0 1px 3px rgba(0,0,0,.14);--shadow-mark:0 0 3px rgba(0,0,0,.13);--shadow-float:0 12px 32px rgba(0,0,0,.14);
+ --olive:#16834f;--olive-soft:#e6f4ec;--danger:#c92f27;--danger-soft:#fdeceb;
+ --radius-sm:6px;--radius:10px;--radius-lg:14px;
+ --gold:#fdf5e0;--gold-line:#e9d49b;--gold-ink:#6d5210;--sale:#b3341f;--squad:#eaf6ec;--squad-line:#aed3b4;--event:#f2effa;--event-line:#d2c9ea;
+}
+:root[data-theme=dark]{
+ --page:#0f1012;--side:#17181b;--tile:#1a1b1f;--raise:#26282d;
+ --text:#f3f3f5;--text-secondary:#b0b1b9;--muted:#92939c;
+ --line:#2b2c32;--line-strong:#44464e;
+ --accent:#5aa2ff;--accent-hover:#8abdff;--accent-soft:#172a45;--accent-line:#2d5385;--accent-contrast:#0b1a30;
+ --surface:#1f2025;--surface-soft:#1a1b1f;--surface-hover:#2a2c32;--surface-floating:#1d1e23;--nav-surface:#17181b;
+ --chip:#24262b;--shadow-chip:0 1px 3px rgba(0,0,0,.5);--shadow-mark:0 0 3px rgba(0,0,0,.45);--shadow-float:0 14px 36px rgba(0,0,0,.55);
+ --olive:#4cc98a;--olive-soft:#15301f;--danger:#ff7a70;--danger-soft:#3a1c1a;
+ --gold:#2f2816;--gold-line:#5e4f26;--gold-ink:#ecd9a4;--sale:#ffa28d;--squad:#1b2d20;--squad-line:#3b5c43;--event:#28233a;--event-line:#4c4370;
+}
+:root[data-theme]{background:var(--page)}
+:root[data-theme] body{background:transparent}
+
+/* Rules kept from the earlier theme at the user's request.
+   No backdrop blur: many screenshot tools draw blurred elements as empty. */
+:root[data-theme] *,:root[data-theme] *::before,:root[data-theme] *::after,:root[data-theme] dialog::backdrop{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* Side panels stay in the page flow (sticky panels became separate layers that screenshot tools left blank). */
+:root[data-theme] :is(.maps-list,.missile-picker,.uid-application){position:relative;top:auto}
+/* No English caption above a title, no one-line description under it, no small notes around it. */
+:root[data-theme] :is(.uid-eyebrow,.maps-eyebrow,.datamine-eyebrow,.shot-eyebrow,.page-heading .eyebrow,.topbar .eyebrow,.home-eyebrow,.home-intro){display:none}
+:root[data-theme] :is(h1 + p,.maps-heading > p){display:none}
+:root[data-theme] :is(.uid-main > .winrate-meta,.replay-help,.page-heading .model-label){display:none}
+
+/* ---- Header: a top bar below 1280px, the sidebar from there. ---- */
+:root[data-theme] .site-header{background:var(--nav-surface);border-bottom:1px solid var(--line);box-shadow:none}
+:root[data-theme] .site-brand-mark{border:0;border-radius:0;width:28px;height:28px;background:url(/favicon.svg?v=3) center/100% 100% no-repeat;box-shadow:none}
+:root[data-theme] .site-brand-mark svg{display:none}
+:root[data-theme] .site-brand-text b{letter-spacing:.02em;font-size:15.5px}
+:root[data-theme] .site-nav a{display:flex;align-items:center;gap:11px;border:0;border-radius:9px;color:var(--text-secondary);font-size:14px;font-weight:500;text-decoration:none;background:none;box-shadow:none}
+:root[data-theme] .site-nav a:hover{color:var(--text);background:var(--surface-hover)}
+:root[data-theme] .site-nav a[aria-current=page]{color:var(--text);background:var(--raise);font-weight:650;box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(0,0,0,.05)}
+:root[data-theme] .site-nav a::before{content:"";flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:var(--nav-icon) center/contain no-repeat;mask:var(--nav-icon) center/contain no-repeat}
+:root[data-theme] .site-nav a::after{display:none}
+:root[data-theme] .site-nav a[aria-current=page]::before{background:var(--accent)}
+/* Lucide icons (ISC), in the order of SiteNavigation. */
+:root{--icon-note:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3C/svg%3E")}
+.site-nav a:nth-child(1){--nav-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.2 12 3l9 7.2V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'/%3E%3C/svg%3E")}
+.site-nav a:nth-child(2){--nav-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 6a9 9 0 0 0-9 9V3'/%3E%3Ccircle cx='18' cy='6' r='3'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3C/svg%3E")}
+.site-nav a:nth-child(3){--nav-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='3' rx='2'/%3E%3Cpath d='M7 3v18'/%3E%3Cpath d='M3 7.5h4'/%3E%3Cpath d='M3 12h18'/%3E%3Cpath d='M3 16.5h4'/%3E%3Cpath d='M17 3v18'/%3E%3Cpath d='M17 7.5h4'/%3E%3Cpath d='M17 16.5h4'/%3E%3C/svg%3E")}
+.site-nav a:nth-child(4){--nav-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978'/%3E%3Cpath d='M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978'/%3E%3Cpath d='M18 9h1.5a1 1 0 0 0 0-5H18'/%3E%3Cpath d='M4 22h16'/%3E%3Cpath d='M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z'/%3E%3Cpath d='M6 9H4.5a1 1 0 0 1 0-5H6'/%3E%3C/svg%3E")}
+.site-nav a:nth-child(5){--nav-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3v16a2 2 0 0 0 2 2h16'/%3E%3Cpath d='m19 9-5 5-4-4-3 3'/%3E%3C/svg%3E")}
+.site-nav a:nth-child(6){--nav-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19.07 4.93A10 10 0 0 0 6.99 3.34'/%3E%3Cpath d='M4 6h.01'/%3E%3Cpath d='M2.29 9.62A10 10 0 1 0 21.31 8.35'/%3E%3Cpath d='M16.24 7.76A6 6 0 1 0 8.23 16.67'/%3E%3Cpath d='M12 18h.01'/%3E%3Cpath d='M17.99 11.66A6 6 0 0 1 15.77 16.67'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3Cpath d='m13.41 10.59 5.66-5.66'/%3E%3C/svg%3E")}
+.site-nav a:nth-child(7){--nav-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='22' x2='18' y1='12' y2='12'/%3E%3Cline x1='6' x2='2' y1='12' y2='12'/%3E%3Cline x1='12' x2='12' y1='6' y2='2'/%3E%3Cline x1='12' x2='12' y1='22' y2='18'/%3E%3C/svg%3E")}
+.site-nav a:nth-child(8){--nav-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z'/%3E%3Cpath d='M15 5.764v15'/%3E%3Cpath d='M9 3.236v15'/%3E%3C/svg%3E")}
+.site-nav a:nth-child(9){--nav-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='5' rx='9' ry='3'/%3E%3Cpath d='M3 5V19A9 3 0 0 0 21 19V5'/%3E%3Cpath d='M3 12A9 3 0 0 0 21 12'/%3E%3C/svg%3E")}
+.site-nav a:nth-child(10){--nav-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E")}
+.site-nav a:nth-child(11){--nav-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='5'/%3E%3Cpath d='M20 21a8 8 0 0 0-16 0'/%3E%3C/svg%3E")}
+.site-nav a:nth-child(12){--nav-icon:var(--icon-note)}
+:root[data-theme] #site-header-root .site-header :is(.site-header-actions .wt-theme-switch,.theme-control,.site-language-button),:root[data-theme] .site-header :is(.site-menu-button,.site-feedback-link){border:0;background:var(--raise);box-shadow:0 0 0 1px var(--line);color:var(--text-secondary);border-radius:10px}
+:root[data-theme] #site-header-root .site-header .site-language-control .site-language-menu,:root[data-theme] .site-menu-panel{background:var(--surface-floating);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-float)}
+
+:root .site-header .theme-control-name{display:none}
+@media (min-width:1280px){
+ :root[data-theme] .site-header .theme-control-name{display:inline}
+ :root[data-theme]{--site-header-height:0px;--side-width:216px}
+ :root[data-theme] body{padding-left:var(--side-width)}
+ #site-header-root{position:fixed;inset:0 auto 0 0;width:var(--side-width);z-index:50}
+ :root[data-theme] .site-header{height:100%;padding:0;border-bottom:0;border-right:1px solid var(--line)}
+ :root[data-theme] .site-header-inner{flex-direction:column;align-items:stretch;gap:0;height:100%;padding:16px 12px 10px}
+ :root[data-theme] .site-brand{flex:none;padding:0 8px 14px;min-height:0;gap:9px}
+ :root[data-theme] .site-brand-text small{display:none}
+ :root[data-theme] .site-header .site-header-nav{display:flex;flex:0 1 auto;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:2px;margin:-2px;padding:2px}
+ :root[data-theme] .site-header .site-header-nav a{flex:none;min-height:clamp(30px,4.5dvh,38px);padding:5px 10px;font-size:14px;line-height:1.3;white-space:normal;text-align:left;justify-content:flex-start}
+ :root[data-theme] .site-header .site-header-actions{flex-direction:column;align-items:stretch;gap:2px;margin:auto 0 0;padding-top:8px;border-top:1px solid var(--line)}
+ :root[data-theme] .site-header .site-header-actions :is(.site-feedback-link,.site-assistant-button),:root[data-theme] #site-header-root .site-header .site-header-actions .wt-theme-switch,:root[data-theme] #site-header-root .site-header:not([data-wt-controls]) .theme-control,:root[data-theme] #site-header-root .site-header .site-language-control .site-language-button{display:flex;align-items:center;justify-content:flex-start;gap:11px;width:100%;max-width:none;min-width:0;height:auto;min-height:clamp(30px,4.5dvh,38px);padding:5px 10px;border-radius:9px;background:none;box-shadow:none;color:var(--text-secondary);font-size:14px;font-weight:500;line-height:1.3;text-decoration:none}
+ :root[data-theme] #site-header-root .site-header .site-header-actions :is(.site-feedback-link,.site-assistant-button,.wt-theme-switch,.theme-control,.site-language-button):is(:hover,[aria-expanded=true],[aria-current=page]){background:var(--surface-hover);color:var(--text)}
+ :root[data-theme] .site-header .site-feedback-link::before{content:"";flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:var(--icon-note) center/contain no-repeat;mask:var(--icon-note) center/contain no-repeat}
+ :root[data-theme] #site-header-root .site-header .site-header-actions .wt-theme-switch span{display:inline}
+ :root[data-theme] .site-header .site-language-control{display:block;width:100%}
+ :root[data-theme] .site-header .site-language-short{display:none}
+ :root[data-theme] .site-header .site-language-button::before{content:attr(title);order:2;flex:1;text-align:left}
+ :root[data-theme] .site-header .site-language-button .site-flag{order:1;width:20px;margin-right:-2px}
+ :root[data-theme] .site-header .site-language-chevron{order:3}
+ :root[data-theme] #site-header-root .site-header .site-language-control .site-language-menu{top:auto;bottom:calc(100% + 6px);left:0;right:auto;margin:0;width:230px;max-width:none;max-height:calc(100dvh - 90px)}
+
+ /* Folded: a rail of icons (sidebar-toggle.ts). The names stay in the page for screen readers and show beside the icon. */
+ .site-sidebar-toggle{position:absolute;top:15px;right:12px;z-index:1;display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:8px;background:none;color:var(--muted);cursor:pointer}
+ .site-sidebar-toggle:hover{background:var(--surface-hover);color:var(--text)}
+ .site-sidebar-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+ .site-sidebar-tip:not([hidden]){position:fixed;z-index:60;transform:translateY(-50%);max-width:260px;padding:6px 10px;border-radius:8px;background:var(--text);color:var(--page);font-size:13px;font-weight:500;line-height:1.3;white-space:nowrap;pointer-events:none}
+ :root[data-theme] .site-brand{padding-right:38px}
+ :root[data-theme][data-sidebar=collapsed]{--side-width:60px}
+ [data-sidebar=collapsed] .site-sidebar-toggle{top:52px;right:14px;width:32px;height:32px}
+ [data-sidebar=collapsed] .site-sidebar-arrow{transform:translateX(29.5px) scaleX(-1)}
+ :root[data-theme][data-sidebar=collapsed] .site-header-inner{padding-inline:10px}
+ :root[data-theme][data-sidebar=collapsed] .site-brand{justify-content:center;padding:0 0 48px;gap:0}
+ [data-sidebar=collapsed] .site-brand-text{display:none}
+ :root[data-theme][data-sidebar=collapsed] .site-header .site-header-nav a{justify-content:center;gap:0;padding:0;font-size:0}
+ :root[data-theme][data-sidebar=collapsed] .site-header .site-header-actions :is(.site-feedback-link,.site-assistant-button),:root[data-theme][data-sidebar=collapsed] #site-header-root .site-header .site-header-actions .wt-theme-switch,:root[data-theme][data-sidebar=collapsed] #site-header-root .site-header:not([data-wt-controls]) .theme-control,:root[data-theme][data-sidebar=collapsed] #site-header-root .site-header .site-language-control .site-language-button{justify-content:center;gap:0;padding:0;font-size:0}
+ :root[data-theme][data-sidebar=collapsed] #site-header-root .site-header .site-header-actions :is(.wt-theme-switch,.site-assistant-button) span,:root[data-theme][data-sidebar=collapsed] #site-header-root .site-header :is(.theme-control-name,.site-language-button .site-language-chevron){display:none}
+ :root[data-theme][data-sidebar=collapsed] .site-header .site-language-button::before{content:none}
+ :root[data-theme][data-sidebar=collapsed] .site-header .site-language-button .site-flag{margin:0}
+ :root[data-theme][data-sidebar=collapsed] #site-header-root .site-header .site-language-control .site-language-menu{left:calc(100% + 14px);bottom:0}
+}
+@media (max-width:1279px){.site-sidebar-toggle,.site-sidebar-tip{display:none}}
+/* A scroll capture stitches several frames: the sidebar must not repeat in each of them. */
+html[data-wt-scroll-capture] #site-header-root{position:absolute!important;height:100dvh}
+@media print{#site-header-root{position:absolute!important;height:100dvh}}
+
+@media (max-width:1279px){
+ html[data-wt-scroll-capture] #site-header-root{position:relative!important;height:auto}
+ :root[data-theme] .site-header .site-menu-button{order:-1;display:inline-flex;flex:none;background:none;box-shadow:none;color:var(--text)}
+ :root[data-theme] .site-header .site-header-actions{display:contents}
+ /* /models/ has an older header that shows its row of links from 1200px on. */
+ :root[data-theme] .site-header .site-header-inner > .site-header-nav{display:none}
+ :root[data-theme] .site-header .site-brand{margin-right:auto}
+ :root[data-theme] .site-header .site-menu-panel{left:max(var(--site-header-gutter),env(safe-area-inset-left));right:auto;width:min(300px,calc(100vw - 24px))}
+ :root[data-theme] .site-menu-panel .site-nav a{min-height:44px;padding:8px 12px;font-size:15px}
+}
+
+/* ---- Shared controls ---- */
+:root[data-theme] h1{width:auto;max-width:100%;background:none;color:var(--text);-webkit-text-fill-color:currentColor;font-weight:700;letter-spacing:-.02em}
+:root[data-theme] :is(.primary-button,.uid-primary,.maps-primary){background:var(--accent);border:1px solid transparent;border-radius:10px;color:var(--accent-contrast);box-shadow:none;font-weight:600}
+:root[data-theme] :is(.primary-button,.uid-primary,.maps-primary):hover:not(:disabled){background:var(--accent-hover);border-color:transparent;box-shadow:none}
+:root[data-theme] :is(input:not([type=checkbox],[type=radio],[type=range]),select,textarea){border-color:var(--line);border-radius:10px}
+:root[data-theme] :is(input:not([type=checkbox],[type=radio],[type=range]),select,textarea):focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+/* Segmented controls: a grey track, the chosen part raised. */
+/* 4px all round the mark: a whole number of pixels at 125, 150 and 175 %, so that every side is equally wide; the shadow is
+   even for the same reason (user, 2026-12-23: 「再做下等宽」). */
+:root[data-theme] :is(.maps-segment,.maps-tabs,.view-tabs,.ballistic-views,.shot-views,.winrate-views,.market-tabs,.market-periods,.account-tabs,.mode-tabs,.branch-tabs){border:0;border-radius:12px;padding:4px;gap:2px;background:var(--chip);box-shadow:none}
+:root[data-theme] :is(.maps-segment,.maps-tabs,.view-tabs,.ballistic-views,.shot-views,.winrate-views,.market-tabs,.market-periods,.account-tabs,.mode-tabs,.branch-tabs) > :is(button,a){border:0;border-radius:8px;background:none;box-shadow:none;color:var(--text-secondary);font-weight:500}
+:root[data-theme] :is(.maps-segment,.maps-tabs,.view-tabs,.ballistic-views,.shot-views,.winrate-views,.market-tabs,.market-periods,.account-tabs,.mode-tabs,.branch-tabs) > :is(button,a):is([aria-pressed=true],[aria-current],[aria-selected=true],.active,.selected){background:var(--raise);color:var(--text);font-weight:650;box-shadow:var(--shadow-mark)}
+/* While the mark slides to another button (glass-tabs.ts): ::before is the mark, ::after the glass over it. */
+/* No fading background: the old mark would linger at the start and the new one blink at the end. */
+[data-glass-tabs][data-theme] :is(.maps-segment,.maps-tabs,.view-tabs,.ballistic-views,.shot-views,.winrate-views,.market-tabs,.market-periods,.account-tabs,.mode-tabs,.branch-tabs) > :is(button,a){transition:color .3s}
+:root[data-theme] :is(.maps-segment,.maps-tabs,.view-tabs,.ballistic-views,.shot-views,.winrate-views,.market-tabs,.market-periods,.account-tabs,.mode-tabs,.branch-tabs)[data-glide]{position:relative;isolation:isolate}
+:root[data-theme] :is(.maps-segment,.maps-tabs,.view-tabs,.ballistic-views,.shot-views,.winrate-views,.market-tabs,.market-periods,.account-tabs,.mode-tabs,.branch-tabs)[data-glide=width] > :is(button,a){white-space:nowrap}
+:root[data-theme] .mode-tabs[data-glide]{flex-wrap:nowrap}
+:root[data-theme] :is(.maps-segment,.maps-tabs,.view-tabs,.ballistic-views,.shot-views,.winrate-views,.market-tabs,.market-periods,.account-tabs,.mode-tabs,.branch-tabs)[data-glide] > :is(button,a),:root[data-theme] :is(.maps-segment,.maps-tabs,.view-tabs,.ballistic-views,.shot-views,.winrate-views,.market-tabs,.market-periods,.account-tabs,.mode-tabs,.branch-tabs)[data-glide] > :is(button,a):hover{background:none!important;box-shadow:none!important}
+:root[data-theme] :is(.maps-segment,.maps-tabs,.view-tabs,.ballistic-views,.shot-views,.winrate-views,.market-tabs,.market-periods,.account-tabs,.mode-tabs,.branch-tabs)[data-glide]::before,:root[data-theme] :is(.maps-segment,.maps-tabs,.view-tabs,.ballistic-views,.shot-views,.winrate-views,.market-tabs,.market-periods,.account-tabs,.mode-tabs,.branch-tabs)[data-glide]::after{content:"";position:absolute;z-index:-1;left:var(--glide-x);top:var(--glide-y);width:var(--glide-w);height:var(--glide-h);border-radius:8px;transform-origin:0 50%;pointer-events:none}
+:root[data-theme] :is(.maps-segment,.maps-tabs,.view-tabs,.ballistic-views,.shot-views,.winrate-views,.market-tabs,.market-periods,.account-tabs,.mode-tabs,.branch-tabs)[data-glide]::before{background:var(--raise);box-shadow:var(--shadow-mark)}
+:root[data-theme] :is(.maps-segment,.maps-tabs,.view-tabs,.ballistic-views,.shot-views,.winrate-views,.market-tabs,.market-periods,.account-tabs,.mode-tabs,.branch-tabs)[data-glide]::after{opacity:0;background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,.16) 45%,rgba(255,255,255,.1) 60%,rgba(255,255,255,.45));box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),inset 0 1.5px 1.5px #fff,inset 0 -5px 8px -5px rgba(20,60,120,.24),inset 3px 0 4px -3px rgba(70,150,255,.34),inset -3px 0 4px -3px rgba(255,150,110,.28),0 1px 3px rgba(0,0,0,.14)}
+:root[data-theme=dark] :is(.maps-segment,.maps-tabs,.view-tabs,.ballistic-views,.shot-views,.winrate-views,.market-tabs,.market-periods,.account-tabs,.mode-tabs,.branch-tabs)[data-glide]::after{background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.05) 45%,rgba(255,255,255,.03) 60%,rgba(255,255,255,.13));box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),inset 0 1.5px 1.5px rgba(255,255,255,.4),inset 0 -5px 8px -5px rgba(120,180,255,.26),inset 3px 0 4px -3px rgba(90,165,255,.38),inset -3px 0 4px -3px rgba(255,160,120,.3),0 1px 3px rgba(0,0,0,.4)}
+/* Beside the clicked control: the battle modes, of which every branch has its own number. */
+:root[data-theme] .mode-tabs[data-glide-along]{flex-wrap:nowrap!important;overflow:clip}
+:root[data-theme] .mode-tabs[data-glide-along] > button{flex-shrink:0;white-space:nowrap}
+/* The name or the code of the button that was marked, while it closes. */
+:root[data-theme] :is(.branch-tabs,.mode-tabs)[data-glide] > [data-glide-out]{position:relative}
+:root[data-theme] .mode-tabs[data-glide] > [data-glide-out] > small{display:inline-block!important;position:absolute;left:var(--glide-name);top:var(--glide-name-top);margin:0;color:var(--text)}
+:root[data-theme] .branch-tabs[data-glide] > [data-glide-out]::after{content:attr(aria-label);position:absolute;left:var(--glide-name);white-space:nowrap;font-weight:650;color:var(--text);pointer-events:none}
+/* Panels: flat grey tiles. */
+:root[data-theme] :is(.maps-list,.maps-panel,.maps-replay,.replay-search,.replay-empty,.missile-picker,.conditions,.plot-panel,.glass.telemetry,.shot-panel,.uid-application,.feedback-panel,.uid-admin-panel,aside.panel){border:0;border-radius:16px;background:var(--tile);box-shadow:none}
+:root[data-theme] :is(.workspace,.plan-bar,.winrate-panel,.datamine-list,.uid-list-panel){background:none;border-color:var(--line);box-shadow:none}
+:root[data-theme] :is(.shot-page,main.main,.home-page,.uid-page){background:none}
+
+/* ---- Tech tree ---- */
+/* The class icons keep the game's own colours in both themes, with a fine dark outline on light ground (user, 2026-12-23:
+   darker ones of our own were turned down). The light tank is all but white in the game: same colour, firmer outline. */
+:root[data-theme=light] .vehicle-class-icon{color:var(--class-color,currentColor);filter:drop-shadow(0 0 .6px rgb(20 28 36/.8))}
+:root[data-theme=light] .vehicle-class-icon:is([style*="255, 238, 238"],[style*="#ffeeee" i]){filter:drop-shadow(0 0 .8px rgb(20 28 36/.9))}
+/* Cards: picture on the left, name and rating beside it, costs along the bottom. */
+:root .app-shell .tree-canvas .vehicle-card,:root .group-popover .vehicle-card{border:1px solid var(--line);border-radius:11px;background:var(--raise);box-shadow:none}
+:root .app-shell .tree-canvas .vehicle-card:hover,:root .group-popover .vehicle-card:hover{border-color:var(--accent);box-shadow:none}
+:root .app-shell .tree-canvas .vehicle-card.premium,:root .group-popover .vehicle-card.premium{background:var(--gold);border-color:var(--gold-line)}
+:root .app-shell .tree-canvas .vehicle-card.squadron,:root .group-popover .vehicle-card.squadron{background:var(--squad);border-color:var(--squad-line)}
+:root .app-shell .tree-canvas .vehicle-card.special,:root .group-popover .vehicle-card.special{background:var(--event);border-color:var(--event-line)}
+:root .app-shell .tree-canvas .vehicle-card.selected,:root .group-popover .vehicle-card.selected{background:var(--accent-soft);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+:root[data-theme] .vehicle-card.selected::before{top:-7px;left:-7px;width:18px;height:18px;font-size:11px;border-width:1.5px;box-shadow:none}
+:root[data-theme] .vehicle-card .vehicle-select,:root[data-theme] .vehicle-card .vehicle-select:has(.card-cost){display:grid;grid-template-columns:60px minmax(0,1fr);grid-template-rows:19px minmax(0,1fr) 16px;gap:0 4px;padding:4px 8px 4px 4px;border-radius:10px}
+:root[data-theme] .vehicle-card .card-top{grid-area:1/2;gap:4px;container-type:inline-size}
+:root[data-theme] .vehicle-card .card-classification{flex:none}
+:root[data-theme] .vehicle-card .card-top b{border:0;background:none;padding:0;font:700 13px/1 Inter,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;color:var(--text)}
+:root[data-theme] .vehicle-card .card-top span{font-size:10px;letter-spacing:0}
+/* A variable rating (10.7–11.7) beside the class icon on the narrowest cards. */
+@container (max-width:77px){:root[data-theme] .vehicle-card .card-top b[title]{font-size:11px;letter-spacing:-.02em}}
+:root[data-theme] .vehicle-card .vehicle-class-icon{width:16px;height:16px;margin:-1px 0}
+:root[data-theme] .vehicle-card .vehicle-art{grid-area:1/1/3/2;height:auto;width:60px;place-items:center}
+:root[data-theme] .vehicle-card .vehicle-art img{position:static;transform:none;width:60px;max-width:60px;height:48px;max-height:48px;filter:none}
+:root[data-theme] .vehicle-card .vehicle-name{grid-area:2/2;max-width:none;margin:0;align-self:start;max-height:30px;overflow:hidden;display:block;font-size:12px;font-weight:600;line-height:15px;white-space:normal;overflow-wrap:anywhere;color:var(--text)}
+/* The details button stands above the price at the right: the second line of the name leaves its corner free. */
+:root[data-theme] .vehicle-card .vehicle-name::before{content:"";float:right;width:100%;height:30px;shape-outside:polygon(var(--first,100%) 0,100% 0,100% 100%,calc(100% - 14px) 100%,calc(100% - 14px) 15px,var(--first,100%) 15px)}
+/* Names too long for that (src/tree/fitNames.ts). */
+:root[data-theme] .vehicle-card .vehicle-name[data-fit]{font-size:11.5px;letter-spacing:-.01em}
+:root[data-theme] .vehicle-card .vehicle-name:is([data-fit="2"],[data-fit="3"],[data-fit="4"]){font-size:11px;letter-spacing:-.02em;word-break:break-all}
+:root[data-theme] .vehicle-card .vehicle-name:is([data-fit="3"],[data-fit="4"]){font-size:10px;letter-spacing:-.03em}
+:root[data-theme] .vehicle-card .vehicle-name[data-fit="4"]{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;padding-right:14px}
+:root[data-theme] .vehicle-card .vehicle-name[data-fit="4"]::before{content:none}
+:root[data-theme] .vehicle-card.selected .vehicle-name{color:var(--text);font-weight:600}
+:root[data-theme] .vehicle-card .card-cost{grid-area:3/1/4/3;align-self:end;height:15px;padding:0 0 0 4px;font:400 11px/15px Inter,"Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;color:var(--text-secondary)}
+:root[data-theme] .vehicle-card.premium .card-cost{color:var(--gold-ink)}
+/* On sale: the regular price struck out, the price now beside it (src/tree/sales.ts). */
+:root[data-theme] .wt-was{margin-inline-end:4px;font-weight:400;opacity:.72;text-decoration:line-through;text-decoration-thickness:1px}
+:root[data-theme] :is(.vehicle-card .card-cost,.detail-rows,.plan-stat,.mod-resource-totals) .wt-sale{font-weight:700!important;color:var(--sale)!important}
+:root[data-theme] .wt-sale .wt-was{color:var(--text-secondary)}
+:root[data-theme] .vehicle-card .card-cost .wt-was{margin-inline-end:2px}
+:root[data-theme] .plan-stat .wt-was{font-size:.8em}
+/* Phones: the three totals stay on one row. */
+@media (max-width:760px){:root[data-theme] .plan-stat .wt-was{display:none}}
+:root[data-theme] .wt-sale-price{display:inline-grid;gap:2px;justify-items:end}
+:root[data-theme] .wt-sale-note{color:var(--text-secondary);font-size:12px;font-weight:400;word-break:keep-all;text-wrap:balance}
+/* Research points and Silver Lions in the cards of vehicles and modifications: the number and the game's icon. */
+:root[data-theme] .wt-cost{display:inline-flex;align-items:center;white-space:nowrap}
+:root[data-theme] .wt-cost i{flex:none;width:1.25em;height:1.25em;margin-inline-start:4px;background:var(--wt-cost-rp) center/contain no-repeat}
+:root[data-theme] .wt-cost i[data-currency=sl]{background-image:var(--wt-cost-sl)}
+:root[data-theme] .detail-rows .wt-card-ge i{margin-inline-start:2px}
+:root[data-theme] .mod-resource-totals .wt-cost i{width:1.1em;height:1.1em}
+/* The name of a tier keeps its height where the lines under it need more room (German, French …). */
+:root[data-theme] .mod-tier-progress b{flex:none}
+:root[data-theme] .vehicle-card .card-info,:root[data-theme] .vehicle-card:has(.card-cost) .card-info{top:auto;right:4px;bottom:19px;width:22px;height:18px;opacity:1;color:var(--muted)}
+:root[data-theme] .vehicle-card .card-info:is(:hover,:focus-visible){color:var(--accent)}
+:root[data-theme] .vehicle-card .squadron-progress{left:8px;bottom:4px}
+/* A folder of variants opens from the tab under its card. */
+:root[data-theme] .vehicle-card .group-toggle{top:100%;left:12px;right:12px;height:17px;padding:0 8px;gap:4px;border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px;background:var(--tile);color:var(--text-secondary);font-size:11px;white-space:nowrap}
+:root[data-theme] .vehicle-card .group-toggle:hover{color:var(--accent);background:var(--accent-soft)}
+:root[data-theme] .vehicle-card .group-toggle span{overflow:hidden;text-overflow:ellipsis}
+:root .group-popover{border-radius:14px;box-shadow:var(--shadow-float)}
+/* A rank is a grey strip with its rule; the first one also carries the key. */
+:root .app-shell .rank-band{left:8px;max-width:calc(100% - 8px);border:0;background:none}
+:root .app-shell .rank-band::before{content:"";position:absolute;inset:0 0 auto;height:30px;border-radius:9px;background:var(--tile)}
+:root .app-shell .rank-label{position:absolute;top:0;left:12px;width:auto;height:30px;display:flex;align-items:center;gap:5px;text-align:left}
+:root .app-shell .rank-label :is(span,strong){margin:0;font:700 13.5px/1 Inter,"Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:0;color:var(--text)}
+:root .app-shell .rank-rule{position:absolute;top:0;left:auto;height:30px;display:flex;align-items:center;font-size:12.5px;letter-spacing:0;color:var(--text-secondary);inset-inline-start:96px}
+:root .app-shell .rank-band .legend{position:absolute;top:0;right:14px;height:30px;gap:16px;font-size:12.5px;color:var(--text-secondary)}
+:root .app-shell .rank-band .legend em{order:-1;margin:0 10px 0 0;color:var(--muted)}
+:root .app-shell .rank-band .legend i{width:11px;height:11px;border-radius:4px;border:1px solid var(--line-strong);background:var(--raise)}
+:root .app-shell .rank-band .legend .gold{background:#f0cd74;border-color:#d9b154}
+:root .app-shell .rank-band .legend .green{background:#8ccfa6;border-color:#6db58a}
+:root .app-shell .rank-band .legend .purple{background:#b9a5e6;border-color:#9f88d4}
+:root .app-shell .tree-divider{display:none}
+:root .app-shell .tree-lines{color:var(--muted)}
+:root .app-shell .tree-viewport{background:none}
+
+@media (min-width:801px){
+ /* One grid: title row, tools, the tree, and a dock with the plan and the zoom. */
+ :root[data-theme] .app-shell{min-height:0;height:calc(100dvh - var(--site-header-height) - env(safe-area-inset-top,0px))!important}
+ :root[data-theme] .app-shell .main{display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) auto;padding:0}
+ :root[data-theme] .app-shell .main > .page-header{grid-area:1/1/2/3;min-height:0;padding:12px 20px 10px;gap:12px 16px;flex-wrap:wrap}
+ :root[data-theme] .app-shell .main h1{margin:0;font-size:21px;letter-spacing:-.01em;line-height:1.3}
+ :root[data-theme] .app-shell .main h1 > span{margin:0 0 0 8px;font-size:inherit;font-weight:500;color:var(--text-secondary)}
+ :root[data-theme] .app-shell .main > .workspace{grid-area:2/1/3/3;margin:0;min-height:0;border:0;border-radius:0}
+ :root[data-theme] .app-shell .tree-toolbar{padding:0 20px 11px;gap:10px 14px;background:none;border-bottom:1px solid var(--line)}
+ :root[data-theme] .app-shell .tree-viewport{margin:12px 10px 0 12px;padding:0}
+ :root[data-theme] .app-shell .tree-toolbar .tree-switcher{flex:0 1 auto;min-width:0}
+ :root[data-theme] .app-shell .tree-toolbar .filters{flex:1 1 280px;justify-content:flex-end;min-width:0}
+ :root[data-theme] .app-shell .tree-toolbar .search-field{flex:0 1 232px;min-width:0}
+ /* Which rows break depends on the window and the language, never on the marked branch (its name and its two extra battle
+    modes differ in width): switching must not push the page up and down. Widths measured per language, 2026-12-23. */
+ :root[data-theme] .app-shell :is(.page-header,.tree-toolbar){container-type:inline-size}
+ @container (max-width:875px){:root[data-theme] .app-shell .header-controls{flex:1 0 100%}}
+ @container (max-width:995px){:root[data-theme]:lang(ko) .app-shell .header-controls{flex:1 0 100%}}
+ @container (max-width:1035px){:root[data-theme]:lang(en) .app-shell .header-controls{flex:1 0 100%}}
+ @container (max-width:1152px){:root[data-theme]:lang(de) .app-shell .header-controls{flex:1 0 100%}:root[data-theme]:lang(fr) .app-shell .header-controls{flex:1 0 100%}:root[data-theme]:lang(es) .app-shell .header-controls{flex:1 0 100%}:root[data-theme]:lang(pt) .app-shell .header-controls{flex:1 0 100%}}
+ @container (min-width:1152.1px) and (max-width:1250px){:root[data-theme]:lang(de) .app-shell .mode-control > span{display:none}:root[data-theme]:lang(fr) .app-shell .mode-control > span{display:none}:root[data-theme]:lang(es) .app-shell .mode-control > span{display:none}:root[data-theme]:lang(pt) .app-shell .mode-control > span{display:none}}
+ @container (max-width:1205px){:root[data-theme]:lang(pl) .app-shell .header-controls{flex:1 0 100%}}
+ @container (min-width:1205.1px) and (max-width:1275px){:root[data-theme]:lang(pl) .app-shell .mode-control > span{display:none}}
+ @container (max-width:1215px){:root[data-theme]:lang(ja) .app-shell .header-controls{flex:1 0 100%}}
+ @container (max-width:1445px){:root[data-theme]:lang(ru) .app-shell .header-controls{flex:1 0 100%}}
+ @media (max-width:1150px){
+  @container (max-width:1000px){:root[data-theme] .app-shell .tree-toolbar .filters{flex-basis:100%}}
+  @container (max-width:1045px){:root[data-theme]:lang(en) .app-shell .tree-toolbar .filters{flex-basis:100%}:root[data-theme]:lang(ja) .app-shell .tree-toolbar .filters{flex-basis:100%}}
+  @container (max-width:1080px){:root[data-theme]:lang(de) .app-shell .tree-toolbar .filters{flex-basis:100%}:root[data-theme]:lang(fr) .app-shell .tree-toolbar .filters{flex-basis:100%}:root[data-theme]:lang(es) .app-shell .tree-toolbar .filters{flex-basis:100%}:root[data-theme]:lang(pt) .app-shell .tree-toolbar .filters{flex-basis:100%}:root[data-theme]:lang(pl) .app-shell .tree-toolbar .filters{flex-basis:100%}:root[data-theme]:lang(ru) .app-shell .tree-toolbar .filters{flex-basis:100%}}
+ }
+ @media (min-width:1151px) and (max-width:1499px){
+  @container (max-width:1092px){:root[data-theme] .app-shell .tree-toolbar .filters{flex-basis:100%}}
+  @container (max-width:1115px){:root[data-theme]:lang(en) .app-shell .tree-toolbar .filters{flex-basis:100%}:root[data-theme]:lang(ja) .app-shell .tree-toolbar .filters{flex-basis:100%}}
+  @container (max-width:1170px){:root[data-theme]:lang(de) .app-shell .tree-toolbar .filters{flex-basis:100%}:root[data-theme]:lang(fr) .app-shell .tree-toolbar .filters{flex-basis:100%}:root[data-theme]:lang(es) .app-shell .tree-toolbar .filters{flex-basis:100%}:root[data-theme]:lang(pt) .app-shell .tree-toolbar .filters{flex-basis:100%}:root[data-theme]:lang(pl) .app-shell .tree-toolbar .filters{flex-basis:100%}}
+  @container (max-width:1195px){:root[data-theme]:lang(ru) .app-shell .tree-toolbar .filters{flex-basis:100%}}
+ }
+ @media (min-width:1500px){
+  @container (max-width:1256px){:root[data-theme] .app-shell .tree-toolbar .filters{flex-basis:100%}}
+  @container (max-width:1312px){:root[data-theme]:lang(ja) .app-shell .tree-toolbar .filters{flex-basis:100%}:root[data-theme]:lang(ko) .app-shell .tree-toolbar .filters{flex-basis:100%}}
+  @container (max-width:1396px){:root[data-theme]:lang(en) .app-shell .tree-toolbar .filters{flex-basis:100%}}
+  @container (max-width:1465px){:root[data-theme]:lang(fr) .app-shell .tree-toolbar .filters{flex-basis:100%}:root[data-theme]:lang(es) .app-shell .tree-toolbar .filters{flex-basis:100%}:root[data-theme]:lang(pt) .app-shell .tree-toolbar .filters{flex-basis:100%}}
+  @container (max-width:1525px){:root[data-theme]:lang(de) .app-shell .tree-toolbar .filters{flex-basis:100%}:root[data-theme]:lang(pl) .app-shell .tree-toolbar .filters{flex-basis:100%}}
+  @container (max-width:1590px){:root[data-theme]:lang(ru) .app-shell .tree-toolbar .filters{flex-basis:100%}}
+ }
+
+ :root[data-theme] .app-shell .tree-toolbar .search-field input{flex:1;width:0;min-width:0}
+ :root[data-theme] .app-shell .mode-control > span{font-size:13px}
+ :root[data-theme] .app-shell .mode-tabs button{height:28px;padding:0 12px;font-size:13.5px;white-space:nowrap}
+ :root[data-theme] .app-shell .mode-tabs small{display:inline-block;font:inherit;font-size:12px;color:inherit;opacity:.75}
+ :root[data-theme] .app-shell :is(.language-button,.search-field,.filters select){height:36px;border:0;border-radius:10px;background:var(--tile);color:var(--text);font-size:13.5px}
+ :root[data-theme] .app-shell .search-field{color:var(--muted)}
+ :root[data-theme] .app-shell .search-field input{font-size:13.5px;color:var(--text);outline:0}
+ :root[data-theme] .app-shell .search-field:focus-within{box-shadow:0 0 0 2px var(--accent)}
+ :root[data-theme] .app-shell .tree-count{font-size:13px;color:var(--text-secondary)}
+ :root[data-theme] .app-shell .flag-list button{border:0;border-radius:9px;background:none;box-shadow:none}
+ :root[data-theme] .app-shell .flag-list button:hover{background:var(--tile)}
+ :root[data-theme] .app-shell .flag-list button[aria-pressed=true]{background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent)}
+ :root[data-theme] .app-shell .branch-tabs button{height:28px;padding:0 10px;display:inline-flex;align-items:center;gap:6px;width:auto;font-size:13.5px}
+ :root[data-theme] .app-shell .branch-tabs button[aria-pressed=true]::after{content:attr(aria-label)}
+ :root[data-theme] .app-shell .main > .plan-bar{grid-area:3/1;position:static;margin:0;padding:10px 16px 10px 20px;gap:8px 22px;min-height:62px;border:0;border-top:1px solid var(--line);border-radius:0;background:var(--page);flex-wrap:wrap}
+ :root[data-theme] .app-shell .plan-bar .plan-label{gap:0;margin:0}
+ :root[data-theme] .app-shell .plan-bar .plan-label :is(.plan-symbol,small){display:none}
+ :root[data-theme] .app-shell .plan-bar .plan-label b{font-size:15px;font-weight:650;color:var(--text)}
+ :root[data-theme] .app-shell .plan-bar .plan-stat{display:inline-flex;align-items:baseline;gap:7px;width:auto;min-width:0}
+ :root[data-theme] .app-shell .plan-bar .plan-stat > span{margin:0;font-size:13px;color:var(--text-secondary)}
+ :root[data-theme] .app-shell .plan-bar .plan-stat strong{font:700 17px/1.2 Inter,"Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:0;font-variant-numeric:tabular-nums;color:var(--text)}
+ :root[data-theme] .app-shell .plan-bar .plan-actions{margin-left:auto;gap:8px}
+ :root[data-theme] .app-shell .plan-bar .plan-actions button{height:38px;border:0;border-radius:10px;background:var(--tile);color:var(--text);font-size:13.5px;font-weight:600;padding:0 14px}
+ :root[data-theme] .app-shell .plan-bar .plan-actions .quick-plan-button{background:var(--accent);color:var(--accent-contrast)}
+ :root[data-theme] .app-shell .plan-bar .plan-actions .quick-plan-button:hover{background:var(--accent-hover)}
+ :root[data-theme] .app-shell .plan-bar .plan-actions button:last-child{padding:0 11px}
+ /* The dock keeps clear of the assistant's round button in the corner. */
+ :root[data-theme] .app-shell .main > .workspace{display:contents}
+ :root[data-theme] .app-shell .tree-toolbar{grid-area:2/1/3/3;align-self:start}
+ :root[data-theme] .app-shell .main{grid-template-rows:auto auto minmax(0,1fr) auto}
+ :root[data-theme] .app-shell .tree-viewport{grid-area:3/1/4/3}
+ :root[data-theme] .app-shell .main > .plan-bar{grid-area:4/1}
+ :root[data-theme] .app-shell .tree-bottom{grid-area:4/2;padding:0 86px 0 6px;border:0;border-top:1px solid var(--line);background:var(--page)}
+ :root[data-theme] .app-shell .zoom-controls{gap:6px}
+ :root[data-theme] .app-shell .zoom-controls span{font-size:13px;width:42px;color:var(--text)}
+ :root[data-theme] .app-shell .zoom-controls button{color:var(--text-secondary);border-radius:7px;width:26px;height:26px}
+ :root[data-theme] .app-shell .tree-bottom .zoom-controls .tree-expand{width:auto;height:30px;border:0;border-radius:9px;background:var(--tile);color:var(--text);font-size:13px;padding:0 11px;margin-left:4px}
+ :root[data-theme] .app-shell[data-expanded=true] .tree-viewport{grid-area:1/1/4/3;margin-top:12px}
+ :root[data-theme]:has(.app-shell[data-expanded=true]) body{padding-left:0}
+ :root[data-theme]:has(.app-shell[data-expanded=true]) #site-header-root{display:none}
+ :root[data-theme] .app-shell[data-expanded=true] .tree-toolbar{grid-area:1/1/2/3;padding-top:11px}
+ :root[data-theme] .app-shell[data-expanded=true] .tree-viewport{grid-area:2/1/4/3}
+}
+@media (min-width:1500px){:root[data-theme] .app-shell .branch-tabs button::after{content:attr(aria-label)}}
+/* The battle modes follow the branches: below that width only the marked one shows its code (user: both should switch alike). */
+@media (min-width:801px) and (max-width:1499.9px){:root[data-theme] .app-shell .mode-tabs button:not([aria-pressed=true]) > small{display:none}}
+
+/* Phones: title and tools, the nations on one swiped row, battle mode and branch on the next (user: every nation
+   and mode in view on a row, no dropdowns). The compact dropdowns of the earlier phone layout are not shown. */
+@media (max-width:800px){
+ :root[data-theme] .app-shell .main{display:grid!important;grid-template:auto auto auto auto minmax(0,1fr) auto/minmax(0,1fr) auto}
+ :root[data-theme] .app-shell .main > :is(.page-header,.workspace),:root[data-theme] .app-shell .main .tree-toolbar,:root[data-theme] .app-shell .main .tree-toolbar .tree-switcher,:root[data-theme] .app-shell .main:has(.mobile-tree-tools:is([data-panel=search],[data-panel=filter])) .tree-toolbar{display:contents!important}
+ :root[data-theme] .app-shell .main .page-header > div:has(> h1){display:contents}
+ :root[data-theme] .app-shell .main h1{grid-area:1/1/2/3;margin:0!important;padding:10px 130px 6px 16px;font-size:21px!important;line-height:1.35!important;letter-spacing:-.01em}
+ :root[data-theme] .app-shell .main h1 > span{margin:0 0 0 6px;font-weight:500;color:var(--text-secondary)}
+ :root[data-theme] .app-shell .main .mobile-tree-tools{grid-area:1/2;justify-self:end;align-self:start;gap:2px;padding:5px 8px 0 0;z-index:9}
+ :root[data-theme] .app-shell .main .mobile-tree-tools :is(.mt-country,label){display:none}
+ :root[data-theme] .app-shell .main .mobile-tree-tools button:is(.mt-search,.mt-filter,.mt-expand){position:relative;top:auto;right:auto;width:40px;height:40px;margin:0;padding:0;border:0;border-radius:10px;background:none;color:var(--text-secondary);font-size:0;gap:0}
+ :root[data-theme] .app-shell .main .mobile-tree-tools button:is(.mt-search,.mt-filter,.mt-expand):is([aria-expanded=true],[aria-pressed=true]){background:var(--accent-soft);color:var(--accent)}
+ :root[data-theme] .app-shell .main .mobile-tree-tools .mt-expand{order:3}
+ :root[data-theme] .app-shell .main .mobile-tree-tools button span{display:none}
+ :root[data-theme] .app-shell .main .flag-list{grid-area:2/1/3/3;display:flex!important;flex-wrap:nowrap!important;gap:4px;margin:0;padding:2px 12px 6px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:12px}
+ :root[data-theme] .app-shell .main .flag-list > *{flex:0 0 60px;width:60px;height:42px;display:grid;place-items:center;border:0;border-radius:10px;background:none;box-shadow:none}
+ :root[data-theme] .app-shell .main .flag-list > * img{width:42px;height:28px;object-fit:cover}
+ :root[data-theme] .app-shell .main .flag-list button[aria-pressed=true]{background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent)}
+ :root[data-theme] .app-shell .main .header-controls,:root[data-theme] .app-shell .main:has([data-panel=filter]) .header-controls{grid-area:3/1;display:block!important;margin:0;min-width:0;max-width:none;padding:0 0 10px 12px}
+ :root[data-theme]:not([lang^=zh],[lang=ja],[lang=ko]) .app-shell .main h1{font-size:18px!important}
+ :root[data-theme] .app-shell .main .mode-control{display:block}
+ :root[data-theme] .app-shell .main .mode-control > span{display:none}
+ :root[data-theme] .app-shell .main :is(.mode-tabs,.branch-tabs){display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;border-radius:12px}
+ :root[data-theme] .app-shell .main .mode-tabs{width:fit-content;max-width:100%}
+ :root[data-theme] .app-shell .main .mode-tabs > *{flex:0 0 auto;height:32px;min-height:0;padding:0 11px;font-size:14px}
+ :root[data-theme] .app-shell .main .mode-tabs small{display:none}
+ :root[data-theme] .app-shell .main .branch-tabs{grid-area:3/2;align-self:start;margin:0 12px 10px 8px;width:auto;justify-self:stretch;min-width:0}
+ :root[data-theme] .app-shell .main .branch-tabs > *{flex:0 0 34px;width:34px;height:32px;min-height:0;padding:0;display:grid;place-items:center}
+ :root[data-theme] .app-shell .main .tree-count{display:none}
+ :root[data-theme] .app-shell .main .filters{display:none!important}
+ :root[data-theme] .app-shell .main:has(.mobile-tree-tools:is([data-panel=search],[data-panel=filter])) .filters{grid-area:4/1/5/3;display:flex!important;padding:0 12px 10px;width:auto}
+ :root[data-theme] .app-shell .main .filters :is(.search-field,select){height:42px;border:0;border-radius:11px;background:var(--tile);color:var(--text)}
+ :root[data-theme] .app-shell .main .tree-viewport{grid-area:5/1/6/3;border-top:1px solid var(--line);padding:0 0 0 4px}
+ :root[data-theme] .app-shell .main .rank-band{margin-top:0}
+ :root[data-theme] .app-shell .main .tree-size{margin:12px 0 54px}
+ :root[data-theme] .app-shell .main .workspace .tree-bottom{grid-area:5/1/6/3;position:relative!important;right:auto;bottom:auto;z-index:8;align-self:end;justify-self:start;width:auto!important;margin:0 0 10px 12px;padding:0 4px!important;border:1px solid var(--line);border-radius:12px;background:var(--surface-floating)!important;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+ :root[data-theme] .app-shell .main > .plan-bar{grid-area:6/1/7/3;background:var(--page)!important;border:0;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))!important}
+ :root[data-theme] .app-shell .main .plan-stat strong{font-family:Inter,"Segoe UI",sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
+ :root[data-theme] .app-shell .main .plan-actions button{border:0;border-radius:10px;background:var(--tile);color:var(--text);font-weight:600}
+ :root[data-theme] .app-shell .main .plan-actions .quick-plan-button{background:var(--accent)!important;color:var(--accent-contrast)!important}
+}
+@media (min-width:801px) and (max-width:1599px){
+ /* Longer languages give the dock's room to the figures and buttons. */
+ :root[data-theme]:not([lang^=zh]) .app-shell .main > .plan-bar{column-gap:14px;padding-right:8px}
+ :root[data-theme]:not([lang^=zh]) .app-shell .plan-bar .plan-stat{gap:5px}
+ :root[data-theme]:not([lang^=zh]) .app-shell .plan-bar .plan-actions{gap:6px}
+ :root[data-theme]:not([lang^=zh]) .app-shell .plan-bar .plan-actions button{padding:0 10px;font-size:13px}
+ :root[data-theme]:not([lang^=zh]) .app-shell .plan-bar .plan-label{display:none}
+}
+
+/* ---- Market: the list on the left, the chosen item docked on the right. ---- */
+:root[data-theme] .market-page{--market-up:#c92f27;--market-down:#16834f}
+:root[data-theme] .market-page.green-up{--market-up:#16834f;--market-down:#c92f27}
+:root[data-theme=dark] .market-page{--market-up:#ff7a70;--market-down:#4cc98a}
+:root[data-theme=dark] .market-page.green-up{--market-up:#4cc98a;--market-down:#ff7a70}
+:root[data-theme] .market-page .market-top{gap:8px 22px;padding:14px 18px;border:0;border-radius:16px;background:var(--tile);box-shadow:none}
+:root[data-theme] .market-page .market-index > span{font-size:13px;color:var(--text-secondary)}
+:root[data-theme] .market-page .market-index strong{font:700 38px/1.15 Inter,"Segoe UI",sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+:root[data-theme] .market-page .market-index :is(em,.market-breadth,.market-breadth b,.market-updated){font-family:inherit;font-variant-numeric:tabular-nums}
+:root[data-theme] .market-page .market-board{border:0;border-radius:0;background:none;box-shadow:none;padding:0}
+:root[data-theme] .market-page .market-toolbar{display:flex;flex-wrap:wrap;gap:8px}
+:root[data-theme] .market-page .market-tabs button{height:30px;padding:0 12px;font-size:13.5px}
+:root[data-theme] .market-page :is(.market-toolbar select,.market-toolbar input,.market-colors,.market-filter-row select){height:36px;margin:0;padding:0 12px;border:0;border-radius:10px;background:var(--tile);color:var(--text);font-size:13.5px}
+:root[data-theme] .market-page .market-toolbar input{flex:1 1 150px;min-width:110px;width:auto}
+:root[data-theme] .market-page .market-kinds{gap:2px}
+:root[data-theme] .market-page .market-kinds button{align-items:center;height:32px;padding:0 10px;border:0;border-radius:9px;background:none;box-shadow:none;color:var(--text-secondary);font-size:13.5px;font-weight:500}
+:root[data-theme] .market-page .market-kinds button:hover{background:var(--tile);color:var(--text)}
+:root[data-theme] .market-page .market-kinds button[aria-pressed=true]{background:var(--text);color:var(--page)}
+:root[data-theme] .market-page .market-kinds button[aria-pressed=true] small{color:inherit;opacity:.75}
+:root[data-theme] .market-page .market-table{font-variant-numeric:tabular-nums}
+:root[data-theme] .market-page .market-table :is(td:not(.market-name),th,.market-badge){font-family:inherit}
+:root[data-theme] .market-page .market-table th{height:34px;border:0;background:var(--tile);color:var(--text-secondary);font-size:12.5px;font-weight:500}
+:root[data-theme] .market-page .market-table th:first-child{border-radius:9px 0 0 9px}
+:root[data-theme] .market-page .market-table th:last-child{border-radius:0 9px 9px 0}
+:root[data-theme] .market-page .market-table th.sorted{color:var(--accent);font-weight:600}
+:root[data-theme] .market-page .market-table td{border-color:var(--line)}
+:root[data-theme] .market-page .market-table .market-badge{background:none;padding:0;font-weight:650}
+:root[data-theme] .market-page .market-table tbody tr:hover > td{background:var(--tile)}
+:root[data-theme] .market-page .market-table tbody tr.selected > td{background:var(--accent-soft)}
+:root[data-theme] .market-page .market-spark{display:block;margin-left:auto}
+:root[data-theme] .market-page .market-detail{border:0;border-radius:16px;background:var(--tile);box-shadow:none}
+@media (min-width:1101px){
+ /* Every column has its share of the width: the trend line used to be cut off at the panel's edge. */
+ :root[data-theme] .market-page .market-table-wrap{overflow-x:visible}
+ :root[data-theme] .market-page .market-table{width:100%;min-width:0;table-layout:fixed}
+ :root[data-theme] .market-page .market-table :is(th,td){padding-inline:6px}
+ :root[data-theme] .market-page .market-table th{white-space:normal;overflow-wrap:anywhere;hyphens:auto;line-height:1.2;padding-block:5px}
+ :root[data-theme] .market-page .market-table th:nth-child(1){width:28px}
+ :root[data-theme] .market-page .market-table th:nth-child(3){width:68px}
+ :root[data-theme] .market-page .market-table th:nth-child(4){width:96px}
+ :root[data-theme] .market-page .market-table th:nth-child(5){width:66px}
+ :root[data-theme] .market-page .market-table th:nth-child(6){width:66px}
+ :root[data-theme] .market-page .market-table th:nth-child(7){width:50px}
+ :root[data-theme] .market-page .market-table th:nth-child(8){width:50px}
+ :root[data-theme] .market-page .market-table th:nth-child(9){width:78px;text-align:right}
+ :root[data-theme] .market-page .market-table .market-spark{width:96px;height:28px;margin-left:calc(100% - 96px);transform:scale(.7,.85);transform-origin:100% 50%}
+ :root[data-theme] .market-page .market-table .market-thumb{width:42px;height:28px;margin-right:9px}
+ :root[data-theme] .market-page .market-table td{height:42px}
+}
+@media (min-width:1500px){
+ :root[data-theme] .market-page .market-table th:nth-child(3){width:84px}
+ :root[data-theme] .market-page .market-table th:nth-child(4){width:112px}
+ :root[data-theme] .market-page .market-table :is(th:nth-child(5),th:nth-child(6)){width:84px}
+ :root[data-theme] .market-page .market-table :is(th:nth-child(7),th:nth-child(8)){width:66px}
+ :root[data-theme] .market-page .market-table th:nth-child(9){width:112px}
+ :root[data-theme] .market-page .market-table .market-spark{margin-left:auto;transform:none}
+}
+@media (min-width:1280px){
+ :root[data-theme] .market-page{--market-dock:clamp(318px,25vw,420px);padding:0}
+ :root[data-theme] .market-page .market-main{display:grid;grid-template-columns:minmax(0,1fr) var(--market-dock);grid-auto-rows:max-content;align-content:start;max-width:none;width:auto;min-height:100dvh;margin:0;padding:0;background:linear-gradient(var(--side),var(--side)) right/var(--market-dock) 100% no-repeat}
+ :root[data-theme] .market-page .market-main > *{grid-column:1;min-width:0;margin:0 22px 14px}
+ :root[data-theme] .market-page .uid-heading{padding:18px 0 0}
+ :root[data-theme] .market-page .uid-heading h1{font-size:25px;line-height:1.35}
+ :root[data-theme] .market-page .market-top{grid-template-columns:minmax(230px,290px) minmax(0,1fr)}
+ :root[data-theme] .market-page .market-index-chart{height:128px;min-height:0}
+ :root[data-theme] .market-page .market-main > .market-layout{display:contents}
+ :root[data-theme] .market-page .market-board{grid-column:1;margin:0 22px 40px;min-width:0}
+ :root[data-theme] .market-page .market-layout > .market-detail{grid-column:2;grid-row:1/span 9;position:sticky;top:0;align-self:start;box-sizing:border-box;width:auto;height:100dvh;max-height:100dvh;margin:0;padding:22px 20px;overflow-y:auto;scrollbar-width:thin;border-radius:0;border-left:1px solid var(--line);background:var(--side)}
+}
+:root[data-theme] .market-page .market-detail-price{font-family:inherit;font-variant-numeric:tabular-nums;font-size:13.5px}
+:root[data-theme] .market-page .market-detail-price strong{font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+:root[data-theme] .market-page .market-detail-head h2{font-size:16px;line-height:1.35}
+:root[data-theme] .market-page .market-periods{display:flex;margin:0 0 6px}
+:root[data-theme] .market-page .market-periods button{flex:1;padding:6px 4px;font-size:13px}
+/* The four figures as a short list. */
+:root[data-theme] .market-page .market-stats{display:block;margin:0 0 14px;padding:0 14px;border-radius:12px;background:var(--raise)}
+:root[data-theme] .market-page .market-stats > div{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px}
+:root[data-theme] .market-page .market-stats > div + div{border-top:1px solid var(--line)}
+:root[data-theme] .market-page .market-stats dt{font-size:13px;color:var(--text-secondary)}
+:root[data-theme] .market-page .market-stats dd{margin:0;font-family:inherit;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* ---- Other pages ---- */
+:root[data-theme] .uid-main{padding-top:22px}
+:root[data-theme] :is(.uid-heading,.datamine-heading,.maps-heading,.shot-heading,.page-heading) h1{font-size:25px;line-height:1.35}
+:root[data-theme] .stats-tabs{border-color:var(--line)}
+/* Win rates: the table needs the width, so its panel has no frame. */
+:root[data-theme] .winrate-page .winrate-panel{padding:0;border:0;border-radius:0}
+:root[data-theme] .winrate-page .winrate-toolbar{padding-bottom:12px}
+:root[data-theme] .winrate-views button{min-height:36px}
+/* Replays and player data. */
+:root[data-theme] .replay-search{margin-bottom:14px}
+:root[data-theme] :is(.replay-chips,.replay-date) button{border-radius:9px}
+/* Missiles: both switches on one row. */
+:root[data-theme] .missile-app main > :is(.ballistic-views,.category-tabs){display:inline-flex;vertical-align:top;margin:0 10px 14px 0}
+:root[data-theme] .missile-app :is(.ballistic-views a,.view-tabs button){min-height:34px;height:34px;padding-block:0;font-size:13.5px}
+:root[data-theme] .missile-app .category-tabs{max-width:100%}
+:root[data-theme] .missile-app .plot-panel .view-tabs{max-width:100%}
+/* Unit data, UID list. */
+:root[data-theme] .datamine-list{border-radius:14px}
+:root[data-theme] .datamine-list th{background:var(--tile);color:var(--text-secondary)}
+:root[data-theme] .uid-list-panel{border-radius:16px}
+/* Maps. */
+:root[data-theme] .maps-view{border:1px solid var(--line);border-radius:14px;background:var(--tile);box-shadow:none}
+:root[data-theme] .maps-list .maps-item[aria-pressed=true],:root[data-theme] .maps-list :is([aria-current=true],[aria-selected=true]){background:var(--raise);border-color:transparent;box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(0,0,0,.05)}
+/* The same distance to the title on every page. */
+:root[data-theme] :is(.missile-app > main,.shot-main,.datamine-main){padding-top:22px}
+:root[data-theme] .datamine-heading{margin-top:0;padding-top:0}
+:root[data-theme] :is(.missile-app .page-heading,.shot-heading){margin-top:0}
+:root[data-theme] .maps-main{padding-top:18px}
+:root[data-theme] .maps-item-br{border:0;background:none;padding-inline:0;font-family:inherit;font-variant-numeric:tabular-nums;color:var(--text-secondary);font-weight:500}
+/* Models: the result of a shot is always in sight (user, 2026-12-23: 「模拟结果能放到上面吗」). Beside the picture where three columns
+   have room, that is also in a 1280px window with the sidebar folded; else on top of the left column, with the settings under it. */
+@media (min-width:861px) and (max-width:1599px){
+ :root[data-theme] .shot-layout{grid-template-columns:262px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:12px}
+ :root[data-theme] .shot-layout > .shot-result{grid-area:1/1;max-height:max(300px,46dvh);overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin}
+ :root[data-theme] .shot-layout > .shot-controls{grid-area:2/1}
+ :root[data-theme] .shot-layout > .shot-stage{grid-area:1/2/3/3}
+}
+@media (min-width:1130px) and (max-width:1279px),(min-width:1400px) and (max-width:1599px){
+ :root[data-theme] .shot-layout{grid-template-columns:250px minmax(0,1fr) 270px;grid-template-rows:auto}
+ :root[data-theme] .shot-layout > .shot-result{grid-area:1/3;max-height:none;overflow-y:visible}
+ :root[data-theme] .shot-layout > .shot-controls{grid-area:1/1}
+ :root[data-theme] .shot-layout > .shot-stage{grid-area:1/2}
+}
+@media (min-width:1280px) and (max-width:1399px){
+ :root[data-theme][data-sidebar=collapsed] .shot-layout{grid-template-columns:250px minmax(0,1fr) 270px;grid-template-rows:auto}
+ :root[data-theme][data-sidebar=collapsed] .shot-layout > .shot-result{grid-area:1/3;max-height:none;overflow-y:visible}
+ :root[data-theme][data-sidebar=collapsed] .shot-layout > .shot-controls{grid-area:1/1}
+ :root[data-theme][data-sidebar=collapsed] .shot-layout > .shot-stage{grid-area:1/2}
+}
+@media (min-width:1400px) and (max-width:1599px){:root[data-theme] .shot-layout{grid-template-columns:262px minmax(0,1fr) 286px}}
+/* Phones: right under the picture, before the settings; a long one scrolls in its box. */
+@media (max-width:860px){:root[data-theme] .shot-layout > .shot-stage{order:-2}:root[data-theme] .shot-layout > .shot-result{order:-1;max-height:64dvh;overflow-y:auto}}
+:root[data-theme] .shot-facts dt{flex:none;white-space:nowrap}
+:root[data-theme]:not(:lang(zh),:lang(ja),:lang(ko)) .shot-facts dt{flex:0 1 auto;white-space:normal}
+@media (min-width:1280px) and (max-width:1599px){
+ /* Beside the sidebar the picture keeps the room: narrower side columns. */
+ :root[data-theme] .maps-layout:not(.maps-air-layout){grid-template-columns:214px minmax(0,1fr) 268px;gap:12px}
+}
+:root[data-theme] .missile-app .conditions-grid{grid-template-columns:repeat(auto-fit,minmax(98px,1fr))}
+:root[data-theme] .missile-app .conditions-grid label{min-width:0;overflow-wrap:anywhere;hyphens:auto}
+:root[data-theme] .shot-result{overflow-x:auto}
+@media (max-width:800px){
+ :root[data-theme] .winrate-views{display:flex;flex-flow:row nowrap;width:100%}
+ :root[data-theme] .winrate-views button{flex:1 1 0;min-width:0;padding:6px 5px;font-size:13.5px;line-height:1.25;overflow-wrap:anywhere;hyphens:auto}
+}
+@media (max-width:1439px){:root[data-theme] .scene-summary strong{font-size:15px;letter-spacing:-.02em}}
+:root[data-theme] .search-field input:focus-visible{outline:0}
+:root[data-theme] .search-field:focus-within{box-shadow:0 0 0 2px var(--accent);outline:0}
+/* Fixed panels start beside the sidebar. */
+@media (min-width:1280px){:root[data-theme] .app-shell .plan-panel.quick-research-panel{left:calc(var(--side-width) + 20px);right:20px}}
+:root[data-theme] .app-shell .plan-panel{border:1px solid var(--line);border-radius:16px;background:var(--surface-floating);box-shadow:var(--shadow-float)}
+/* The exported picture has no use for the click hint. */
+:root .app-shell [inert] .legend em{display:none}
+:root[data-theme] .app-shell [inert] .plan-bar :is(.plan-stat,.plan-stat strong){flex-wrap:nowrap;white-space:nowrap}
+:root[data-theme] .app-shell [inert] .plan-bar .plan-stat{align-items:center;padding-right:10px}
+:root[data-theme] .official-profile,:root[data-theme] .official-player-profile{border:1px solid var(--line);border-radius:16px;background:var(--page)}
+:root[data-theme] :is(.replay-panel,.player-panel,.replay-result,.replay-loading){border-color:var(--line);border-radius:16px;box-shadow:none}
+/* A scroller and a fixed box become layers of their own, which some screenshot tools leave out: the links scroll only
+   on very low windows, and the tree page, which never scrolls as a whole, has the sidebar in place. */
+@media (min-width:1280px) and (max-height:600px){:root[data-theme] .site-header .site-header-nav{overflow-y:auto;scrollbar-width:thin}}
+@media (min-width:1280px){:root[data-theme]:has(.app-shell) #site-header-root{position:absolute}}
+
+/* ---- From the desktop review of 23 December 2026 ---- */
+/* The assistant's round button (its script reads these): smaller, in the corner, on the tree inside the dock; pages end with
+   room for it, so nothing stays covered at the bottom. */
+:root{--wt-fab-size:46px;--wt-fab-right:18px;--wt-fab-bottom:16px}
+@media (min-width:801px){:root:has(.app-shell){--wt-fab-bottom:8px;--wt-fab-right:20px}}
+@media (min-width:801px) and (max-width:1279px){:root[data-theme]:not(:has(.app-shell)) body{padding-bottom:64px}}
+
+/* Tech tree: the folder tab stands beside the line to the next vehicle, not on it. */
+:root[data-theme] .tree-canvas .group-toggle{left:6px;right:auto;width:max-content;max-width:calc(50% - 6px);padding:0 5px;gap:2px}
+:root[data-theme] .tree-canvas .group-toggle span{white-space:nowrap}
+:root[data-theme]:not(:lang(zh),:lang(ja),:lang(ko)) .tree-canvas .group-toggle > svg{display:none}
+:root[data-theme]:not(:lang(zh),:lang(ja),:lang(ko)) .tree-canvas .group-toggle{font-size:10px;letter-spacing:-.01em}
+@media (min-width:801px){
+ /* The rank band is as wide as the tree; its legend ends where the window does. */
+ :root[data-theme] .app-shell .rank-band .legend{right:max(14px,calc(100% - 100vw + 44px))}
+}
+@media (min-width:1201px){
+ :root[data-theme] .app-shell .rank-band .legend{right:max(14px,calc(100% - 100vw + 260px))}
+ :root[data-theme][data-sidebar=collapsed] .app-shell .rank-band .legend{right:max(14px,calc(100% - 100vw + 104px))}
+}
+@media (min-width:801px) and (max-width:1439px){
+ /* The plan stays on one line when its figures grow. */
+ :root[data-theme] .app-shell .main > .plan-bar{gap:8px 14px}
+ :root[data-theme] .app-shell .plan-bar .plan-label{display:none}
+ :root[data-theme] .app-shell .plan-bar .plan-stat{gap:5px}
+ :root[data-theme] .app-shell .plan-bar .plan-actions button{padding:0 11px}
+ :root[data-theme] .app-shell .rank-band .legend em{display:none}
+}
+
+/* Home: names of nations beside their flags where they are too long to stand below. */
+:root[data-theme]:not(:lang(zh),:lang(ko)) .home-nations{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+:root[data-theme]:not(:lang(zh),:lang(ko)) .home-nations a{display:flex;align-items:center;justify-content:flex-start;gap:8px;min-height:36px;padding:4px 8px}
+:root[data-theme]:not(:lang(zh),:lang(ko)) .home-nations img{flex:none;width:28px;height:19px}
+:root[data-theme]:not(:lang(zh),:lang(ko)) .home-nations span{min-width:0;font-size:12px;text-align:left;overflow-wrap:normal;hyphens:none}
+:root[data-theme] .home-maps li span{white-space:normal}
+/* While the figures load. */
+@keyframes wt-wait{50%{opacity:.45}}
+:root[data-theme] .home-tile:is(.home-gainers,.home-market):has(> .home-tile-text)::after{content:"";flex:1;margin-top:12px}
+:root[data-theme] .home-tile:is(.home-gainers,.home-market) > :is(ul,.home-index-chart):empty,:root[data-theme] .home-tile:is(.home-gainers,.home-market):has(> .home-tile-text)::after{border-radius:10px;background:var(--chip);animation:wt-wait 1.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){:root[data-theme] .home-tile > :empty,:root[data-theme] .home-tile:has(> .home-tile-text)::after{animation:none!important}}
+
+
+/* Missiles: the whole table of flight data, a longer list, one look for all fields, readable axes. */
+:root[data-theme] .telemetry .wt-cards :is(th,td){padding-inline:7px}
+:root[data-theme] .telemetry .wt-cards thead th{vertical-align:bottom;white-space:normal;word-break:keep-all}
+@media (min-width:801px){
+ :root[data-theme] .telemetry .wt-cards :is(th,td):is(:nth-child(5),:last-child){white-space:normal;text-wrap:pretty}
+ :root[data-theme] .telemetry .wt-cards td:not(:nth-child(5),:last-child){white-space:nowrap}
+ :root[data-theme] .telemetry .wt-cards :is(th,td):last-child{min-width:104px}
+ :root[data-theme] .telemetry .wt-cards tbody th{min-width:96px;white-space:normal}
+ :root[data-theme] .missile-picker{max-height:none}
+ :root[data-theme] .missile-picker .missile-list{flex:none;max-height:max(420px,calc(100dvh - 190px))}
+}
+@media (min-width:801px){
+ /* The drawing scales with the panel; its figures stay about 11.5px. */
+ :root[data-theme] .plot-panel{container-type:inline-size}
+ @container (max-width:760px){:root[data-theme] .plot-panel svg[viewBox$="460"]{overflow:visible}:root[data-theme] .plot-panel svg[viewBox$="460"] text{font-size:16px}:root[data-theme] .plot-panel svg[viewBox$="460"] text[transform]{translate:-14px 0}}
+ @container (min-width:760.1px) and (max-width:960px){:root[data-theme] .plot-panel svg[viewBox$="460"] text{font-size:14px}}
+ @container (min-width:960.1px) and (max-width:1250px){:root[data-theme] .plot-panel svg[viewBox$="460"] text{font-size:11.5px}}
+ @container (min-width:1250.1px){:root[data-theme] .plot-panel svg[viewBox$="460"] text{font-size:9px}}
+}
+:root[data-theme] .missile-picker select{width:100%;height:38px;margin:0;padding:0 10px;border:1px solid var(--line);border-radius:10px;background-color:var(--raise);color:var(--text);font-size:14px}
+:root[data-theme] .missile-picker .wt-guidance{display:grid;gap:6px;margin-top:10px;font-size:12.5px;color:var(--text-secondary)}
+
+/* Datamine: room for the search, space between the boxes, one size of links. */
+@media (min-width:801px) and (max-width:1439px){:root[data-theme] .datamine-filters{grid-template-columns:minmax(0,1fr) 160px 210px;gap:12px}}
+:root[data-theme] .datamine-summary + *{margin-top:16px}
+:root[data-theme] .datamine-detail :is(p,div,section) > :is(button,a):not([class]){font-size:14px}
+:root[data-theme] .datamine-detail :is(a,button)[href*=era],:root[data-theme] .datamine-detail .text-button{font-size:14px}
+:root[data-theme] .datamine-summary{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+:root[data-theme] .datamine-list table :is(td,th):first-child{width:44%}
+:root[data-theme] .datamine-list td:first-child :is(code,small){max-width:none;overflow-wrap:anywhere}
+:root[data-theme] .datamine-pagination input{width:52px;height:30px;padding:0 4px;border:1px solid var(--line);border-radius:8px;background:var(--raise);color:var(--text);font:inherit;text-align:center}
+
+/* Maps: words stay whole. */
+:root[data-theme] .maps-page .wt-group{display:inline-block}
+:root[data-theme] :is(.maps-item-br,.maps-facts) .wt-group:not(.is-long){white-space:nowrap}
+/* A fact stands beside its name when its longest part fits there, else below. */
+:root[data-theme] .maps-facts div{flex-wrap:wrap;gap:2px 10px}
+:root[data-theme] .maps-facts dt{flex:0 1 auto}
+:root[data-theme] .maps-facts dd{flex:1 1 min-content;word-break:keep-all;overflow-wrap:break-word;text-wrap:balance}
+/* So do the rating and the name of a map in the list. */
+:root[data-theme] .maps-item{flex-wrap:wrap;gap:2px 8px}
+:root[data-theme] .maps-item > span{flex:9999 1 min-content;min-width:42%;max-width:none}
+:root[data-theme] .maps-item > span :is(b,small){word-break:keep-all;overflow-wrap:break-word}
+:root[data-theme] .maps-item > .maps-item-br{flex:1 1 min-content;min-width:0;max-width:none;text-align:right;word-break:keep-all;overflow-wrap:break-word}
+
+/* A search box has one frame, not two. */
+:root[data-theme] :is(.uid-search,.datamine-search,.missile-picker .search,.search-field) input:is(:focus,:focus-visible){outline:0!important;box-shadow:none!important;border-color:transparent}
+/* Buttons and dates as large as the fields beside them. */
+:root[data-theme] .replay-search :is(input,button){font-size:14px}
+/* Account: the title stands over its card. */
+@media (min-width:801px){:root[data-theme] .account-main:has(.account-login){padding-top:44px}:root[data-theme] .account-main:has(.account-login) .uid-heading{padding-inline:32px}}
+/* Market: long names go on beside the picture instead of ending in dots. */
+@media (min-width:801px){
+ :root[data-theme] .market-table td.market-name{position:relative;height:42px;padding-left:59px;white-space:normal;overflow-wrap:anywhere;line-height:1.3;text-wrap:pretty}
+ :root[data-theme] .market-table td.market-name .market-thumb{position:absolute;left:8px;top:50%;margin:0;translate:0 -50%}
+}
+/* Player: an unknown nickname gives one clear answer, not a card that looks like a profile. */
+:root[data-theme] .uid-main:has(.player-data > .player-note[role=status]) .official-profile[aria-busy=false]:not(:has(.official-profile-details > :nth-child(2))){display:none}
+:root[data-theme] .player-data > .player-note[role=status]{font-size:14px;color:var(--text)}
+
+/* ---- From the second desktop review of 23 December 2026 ---- */
+/* ---- The assistant's entry in the sidebar ---- */
+/* Its script (chat.wtwiki.pw) puts a button into the lower group of the sidebar. The two variables say which one shows: that
+   entry, or below 1280px, where there is no sidebar, the round button in the corner. */
+@media (min-width:1280px){
+ :root{--wt-assistant-entry:flex;--wt-fab-display:none}
+ #site-header-root .site-assistant-button svg{flex:none}
+ #site-header-root .site-assistant-button{border:0;font-family:inherit;text-align:left;cursor:pointer}
+ #site-header-root .site-assistant-button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+ :root[data-theme] .app-shell:not([data-expanded=true]) .tree-bottom{padding-right:14px}
+ /* The win rates' tables end right at the page's end. */
+ :root[data-theme] body:has(.winrate-views){padding-bottom:24px}
+ /* The enlarged tree has no sidebar. */
+ :root:has(.app-shell[data-expanded=true]){--wt-fab-display:grid}
+}
+/* Phones: pages end with room for the round button too; the home page has it already, the short forms never reach it. */
+@media (max-width:800px){
+ :root[data-theme] body:not(:has(.app-shell,.home-page,.feedback-page,.account-main)){padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+}
+/* The sidebar's grey stands as soon as the header's script has started, not only when the texts of the language have come. */
+@media (min-width:1280px){:root[data-theme] #site-header-root{background:var(--nav-surface);box-shadow:inset -1px 0 var(--line)}}
+/* Names are text, not figures: with the tabular figures of the page (tactical.css) Inter also takes a wide hyphen, and BT-7 reads
+   like BT - 7. */
+:root[data-theme] :is(.vehicle-card .vehicle-name,.detail-heading,.detail-content[aria-labelledby="tab-basic"] .detail-rows dd,.wt-vehicle-name,.quick-target-list li){font-variant-numeric:normal}
+:root[data-theme] .detail-heading h2{letter-spacing:0;font-weight:600}
+:root[data-theme] .detail-heading .eyebrow{font:500 12px/1.4 Inter,"Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:0;text-transform:none}
+:root[data-theme] .detail-heading .eyebrow span{margin:0 5px}
+/* Unit data: the fields of a file in groups that fold. */
+:root[data-theme] .datamine-field-tools{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+:root[data-theme] .datamine-field-tools .datamine-field-search{flex:1;min-width:0;margin:0}
+:root[data-theme] .datamine-field-tools button{flex:none;font-size:13px}
+:root[data-theme] .datamine-fields .datamine-group th{padding:0;border-top:1px solid var(--line);background:var(--tile)}
+:root[data-theme] .datamine-fields .datamine-group button{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:4px 10px;width:100%;min-height:40px;padding:8px 10px;border:0;border-radius:0;background:none;color:var(--text);text-align:left}
+:root[data-theme] .datamine-fields .datamine-group button:hover{background:none;color:var(--accent)}
+:root[data-theme] .datamine-fields .datamine-group button:focus-visible{outline-offset:-3px}
+:root[data-theme] .datamine-fields .datamine-group button::before{content:"";flex:none;width:6px;height:6px;margin:0 3px 0 2px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(-45deg)}
+:root[data-theme] .datamine-fields .datamine-group button[aria-expanded=true]::before{transform:translateY(-2px) rotate(45deg)}
+:root[data-theme] .datamine-fields .datamine-group b{font-size:13px;font-weight:600}
+:root[data-theme] .datamine-fields .datamine-group code{overflow-wrap:anywhere}
+:root[data-theme] .datamine-fields .datamine-group small{margin-left:auto;color:var(--muted);font-size:12px;font-weight:400;white-space:nowrap}
+@media (min-width:1280px){
+ /* The name of an open group stays in view while its fields scroll by. */
+ :root[data-theme] .datamine-detail{overflow:clip}
+ :root[data-theme] .datamine-fields .datamine-group th{position:sticky;top:0;z-index:1}
+}
+/* Lists of hundreds of entries scroll in a box of their own. */
+:root[data-theme] .datamine-fields code.long{display:block;max-height:136px;overflow:auto;overscroll-behavior:auto;padding:8px 10px;border-radius:8px;background:var(--tile)}
+/* Market: the index card while it loads, and the items the last round did not find. */
+:root[data-theme] .market-page .market-index strong.loading{font-size:20px;line-height:44px;letter-spacing:0;font-weight:600;color:var(--text-secondary)}
+:root[data-theme] .market-page .market-sampled{cursor:help}
+/* Replays: as wide as the unit data page. */
+@media (min-width:1280px){
+ :root[data-theme] .replay-page .uid-main{max-width:1736px}
+}
+/* There the search fields share one row, so that none of them gets very long. */
+@media (min-width:1700px){
+ :root[data-theme] .replay-page .replay-search{grid-template-columns:minmax(0,1fr) 180px 214px minmax(0,1fr) 440px;align-items:start}
+ :root[data-theme] .replay-page :is(.replay-filters,.replay-filter-grid){display:contents}
+ :root[data-theme] .replay-page :is(.replay-filter-row,.replay-search .replay-filter-note,.replay-search-actions){grid-column:1/-1;order:1}
+}
+
+/* Win rates: every figure whole. The page measures them (data-two): wins above entries, limits of a range above each other, only where one line has no room. */
+:root[data-theme] .wr-heat-view .wr-heat :is(td,th[data-br]) small{white-space:normal}
+:root[data-theme] .wr-heat-view .wr-heat :is(.wr-part,.wr-unit){display:inline-block;white-space:nowrap}
+:root[data-theme] .wr-heat-view .wr-heat[data-two~=cells] td .wr-part,:root[data-theme] .wr-heat-view .wr-heat[data-two~=heads] th .wr-part,:root[data-theme] .wr-heat-view .wr-heat[data-two~=units] th .wr-unit{display:block;width:fit-content;margin-inline:auto}
+:root[data-theme] .wr-heat-view .wr-heat td sup{right:3px;top:3px;margin:0;line-height:1}
+:root[data-theme] .wr-heat-view .wr-heat td strong{word-spacing:-.15em}
+
+/* Search boxes: one frame around the whole box, as on the blacklist page. */
+:root[data-theme] .maps-page :is(.maps-search,.maps-replay) input:is(:focus,:focus-visible){outline:0;box-shadow:none}
+:root[data-theme] .maps-page :is(.maps-search,.maps-replay):is(:focus-within,:has(input:focus-visible)){outline:0}
+:root[data-theme] :is(.maps-page .maps-search,.maps-page .maps-replay,.missile-picker .search):has(input:not([type=checkbox]):focus){outline:0;border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 0 4px var(--accent-soft)}
+
+/* Air replay maps: room for the mission's name while the map's objects load. */
+:root[data-theme] .maps-air-mission select.wt-wait{width:15.5rem;color:var(--muted)}

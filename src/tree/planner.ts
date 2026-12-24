@@ -1,3 +1,4 @@
+import { silverTotal } from './sales';
 import type { TreeData, Vehicle, VehicleType } from './types';
 
 /** Vehicles of a rank needed to open the next one: the tree's own game rule, else the usual rule. */
@@ -152,7 +153,7 @@ function planTogether(tree: TreeData, targets: Vehicle[], keep: Iterable<string>
   return {
     vehicles: route,
     totalRp: route.reduce((sum, vehicle) => sum + (vehicle.research_rp ?? 0), 0),
-    totalSl: route.reduce((sum, vehicle) => sum + (vehicle.purchase_sl ?? 0), 0),
+    totalSl: silverTotal(route),
     extraCount: extras.size,
     /** Vehicles the plan adds to those already chosen. */
     addedCount: route.filter((vehicle) => !kept.has(vehicle.unit_id)).length,

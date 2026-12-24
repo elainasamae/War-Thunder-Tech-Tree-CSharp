@@ -13,7 +13,7 @@
     "premium_vehicle_count": 3,
     "group_count": 0,
     "total_research_rp": 2090000,
-    "total_purchase_sl": 6976420,
+    "total_purchase_sl": 6960000,
     "missing_research_count": 0
   },
   "groups": {},
@@ -142,9 +142,9 @@
       "research_rp": 380000,
       "purchase_display": "1,000,000",
       "purchase_sl": 1000000,
-      "battle_rating_ab": "11.3",
-      "battle_rating_rb": "11.3",
-      "battle_rating_sb": "10.0",
+      "battle_rating_ab": "10.3",
+      "battle_rating_rb": "10.3",
+      "battle_rating_sb": "10.3",
       "fetch_status": "OK",
       "classification": {
         "code": "type_utility_helicopter",
@@ -152,6 +152,20 @@
         "name_zh": "通用直升机",
         "icon": "bomber",
         "color": "#9bf266"
+      },
+      "dynamic_battle_rating": {
+        "base_ranks": {
+          "ab": 28,
+          "rb": 28,
+          "sb": 28,
+          "trb": 28,
+          "tsb": 28
+        },
+        "modifications": {
+          "ah_1_AGM_114_8": 3,
+          "ah_1_AGM_114_16": 3,
+          "stinger_aam": 1
+        }
       }
     },
     {
@@ -208,12 +222,12 @@
       "url": "https://wiki.warthunder.com/unit/g_lynx",
       "research_display": "0",
       "research_rp": 0,
-      "battle_rating_ab": "11.3",
-      "battle_rating_rb": "11.3",
-      "battle_rating_sb": "10.0",
+      "battle_rating_ab": "10.3",
+      "battle_rating_rb": "10.3",
+      "battle_rating_sb": "10.3",
       "tree_order": 6,
-      "purchase_display": "7,860",
-      "purchase_sl": 7860,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_utility_helicopter",
@@ -221,7 +235,21 @@
         "name_zh": "通用直升机",
         "icon": "bomber",
         "color": "#9bf266"
-      }
+      },
+      "dynamic_battle_rating": {
+        "base_ranks": {
+          "ab": 28,
+          "rb": 28,
+          "sb": 28,
+          "trb": 28,
+          "tsb": 28
+        },
+        "modifications": {
+          "ah_1_AGM_114_8": 3,
+          "stinger_aam": 1
+        }
+      },
+      "purchase_ge": 7860
     },
     {
       "rank": "VI",
@@ -246,8 +274,8 @@
       "battle_rating_rb": "12.3",
       "battle_rating_sb": "10.7",
       "tree_order": 7,
-      "purchase_display": "8,560",
-      "purchase_sl": 8560,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_attack_helicopter",
@@ -255,7 +283,8 @@
         "name_zh": "攻击直升机",
         "icon": "assault",
         "color": "#f2f266"
-      }
+      },
+      "purchase_ge": 8560
     },
     {
       "rank": "VII",
@@ -323,6 +352,18 @@
         "name_zh": "攻击直升机",
         "icon": "assault",
         "color": "#f2f266"
+      },
+      "dynamic_battle_rating": {
+        "base_ranks": {
+          "ab": 37,
+          "rb": 37,
+          "sb": 30,
+          "trb": 37,
+          "tsb": 30
+        },
+        "modifications": {
+          "atgm_spike_nlos_mitl": 1
+        }
       }
     },
     {
@@ -346,10 +387,10 @@
       "research_rp": 400000,
       "purchase_display": "1,020,000",
       "purchase_sl": 1020000,
-      "battle_rating_ab": "12.7",
-      "battle_rating_rb": "12.7",
-      "battle_rating_sb": "10.7",
-      "fetch_status": "Game data; official Wiki tree not yet updated",
+      "battle_rating_ab": "12.0",
+      "battle_rating_rb": "12.0",
+      "battle_rating_sb": "12.0",
+      "fetch_status": "OK",
       "tree_order": 10,
       "classification": {
         "code": "type_utility_helicopter",
@@ -357,10 +398,32 @@
         "name_zh": "通用直升机",
         "icon": "bomber",
         "color": "#9bf266"
+      },
+      "dynamic_battle_rating": {
+        "base_ranks": {
+          "ab": 33,
+          "rb": 33,
+          "sb": 33,
+          "trb": 33,
+          "tsb": 33
+        },
+        "modifications": {
+          "atgm_spike_nlos": 2,
+          "atgm_spike_nlos_mitl": 5
+        }
       }
     }
   ],
-  "game_data_version": "2.60.0.29",
+  "game_data_version": "2.63.0.32",
   "game_data_source": "War Thunder shop.blkx / wpcost.blkx",
-  "game_data_synced_at": "2026-11-04T12:08:03.072Z"
+  "game_data_synced_at": "2026-12-22T14:03:56.026Z",
+  "unlock_requirements": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 1
+  },
+  "game_data_commit": "b25b9c9d0532a8ebd95bdc891fac4b81439c524c"
 }

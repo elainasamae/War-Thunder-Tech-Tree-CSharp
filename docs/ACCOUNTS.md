@@ -8,9 +8,9 @@
 
 ## 存储与接口
 
-MySQL 8.4 在 43.167.4.4 本机运行，数据库 `wt_accounts`。注册信息在 `wt_users`，会话在 `wt_sessions`，权限日志在 `wt_role_audit`，删除日志在 `wt_account_deletion_audit`；独立网站新增黑名单在 `blacklist_players`，原 Sites D1 保留迁移前存档。公开名单读取不依赖账号登录。已有数据库使用维护凭据执行 `deletion-schema.sql` 建立删除日志表，运行账号仍保持原有权限。
+MySQL 8.4 在 site.example.invalid 本机运行，数据库 `wt_accounts`。注册信息在 `wt_users`，会话在 `wt_sessions`，权限日志在 `wt_role_audit`，删除日志在 `wt_account_deletion_audit`；独立网站新增黑名单在 `blacklist_players`，原 Sites D1 保留迁移前存档。公开名单读取不依赖账号登录。已有数据库使用维护凭据执行 `deletion-schema.sql` 建立删除日志表，运行账号仍保持原有权限。
 
-独立 Node 服务在 `/opt/wt-accounts/app`，仅监听 `127.0.0.1:3107`。Nginx 在 `https://43.167.4.4:9443` 提供 TLS 接口，原有 443 端口服务保持运行。MySQL 的 3306、33060 仅监听本机。生产数据库账号仅具 SELECT、INSERT、UPDATE、DELETE 权限；建表由部署时临时授权执行，之后撤销。
+独立 Node 服务在 `/opt/wt-accounts/app`，仅监听 `127.0.0.1:3107`。Nginx 在 `https://site.example.invalid:9443` 提供 TLS 接口，原有 443 端口服务保持运行。MySQL 的 3306、33060 仅监听本机。生产数据库账号仅具 SELECT、INSERT、UPDATE、DELETE 权限；建表由部署时临时授权执行，之后撤销。
 
 Sites Worker 通过 secret `ACCOUNT_API_URL`、`ACCOUNT_API_KEY` 访问私有服务。浏览器只能访问本站 `/api/accounts/*`，不接触数据库或服务密钥。会话使用 `__Host-wt_session`，HttpOnly、Secure、SameSite=Lax，不保存在 localStorage；MySQL 只存随机会话令牌的 SHA-256 哈希。所有修改请求校验本站 Origin，登录与注册有访问频率限制。
 

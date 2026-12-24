@@ -1,4 +1,4 @@
-import { uiText } from '../shared/site-language';
+import { chineseSite, siteLanguage, uiText } from '../shared/site-language';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { inspectionParts } from './inspectionParts';
 import { inspectionScene, inspectionViews, type InspectionMode } from './inspectionScene';
@@ -6,6 +6,8 @@ import type { DamageModel } from './game';
 import type { useGroundModelFiles } from './groundModelFiles';
 
 type ViewMode = InspectionMode | 'exterior';
+// Repeated part names are numbered with full-width brackets only where the text is Chinese or Japanese.
+const wideNumber = chineseSite || siteLanguage === 'ja';
 const modes: Record<ViewMode, string> = { exterior: '外观与模拟', armor: '装甲', interior: '内构' };
 export function GroundViewModes({ value, onChange }: { value: ViewMode; onChange: (next: ViewMode) => void }) {
   return <div className="shot-views inspection-modes" role="group" aria-label={uiText("地面车辆查看模式")}>
@@ -58,7 +60,10 @@ export function GroundInspection({ mode, picker, name, id, source, armorClasses 
     const items = (mesh?.parts ?? []).flatMap((part, i) => {
       if ((part.g === 'int') !== (mode === 'interior') || hidden.has(i) || eraView && !details[i].directEra) return [];
       const { name, eraModel } = details[i];
-      return [{ i, label: eraModel ? name + ' · ' + eraModel : name }];
+      // Translate the part and the ERA model apart: no message covers the joined text.
+      // "左侧{0}" / "右侧{0}" translate a side-prefixed part such as 右侧炮塔爆反模块.
+      const partName = uiText(name);
+      return [{ i, label: eraModel ? partName + ' · ' + uiText(eraModel) : partName }];
     });
     const totals = new Map<string, number>();
     const counts = new Map<string, number>();
@@ -66,7 +71,7 @@ export function GroundInspection({ mode, picker, name, id, source, armorClasses 
     return items.map(({ i, label }) => {
       const number = (counts.get(label) ?? 0) + 1;
       counts.set(label, number);
-      return { i, label: totals.get(label) === 1 ? label : label + '（' + number + '）' };
+      return { i, label: totals.get(label) === 1 ? label : label + (wideNumber ? '（' + number + '）' : ' (' + number + ')') };
     });
   }, [mesh, mode, details, hidden, eraView]);
   const failed = source.indexFailed || !!source.files && !mesh;
@@ -103,7 +108,7 @@ export function GroundInspection({ mode, picker, name, id, source, armorClasses 
       {choices.length > 0 && <label className="shot-field"><span>{uiText(mode === 'interior' ? '内部部件' : eraView ? '爆反部件' : '装甲与外部附件')}</span>
         <select value={active ? String(selected) : ''} onChange={event => setSelected(event.target.value === '' ? null : Number(event.target.value))}>
           <option value="">{uiText("选择部件")}</option>
-          {choices.map(({ i, label }) => <option key={i} value={i}>{uiText(label)}</option>)}
+          {choices.map(({ i, label }) => <option key={i} value={i}>{label}</option>)}
         </select></label>}
       <div aria-live="polite">{active && <>
         <h3>{uiText(active.name)}</h3>

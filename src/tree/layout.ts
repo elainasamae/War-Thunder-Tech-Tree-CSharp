@@ -1,21 +1,35 @@
 import { isNaval, type TreeData, type Vehicle } from './types';
 
+/** Sizes of the tree in CSS pixels. */
+export interface TreeMetrics {
+  width: number;
+  height: number;
+  gap: number;
+  rowGap: number;
+  left: number;
+  right: number;
+  sectionGap: number;
+  compactGap: number;
+  /** Cards of a rank start this far below its band's top (room for the unlock rule line). */
+  rankTop: number;
+}
 export const CARD_WIDTH = 144;
 export const CARD_HEIGHT = 98;
-const GAP = 18;
-const ROW_GAP = 32;
-const LEFT = 72;
-const RIGHT = 24;
-const SECTION_GAP = 24;
+export const RANK_CARDS_TOP = 40;
+/** The picture above the name, ranks in a column on the left: the tree image the server draws (tree-image.ts). */
+export const TALL_CARDS: TreeMetrics = {
+  width: CARD_WIDTH, height: CARD_HEIGHT, gap: 18, rowGap: 32, left: 72, right: 24, sectionGap: 24, compactGap: 44, rankTop: RANK_CARDS_TOP,
+};
+/** The page's flat cards: the picture beside the name, as wide as seven columns can be beside the sidebar. */
+export function pageCards(): TreeMetrics {
+  const sidebar = innerWidth >= 1280 ? 216 : 0;
+  const width = innerWidth < 760 ? 158 : Math.max(146, Math.min(172, Math.floor((innerWidth - sidebar - 126) / 7)));
+  return { width, height: 76, gap: 8, rowGap: 24, left: 8, right: 8, sectionGap: 12, compactGap: 24, rankTop: 42 };
+}
 // A full tree has five research columns and two for special vehicles.
 const RESEARCH_SLOTS = 5;
 const SPECIAL_SLOTS = 2;
-// Trees with few columns (helicopters, ships) on a screen too narrow for the full grid: columns side
-// by side, spread a little as far as the screen allows.
-const COMPACT_GAP = 44;
 const TOP = 0;
-/** Cards of a rank start this far below its band's top (room for the unlock rule line). */
-export const RANK_CARDS_TOP = 40;
 // Below a rank's last row, before its band ends, and from there to the next band.
 const RANK_BOTTOM = 14;
 const RANK_SPACING = 2;
@@ -34,7 +48,9 @@ export interface RankLayout {
   y: number;
   height: number;
 }
-export function buildLayout(tree: TreeData, availableWidth = 0) {
+/** `compactGap`: trees with few columns (helicopters, ships) on a screen too narrow for the full grid stand side by
+ *  side, spread a little as far as the screen allows. */
+export function buildLayout(tree: TreeData, availableWidth = 0, metrics: TreeMetrics = TALL_CARDS) {
   const cards: CardLayout[] = [];
   const ranks: RankLayout[] = [];
   const nodes = new Map<string, { x: number; y: number; height: number }>();
@@ -50,22 +66,22 @@ export function buildLayout(tree: TreeData, availableWidth = 0) {
   const researchColumns = researchColumnIds.length;
   const specialColumns = specialColumnIds.length;
   const columns = Math.max(1, researchColumns + specialColumns);
-  const sectionGap = researchColumns && specialColumns ? SECTION_GAP : 0;
+  const sectionGap = researchColumns && specialColumns ? metrics.sectionGap : 0;
   // A full tree's grid spreads over the width: five research slots, two special ones. A compact tree
   // takes that grid once the screen has room for it, its columns centred within their part, so a
   // few vehicles still spread over the page; on a narrow screen its columns sit side by side, centred.
   const researchSlots = Math.max(specialColumns ? RESEARCH_SLOTS : RESEARCH_SLOTS + SPECIAL_SLOTS, researchColumns);
   const specialSlots = specialColumns ? Math.max(SPECIAL_SLOTS, specialColumns) : 0;
   const gridSlots = researchSlots + specialSlots;
-  const gridWidth = LEFT + gridSlots * CARD_WIDTH + (gridSlots - 1) * GAP + sectionGap + RIGHT;
+  const gridWidth = metrics.left + gridSlots * metrics.width + (gridSlots - 1) * metrics.gap + sectionGap + metrics.right;
   const grid = !compact || availableWidth >= gridWidth;
-  const cardsWidth = columns * CARD_WIDTH + sectionGap;
-  const room = (availableWidth - LEFT - RIGHT - cardsWidth) / Math.max(1, columns - 1);
-  const tightGap = Math.max(GAP, Math.min(COMPACT_GAP, room));
+  const cardsWidth = columns * metrics.width + sectionGap;
+  const room = (availableWidth - metrics.left - metrics.right - cardsWidth) / Math.max(1, columns - 1);
+  const tightGap = Math.max(metrics.gap, Math.min(metrics.compactGap, room));
   const tightWidth = cardsWidth + (columns - 1) * tightGap;
-  const width = Math.max(grid ? gridWidth : LEFT + tightWidth + RIGHT, availableWidth);
-  const pitch = grid ? CARD_WIDTH + GAP + (width - gridWidth) / Math.max(1, gridSlots - 1) : CARD_WIDTH + tightGap;
-  const startX = grid ? LEFT : Math.max(LEFT, (width - tightWidth) / 2);
+  const width = Math.max(grid ? gridWidth : metrics.left + tightWidth + metrics.right, availableWidth);
+  const pitch = grid ? metrics.width + metrics.gap + (width - gridWidth) / Math.max(1, gridSlots - 1) : metrics.width + tightGap;
+  const startX = grid ? metrics.left : Math.max(metrics.left, (width - tightWidth) / 2);
   const slotOf = (column: number) =>
     !grid
       ? column
@@ -78,7 +94,7 @@ export function buildLayout(tree: TreeData, availableWidth = 0) {
   // Between the research part and the special part (of the grid, or of the columns side by side).
   const lastResearch = grid ? researchSlots - 1 : researchColumns - 1;
   const dividerX = sectionGap
-    ? startX + (lastResearch * pitch + CARD_WIDTH + (lastResearch + 1) * pitch + sectionGap) / 2
+    ? startX + (lastResearch * pitch + metrics.width + (lastResearch + 1) * pitch + sectionGap) / 2
     : null;
   let y = TOP;
   for (const rank of [...new Set(tree.vehicles.map((vehicle) => vehicle.rank_number))].sort(
@@ -100,7 +116,7 @@ export function buildLayout(tree: TreeData, availableWidth = 0) {
       const key = `${first.tree_section}-${first.tree_column}`;
       lanes.set(key, [...(lanes.get(key) ?? []), members]);
     }
-    let bottom = y + RANK_CARDS_TOP;
+    let bottom = y + metrics.rankTop;
     for (const lane of lanes.values()) {
       let nextFreeRow = 1;
       lane.sort(
@@ -116,9 +132,9 @@ export function buildLayout(tree: TreeData, availableWidth = 0) {
         // Some source trees assign two independent vehicles to the same slot.
         // Folder members belong to a floating panel, so they never reserve rows.
         const row = Math.max(Math.max(1, first.tree_row ?? 1), nextFreeRow);
-        const cardY = y + RANK_CARDS_TOP + (row - 1) * (CARD_HEIGHT + ROW_GAP);
+        const cardY = y + metrics.rankTop + (row - 1) * (metrics.height + metrics.rowGap);
         for (const [index, vehicle] of shown.entries()) {
-          const cy = cardY + index * (CARD_HEIGHT + ROW_GAP);
+          const cy = cardY + index * (metrics.height + metrics.rowGap);
           cards.push({
             vehicle,
             x,
@@ -128,14 +144,14 @@ export function buildLayout(tree: TreeData, availableWidth = 0) {
             groupLead: index === 0,
             members,
           });
-          nodes.set(vehicle.unit_id, { x, y: cy, height: CARD_HEIGHT });
+          nodes.set(vehicle.unit_id, { x, y: cy, height: metrics.height });
         }
         for (const member of members) {
           if (!nodes.has(member.unit_id))
-            nodes.set(member.unit_id, { x, y: cardY, height: CARD_HEIGHT });
+            nodes.set(member.unit_id, { x, y: cardY, height: metrics.height });
         }
-        if (first.group_id) nodes.set(first.group_id, { x, y: cardY, height: CARD_HEIGHT });
-        bottom = Math.max(bottom, cardY + shown.length * (CARD_HEIGHT + ROW_GAP) - ROW_GAP);
+        if (first.group_id) nodes.set(first.group_id, { x, y: cardY, height: metrics.height });
+        bottom = Math.max(bottom, cardY + shown.length * (metrics.height + metrics.rowGap) - metrics.rowGap);
         nextFreeRow = row + shown.length;
       }
     }
@@ -145,12 +161,12 @@ export function buildLayout(tree: TreeData, availableWidth = 0) {
   const edges = cards.flatMap((card) => {
     const from = card.vehicle.requirement_id ? nodes.get(card.vehicle.requirement_id) : null;
     if (!from || (from.x === card.x && from.y === card.y)) return [];
-    const sx = from.x + CARD_WIDTH / 2,
+    const sx = from.x + metrics.width / 2,
       sy = from.y + from.height + 2;
-    const ex = card.x + CARD_WIDTH / 2,
+    const ex = card.x + metrics.width / 2,
       ey = card.y - 3,
       mid = (sy + ey) / 2;
     return [{ id: card.vehicle.unit_id, path: `M ${sx} ${sy} V ${mid} H ${ex} V ${ey}` }];
   });
-  return { cards, ranks, edges, width, height: y + 20, dividerX, specialStart };
+  return { cards, ranks, edges, width, height: y + 20, dividerX, specialStart, metrics };
 }

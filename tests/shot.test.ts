@@ -2,8 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { buildModel, defaultSlopes, type DamageMesh, type Geometry, type Target, type Vec3 } from '../src/shot/model';
-import { firstPlate, intersectBox, moduleRange, penetration, simulate, simulateMany, type Shell } from '../src/shot/sim';
+import { firstPlate, intersectBox, moduleRange, penetration, shellKindLabel, simulate, simulateMany, type Shell } from '../src/shot/sim';
 import { buildTimeline } from '../src/shot/effects';
+import { buildAmmoMesh, createClassicTracks } from '../src/shot/classicTracks';
 
 const targets: Target[] = JSON.parse(readFileSync('Data/shot/targets.json', 'utf8')).targets;
 const attackers: { name: string; shells: Shell[] }[] = JSON.parse(readFileSync('Data/shot/attackers.json', 'utf8')).attackers;
@@ -314,4 +315,39 @@ test('spall liners (game armour class armour_aramide_fabric) cut down the fragme
   assert.ok(lined.log.some((l) => l.includes('防崩落内衬')));
   assert.ok(!bare.log.some((l) => l.includes('防崩落内衬')));
   assert.ok(spall(lined).length < spall(bare).length, `${spall(lined).length} vs ${spall(bare).length}`);
+});
+
+test('missiles are named as missiles, HEAT shells as HEAT', () => {
+  assert.equal(shellKindLabel({ family: 'heat', type: 'HEATFS' }), '破甲弹');
+  assert.equal(shellKindLabel({ family: 'heat', type: 'HEAT MP' }), '破甲弹');
+  assert.equal(shellKindLabel({ family: 'heat', type: 'ATGM' }), '反坦克导弹');
+  assert.equal(shellKindLabel({ family: 'heat', type: 'ATGM (tandem)' }), '反坦克导弹');
+  assert.equal(shellKindLabel({ family: 'he', type: 'ATGM-HE' }), '高爆战斗部反坦克导弹');
+  assert.equal(shellKindLabel({ family: 'he', type: 'ATGM-VT' }), '近炸引信反坦克导弹');
+  assert.equal(shellKindLabel({ family: 'he', type: 'HE' }), '高爆弹');
+});
+
+test('3D projectile tracks replace shell/penetrator/spall rays with realistic-scale rounds and shards', () => {
+  const apfsds = buildAmmoMesh({ ammo: 'apfsds', caliber: 125, shellType: 'APFSDS' });
+  const atgm = buildAmmoMesh({ ammo: 'heat', caliber: 125, shellType: 'ATGM (tandem)' });
+  const heatfs = buildAmmoMesh({ ammo: 'heat', caliber: 125, shellType: 'HEATFS' });
+  const he = buildAmmoMesh({ ammo: 'he', caliber: 125, shellType: 'HE' });
+  assert.equal(apfsds.children.length, 8);
+  assert.equal(apfsds.scale.x, 1);
+  assert.notEqual(atgm.children.length, heatfs.children.length);
+  assert.ok(he.children.length >= 9);
+
+  const t72 = target('T-72B3'), model = buildModel(t72);
+  const res = simulate(model, t72, shell('T-90M', '3BM60'), 500, ...fromLeft(1.0), 7);
+  const tl = buildTimeline(res, model);
+  const tracks = createClassicTracks(() => ({ ammo: 'apfsds', caliber: 125, shellType: 'APFSDS' }));
+  tracks.build(tl.tracks);
+  // Shell is a THREE.Group (3D projectile), spall/fragments are shard meshes, and no penetrator ray tube is added.
+  const ammoGroups = tracks.group.children.filter((c) => c.type === 'Group');
+  assert.equal(ammoGroups.length, tl.tracks.filter((t) => t.kind === 'shell').length);
+  tracks.show(tl.hitAt * 0.5, tl.hitAt);
+  assert.equal(ammoGroups[0].visible, true);
+  tracks.show(tl.end, tl.hitAt);
+  assert.equal(ammoGroups[ammoGroups.length - 1].visible, true);
+  tracks.dispose();
 });

@@ -277,9 +277,9 @@ test('the result says hit, lock lost or miss, with the closest approach', () => 
   // A fast crossing target close by leaves the R-73's ±75° seeker view.
   const lost = simulateScene(r73, at([1000, 5000, 0]), { ...FLIGHT_DEFAULTS, targetSpeed: 1800, targetHeading: 90 });
   assert.equal(lost.outcome, 'lockLost');
-  assert.match(lost.reason, /^脱锁：目标超出导引头视场 ±75°（最近 .+）$/);
+  assert.match(lost.reason, /^脱锁：目标超出导引头视场 ±75°（最近距离 .+）$/);
   // Far beyond its reach it simply runs out of time.
   const short = simulateScene(r73, at([40000, 5000, 0]), FLIGHT_DEFAULTS);
   assert.equal(short.outcome, 'miss');
-  assert.match(short.reason, /^未命中：飞行时间耗尽（最近 .+ km）$/);
+  assert.match(short.reason, /^未命中：飞行时间耗尽（最近距离 .+ km）$/);
 });

@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { setTheme } from './theme-helper';
 
 test('vehicle catalogue keeps independent details and exact raw/FМ downloads', async ({ page }) => {
   await page.goto('/gamedata/');
@@ -45,7 +46,7 @@ test('ERA position values, linked preset and Chinese search survive navigation',
   const module = JSON.parse(await page.getByLabel('原始 JSON', { exact: true }).innerText());
   expect(module.kineticProtectionEquivalent).toBe(250);
   expect(module.armorClass).toBe('ERA_Relict');
-  await page.getByRole('link', { name: /查看 Relikt 爆反 的材质预设/ }).click();
+  await page.getByRole('link', { name: /查看 “化石”爆炸反应装甲 的材质预设/ }).click();
   await expect(page.locator('.datamine-summary')).toContainText('聚能装甲品质系数');
   await page.goBack();
   await expect(page.locator('.datamine-summary')).toContainText('250 毫米');
@@ -123,7 +124,7 @@ test('phone layout keeps controls visible, supports night mode and contains wide
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/gamedata/');
   await expect(page.locator('.datamine-meta')).toContainText('2.59.0.46');
-  await page.getByLabel('页面主题').selectOption('dark');
+  await setTheme(page, 'dark');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.getByLabel('搜索弹药', { exact: true }).fill('FB-10A');
   await page
@@ -148,6 +149,8 @@ test('detail navigation preserves page and filters through back, forward and dir
 }) => {
   await page.goto('/gamedata/?group=ground');
   await page.getByRole('button', { name: '下一页' }).click();
+  await expect(page).toHaveURL(/[?&]page=2(?:&|$)/);
+  await expect(page.locator('.datamine-list-heading')).toBeInViewport();
   await expect(page.locator('.datamine-pagination')).toContainText('第 2 /');
   const firstName = await page.locator('.datamine-list tbody tr').first().innerText();
   await page

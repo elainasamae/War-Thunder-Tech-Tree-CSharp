@@ -3,10 +3,11 @@
 //   - vehicles the game's tree shows (char.vromfs.bin_u/config/shop.blkx) that a tree lacks are added
 //     where the game puts them: column, rank, row, folder, unlock requirement;
 //   - battle ratings, research and purchase costs come from wpcost.blkx for every vehicle.
-// Vehicles the game only shows once bought (showOnlyWhenBought: event rewards, test units) are not
-// added. Nothing is removed and the wiki layout of the vehicles already there is kept. New English and
-// Chinese names come from the game's units.csv. Existing translations are kept; English placeholders
-// on game-added vehicles are replaced when the game releases their Chinese names.
+// Of the vehicles the game only shows once bought (showOnlyWhenBought), only event rewards and gifts
+// are added (the wiki lists them as premium vehicles); test units and race copies are not. Nothing
+// is removed and the wiki layout of the vehicles already there is kept. New English and Chinese names
+// come from the game's units.csv. Existing translations are kept; English placeholders on game-added
+// vehicles are replaced when the game releases their Chinese names.
 // Runs in the nightly datamine update (datamine-auto-update.mjs, SITE_DATA) and by hand:
 //   node tools/update-tech-trees.mjs        (snapshot: DATAMINE_COMMIT, else Data/datamine/vehicles)
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -53,6 +54,12 @@ const mode = (values) => {
   return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0];
 };
 
+// Gift vehicles can have a nominal GE value even when they are only sold in a pack.
+export function premiumPrice(cost) {
+  const direct = !cost.gift && !cost.showOnlyWhenBought && Number.isFinite(cost.costGold) && cost.costGold > 0;
+  return { purchase_sl: null, purchase_display: null, purchase_ge: direct ? cost.costGold : null };
+}
+
 /** Costs, battle ratings and kind of a vehicle from its wpcost entry, in the tree file's fields. */
 export function economy(cost, section) {
   const kind = section !== 'premium' ? null : cost.researchType === 'clanVehicle' ? 'squadron' : cost.costGold ? 'premium' : 'special';
@@ -67,6 +74,7 @@ export function economy(cost, section) {
     research_display: researchable ? (research ? format(research) : 'Free') : '0',
     purchase_sl: purchase,
     purchase_display: purchase == null ? null : purchase ? format(purchase) : 'Free',
+    ...(kind === 'premium' ? premiumPrice(cost) : {}),
     ...(dynamic ? { dynamic_battle_rating: dynamic } : {}),
     battle_rating_ab: battleRating(cost.economicRankArcade),
     battle_rating_rb: battleRating(cost.economicRankHistorical),
@@ -99,6 +107,12 @@ export function syncTree(tree, branch, costs, names, version) {
     // Replace or remove the entire snapshot field: obsolete modification rules must not survive.
     if (e.dynamic_battle_rating) v.dynamic_battle_rating = e.dynamic_battle_rating;
     else delete v.dynamic_battle_rating;
+    // Older Wiki snapshots stored GE as SL. Clear it on every refresh, including delisted offers.
+    if (v.tree_section === 'premium' && v.premium_kind === 'premium' && e.premium_kind !== 'squadron') {
+      const fields = premiumPrice(c);
+      if (Object.entries(fields).some(([k, value]) => v[k] !== value)) prices++;
+      Object.assign(v, fields);
+    }
     // Only where the tree has the game's numbers: researchable vehicles whose costs the wiki gave
     // (not the hidden ones it stored as 0), and squadron prices.
     const keys =
@@ -161,7 +175,7 @@ export function syncTree(tree, branch, costs, names, version) {
     cells.forEach((cell, cellIndex) => {
       cell.units.forEach((unit, unitIndex) => {
         const before = previous.get(unit.id.toLowerCase());
-        if (byId.has(unit.id.toLowerCase()) || (unit.showOnlyWhenBought && !before)) return;
+        if (byId.has(unit.id.toLowerCase()) || (unit.showOnlyWhenBought && !before && !isReward(unit))) return;
         const c = cost(unit.id);
         if (!c && !before) return;
         let { section, column } = before ? { section: before.tree_section, column: before.tree_column } : where(index);
@@ -257,6 +271,13 @@ export function syncTree(tree, branch, costs, names, version) {
   }
   return { added, moved, ratings, prices, development };
 }
+/**
+ * A vehicle the game shows only once bought that players can still obtain: an event reward or a gift
+ * (packs, promotions), as the wiki lists them. Test units, killstreak and model-swap copies and the
+ * event race copies (_race) carry neither flag or are copies of a tree vehicle.
+ */
+export const isReward = (unit) => !!(unit.event || unit.gift) && !/_race$/i.test(unit.id);
+
 /** A wpcost entry with placeholder pictures: a vehicle not yet released. */
 export const inDevelopment = (cost) =>
   !!cost && [cost.customImage, cost.customClassIco, cost.customTooltipImage].some((image) => typeof image === 'string' && image.includes('image_in_progress'));

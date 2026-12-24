@@ -87,21 +87,6 @@
   padding: 0 8px;
   background: var(--surface);
 }
-.theme-control select {
-  width: auto;
-  min-width: 0;
-  padding: 8px 2px;
-  border: 0;
-  background: transparent;
-  color: var(--text);
-  font: inherit;
-  font-size: 13px;
-  cursor: pointer;
-}
-.theme-control select option {
-  background: var(--page);
-  color: var(--text);
-}
 :root {
   scroll-padding-top: 16px;
 }
@@ -122,10 +107,6 @@ a {
 @media (max-width: 800px) {
   .theme-control {
     min-height: 44px;
-  }
-  .theme-control select {
-    font-size: 16px;
-    min-height: 42px;
   }
   input:not([type='checkbox']):not([type='range']),
   select,

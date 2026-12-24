@@ -1,0 +1,118 @@
+/* Light, airy theme with liquid-glass cards (2026-12-15). Overrides the theme tokens and styles the shared header and the home page. */
+:root[data-theme]{
+ --ink-1:#1e293b;--ink-2:#3d5a99;--ink-3:#5b86e5;
+ --blob1:rgba(165,200,255,.75);--blob2:rgba(196,216,255,.5);--blob3:rgba(255,212,190,.55);
+ --page:#f6f8fc;--page-grid:rgba(30,41,59,.035);
+ --text:#1f2937;--text-secondary:#4b5563;--muted:#6b7280;
+ --line:rgba(30,41,59,.1);--line-strong:rgba(30,41,59,.2);
+ --accent:#3b6fe0;--accent-hover:#2f5bc4;--accent-soft:rgba(59,111,224,.1);--accent-line:rgba(59,111,224,.35);--accent-contrast:#fff;
+ --surface:rgba(255,255,255,.62);--surface-soft:rgba(255,255,255,.5);--surface-hover:rgba(255,255,255,.8);--surface-floating:#fbfcfe;
+ --nav-surface:#fafbfe;
+ --radius-sm:6px;--radius:10px;--radius-lg:16px;
+ --glass-fill:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.18));
+ --glass-fill-hover:linear-gradient(135deg,rgba(255,255,255,.68),rgba(255,255,255,.3));
+ --glass-rim:linear-gradient(135deg,rgba(255,255,255,1),rgba(255,255,255,.15) 38%,rgba(255,255,255,.1) 62%,rgba(255,255,255,.85));
+ --glass-edge:rgba(255,255,255,.7);
+ --glass-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.4),0 1px 2px rgba(30,41,59,.04),0 14px 34px -14px rgba(40,60,110,.2);
+ --glass-lift:0 26px 50px -22px rgba(40,70,140,.28);
+ --glass-shine:rgba(255,255,255,.7);
+}
+:root[data-theme=dark]{
+ --ink-1:#eef2fa;--ink-2:#c3d2f7;--ink-3:#8fb0ff;
+ --blob1:rgba(80,120,210,.22);--blob2:rgba(80,115,190,.16);--blob3:rgba(70,150,170,.14);
+ --page:#0b1020;--page-grid:rgba(255,255,255,.025);
+ --text:#e6eaf2;--text-secondary:#a7b1c3;--muted:#8a95a8;
+ --line:rgba(255,255,255,.1);--line-strong:rgba(255,255,255,.2);
+ --accent:#8fb0ff;--accent-hover:#b3c9ff;--accent-soft:rgba(143,176,255,.12);--accent-line:rgba(143,176,255,.4);--accent-contrast:#0b1020;
+ --surface:rgba(22,30,50,.6);--surface-soft:rgba(18,25,42,.55);--surface-hover:rgba(32,42,66,.7);--surface-floating:#141b2d;
+ --nav-surface:#0c1120;
+ --glass-fill:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+ --glass-fill-hover:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.05));
+ --glass-rim:linear-gradient(135deg,rgba(255,255,255,.35),rgba(255,255,255,.04) 40%,rgba(255,255,255,.03) 60%,rgba(255,255,255,.22));
+ --glass-edge:rgba(255,255,255,.1);
+ --glass-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 14px 36px -16px rgba(0,0,0,.65);
+ --glass-lift:0 26px 56px -24px rgba(0,0,0,.75);
+ --glass-shine:rgba(255,255,255,.12);
+}
+@keyframes wt-glass-flow{to{background-position:200% 0}}
+@keyframes wt-glass-rise{from{opacity:0;transform:translateY(14px)}}
+
+/* One static background on the root: the page colour, four soft colour fields and the grid. No fixed or animated
+   layers: those split the page into separate GPU layers, which some screenshot tools
+   captured blank. The fields sit where the earlier drifting ones rested and scroll with the page. */
+:root[data-theme]{background-color:var(--page);background-image:radial-gradient(circle 44vmax at 0 -5vh,var(--blob1),transparent 70%),radial-gradient(circle 40vmax at 100vw 10vh,var(--blob2),transparent 70%),radial-gradient(circle 38vmax at 50vw 106vh,var(--blob3),transparent 70%),radial-gradient(circle 30vmax at 106vw 93vh,var(--blob1),transparent 70%),linear-gradient(var(--page-grid) 1px,transparent 1px),linear-gradient(90deg,var(--page-grid) 1px,transparent 1px);background-size:auto,auto,auto,auto,32px 32px,32px 32px;background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,repeat,repeat}
+:root[data-theme] body{background:transparent}
+/* Side panels stay in the page flow: a sticky panel, and everything painted over its scroll range, became separate
+   GPU layers that screenshot tools left blank (map list and map, blacklist form, missile picker, market detail). */
+:root[data-theme] :is(.maps-list,.missile-picker,.uid-application,.market-detail){position:relative;top:auto}
+
+/* No backdrop blur anywhere: many screenshot tools and full-page captures draw blurred elements as empty,
+   so the header, tree and vehicle card vanished from screenshots. The glass look comes from fills and rims instead.
+   Dialogs and menus are solid, so nothing behind them shows through. */
+:root[data-theme] *,:root[data-theme] *::before,:root[data-theme] *::after,:root[data-theme] dialog::backdrop{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* Header: a clear glass bar. */
+:root[data-theme] .site-header{background:var(--nav-surface);border-bottom-color:var(--glass-edge);box-shadow:inset 0 -1px 0 rgba(255,255,255,.35),0 6px 24px -14px rgba(40,60,110,.18)}
+
+/* Header logo: the site icon (crossed wrench and hammer) in place of the crosshair. */
+:root[data-theme] .site-brand-mark{border:0;border-radius:0;background:url(/favicon.svg?v=3) center/100% 100% no-repeat;box-shadow:none;filter:saturate(.75) brightness(1.1);opacity:.8}
+:root[data-theme] .site-brand-mark svg{display:none}
+
+/* Primary actions: a calm blue with a glassy top light and a sheen on hover. */
+:root[data-theme] .primary-button,:root[data-theme] .uid-primary{background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%) 130% 0/250% 100% no-repeat,linear-gradient(180deg,#5d8cf0,#3b6fe0);border-color:transparent;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 20px -10px rgba(59,111,224,.6);transition:background-position .8s,box-shadow .3s}
+:root[data-theme] .primary-button:hover:not(:disabled),:root[data-theme] .uid-primary:hover:not(:disabled){background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%) -30% 0/250% 100% no-repeat,linear-gradient(180deg,#5d8cf0,#3b6fe0);border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 12px 26px -10px rgba(59,111,224,.7)}
+
+/* Home page. */
+:root[data-theme] .home-page{background:none}
+:root[data-theme] .home-eyebrow,:root[data-theme] .home-intro{display:none}
+/* Page headings carry no English caption above the title. The vehicle card keeps its rank line. */
+:root[data-theme] :is(.uid-eyebrow,.maps-eyebrow,.datamine-eyebrow,.shot-eyebrow,.page-heading .eyebrow,.topbar .eyebrow){display:none}
+/* Nor a one-line description under it: the title and the form say enough. */
+:root[data-theme] :is(h1 + p,.maps-heading > p){display:none}
+/* And the small notes around the heading: win-rate update time, replay search tip, missile model badge. */
+:root[data-theme] :is(.uid-main > .winrate-meta,.replay-help,.page-heading .model-label){display:none}
+:root[data-theme] .home-main{padding-top:72px}
+:root[data-theme] .home-main h1{width:fit-content;max-width:100%;margin:0 0 24px;font-size:clamp(38px,6vw,72px);font-weight:800;line-height:1.1;letter-spacing:-.01em;background:linear-gradient(90deg,var(--ink-1),var(--ink-2),var(--ink-3),var(--ink-2),var(--ink-1));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wt-glass-flow 14s linear infinite,wt-glass-rise .8s cubic-bezier(.2,.8,.2,1) backwards}
+:root[data-theme] .home-source{min-height:44px;margin-bottom:40px;padding:0 18px;border:1px solid var(--glass-edge);border-radius:999px;background:var(--glass-fill);color:var(--text);box-shadow:var(--glass-shadow);transition:transform .3s,box-shadow .3s}
+:root[data-theme] .home-source:hover{transform:translateY(-2px);background:var(--glass-fill-hover);color:var(--text)}
+:root[data-theme] .home-grid{gap:18px}
+
+/* Liquid-glass cards: clear fill, bright rim, a top-left highlight and a light sweep on hover. */
+:root[data-theme] .home-card{isolation:isolate;border:0;border-radius:24px;background:var(--glass-fill);box-shadow:var(--glass-shadow);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,background .5s;animation:wt-glass-rise .8s cubic-bezier(.2,.8,.2,1) backwards}
+:root[data-theme] .home-card::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 35%,var(--glass-shine) 50%,transparent 65%) 140% 0/260% 100% no-repeat,radial-gradient(90% 70% at 0% 0%,var(--glass-shine),transparent 55%);transition:background-position 1.1s cubic-bezier(.2,.8,.2,1)}
+:root[data-theme] .home-card::after{inset:0;height:auto;border-radius:inherit;padding:1px;background:var(--glass-rim);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;transform:none;opacity:1;pointer-events:none}
+:root[data-theme] .home-card:hover{transform:translateY(-4px) scale(1.01);background:var(--glass-fill-hover);box-shadow:var(--glass-shadow),var(--glass-lift)}
+:root[data-theme] .home-card:hover::before{background-position:-40% 0,0 0}
+:root[data-theme] .home-card:hover::after{transform:none}
+:root[data-theme] .home-card-icon{border:1px solid var(--glass-edge);border-radius:16px;background:var(--glass-fill);color:var(--accent);box-shadow:inset 0 1px 1px rgba(255,255,255,.9),0 6px 16px -8px rgba(40,70,140,.35)}
+:root[data-theme=dark] .home-card-icon{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 16px -8px rgba(0,0,0,.6)}
+:root[data-theme] .home-card:hover .home-card-index{color:var(--accent)}
+:root[data-theme] .home-card:nth-child(2){animation-delay:.06s}
+:root[data-theme] .home-card:nth-child(3){animation-delay:.12s}
+:root[data-theme] .home-card:nth-child(4){animation-delay:.18s}
+:root[data-theme] .home-card:nth-child(5){animation-delay:.24s}
+:root[data-theme] .home-card:nth-child(6){animation-delay:.3s}
+:root[data-theme] .home-card:nth-child(7){animation-delay:.36s}
+:root[data-theme] .home-card:nth-child(8){animation-delay:.42s}
+:root[data-theme] .home-card:nth-child(n+9){animation-delay:.48s}
+
+/* Every page: the main panels get the same liquid glass as the home cards (no backdrop-filter here,
+   so dropdowns and fixed popovers inside the panels keep their positioning). */
+:root[data-theme]{--glass-panel:linear-gradient(135deg,rgba(255,255,255,.74),rgba(255,255,255,.46));--glass-panel-shine:rgba(255,255,255,.55)}
+:root[data-theme=dark]{--glass-panel:linear-gradient(135deg,rgba(44,56,86,.62),rgba(18,25,42,.58));--glass-panel-shine:rgba(255,255,255,.06)}
+:root[data-theme] :is(.maps-list,.maps-view,.maps-panel,.winrate-panel,.replay-search,.replay-empty,.missile-picker,.conditions,.plot-panel,.glass.telemetry,.market-top,.market-board,.market-detail,.shot-panel,.datamine-list,.uid-list-panel,.uid-application,.workspace,.plan-bar,.feedback-panel,.uid-admin-panel,aside.panel,section.stage){background:radial-gradient(70% 50% at 0% 0%,var(--glass-panel-shine),transparent 60%),var(--glass-panel);border-color:var(--glass-edge);box-shadow:var(--glass-shadow)}
+:root[data-theme] :is(.ballistic-views,.account-tabs,.winrate-views){background:var(--glass-panel);border-color:var(--glass-edge);box-shadow:inset 0 1px 1px rgba(255,255,255,.7)}
+:root[data-theme=dark] :is(.ballistic-views,.account-tabs,.winrate-views){box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+/* Page wrappers that painted their own solid background hid the colour layers. */
+:root[data-theme] :is(.shot-page,main.main){background:transparent}
+/* Page titles: the same navy-to-blue ink as the home heading. */
+:root[data-theme] h1{width:fit-content;max-width:100%;background:linear-gradient(90deg,var(--ink-1),var(--ink-2) 55%,var(--ink-3));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+@media (prefers-reduced-motion:reduce){
+ :root[data-theme] .home-main h1,:root[data-theme] .home-card{animation:none}
+ :root[data-theme] .home-card,:root[data-theme] .home-card::before{transition:none}
+}
+
+/* Capture and print: keep one header in the page flow (scroll captures stitch a sticky header into every frame). */
+html[data-wt-scroll-capture] #site-header-root{position:relative!important;top:auto!important}
+@media print{#site-header-root{position:relative!important;top:auto!important}}

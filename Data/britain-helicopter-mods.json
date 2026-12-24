@@ -257,7 +257,7 @@
       "mod_count": 13,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "ah_64e_britain": {
       "vehicle": "AH Mk.2 Apache",
@@ -339,16 +339,28 @@
             {
               "mod_id": "MAW_system_heli_false_thermal_targets_large_dircm",
               "name": "MAWS/DIRCM",
-              "name_zh": "MAWS/DIRCM",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/heli_false_thermal_targets.png",
               "tier": 1,
+              "column": 1,
               "research_display": "15,000",
               "research_rp": 15000,
               "purchase_display": "22,000",
               "purchase_sl": 22000,
               "ge_display": "or 370",
               "ge_cost": 370,
-              "column": 1
+              "ammunition": [
+                {
+                  "weapon": "干扰弹",
+                  "belts": [
+                    {
+                      "name": "箔条",
+                      "rounds": [
+                        "26 毫米 干扰箔"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "heli_flak_jacket",
@@ -514,29 +526,46 @@
             {
               "mod_id": "atgm_spike_nlos",
               "name": "Spike NLOS",
-              "name_zh": "长钉 NLOS",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/atgm_heli_preset.png",
               "tier": 4,
+              "column": 2,
               "research_display": "49,000",
               "research_rp": 49000,
               "purchase_display": "72,000",
               "purchase_sl": 72000,
               "ge_display": "or 1,200",
               "ge_cost": 1200,
-              "column": 2,
               "stores": {
                 "options": [
                   "长钉 NLOS 空对地导弹"
+                ]
+              }
+            },
+            {
+              "mod_id": "atgm_spike_nlos_mitl",
+              "name": "Spike NLOS (MITL)",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/atgm_heli_preset.png",
+              "tier": 4,
+              "column": 3,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "stores": {
+                "options": [
+                  "长钉 NLOS (MITL) 空对地导弹"
                 ]
               }
             }
           ]
         }
       ],
-      "mod_count": 16,
+      "mod_count": 17,
       "total_research_rp": 303000,
       "total_purchase_sl": 447000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "ah_mk1": {
       "vehicle": "AH Mk.1 Apache",
@@ -800,7 +829,7 @@
       "mod_count": 14,
       "total_research_rp": 302000,
       "total_purchase_sl": 443000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "g_lynx": {
       "vehicle": "G-LYNX",
@@ -1072,7 +1101,7 @@
       "mod_count": 14,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "lynx_ah_mk1": {
       "vehicle": "Lynx AH.Mk.1",
@@ -1362,7 +1391,7 @@
       "mod_count": 15,
       "total_research_rp": 299000,
       "total_purchase_sl": 440000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "scout_ah_mk1": {
       "vehicle": "Scout AH.Mk.1",
@@ -1493,7 +1522,7 @@
       "mod_count": 7,
       "total_research_rp": 113800,
       "total_purchase_sl": 210000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "super_hind_mk3": {
       "vehicle": "Superhind",
@@ -1830,7 +1859,7 @@
       "mod_count": 18,
       "total_research_rp": 281200,
       "total_purchase_sl": 430000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "wasp_has_mk1": {
       "vehicle": "Wasp HAS.Mk.1",
@@ -1928,7 +1957,7 @@
       "mod_count": 6,
       "total_research_rp": 268000,
       "total_purchase_sl": 418000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "wessex_mk5": {
       "vehicle": "Wessex HU Mk.5",
@@ -2125,7 +2154,7 @@
       "mod_count": 9,
       "total_research_rp": 277000,
       "total_purchase_sl": 428000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "aw_159": {
       "vehicle": "Wildcat HMA2",
@@ -2295,29 +2324,46 @@
             {
               "mod_id": "atgm_spike_nlos",
               "name": "Spike NLOS",
-              "name_zh": "长钉 NLOS",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/atgm_heli_preset.png",
               "tier": 4,
+              "column": 1,
               "research_display": "49,000",
               "research_rp": 49000,
               "purchase_display": "72,000",
               "purchase_sl": 72000,
               "ge_display": "or 800",
               "ge_cost": 800,
-              "column": 1,
               "stores": {
                 "options": [
                   "长钉 NLOS 空对地导弹"
+                ]
+              }
+            },
+            {
+              "mod_id": "atgm_spike_nlos_mitl",
+              "name": "Spike NLOS (MITL)",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/atgm_heli_preset.png",
+              "tier": 4,
+              "column": 2,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "stores": {
+                "options": [
+                  "长钉 NLOS (MITL) 空对地导弹"
                 ]
               }
             }
           ]
         }
       ],
-      "mod_count": 11,
+      "mod_count": 12,
       "total_research_rp": 301000,
       "total_purchase_sl": 443000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     }
   }
 }

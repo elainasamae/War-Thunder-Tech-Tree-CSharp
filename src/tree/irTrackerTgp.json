@@ -1,0 +1,10 @@
+{
+  "sensorPath": "gamedata/sensors/ir_tracker_tgp.blkx",
+  "gameVersion": "2.63.0.13",
+  "rangeM": 10000,
+  "rangeMaxM": 15000,
+  "minRangeM": 100,
+  "lockPeriodS": 0.2,
+  "rangeFinder": true,
+  "detectWeapon": false
+}
