@@ -2,6 +2,12 @@
 
 [中文](#中文) · [English](#english)
 
+<p align="center">
+  <a href="docs/images/mio.png"><img src="docs/images/mio.png" width="240" alt="WTWIKI 看板娘澪（Mio）挥手打招呼的全身立绘"></a>
+  <br>
+  <strong>WTWIKI 看板娘 · 澪（Mio）</strong>
+</p>
+
 ## 中文
 
 https://wtwiki.pw 的源码和数据。前端是 Vite + React 多页面网站，后端是部署在自建服务器上的 Node 服务。
