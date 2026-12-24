@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { bandText } from './radar-bands.mjs';
 export const list = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
 const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 const bool = (v) => (typeof v === 'boolean' ? v : null);
@@ -22,6 +23,26 @@ function walk(value, visit, pointer = '') {
     visit(k, v, `${pointer}/${k}`);
     walk(v, visit, `${pointer}/${k}`);
   }
+}
+export function parseEsm(d) {
+  const rx = d?.transivers?.common;
+  if (d?.type !== 'radar' || rx?.targetSignatureType !== 'radarIntercept' || rx.active !== false) return null;
+  const signal = d.signals?.search;
+  const scans = Object.values(d.scanPatternSets?.search ?? {}).flatMap(key => {
+    const p = d.scanPatterns?.[key];
+    if (!p?.azimuthLimits || !p.elevationLimits) return [];
+    return [{ key, horizontal: p.azimuthLimits, vertical: p.elevationLimits, period: num(p.period) }];
+  });
+  const limits = new Set();
+  walk(d.fsms, (key, value) => {
+    if (key === 'updateTargetOfInterest' && Number.isInteger(value?.limit)) limits.add(value.limit);
+  });
+  return {
+    name: d.name, bands: bandText(list(rx.band)), range: num(rx.receiver?.range),
+    maximum: num(rx.receiver?.rangeMax), scales: Object.values(d.scopeRangeSets?.search ?? {}).filter(Number.isFinite),
+    targetLimit: limits.size === 1 ? [...limits][0] : null, targets: targets(signal),
+    ranging: bool(signal?.rangeFinder), iff: bool(signal?.friendFoeId), scans,
+  };
 }
 export function parseRadar(d, { sensorPath = '', source = '' } = {}) {
   if (d?.type !== 'radar') return null;
@@ -269,7 +290,9 @@ export function parseRadar(d, { sensorPath = '', source = '' } = {}) {
         ? false
         : null;
   const counts = distinct.map((m) => m.trackingTargetsMax).filter((x) => x !== null);
+  const esm = parseEsm(d);
   return {
+    ...(esm ? { esm } : {}),
     model: d.name || null,
     sensorPath,
     source,

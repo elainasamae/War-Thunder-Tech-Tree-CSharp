@@ -1,11 +1,12 @@
-import { enrichGroundSpecifications, enrichNavalSpecifications } from './missing-ground-naval-specs.mjs';
+import { enrichGroundSpecifications, enrichNavalSpecifications, groundArmour, gunReload } from './missing-ground-naval-specs.mjs';
 // Specifications (载具性能) of the tree vehicles the official wiki has no page for (gift, event and pack
 // vehicles, vehicles of a coming update), from the game files of the datamine snapshot:
 //   - a vehicle with the same flight model or physics as one that has wiki specifications performs the
 //     same: it gets that vehicle's specifications (performance_from names it);
 //   - otherwise only explicit game configuration or directly derived mechanical limits:
 //       ground    weight, full engine power, top speeds (from the gearbox), turret drives, gun elevation,
-//                 crew, gunner sight zoom, thermal sights, main gun;
+//                 crew, gunner sight zoom, thermal sights, main gun; and where the wiki gives none, the
+//                 armour of the game's shop table and the reload of a single-shot main gun;
 //       aircraft  crew, dimensions, internal fuel, control surfaces and structural IAS/Mach limits;
 //       ships     top speed, armament.
 //     Ground/ship speeds and powers are realistic-mode figures with all modifications; aircraft
@@ -27,6 +28,12 @@ const list = (value) => (value == null ? [] : Array.isArray(value) ? value : [va
 const round1 = (n) => Math.round(n * 10) / 10;
 const trim = (n, digits) => String(Number(n.toFixed(digits)));
 const realistic = (value, unit) => ({ rb: value, sb: value, unit });
+// The file values are the fully upgraded ones (the wiki's best realistic values equal them; stock is lower).
+// Arcade adds a boost no file gives (difficulty_presets only switch it: noArcadeBoost), so arcade values are
+// estimated by the game's vehicle class (expClass) from the wiki's best arcade values — fit 2026-12-16 on ~1200
+// tanks: [engine power, turret traverse, gun elevation speed]; engine exact for 91 %, traverse 95–97 %
+// (exceptions: Leopard 2 / M1A2T ×1.668, some pre-war tanks ×1.333). Speeds ×1.1 (63–74 % within 1 km/h).
+const ARCADE = { exp_tank: [1.908, 1.883, 3.5], exp_SPAA: [1.75, 1.74, 3.05], exp_tank_destroyer: [1.75, 1.74, 3.05], exp_heavy_tank: [1.59, 1.6, 2.6] };
 /** The gunner's sight: 74° of view is 1×; the game shows one decimal, cut off. */
 export const zoomText = (fov) => `${(Math.floor((74 / fov) * 10 + 1e-9) / 10).toFixed(1)}x`;
 /** Top speed (km/h) in a gear: engine at its maximum RPM through the gearbox to the drive sprocket. */
@@ -183,17 +190,25 @@ export async function main() {
   if (index.commit !== commit) throw Error(`snapshot mismatch: ${index.commit}, wanted ${commit}`);
   const cache = `artifacts/missing-specifications/${commit}`;
   await fs.mkdir(cache, { recursive: true });
-  const csv = `${cache}/units_weaponry.csv`;
-  let weaponryText;
-  try {
-    weaponryText = await fs.readFile(csv, 'utf8');
-  } catch {
-    const response = await fetch(`https://raw.githubusercontent.com/${REPO}/${commit}/lang.vromfs.bin_u/lang/units_weaponry.csv`, { headers: { 'User-Agent': 'WTWIKI-specifications' }, signal: AbortSignal.timeout(120000) });
-    if (!response.ok) throw Error(`units_weaponry.csv: HTTP ${response.status}`);
-    weaponryText = await response.text();
-    await fs.writeFile(csv, weaponryText);
-  }
-  const locales = weaponLocales(weaponryText);
+  // A file of the snapshot's repository; what update-ground-ammunition.mjs downloaded in this run is used again.
+  const raw = async (path) => {
+    const own = `${cache}/${path.split('/').at(-1)}`;
+    for (const file of [own, `artifacts/ground-ammunition/${commit}/${path.replaceAll('/', '__')}`])
+      try { return await fs.readFile(file, 'utf8'); } catch {}
+    for (let attempt = 0; ; attempt++) {
+      try {
+        const response = await fetch(`https://raw.githubusercontent.com/${REPO}/${commit}/${path}`, { headers: { 'User-Agent': 'WTWIKI-specifications' }, signal: AbortSignal.timeout(120000) });
+        if (!response.ok) throw Error(`${path}: HTTP ${response.status}`);
+        const text = await response.text();
+        await fs.writeFile(own, text);
+        return text;
+      } catch (error) {
+        if (attempt >= 3) throw error;
+        await new Promise((resolve) => setTimeout(resolve, 2000 * (attempt + 1)));
+      }
+    }
+  };
+  const locales = weaponLocales(await raw('lang.vromfs.bin_u/lang/units_weaponry.csv'));
   const weaponName = (blk) => {
     const stem = blk.split('/').at(-1).replace(/\.blkx?$/i, '');
     const found = locales.get(`weapons/${stem}`) ?? locales.get(`weapons/${stem.toLowerCase()}`);
@@ -205,9 +220,9 @@ export async function main() {
   const documents = new Map();
   const documentOf = async (url) => gameFirst ? read('Data' + url) : documents.get(url) ?? documents.set(url, await read('Data' + url)).get(url);
   const overrides = gameFirst ? (specs.game_overrides ??= {}) : null;
-  const assign = (id, generated, doc, type) => {
-    if (!gameFirst) { specs.vehicles[id] = generated; return; }
-    const merged = mergeGameRecord(specs.vehicles[id], generated, overrides[id]);
+  const assign = (id, generated, doc, type, gaps = []) => {
+    if (!gameFirst) { specs.vehicles[id] = gaps.length ? mergeGameRecord(generated, {}, [], gaps).value : generated; return; }
+    const merged = mergeGameRecord(specs.vehicles[id], generated, overrides[id], gaps);
     if (type === 'ground') merged.value = enrichGroundSpecifications(merged.value, doc, equipment[id]);
     specs.vehicles[id] = merged.value;
     overrides[id] = merged.overrides;
@@ -251,6 +266,28 @@ export async function main() {
     }
   }
 
+  // What the ground cards take from the shop tables, by lower-case unit id (their spelling differs), and
+  // each weapon file (lower case) with its document in the ammunition snapshot.
+  const shop = new Map(), guns = new Map();
+  if (missing.some(({ type }) => type === 'ground')) {
+    for (const [id, unit] of Object.entries(JSON.parse(await raw('char.vromfs.bin_u/config/unittags.blkx'))))
+      if (unit?.type === 'tank' && unit.Shop) shop.set(id.toLowerCase(), { armour: unit.Shop });
+    for (const [id, unit] of Object.entries(JSON.parse(await raw('char.vromfs.bin_u/config/wpcost.blkx'))))
+      if (unit?.unitMoveType === 'tank' && unit.reloadTime_cannon) shop.set(id.toLowerCase(), { ...shop.get(id.toLowerCase()), reload: unit.reloadTime_cannon });
+    for (const entry of (await read('Data/datamine/ammunition/index.json')).entries) {
+      guns.set(entry.file.toLowerCase(), entry.detailUrl);
+      for (const use of entry.usedBy ?? []) if (!guns.has(use.file.toLowerCase())) guns.set(use.file.toLowerCase(), `/datamine/ammunition/${commit}/${use.id.replace(/-\d+$/, '')}.json`);
+    }
+  }
+  const gunOf = async (weapon) => {
+    const file = weapon && `aces.vromfs.bin_u/${weapon.blk.toLowerCase().replace(/\.blk$/, '.blkx')}`;
+    if (typeof guns.get(file) === 'string') {
+      const { shotFreq, bulletsCartridge } = await read('Data' + guns.get(file));
+      guns.set(file, { shotFreq, bulletsCartridge });
+    }
+    return guns.get(file);
+  };
+
   const stats = { copied: 0, ground: 0, aircraft: 0, naval: 0 };
   for (const { vehicle, type } of missing) {
     const id = vehicle.unit_id;
@@ -285,6 +322,21 @@ export async function main() {
       const main = weapons[0];
       if (main?.speedYaw) spec.turret_horizontal = realistic(main.speedYaw, '°/s');
       if (main?.speedPitch) spec.turret_vertical = realistic(main.speedPitch, '°/s');
+      const boost = ARCADE[doc.expClass];
+      if (boost) {
+        // Never over the wiki's measured arcade value; an earlier estimate is renewed.
+        const prior = specs.vehicles[id] ?? {};
+        const estimate = (field, value) => {
+          const known = prior[field]?.ab != null && !prior[field]?.ab_estimated;
+          if (spec[field] && Number.isFinite(value) && !known) Object.assign(spec[field], { ab: value, ab_estimated: true });
+        };
+        if (power) estimate('engine_power', Math.round(power * boost[0]));
+        if (power && tonnes) estimate('power_to_weight', round1(power * boost[0] / tonnes));
+        if (top) estimate('forward_speed', Math.round(top * 1.1));
+        if (back) estimate('reverse_speed', Math.round(back * 1.1));
+        if (main?.speedYaw) estimate('turret_horizontal', round1(main.speedYaw * boost[1]));
+        if (main?.speedPitch) estimate('turret_vertical', round1(main.speedPitch * boost[2]));
+      }
       const pitch = main?.limits?.pitch;
       if (Array.isArray(pitch)) spec.vertical_guidance = { minimum: pitch[0], maximum: pitch[1], unit: '°' };
       const crew = Object.values(doc.tank_crew ?? {}).filter((member) => member && typeof member === 'object' && member.dmPart).length;
@@ -304,11 +356,18 @@ export async function main() {
         const name = weaponName(main.blk);
         const stabilizer = main.gunStabilizer;
         const features = stabilizer?.hasVertical && stabilizer?.hasHorizontal ? ['Two-plane stabilizer'] : stabilizer?.hasVertical ? ['Vertical stabilizer'] : [];
+        if (main.autoLoader === true) features.push('Autoloader');
         const same = weapons.filter((w) => w.blk === main.blk && w.triggerGroup === main.triggerGroup);
         const rounds = same.reduce((sum, w) => sum + (w.bullets > 0 ? w.bullets : 0), 0);
         spec.main_gun = { name: name.en, features, ammunition: rounds || null, first_order: null, name_zh: name.zh };
       }
-      assign(id, enrichGroundSpecifications(spec, doc, equipment[id]), doc, type);
+      const tables = shop.get(id.toLowerCase());
+      const armour = groundArmour(doc, tables?.armour);
+      assign(id, enrichGroundSpecifications(spec, doc, equipment[id]), doc, type, [
+        { path: ['protection', 'hull'], value: armour.hull },
+        { path: ['protection', 'turret'], value: armour.turret },
+        { path: ['reload'], value: gunReload(main, await gunOf(main), tables?.reload) },
+      ]);
       stats.ground++;
     } else if (type === 'aviation' || type === 'helicopter') {
       const fm = entry.related?.[0] ? await documentOf(entry.related[0].detailUrl) : {};

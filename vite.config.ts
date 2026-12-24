@@ -128,6 +128,22 @@ export default defineConfig({
   plugins: [
     react(),
     movedPagesPlugin(),
+    {
+      name: 'local-chat-widget',
+      apply: 'serve',
+      transformIndexHtml() {
+        if (process.env.WTWIKI_LOCAL_CHAT !== '1') return [];
+        return [{
+          tag: 'script',
+          attrs: {
+            defer: true,
+            src: 'http://127.0.0.1:11581/widget.js',
+            'data-endpoint': 'http://127.0.0.1:11581/chat',
+          },
+          injectTo: 'body',
+        }];
+      },
+    },
     localizedPages(),
     {
       name: 'copy-third-party-notices',

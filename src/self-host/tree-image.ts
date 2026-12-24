@@ -7,6 +7,11 @@ import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from
 import { join } from 'node:path';
 import { buildLayout, CARD_HEIGHT, CARD_WIDTH } from '../tree/layout';
 import { unlockRequirement } from '../tree/planner';
+import { activeSales, packSale, setSales, shortNumber, silverTotal, vehicleSale, type Sale, type Sales } from '../tree/sales';
+import storePacks from '../tree/storePacks.json';
+import rpIcon from '../tree/cost-rp.svg';
+import slIcon from '../tree/cost-sl.svg';
+import geIcon from '../tree/cost-ge.svg';
 import type { Mode, NameIndex, TreeData, Vehicle, VehicleType } from '../tree/types';
 import usaFlag from '../replays/flags/usa.svg';
 import germanyFlag from '../replays/flags/germany.svg';
@@ -35,6 +40,8 @@ type Theme = {
   edge: string; accent: string; accentContrast: string; floating: string; shadow: string; glow: string;
   premium: { from: string; to: string; border: string; tag: string; name: string; cost: string };
   special: { from: string; tag: string };
+  /** The price of a sale, as on /tree/. */
+  sale: string;
 };
 export const THEMES: Record<'dark' | 'light', Theme> = {
   dark: {
@@ -43,7 +50,7 @@ export const THEMES: Record<'dark' | 'light', Theme> = {
     accent: 'rgb(224,165,38)', accentContrast: 'rgb(21,17,10)', floating: 'rgba(28,35,44,0.98)', shadow: 'rgba(0,0,0,0.19)',
     glow: 'rgba(112,157,255,0.28)',
     premium: { from: 'rgb(27,39,58)', to: 'rgb(68,56,29)', border: 'rgb(215,187,117)', tag: 'rgb(219,196,149)', name: 'rgb(222,199,145)', cost: 'rgb(209,193,159)' },
-    special: { from: 'rgb(27,39,58)', tag: 'rgb(181,161,206)' },
+    special: { from: 'rgb(27,39,58)', tag: 'rgb(181,161,206)' }, sale: 'rgb(255,162,141)',
   },
   light: {
     bg: 'rgb(233,235,228)', surface: 'rgba(250,250,246,0.92)', surfaceSoft: 'rgba(237,239,232,0.92)', line: 'rgba(58,66,76,0.22)',
@@ -51,15 +58,17 @@ export const THEMES: Record<'dark' | 'light', Theme> = {
     accent: 'rgb(168,111,0)', accentContrast: 'rgb(255,250,240)', floating: 'rgba(252,252,249,0.98)', shadow: 'rgba(45,65,108,0.12)',
     glow: 'rgba(85,123,234,0.32)',
     premium: { from: 'rgb(255,250,240)', to: 'rgb(249,238,213)', border: 'rgb(228,212,170)', tag: 'rgb(149,115,40)', name: 'rgb(114,87,25)', cost: 'rgb(141,115,58)' },
-    special: { from: 'rgb(251,248,255)', tag: 'rgb(137,102,183)' },
+    special: { from: 'rgb(251,248,255)', tag: 'rgb(137,102,183)' }, sale: 'rgb(179,52,31)',
   },
 };
 
 const MAX_PIXELS = 20_000_000;
 const UI = '"Noto Sans SC"',
+  // Vehicle names: the marks before some of them are glyphs of the game's own font.
+  NAME = `wt_symbol, ${UI}`,
   NUM = '"Barlow Condensed", "Noto Sans SC"';
 let fontsReady = false;
-/** Noto Sans SC (Regular/Bold, SIL OFL) and Barlow Condensed; the first folder that has them wins. */
+/** Noto Sans SC (Regular/Bold, SIL OFL), Barlow Condensed and the game's marks (Data/fonts); the first folder that has them wins. */
 function registerFonts(dirs: string[]) {
   if (fontsReady) return;
   for (const dir of dirs) {
@@ -70,6 +79,8 @@ function registerFonts(dirs: string[]) {
       const file = join(dir, `barlow-condensed-latin-${weight}-normal.woff2`);
       if (existsSync(file)) GlobalFonts.registerFromPath(file, 'Barlow Condensed');
     }
+    const symbols = join(dir, 'wt-symbol.woff2');
+    if (existsSync(symbols)) GlobalFonts.registerFromPath(symbols, 'wt_symbol');
     break;
   }
   fontsReady = true;
@@ -95,6 +106,24 @@ export type TreeSource = {
 };
 
 const number = (value: number) => value.toLocaleString('zh-CN');
+const packs = new Map(Object.entries(storePacks.units).flatMap(([pack, units]) => units.map((id) => [id, pack] as const)));
+type Currency = 'rp' | 'sl' | 'ge';
+type Price = { icon: Currency | null; value: string; was?: string; numbers?: { now: number; full: number } };
+/** What a card asks for its vehicle, by the rules of /tree/ (PremiumCost, CardCosts): Golden Eagles, else the store's pack, else Silver Lions. */
+export function cardPrice(v: Vehicle): Price | null {
+  const price = (icon: Currency, full: number, sale: Sale | null): Price =>
+    sale ? { icon, value: number(sale.now), was: number(sale.full), numbers: { now: sale.now, full: sale.full } } : { icon, value: number(full) };
+  if (v.tree_section === 'premium' && v.premium_kind !== 'squadron') {
+    const sale = vehicleSale(v, 'ge');
+    if (sale || (v.purchase_ge ?? 0) > 0) return price('ge', v.purchase_ge ?? 0, sale);
+    const pack = packs.get(v.unit_id);
+    const usd = pack && (storePacks.prices as Record<string, number>)[pack];
+    if (!pack || !usd) return null;
+    const offer = packSale(pack, Math.round(usd * 100));
+    return offer ? { icon: null, value: `$${(offer.now / 100).toFixed(2)}`, was: `$${usd.toFixed(2)}` } : { icon: null, value: `$${usd.toFixed(2)}` };
+  }
+  return v.purchase_sl == null ? null : price('sl', v.purchase_sl, vehicleSale(v, 'sl'));
+}
 /**
  * The flags colour their shapes through a <style> block of class rules, which the canvas's SVG
  * renderer ignores (everything turns black); the rules are copied onto each element's style.
@@ -153,6 +182,9 @@ export async function drawTreeImage(request: TreeImageRequest, source: TreeSourc
   c.fillRect(0, 0, width, height);
   c.textBaseline = 'top';
   const name = (v: Vehicle) => (request.chinese ? source.names?.vehicles[v.unit_id] || v.vehicle : v.vehicle);
+
+  const icons = Object.fromEntries(await Promise.all(Object.entries({ rp: rpIcon, sl: slIcon, ge: geIcon }).map(async ([kind, svg]) =>
+    [kind, await loadImage(Buffer.from(inlineSvgStyles(svg))).catch(() => null)]))) as Record<Currency, Image | null>;
 
   // Title strip, as the browser export draws it.
   let x = PAD;
@@ -300,8 +332,11 @@ export async function drawTreeImage(request: TreeImageRequest, source: TreeSourc
     }
     // Name, info mark and costs.
     c.fillStyle = on ? t.accent : kind === 'premium' ? t.premium.name : kind === 'special' ? t.secondary : t.text;
-    c.font = `${on ? 700 : 500} 11px ${UI}`;
-    c.fillText(fit(c, name(v), 110), cx + 9, cy + 60);
+    c.font = `${on ? 700 : 500} 11px ${NAME}`;
+    // On the baseline: the two fonts have different tops. 10.835 is that of Noto Sans SC at 11px.
+    c.textBaseline = 'alphabetic';
+    c.fillText(fit(c, name(v), 110), cx + 9, cy + 70.835);
+    c.textBaseline = 'top';
     c.strokeStyle = t.text;
     c.lineWidth = 1;
     c.beginPath();
@@ -311,20 +346,43 @@ export async function drawTreeImage(request: TreeImageRequest, source: TreeSourc
     c.fillRect(cx + 130, cy + 64.5, 1, 3.5);
     c.fillRect(cx + 130, cy + 62.5, 1, 1);
     const costColour = kind === 'premium' ? t.premium.cost : t.secondary;
-    const cost = (value: string, unit: string, right: boolean) => {
-      c.font = `400 9px ${UI}`;
+    const price = cardPrice(v);
+    const free = v.research_rp === 0;
+    let research = v.tree_section === 'premium' || v.research_rp == null || (free && !price) ? '' : free ? '免费' : number(v.research_rp);
+    // The number (after the struck-out regular price of a sale) and the currency's icon.
+    const pieces = (value: string, was: string | undefined, icon: Currency | null) => {
+      c.font = `${was ? 700 : 400} 9px ${UI}`;
       const vw = c.measureText(value).width;
-      c.font = `400 7px ${UI}`;
-      const uw = c.measureText(' ' + unit).width;
-      const start = right ? cx + 135 - vw - uw : cx + 9;
-      c.fillStyle = costColour;
       c.font = `400 9px ${UI}`;
-      c.fillText(value, start, cy + 80);
-      c.font = `400 7px ${UI}`;
-      c.fillText(' ' + unit, start + vw, cy + 82);
+      const ww = was ? c.measureText(was).width + 3 : 0;
+      return { vw, ww, width: ww + vw + (icon ? 12 : 0) };
     };
-    cost(v.research_rp == null ? '—' : v.research_rp === 0 ? '免费' : number(v.research_rp), 'RP', false);
-    cost(v.purchase_sl == null ? v.purchase_display || '—' : number(v.purchase_sl), 'SL', true);
+    let value = price?.value ?? '', was = price?.was;
+    // Research cost, old and new price side by side: the short, exact form where they do not fit.
+    if (research && price?.numbers && pieces(research, undefined, 'rp').width + pieces(value, was, price.icon).width > 122) {
+      const locale = request.chinese ? 'zh-CN' : 'en';
+      if (!free) research = shortNumber(v.research_rp!, locale);
+      value = shortNumber(price.numbers.now, locale);
+      was = shortNumber(price.numbers.full, locale);
+    }
+    const cost = (text: string, old: string | undefined, icon: Currency | null, right: boolean) => {
+      const { vw, ww, width: all } = pieces(text, old, icon);
+      const start = right ? cx + 135 - all : cx + 9;
+      if (old) {
+        c.fillStyle = t.secondary;
+        c.globalAlpha = 0.8;
+        c.fillText(old, start, cy + 80);
+        c.fillRect(start, cy + 85.5, ww - 3, 0.8);
+        c.globalAlpha = 1;
+      }
+      c.fillStyle = old ? t.sale : costColour;
+      c.font = `${old ? 700 : 400} 9px ${UI}`;
+      c.fillText(text, start + ww, cy + 80);
+      const mark = icon && icons[icon];
+      if (mark) c.drawImage(mark, start + ww + vw + 2, cy + 80.5, 10, 10);
+    };
+    if (research) cost(research, undefined, 'rp', false);
+    if (price) cost(value, was, price.icon, true);
   }
   // Check badges last, above neighbouring cards.
   for (const card of layout.cards) {
@@ -357,20 +415,33 @@ export async function drawTreeImage(request: TreeImageRequest, source: TreeSourc
   const top = HEADER + layout.height;
   c.fillStyle = t.line;
   c.fillRect(PAD, top, width - PAD * 2, 1);
-  const totals: [string, string, boolean][] = [
-    ['已选择', `${picked.length} 辆`, false],
-    ['研发点', `${number(picked.reduce((s, v) => s + (v.research_rp ?? 0), 0))} RP`, true],
-    ['购买银狮', `${number(picked.reduce((s, v) => s + (v.purchase_sl ?? 0), 0))} SL`, false],
+  const silver = silverTotal(picked);
+  const fullSilver = picked.reduce((s, v) => s + (v.purchase_sl ?? 0), 0);
+  const totals: { label: string; value: string; was?: string; icon?: Currency }[] = [
+    { label: '已选择', value: `${picked.length} 辆` },
+    { label: '研发点', value: number(picked.reduce((s, v) => s + (v.research_rp ?? 0), 0)), icon: 'rp' },
+    { label: '购买银狮', value: number(silver), was: silver < fullSilver ? number(fullSilver) : undefined, icon: 'sl' },
   ];
   let tx = PAD;
-  for (const [label, value, accent] of totals) {
+  for (const { label, value, was, icon } of totals) {
     c.fillStyle = t.secondary;
     c.font = `400 14px ${UI}`;
     c.fillText(label, tx, top + 22);
-    c.fillStyle = accent ? t.accent : t.text;
+    let end = tx;
+    if (was) {
+      c.font = `400 18px ${UI}`;
+      const ww = c.measureText(was).width;
+      c.fillText(was, end, top + 51);
+      c.fillRect(end, top + 62, ww, 1.4);
+      end += ww + 10;
+    }
+    c.fillStyle = was ? t.sale : icon === 'rp' ? t.accent : t.text;
     c.font = `700 26px ${UI}`;
-    c.fillText(value, tx, top + 44);
-    tx += Math.max(c.measureText(value).width, 90) + 56;
+    c.fillText(value, end, top + 44);
+    end += c.measureText(value).width;
+    const mark = icon && icons[icon];
+    if (mark) c.drawImage(mark, end + 7, top + 49, 25, 25);
+    tx = Math.max(end + (mark ? 32 : 0), tx + 90) + 56;
   }
   c.fillStyle = t.secondary;
   c.font = `400 13px ${UI}`;
@@ -387,6 +458,8 @@ type HandlerOptions = {
   fontDirs: string[];
   /** Folder for downloaded vehicle pictures. */
   pictureDir: string;
+  /** The current discounts (tools/update-sales.mjs); without the file the regular prices are drawn. */
+  salesFile?: string;
   fetcher?: typeof fetch;
   now?: () => number;
 };
@@ -461,8 +534,15 @@ export function createTreeImageHandler(options: HandlerOptions) {
     // Nations without a fleet have no naval tree files.
     if (!existsSync(join(release, `${query.country}-${query.type}.json`)))
       return reply({ code: 'NOT_FOUND', error: '这个国家没有该兵种的科技树。' }, 404);
+    let sales: Sales | null = null;
+    try {
+      const found = options.salesFile ? (JSON.parse(readFileSync(options.salesFile, 'utf8')) as Sales) : null;
+      if (found?.packs && found.units) sales = activeSales(found, now() / 1000);
+    } catch {
+      /* regular prices */
+    }
     const format = new URL(request.url).searchParams.get('format') === 'png' ? 'png' : 'jpeg';
-    const key = `${release}|${format}|${JSON.stringify(query)}|${new Date(now()).toDateString()}`;
+    const key = `${release}|${format}|${JSON.stringify(query)}|${new Date(now()).toDateString()}|${JSON.stringify([sales?.packs, sales?.units, sales?.all])}`;
     const headers = (type: string, extra: Record<string, string> = {}) => ({ 'Content-Type': type, 'Cache-Control': 'private, max-age=600', ...extra });
     const hit = results.get(key);
     if (hit) return new Response(hit.body, { headers: headers(hit.type, { 'X-Cache': 'HIT' }) });
@@ -488,6 +568,7 @@ export function createTreeImageHandler(options: HandlerOptions) {
         /* English names */
       }
       const country = countries.find((c) => c.code === query.country)!.name;
+      setSales(sales);
       const { canvas, selected } = await drawTreeImage(query, { tree: { ...tree, vehicles }, names, country, picture }, options.fontDirs);
       // A copy on its own ArrayBuffer, as Response bodies need.
       const body = new Uint8Array(format === 'png' ? await canvas.encode('png') : await canvas.encode('jpeg', 90));

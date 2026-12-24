@@ -79,3 +79,9 @@ test('the main gun shells come in the ground table format', () => {
   assert.ok(!missile.characteristics.some((c: { label: string }) => c.label === 'Maximum speed'));
 });
 
+test('gun handling is the main gun\u2019s when the page lists a missile first', () => {
+  const missile = `<div class="game-unit_weapon"><span class="game-unit_weapon-title">9M113 anti-tank guided missile</span>${line('Reload', '13 → 10 s')}<div class="game-unit_belts"></div></div>`;
+  const spec = parseGroundPage(html.replace('<div class="game-unit_weapon">', `${missile}<div class="game-unit_weapon">`), '100 mm 2A70 cannon');
+  assert.equal(spec.main_gun.name, '100 mm 2A70 cannon');
+  assert.deepEqual(spec.reload, { basic: 4, aces: 4, unit: 's' });
+});

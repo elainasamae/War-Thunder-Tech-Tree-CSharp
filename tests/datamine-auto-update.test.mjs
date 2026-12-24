@@ -46,6 +46,12 @@ test('the checks of every site data step accept the published data', () => {
   for (const step of SITE_DATA)
     for (const file of step.outputs) {
       // The historical fixture predates automatic official texture acquisition.
+      if (['shot/rounds/index.json', 'shot/xray/index.json'].includes(file) && !existsSync('Data/' + file)) {
+        // Generated model packs live outside the source checkout.
+        assert.equal(step.measure({}, file), 0);
+        assert.equal(step.measure({ sample: 'sample.glb' }, file), 1);
+        continue;
+      }
       if (file === 'maps/images.json' && !existsSync(`Data/${file}`)) {
         assert.equal(step.measure({ images: {} }, file), 0);
         continue;
@@ -111,7 +117,7 @@ test('site data steps run on copies of the live files and later steps keep earli
     await assert.rejects(buildSiteData(work, live, sha, steps), /SITE_DATA_FAILED break.mjs/);
     assert.equal(json(join(work, 'Data/shot/z.json')).datamine, 'b'.repeat(40));
     const built = await buildSiteData(work, live, sha, steps.filter(step => step.script !== 'break.mjs'));
-    assert.deepEqual(built, { files: ['y.json', 'shot/z.json'], assets: ['icons'] });
+    assert.deepEqual(built, { files: ['y.json', 'shot/z.json'], assets: ['icons'], skipped: [] });
     assert.deepEqual(Object.keys(json(join(work, 'Data/y.json')).vehicles), ['a', 'b', 'extra']);
     assert.deepEqual(json(join(live, 'y.json')).vehicles, { a: {}, b: {} });
   } finally {

@@ -233,7 +233,7 @@
       "mod_count": 13,
       "total_research_rp": 2970,
       "total_purchase_sl": 890,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "jp_type_t1_1941": {
       "vehicle": "Type T-1",
@@ -478,7 +478,7 @@
       "mod_count": 14,
       "total_research_rp": 2970,
       "total_purchase_sl": 905,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "jp_t14_class_mod02": {
       "vehicle": "Type T-14 (mod. 2)",
@@ -710,7 +710,7 @@
       "mod_count": 13,
       "total_research_rp": 3620,
       "total_purchase_sl": 167,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "jp_abtei_pr1": {
       "vehicle": "Soukou-Tei",
@@ -891,7 +891,7 @@
       "mod_count": 12,
       "total_research_rp": 4450,
       "total_purchase_sl": 2670,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "jp_type5_escortboat": {
       "vehicle": "Type 5",
@@ -1200,7 +1200,7 @@
       "mod_count": 17,
       "total_research_rp": 5920,
       "total_purchase_sl": 4470,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "jp_t14_class_mod01": {
       "vehicle": "Type T-14 (mod. 1)",
@@ -1432,7 +1432,7 @@
       "mod_count": 13,
       "total_research_rp": 4870,
       "total_purchase_sl": 485,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "jp_ujishima_msc": {
       "vehicle": "JDS Ujishima (MSC-655)",
@@ -1728,7 +1728,7 @@
       "mod_count": 16,
       "total_research_rp": 6950,
       "total_purchase_sl": 6730,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "jp_abtei_pr4": {
       "vehicle": "Soukou-Tei No.4",
@@ -2019,7 +2019,7 @@
       "mod_count": 16,
       "total_research_rp": 6950,
       "total_purchase_sl": 6730,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "jp_karotei_type2": {
       "vehicle": "Type 4 (mod. 2)",
@@ -2289,7 +2289,7 @@
       "mod_count": 15,
       "total_research_rp": 8410,
       "total_purchase_sl": 9400,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "jp_type38_1944": {
       "vehicle": "Type T-38",
@@ -2521,7 +2521,7 @@
       "mod_count": 13,
       "total_research_rp": 10300,
       "total_purchase_sl": 13910,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "jp_sehatei_mod1": {
       "vehicle": "Ha-Go (mod. 1)",
@@ -2830,7 +2830,7 @@
       "mod_count": 17,
       "total_research_rp": 13860,
       "total_purchase_sl": 20300,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "jp_type1_pt2": {
       "vehicle": "PT-802",
@@ -3075,7 +3075,7 @@
       "mod_count": 14,
       "total_research_rp": 13880,
       "total_purchase_sl": 19800,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "jp_kusen_tei_13_1942": {
       "vehicle": "Type K-8 No.13",
@@ -3355,16 +3355,15 @@
             {
               "mod_id": "ship_bomb_mortar",
               "name": "Bomb mortar",
-              "name_zh": "深水炸弹投射装置",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/ship_mortar.png",
               "tier": 4,
+              "column": 3,
               "research_display": null,
               "research_rp": null,
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
               "ge_cost": null,
-              "column": 3,
               "stores": {
                 "presets": [
                   "九五式爆雷 (抛射)",
@@ -3378,7 +3377,7 @@
       "mod_count": 17,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "jp_karotei_type4": {
       "vehicle": "Type 4 (mod. 4)",
@@ -3648,7 +3647,7 @@
       "mod_count": 15,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "jp_kusen_tei_13_1944": {
       "vehicle": "Type K-8 No.13 late",
@@ -3941,16 +3940,15 @@
             {
               "mod_id": "ship_bomb_mortar",
               "name": "Bomb mortar",
-              "name_zh": "深水炸弹投射装置",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/ship_mortar.png",
               "tier": 4,
+              "column": 3,
               "research_display": "1,300",
               "research_rp": 1300,
               "purchase_display": "2,100",
               "purchase_sl": 2100,
               "ge_display": "or 180",
               "ge_cost": 180,
-              "column": 3,
               "stores": {
                 "presets": [
                   "九五式爆雷 (抛射)",
@@ -3964,7 +3962,7 @@
       "mod_count": 18,
       "total_research_rp": 19710,
       "total_purchase_sl": 32400,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "jp_no1_ch2": {
       "vehicle": "Type K-3 No.1",
@@ -4308,7 +4306,7 @@
       "mod_count": 18,
       "total_research_rp": 26800,
       "total_purchase_sl": 50200,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "jp_t51b": {
       "vehicle": "Type T-51b",
@@ -4540,7 +4538,7 @@
       "mod_count": 13,
       "total_research_rp": 35900,
       "total_purchase_sl": 77800,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "jp_no4_ch8": {
       "vehicle": "Type K-7 No.4",
@@ -4868,16 +4866,15 @@
             {
               "mod_id": "ship_bomb_mortar",
               "name": "Bomb mortar",
-              "name_zh": "深水炸弹投射装置",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/ship_mortar.png",
               "tier": 4,
+              "column": 3,
               "research_display": "2,300",
               "research_rp": 2300,
               "purchase_display": "5,000",
               "purchase_sl": 5000,
               "ge_display": "or 220",
               "ge_cost": 220,
-              "column": 3,
               "stores": {
                 "presets": [
                   "九五式爆雷"
@@ -4903,7 +4900,7 @@
       "mod_count": 19,
       "total_research_rp": 35300,
       "total_purchase_sl": 76600,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "jp_pc301_kari_class": {
       "vehicle": "Kari",
@@ -5131,16 +5128,15 @@
             {
               "mod_id": "ship_bomb_mortar",
               "name": "Bomb mortar",
-              "name_zh": "深水炸弹投射装置",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/ship_mortar.png",
               "tier": 4,
+              "column": 2,
               "research_display": "3,700",
               "research_rp": 3700,
               "purchase_display": "7,900",
               "purchase_sl": 7900,
               "ge_display": "or 230",
               "ge_cost": 230,
-              "column": 2,
               "stores": {
                 "presets": [
                   "Mk 10 刺猬 反潜超口径迫击炮",
@@ -5158,7 +5154,7 @@
       "mod_count": 14,
       "total_research_rp": 45600,
       "total_purchase_sl": 97500,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "jp_type7_pt808": {
       "vehicle": "PT-808",
@@ -5403,7 +5399,7 @@
       "mod_count": 14,
       "total_research_rp": 55600,
       "total_purchase_sl": 107400,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "jp_type9_pt809": {
       "vehicle": "PT-809",
@@ -5616,7 +5612,7 @@
       "mod_count": 12,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "jp_t51a": {
       "vehicle": "Type T-51a",
@@ -5848,7 +5844,7 @@
       "mod_count": 13,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "jp_type_11_pt_15": {
       "vehicle": "PT-15",
@@ -6087,7 +6083,7 @@
       "mod_count": 14,
       "total_research_rp": 67100,
       "total_purchase_sl": 128700,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "jp_escort_chikugo_class": {
       "vehicle": "Chikugo",
@@ -6106,8 +6102,8 @@
               "research_rp": 8300,
               "purchase_display": "14,000",
               "purchase_sl": 14000,
-              "ge_display": "or 250",
-              "ge_cost": 250
+              "ge_display": "or 260",
+              "ge_cost": 260
             },
             {
               "mod_id": "new_ship_rudder",
@@ -6119,8 +6115,8 @@
               "research_rp": 6200,
               "purchase_display": "10,000",
               "purchase_sl": 10000,
-              "ge_display": "or 185",
-              "ge_cost": 185
+              "ge_display": "or 195",
+              "ge_cost": 195
             },
             {
               "mod_id": "new_ship_screw",
@@ -6132,8 +6128,8 @@
               "research_rp": 8300,
               "purchase_display": "14,000",
               "purchase_sl": 14000,
-              "ge_display": "or 250",
-              "ge_cost": 250
+              "ge_display": "or 260",
+              "ge_cost": 260
             },
             {
               "mod_id": "new_ship_engine",
@@ -6141,12 +6137,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_ship_engine.png",
               "tier": 4,
               "column": 1,
-              "research_display": "18,000",
-              "research_rp": 18000,
-              "purchase_display": "30,000",
-              "purchase_sl": 30000,
-              "ge_display": "or 530",
-              "ge_cost": 530
+              "research_display": "13,000",
+              "research_rp": 13000,
+              "purchase_display": "22,000",
+              "purchase_sl": 22000,
+              "ge_display": "or 410",
+              "ge_cost": 410
             }
           ]
         },
@@ -6163,8 +6159,8 @@
               "research_rp": 8300,
               "purchase_display": "14,000",
               "purchase_sl": 14000,
-              "ge_display": "or 250",
-              "ge_cost": 250
+              "ge_display": "or 260",
+              "ge_cost": 260
             },
             {
               "mod_id": "manual_ship_extinguisher",
@@ -6176,8 +6172,8 @@
               "research_rp": 6200,
               "purchase_display": "10,000",
               "purchase_sl": 10000,
-              "ge_display": "or 185",
-              "ge_cost": 185
+              "ge_display": "or 195",
+              "ge_cost": 195
             },
             {
               "mod_id": "ship_smoke_screen_system_mod",
@@ -6189,8 +6185,8 @@
               "research_rp": 6200,
               "purchase_display": "10,000",
               "purchase_sl": 10000,
-              "ge_display": "or 185",
-              "ge_cost": 185
+              "ge_display": "or 195",
+              "ge_cost": 195
             },
             {
               "mod_id": "ship_anti_fragmentation_protection",
@@ -6202,8 +6198,8 @@
               "research_rp": 8300,
               "purchase_display": "14,000",
               "purchase_sl": 14000,
-              "ge_display": "or 250",
-              "ge_cost": 250
+              "ge_display": "or 260",
+              "ge_cost": 260
             },
             {
               "mod_id": "ship_venting",
@@ -6215,8 +6211,8 @@
               "research_rp": 8300,
               "purchase_display": "14,000",
               "purchase_sl": 14000,
-              "ge_display": "or 250",
-              "ge_cost": 250
+              "ge_display": "or 260",
+              "ge_cost": 260
             },
             {
               "mod_id": "new_ship_pumps",
@@ -6224,12 +6220,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_ship_pumps.png",
               "tier": 4,
               "column": 1,
-              "research_display": "18,000",
-              "research_rp": 18000,
-              "purchase_display": "30,000",
-              "purchase_sl": 30000,
-              "ge_display": "or 530",
-              "ge_cost": 530
+              "research_display": "13,000",
+              "research_rp": 13000,
+              "purchase_display": "22,000",
+              "purchase_sl": 22000,
+              "ge_display": "or 410",
+              "ge_cost": 410
             },
             {
               "mod_id": "ship_ammo_wetting",
@@ -6237,12 +6233,26 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/ship_ammo_wetting.png",
               "tier": 4,
               "column": 2,
-              "research_display": "18,000",
-              "research_rp": 18000,
-              "purchase_display": "30,000",
-              "purchase_sl": 30000,
-              "ge_display": "or 530",
-              "ge_cost": 530
+              "research_display": "13,000",
+              "research_rp": 13000,
+              "purchase_display": "22,000",
+              "purchase_sl": 22000,
+              "ge_display": "or 410",
+              "ge_cost": 410
+            },
+            {
+              "mod_id": "ship_main_degaussing",
+              "name": "Degaussing Coils",
+              "name_zh": "Degaussing Coils",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_ship_engine.png",
+              "tier": 4,
+              "research_display": "13,000",
+              "research_rp": 13000,
+              "purchase_display": "22,000",
+              "purchase_sl": 22000,
+              "ge_display": "or 410",
+              "ge_cost": 410,
+              "column": 3
             }
           ]
         },
@@ -6259,8 +6269,8 @@
               "research_rp": 8300,
               "purchase_display": "14,000",
               "purchase_sl": 14000,
-              "ge_display": "or 250",
-              "ge_cost": 250,
+              "ge_display": "or 260",
+              "ge_cost": 260,
               "ammunition": [
                 {
                   "weapon": "76 毫米 3 英寸/50 Mk 33 舰炮",
@@ -6285,8 +6295,8 @@
               "research_rp": 8300,
               "purchase_display": "14,000",
               "purchase_sl": 14000,
-              "ge_display": "or 250",
-              "ge_cost": 250,
+              "ge_display": "or 260",
+              "ge_cost": 260,
               "ammunition": [
                 {
                   "weapon": "40 毫米/56 博福斯 Mk 1 防空炮座",
@@ -6314,8 +6324,8 @@
               "research_rp": 6200,
               "purchase_display": "10,000",
               "purchase_sl": 10000,
-              "ge_display": "or 185",
-              "ge_cost": 185
+              "ge_display": "or 195",
+              "ge_cost": 195
             },
             {
               "mod_id": "76mm_usa_AA_radio_fuze_ammo_pack",
@@ -6327,8 +6337,8 @@
               "research_rp": 6200,
               "purchase_display": "10,000",
               "purchase_sl": 10000,
-              "ge_display": "or 185",
-              "ge_cost": 185,
+              "ge_display": "or 195",
+              "ge_cost": 195,
               "ammunition": [
                 {
                   "weapon": "76 毫米 3 英寸/50 Mk 33 舰炮",
@@ -6353,8 +6363,8 @@
               "research_rp": 6200,
               "purchase_display": "10,000",
               "purchase_sl": 10000,
-              "ge_display": "or 185",
-              "ge_cost": 185,
+              "ge_display": "or 195",
+              "ge_cost": 195,
               "ammunition": [
                 {
                   "weapon": "40 毫米/56 博福斯 Mk 1 防空炮座",
@@ -6382,8 +6392,8 @@
               "research_rp": 8300,
               "purchase_display": "14,000",
               "purchase_sl": 14000,
-              "ge_display": "or 250",
-              "ge_cost": 250
+              "ge_display": "or 260",
+              "ge_cost": 260
             },
             {
               "mod_id": "ship_rangefinder",
@@ -6395,16 +6405,16 @@
               "research_rp": 8300,
               "purchase_display": "14,000",
               "purchase_sl": 14000,
-              "ge_display": "or 250",
-              "ge_cost": 250
+              "ge_display": "or 260",
+              "ge_cost": 260
             }
           ]
         }
       ],
-      "mod_count": 18,
-      "total_research_rp": 165900,
-      "total_purchase_sl": 276000,
-      "game_version": "2.60.0.29"
+      "mod_count": 19,
+      "total_research_rp": 163900,
+      "total_purchase_sl": 274000,
+      "game_version": "2.63.0.32"
     },
     "jp_escort_ikazuchi_class": {
       "vehicle": "Ikazuchi",
@@ -6423,8 +6433,8 @@
               "research_rp": 8300,
               "purchase_display": "14,000",
               "purchase_sl": 14000,
-              "ge_display": "or 270",
-              "ge_cost": 270
+              "ge_display": "or 290",
+              "ge_cost": 290
             },
             {
               "mod_id": "new_ship_rudder",
@@ -6436,8 +6446,8 @@
               "research_rp": 6200,
               "purchase_display": "10,000",
               "purchase_sl": 10000,
-              "ge_display": "or 200",
-              "ge_cost": 200
+              "ge_display": "or 210",
+              "ge_cost": 210
             },
             {
               "mod_id": "new_ship_screw",
@@ -6449,8 +6459,8 @@
               "research_rp": 6900,
               "purchase_display": "11,000",
               "purchase_sl": 11000,
-              "ge_display": "or 230",
-              "ge_cost": 230
+              "ge_display": "or 240",
+              "ge_cost": 240
             },
             {
               "mod_id": "new_ship_engine",
@@ -6458,12 +6468,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_ship_engine.png",
               "tier": 4,
               "column": 1,
-              "research_display": "13,000",
-              "research_rp": 13000,
-              "purchase_display": "22,000",
-              "purchase_sl": 22000,
-              "ge_display": "or 430",
-              "ge_cost": 430
+              "research_display": "11,000",
+              "research_rp": 11000,
+              "purchase_display": "18,000",
+              "purchase_sl": 18000,
+              "ge_display": "or 380",
+              "ge_cost": 380
             }
           ]
         },
@@ -6480,8 +6490,8 @@
               "research_rp": 8300,
               "purchase_display": "14,000",
               "purchase_sl": 14000,
-              "ge_display": "or 270",
-              "ge_cost": 270
+              "ge_display": "or 290",
+              "ge_cost": 290
             },
             {
               "mod_id": "manual_ship_extinguisher",
@@ -6493,8 +6503,8 @@
               "research_rp": 6200,
               "purchase_display": "10,000",
               "purchase_sl": 10000,
-              "ge_display": "or 200",
-              "ge_cost": 200
+              "ge_display": "or 210",
+              "ge_cost": 210
             },
             {
               "mod_id": "ship_smoke_screen_system_mod",
@@ -6506,8 +6516,8 @@
               "research_rp": 6200,
               "purchase_display": "10,000",
               "purchase_sl": 10000,
-              "ge_display": "or 200",
-              "ge_cost": 200
+              "ge_display": "or 210",
+              "ge_cost": 210
             },
             {
               "mod_id": "ship_anti_fragmentation_protection",
@@ -6519,8 +6529,8 @@
               "research_rp": 6900,
               "purchase_display": "11,000",
               "purchase_sl": 11000,
-              "ge_display": "or 230",
-              "ge_cost": 230
+              "ge_display": "or 240",
+              "ge_cost": 240
             },
             {
               "mod_id": "ship_venting",
@@ -6532,8 +6542,8 @@
               "research_rp": 6900,
               "purchase_display": "11,000",
               "purchase_sl": 11000,
-              "ge_display": "or 230",
-              "ge_cost": 230
+              "ge_display": "or 240",
+              "ge_cost": 240
             },
             {
               "mod_id": "new_ship_pumps",
@@ -6541,12 +6551,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_ship_pumps.png",
               "tier": 4,
               "column": 1,
-              "research_display": "13,000",
-              "research_rp": 13000,
-              "purchase_display": "22,000",
-              "purchase_sl": 22000,
-              "ge_display": "or 430",
-              "ge_cost": 430
+              "research_display": "11,000",
+              "research_rp": 11000,
+              "purchase_display": "18,000",
+              "purchase_sl": 18000,
+              "ge_display": "or 380",
+              "ge_cost": 380
             },
             {
               "mod_id": "ship_ammo_wetting",
@@ -6554,12 +6564,26 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/ship_ammo_wetting.png",
               "tier": 4,
               "column": 2,
-              "research_display": "13,000",
-              "research_rp": 13000,
-              "purchase_display": "22,000",
-              "purchase_sl": 22000,
-              "ge_display": "or 430",
-              "ge_cost": 430
+              "research_display": "11,000",
+              "research_rp": 11000,
+              "purchase_display": "18,000",
+              "purchase_sl": 18000,
+              "ge_display": "or 380",
+              "ge_cost": 380
+            },
+            {
+              "mod_id": "ship_main_degaussing",
+              "name": "Degaussing Coils",
+              "name_zh": "Degaussing Coils",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_ship_engine.png",
+              "tier": 4,
+              "research_display": "11,000",
+              "research_rp": 11000,
+              "purchase_display": "18,000",
+              "purchase_sl": 18000,
+              "ge_display": "or 380",
+              "ge_cost": 380,
+              "column": 3
             }
           ]
         },
@@ -6576,8 +6600,8 @@
               "research_rp": 8300,
               "purchase_display": "14,000",
               "purchase_sl": 14000,
-              "ge_display": "or 270",
-              "ge_cost": 270,
+              "ge_display": "or 290",
+              "ge_cost": 290,
               "ammunition": [
                 {
                   "weapon": "76 毫米 3 英寸/50 Mk 33 舰炮",
@@ -6602,8 +6626,8 @@
               "research_rp": 8300,
               "purchase_display": "14,000",
               "purchase_sl": 14000,
-              "ge_display": "or 270",
-              "ge_cost": 270,
+              "ge_display": "or 290",
+              "ge_cost": 290,
               "ammunition": [
                 {
                   "weapon": "40 毫米/56 博福斯 Mk 1 防空炮座",
@@ -6631,8 +6655,8 @@
               "research_rp": 6200,
               "purchase_display": "10,000",
               "purchase_sl": 10000,
-              "ge_display": "or 200",
-              "ge_cost": 200
+              "ge_display": "or 210",
+              "ge_cost": 210
             },
             {
               "mod_id": "76mm_usa_AA_radio_fuze_ammo_pack",
@@ -6644,8 +6668,8 @@
               "research_rp": 6200,
               "purchase_display": "10,000",
               "purchase_sl": 10000,
-              "ge_display": "or 200",
-              "ge_cost": 200,
+              "ge_display": "or 210",
+              "ge_cost": 210,
               "ammunition": [
                 {
                   "weapon": "76 毫米 3 英寸/50 Mk 33 舰炮",
@@ -6670,8 +6694,8 @@
               "research_rp": 6200,
               "purchase_display": "10,000",
               "purchase_sl": 10000,
-              "ge_display": "or 200",
-              "ge_cost": 200,
+              "ge_display": "or 210",
+              "ge_cost": 210,
               "ammunition": [
                 {
                   "weapon": "40 毫米/56 博福斯 Mk 1 防空炮座",
@@ -6699,8 +6723,8 @@
               "research_rp": 6900,
               "purchase_display": "11,000",
               "purchase_sl": 11000,
-              "ge_display": "or 230",
-              "ge_cost": 230
+              "ge_display": "or 240",
+              "ge_cost": 240
             },
             {
               "mod_id": "ship_rangefinder",
@@ -6712,8 +6736,8 @@
               "research_rp": 6900,
               "purchase_display": "11,000",
               "purchase_sl": 11000,
-              "ge_display": "or 230",
-              "ge_cost": 230
+              "ge_display": "or 240",
+              "ge_cost": 240
             },
             {
               "mod_id": "ship_depth_charge",
@@ -6725,8 +6749,8 @@
               "research_rp": 6900,
               "purchase_display": "11,000",
               "purchase_sl": 11000,
-              "ge_display": "or 230",
-              "ge_cost": 230,
+              "ge_display": "or 240",
+              "ge_cost": 240,
               "stores": {
                 "presets": [
                   "Mk 9 深水炸弹"
@@ -6736,16 +6760,15 @@
             {
               "mod_id": "ship_bomb_mortar",
               "name": "Bomb mortar",
-              "name_zh": "深水炸弹投射装置",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/ship_mortar.png",
               "tier": 4,
-              "research_display": "13,000",
-              "research_rp": 13000,
-              "purchase_display": "22,000",
-              "purchase_sl": 22000,
-              "ge_display": "or 430",
-              "ge_cost": 430,
               "column": 3,
+              "research_display": "11,000",
+              "research_rp": 11000,
+              "purchase_display": "18,000",
+              "purchase_sl": 18000,
+              "ge_display": "or 380",
+              "ge_cost": 380,
               "stores": {
                 "presets": [
                   "Mk 10 刺猬 反潜超口径迫击炮",
@@ -6757,10 +6780,10 @@
           ]
         }
       ],
-      "mod_count": 20,
-      "total_research_rp": 163800,
-      "total_purchase_sl": 270000,
-      "game_version": "2.60.0.29"
+      "mod_count": 21,
+      "total_research_rp": 166800,
+      "total_purchase_sl": 272000,
+      "game_version": "2.63.0.32"
     },
     "jp_escort_akebono_class": {
       "vehicle": "Akebono",
@@ -6916,6 +6939,20 @@
               "purchase_sl": null,
               "ge_display": null,
               "ge_cost": null
+            },
+            {
+              "mod_id": "ship_main_degaussing",
+              "name": "Degaussing Coils",
+              "name_zh": "Degaussing Coils",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_ship_engine.png",
+              "tier": 4,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "column": 3
             }
           ]
         },
@@ -7092,16 +7129,15 @@
             {
               "mod_id": "ship_bomb_mortar",
               "name": "Bomb mortar",
-              "name_zh": "深水炸弹投射装置",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/ship_mortar.png",
               "tier": 4,
+              "column": 3,
               "research_display": null,
               "research_rp": null,
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
               "ge_cost": null,
-              "column": 3,
               "stores": {
                 "presets": [
                   "Mk 10 刺猬 反潜超口径迫击炮 + Mk 6 深水炸弹抛射器",
@@ -7112,10 +7148,10 @@
           ]
         }
       ],
-      "mod_count": 20,
+      "mod_count": 21,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "jp_pg02": {
       "vehicle": "PG 02",
@@ -7391,7 +7427,7 @@
       "mod_count": 14,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "jp_escort_hiburi_class_syonan": {
       "vehicle": "Syonan",
@@ -7671,16 +7707,15 @@
             {
               "mod_id": "ship_bomb_mortar",
               "name": "Bomb mortar",
-              "name_zh": "深水炸弹投射装置",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/ship_mortar.png",
               "tier": 4,
+              "column": 3,
               "research_display": "15,000",
               "research_rp": 15000,
               "purchase_display": "24,000",
               "purchase_sl": 24000,
               "ge_display": "or 400",
               "ge_cost": 400,
-              "column": 3,
               "stores": {
                 "presets": [
                   "九五式爆雷 (抛射)",
@@ -7694,7 +7729,7 @@
       "mod_count": 17,
       "total_research_rp": 186000,
       "total_purchase_sl": 295000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "jp_destroyer_isuzu": {
       "vehicle": "Isuzu",
@@ -7713,8 +7748,8 @@
               "research_rp": 16000,
               "purchase_display": "25,000",
               "purchase_sl": 25000,
-              "ge_display": "or 350",
-              "ge_cost": 350
+              "ge_display": "or 370",
+              "ge_cost": 370
             },
             {
               "mod_id": "new_ship_rudder",
@@ -7726,8 +7761,8 @@
               "research_rp": 13000,
               "purchase_display": "20,000",
               "purchase_sl": 20000,
-              "ge_display": "or 280",
-              "ge_cost": 280
+              "ge_display": "or 300",
+              "ge_cost": 300
             },
             {
               "mod_id": "new_ship_screw",
@@ -7739,8 +7774,8 @@
               "research_rp": 12000,
               "purchase_display": "19,000",
               "purchase_sl": 19000,
-              "ge_display": "or 260",
-              "ge_cost": 260
+              "ge_display": "or 280",
+              "ge_cost": 280
             },
             {
               "mod_id": "new_ship_engine",
@@ -7748,12 +7783,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_ship_engine.png",
               "tier": 4,
               "column": 1,
-              "research_display": "19,000",
-              "research_rp": 19000,
-              "purchase_display": "29,000",
-              "purchase_sl": 29000,
-              "ge_display": "or 420",
-              "ge_cost": 420
+              "research_display": "16,000",
+              "research_rp": 16000,
+              "purchase_display": "25,000",
+              "purchase_sl": 25000,
+              "ge_display": "or 370",
+              "ge_cost": 370
             }
           ]
         },
@@ -7770,8 +7805,8 @@
               "research_rp": 16000,
               "purchase_display": "25,000",
               "purchase_sl": 25000,
-              "ge_display": "or 350",
-              "ge_cost": 350
+              "ge_display": "or 370",
+              "ge_cost": 370
             },
             {
               "mod_id": "manual_ship_extinguisher",
@@ -7783,8 +7818,8 @@
               "research_rp": 13000,
               "purchase_display": "20,000",
               "purchase_sl": 20000,
-              "ge_display": "or 280",
-              "ge_cost": 280
+              "ge_display": "or 300",
+              "ge_cost": 300
             },
             {
               "mod_id": "ship_smoke_screen_system_mod",
@@ -7796,8 +7831,8 @@
               "research_rp": 13000,
               "purchase_display": "20,000",
               "purchase_sl": 20000,
-              "ge_display": "or 280",
-              "ge_cost": 280
+              "ge_display": "or 300",
+              "ge_cost": 300
             },
             {
               "mod_id": "ship_anti_fragmentation_protection",
@@ -7809,8 +7844,8 @@
               "research_rp": 12000,
               "purchase_display": "19,000",
               "purchase_sl": 19000,
-              "ge_display": "or 260",
-              "ge_cost": 260
+              "ge_display": "or 280",
+              "ge_cost": 280
             },
             {
               "mod_id": "ship_venting",
@@ -7822,8 +7857,8 @@
               "research_rp": 12000,
               "purchase_display": "19,000",
               "purchase_sl": 19000,
-              "ge_display": "or 260",
-              "ge_cost": 260
+              "ge_display": "or 280",
+              "ge_cost": 280
             },
             {
               "mod_id": "new_ship_pumps",
@@ -7831,12 +7866,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_ship_pumps.png",
               "tier": 4,
               "column": 1,
-              "research_display": "19,000",
-              "research_rp": 19000,
-              "purchase_display": "29,000",
-              "purchase_sl": 29000,
-              "ge_display": "or 420",
-              "ge_cost": 420
+              "research_display": "16,000",
+              "research_rp": 16000,
+              "purchase_display": "25,000",
+              "purchase_sl": 25000,
+              "ge_display": "or 370",
+              "ge_cost": 370
             },
             {
               "mod_id": "ship_ammo_wetting",
@@ -7844,12 +7879,26 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/ship_ammo_wetting.png",
               "tier": 4,
               "column": 2,
-              "research_display": "19,000",
-              "research_rp": 19000,
-              "purchase_display": "29,000",
-              "purchase_sl": 29000,
-              "ge_display": "or 420",
-              "ge_cost": 420
+              "research_display": "16,000",
+              "research_rp": 16000,
+              "purchase_display": "25,000",
+              "purchase_sl": 25000,
+              "ge_display": "or 370",
+              "ge_cost": 370
+            },
+            {
+              "mod_id": "ship_main_degaussing",
+              "name": "Degaussing Coils",
+              "name_zh": "Degaussing Coils",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_ship_engine.png",
+              "tier": 4,
+              "research_display": "16,000",
+              "research_rp": 16000,
+              "purchase_display": "25,000",
+              "purchase_sl": 25000,
+              "ge_display": "or 370",
+              "ge_cost": 370,
+              "column": 3
             }
           ]
         },
@@ -7866,8 +7915,8 @@
               "research_rp": 16000,
               "purchase_display": "25,000",
               "purchase_sl": 25000,
-              "ge_display": "or 350",
-              "ge_cost": 350,
+              "ge_display": "or 370",
+              "ge_cost": 370,
               "ammunition": [
                 {
                   "weapon": "76 毫米 3 英寸/50 Mk 33 舰炮",
@@ -7892,8 +7941,8 @@
               "research_rp": 13000,
               "purchase_display": "20,000",
               "purchase_sl": 20000,
-              "ge_display": "or 280",
-              "ge_cost": 280,
+              "ge_display": "or 300",
+              "ge_cost": 300,
               "ammunition": [
                 {
                   "weapon": "76 毫米 3 英寸/50 Mk 33 舰炮",
@@ -7918,8 +7967,8 @@
               "research_rp": 12000,
               "purchase_display": "19,000",
               "purchase_sl": 19000,
-              "ge_display": "or 260",
-              "ge_cost": 260
+              "ge_display": "or 280",
+              "ge_cost": 280
             },
             {
               "mod_id": "new_main_caliber_turrets",
@@ -7931,8 +7980,8 @@
               "research_rp": 12000,
               "purchase_display": "19,000",
               "purchase_sl": 19000,
-              "ge_display": "or 260",
-              "ge_cost": 260
+              "ge_display": "or 280",
+              "ge_cost": 280
             },
             {
               "mod_id": "ship_bomb_mortar",
@@ -7940,12 +7989,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/ship_mortar.png",
               "tier": 4,
               "column": 1,
-              "research_display": "19,000",
-              "research_rp": 19000,
-              "purchase_display": "29,000",
-              "purchase_sl": 29000,
-              "ge_display": "or 420",
-              "ge_cost": 420,
+              "research_display": "16,000",
+              "research_rp": 16000,
+              "purchase_display": "25,000",
+              "purchase_sl": 25000,
+              "ge_display": "or 370",
+              "ge_cost": 370,
               "stores": {
                 "presets": [
                   "Mk 6 深水炸弹抛射器",
@@ -7958,10 +8007,10 @@
           ]
         }
       ],
-      "mod_count": 16,
-      "total_research_rp": 236000,
-      "total_purchase_sl": 366000,
-      "game_version": "2.60.0.29"
+      "mod_count": 17,
+      "total_research_rp": 240000,
+      "total_purchase_sl": 375000,
+      "game_version": "2.63.0.32"
     },
     "jp_yuri_class_asagao": {
       "vehicle": "Asagao (YTE-01)",
@@ -8270,7 +8319,7 @@
       "mod_count": 17,
       "total_research_rp": 209400,
       "total_purchase_sl": 335000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "jp_destroyer_ayanami": {
       "vehicle": "JDS Ayanami (DD-103)",
@@ -8289,8 +8338,8 @@
               "research_rp": 19000,
               "purchase_display": "28,000",
               "purchase_sl": 28000,
-              "ge_display": "or 370",
-              "ge_cost": 370
+              "ge_display": "or 390",
+              "ge_cost": 390
             },
             {
               "mod_id": "new_ship_rudder",
@@ -8302,8 +8351,8 @@
               "research_rp": 16000,
               "purchase_display": "24,000",
               "purchase_sl": 24000,
-              "ge_display": "or 310",
-              "ge_cost": 310
+              "ge_display": "or 330",
+              "ge_cost": 330
             },
             {
               "mod_id": "new_ship_screw",
@@ -8315,8 +8364,8 @@
               "research_rp": 14000,
               "purchase_display": "21,000",
               "purchase_sl": 21000,
-              "ge_display": "or 270",
-              "ge_cost": 270
+              "ge_display": "or 290",
+              "ge_cost": 290
             },
             {
               "mod_id": "new_ship_engine",
@@ -8324,12 +8373,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_ship_engine.png",
               "tier": 4,
               "column": 1,
-              "research_display": "23,000",
-              "research_rp": 23000,
-              "purchase_display": "34,000",
-              "purchase_sl": 34000,
-              "ge_display": "or 450",
-              "ge_cost": 450
+              "research_display": "19,000",
+              "research_rp": 19000,
+              "purchase_display": "28,000",
+              "purchase_sl": 28000,
+              "ge_display": "or 390",
+              "ge_cost": 390
             }
           ]
         },
@@ -8346,8 +8395,8 @@
               "research_rp": 19000,
               "purchase_display": "28,000",
               "purchase_sl": 28000,
-              "ge_display": "or 370",
-              "ge_cost": 370
+              "ge_display": "or 390",
+              "ge_cost": 390
             },
             {
               "mod_id": "manual_ship_extinguisher",
@@ -8359,8 +8408,8 @@
               "research_rp": 16000,
               "purchase_display": "24,000",
               "purchase_sl": 24000,
-              "ge_display": "or 310",
-              "ge_cost": 310
+              "ge_display": "or 330",
+              "ge_cost": 330
             },
             {
               "mod_id": "ship_smoke_screen_system_mod",
@@ -8372,8 +8421,8 @@
               "research_rp": 16000,
               "purchase_display": "24,000",
               "purchase_sl": 24000,
-              "ge_display": "or 310",
-              "ge_cost": 310
+              "ge_display": "or 330",
+              "ge_cost": 330
             },
             {
               "mod_id": "ship_anti_fragmentation_protection",
@@ -8385,8 +8434,8 @@
               "research_rp": 14000,
               "purchase_display": "21,000",
               "purchase_sl": 21000,
-              "ge_display": "or 270",
-              "ge_cost": 270
+              "ge_display": "or 290",
+              "ge_cost": 290
             },
             {
               "mod_id": "ship_venting",
@@ -8398,8 +8447,8 @@
               "research_rp": 14000,
               "purchase_display": "21,000",
               "purchase_sl": 21000,
-              "ge_display": "or 270",
-              "ge_cost": 270
+              "ge_display": "or 290",
+              "ge_cost": 290
             },
             {
               "mod_id": "new_ship_pumps",
@@ -8407,12 +8456,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_ship_pumps.png",
               "tier": 4,
               "column": 1,
-              "research_display": "23,000",
-              "research_rp": 23000,
-              "purchase_display": "34,000",
-              "purchase_sl": 34000,
-              "ge_display": "or 450",
-              "ge_cost": 450
+              "research_display": "19,000",
+              "research_rp": 19000,
+              "purchase_display": "28,000",
+              "purchase_sl": 28000,
+              "ge_display": "or 390",
+              "ge_cost": 390
             },
             {
               "mod_id": "ship_ammo_wetting",
@@ -8420,12 +8469,26 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/ship_ammo_wetting.png",
               "tier": 4,
               "column": 2,
-              "research_display": "23,000",
-              "research_rp": 23000,
-              "purchase_display": "34,000",
-              "purchase_sl": 34000,
-              "ge_display": "or 450",
-              "ge_cost": 450
+              "research_display": "19,000",
+              "research_rp": 19000,
+              "purchase_display": "28,000",
+              "purchase_sl": 28000,
+              "ge_display": "or 390",
+              "ge_cost": 390
+            },
+            {
+              "mod_id": "ship_main_degaussing",
+              "name": "Degaussing Coils",
+              "name_zh": "Degaussing Coils",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_ship_engine.png",
+              "tier": 4,
+              "research_display": "19,000",
+              "research_rp": 19000,
+              "purchase_display": "28,000",
+              "purchase_sl": 28000,
+              "ge_display": "or 390",
+              "ge_cost": 390,
+              "column": 3
             }
           ]
         },
@@ -8442,8 +8505,8 @@
               "research_rp": 19000,
               "purchase_display": "28,000",
               "purchase_sl": 28000,
-              "ge_display": "or 370",
-              "ge_cost": 370,
+              "ge_display": "or 390",
+              "ge_cost": 390,
               "ammunition": [
                 {
                   "weapon": "76 毫米 3 英寸/50 Mk 33 舰炮",
@@ -8468,8 +8531,8 @@
               "research_rp": 16000,
               "purchase_display": "24,000",
               "purchase_sl": 24000,
-              "ge_display": "or 310",
-              "ge_cost": 310,
+              "ge_display": "or 330",
+              "ge_cost": 330,
               "ammunition": [
                 {
                   "weapon": "76 毫米 3 英寸/50 Mk 33 舰炮",
@@ -8494,8 +8557,8 @@
               "research_rp": 14000,
               "purchase_display": "21,000",
               "purchase_sl": 21000,
-              "ge_display": "or 270",
-              "ge_cost": 270
+              "ge_display": "or 290",
+              "ge_cost": 290
             },
             {
               "mod_id": "new_main_caliber_turrets",
@@ -8507,8 +8570,8 @@
               "research_rp": 14000,
               "purchase_display": "21,000",
               "purchase_sl": 21000,
-              "ge_display": "or 270",
-              "ge_cost": 270
+              "ge_display": "or 290",
+              "ge_cost": 290
             },
             {
               "mod_id": "ship_bomb_mortar",
@@ -8516,12 +8579,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/ship_mortar.png",
               "tier": 4,
               "column": 1,
-              "research_display": "23,000",
-              "research_rp": 23000,
-              "purchase_display": "34,000",
-              "purchase_sl": 34000,
-              "ge_display": "or 450",
-              "ge_cost": 450,
+              "research_display": "19,000",
+              "research_rp": 19000,
+              "purchase_display": "28,000",
+              "purchase_sl": 28000,
+              "ge_display": "or 390",
+              "ge_cost": 390,
               "stores": {
                 "presets": [
                   "Mk 10 刺猬 反潜超口径迫击炮",
@@ -8532,10 +8595,10 @@
           ]
         }
       ],
-      "mod_count": 16,
-      "total_research_rp": 283000,
-      "total_purchase_sl": 421000,
-      "game_version": "2.60.0.29"
+      "mod_count": 17,
+      "total_research_rp": 286000,
+      "total_purchase_sl": 425000,
+      "game_version": "2.63.0.32"
     },
     "jp_destroyer_chidori": {
       "vehicle": "Chidori",
@@ -8881,16 +8944,15 @@
             {
               "mod_id": "ship_bomb_mortar",
               "name": "Bomb mortar",
-              "name_zh": "深水炸弹投射装置",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/ship_mortar.png",
               "tier": 4,
+              "column": 4,
               "research_display": "16,000",
               "research_rp": 16000,
               "purchase_display": "25,000",
               "purchase_sl": 25000,
               "ge_display": "or 460",
               "ge_cost": 460,
-              "column": 4,
               "stores": {
                 "presets": [
                   "九五式爆雷 (抛射)",
@@ -8906,7 +8968,7 @@
       "mod_count": 21,
       "total_research_rp": 242000,
       "total_purchase_sl": 375000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "jp_escort_hiburi_class_shisaka": {
       "vehicle": "Shisaka",
@@ -9186,16 +9248,15 @@
             {
               "mod_id": "ship_bomb_mortar",
               "name": "Bomb mortar",
-              "name_zh": "深水炸弹投射装置",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/ship_mortar.png",
               "tier": 4,
+              "column": 3,
               "research_display": "15,000",
               "research_rp": 15000,
               "purchase_display": "24,000",
               "purchase_sl": 24000,
               "ge_display": "or 400",
               "ge_cost": 400,
-              "column": 3,
               "stores": {
                 "presets": [
                   "九五式爆雷 (抛射)",
@@ -9209,7 +9270,7 @@
       "mod_count": 17,
       "total_research_rp": 186000,
       "total_purchase_sl": 295000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     }
   }
 }

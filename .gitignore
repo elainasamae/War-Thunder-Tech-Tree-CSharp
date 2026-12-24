@@ -23,3 +23,26 @@ Desktop.ini
 /.vscode/
 __pycache__/
 *.py[cod]
+
+# Local build caches, credentials and replay state
+**/node_modules/
+/tmp/
+.ruff_cache/
+*.wrpl
+*.pem
+*.key
+*.p12
+*.pfx
+*.bak
+*.bak-*
+*.sqlite*
+*.db
+**/google-sa.json
+**/service-account*.json
+**/api-keys.json
+**/market-token.json
+**/replay-session.json
+**/replay-download-budget.json
+**/credentials.json
+**/cookies.txt
+**/cookies.json

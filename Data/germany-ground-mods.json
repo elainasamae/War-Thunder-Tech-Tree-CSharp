@@ -4,7 +4,7 @@
   "scope": "Per-vehicle modification (mod) lists with research costs",
   "vehicles": {
     "germ_9a33bm3": {
-      "vehicle": "Osa-AK",
+      "vehicle": "◊Osa-AK",
       "source_url": "https://wiki.warthunder.com/unit/germ_9a33bm3",
       "categories": [
         {
@@ -195,10 +195,10 @@
       "mod_count": 13,
       "total_research_rp": 272100,
       "total_purchase_sl": 459000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_9a35_m": {
-      "vehicle": "Strela-10M",
+      "vehicle": "◊Strela-10M",
       "source_url": "https://wiki.warthunder.com/unit/germ_9a35_m",
       "categories": [
         {
@@ -415,7 +415,7 @@
       "mod_count": 15,
       "total_research_rp": 272100,
       "total_purchase_sl": 459000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_a7v": {
       "vehicle": "A7V",
@@ -609,7 +609,7 @@
       "mod_count": 13,
       "total_research_rp": 2970,
       "total_purchase_sl": 890,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_amd_35_kwk": {
       "vehicle": "P204(f) KwK 38",
@@ -829,7 +829,7 @@
       "mod_count": 14,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_amd_35_kwk39": {
       "vehicle": "P204(f) KwK 39/1",
@@ -1101,7 +1101,7 @@
       "mod_count": 17,
       "total_research_rp": 6950,
       "total_purchase_sl": 6750,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_begleitpanzer_57": {
       "vehicle": "Begleitpanzer 57",
@@ -1438,7 +1438,7 @@
       "mod_count": 21,
       "total_research_rp": 159200,
       "total_purchase_sl": 264400,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_beutepanzer_mk_iv": {
       "vehicle": "Beutepanzer IV",
@@ -1632,7 +1632,7 @@
       "mod_count": 13,
       "total_research_rp": 2970,
       "total_purchase_sl": 890,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_bmp_1_ddr": {
       "vehicle": "SPz BMP-1",
@@ -1878,7 +1878,7 @@
       "mod_count": 17,
       "total_research_rp": 87600,
       "total_purchase_sl": 146700,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_boxer_3105": {
       "vehicle": "Boxer MGS",
@@ -2228,7 +2228,7 @@
       "mod_count": 22,
       "total_research_rp": 210500,
       "total_purchase_sl": 354000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_boxer_swatrinf": {
       "vehicle": "sWaTrgInf",
@@ -2578,7 +2578,7 @@
       "mod_count": 22,
       "total_research_rp": 253200,
       "total_purchase_sl": 412000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_erprobungstrager_3_achs_turm": {
       "vehicle": "Turm III",
@@ -2824,7 +2824,7 @@
       "mod_count": 15,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_flakpanzer_38t_gepard": {
       "vehicle": "Flakpanzer 38",
@@ -3096,7 +3096,8 @@
       ],
       "mod_count": 16,
       "total_research_rp": 4430,
-      "total_purchase_sl": 2680
+      "total_purchase_sl": 2680,
+      "game_version": "2.63.0.32"
     },
     "germ_flakpanzer_i_ausf_a": {
       "vehicle": "Flakpanzer I",
@@ -3368,7 +3369,8 @@
       ],
       "mod_count": 16,
       "total_research_rp": 2985,
-      "total_purchase_sl": 905
+      "total_purchase_sl": 905,
+      "game_version": "2.63.0.32"
     },
     "germ_flakpanzer_iv_kugelblitz": {
       "vehicle": "Kugelblitz",
@@ -3387,8 +3389,8 @@
               "research_rp": 3100,
               "purchase_display": "5,200",
               "purchase_sl": 5200,
-              "ge_display": "or 160",
-              "ge_cost": 160
+              "ge_display": "or 170",
+              "ge_cost": 170
             },
             {
               "mod_id": "new_tank_suspension",
@@ -3400,8 +3402,8 @@
               "research_rp": 2800,
               "purchase_display": "4,700",
               "purchase_sl": 4700,
-              "ge_display": "or 145",
-              "ge_cost": 145
+              "ge_display": "or 155",
+              "ge_cost": 155
             },
             {
               "mod_id": "new_tank_brakes",
@@ -3413,8 +3415,8 @@
               "research_rp": 2800,
               "purchase_display": "4,700",
               "purchase_sl": 4700,
-              "ge_display": "or 145",
-              "ge_cost": 145
+              "ge_display": "or 155",
+              "ge_cost": 155
             },
             {
               "mod_id": "new_tank_filter",
@@ -3422,12 +3424,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_filter.png",
               "tier": 3,
               "column": 1,
-              "research_display": "5,100",
-              "research_rp": 5100,
-              "purchase_display": "8,500",
-              "purchase_sl": 8500,
-              "ge_display": "or 260",
-              "ge_cost": 260
+              "research_display": "3,800",
+              "research_rp": 3800,
+              "purchase_display": "6,300",
+              "purchase_sl": 6300,
+              "ge_display": "or 210",
+              "ge_cost": 210
             },
             {
               "mod_id": "new_tank_transmission",
@@ -3439,8 +3441,8 @@
               "research_rp": 5000,
               "purchase_display": "8,300",
               "purchase_sl": 8300,
-              "ge_display": "or 260",
-              "ge_cost": 260
+              "ge_display": "or 270",
+              "ge_cost": 270
             },
             {
               "mod_id": "new_tank_engine",
@@ -3452,8 +3454,8 @@
               "research_rp": 5000,
               "purchase_display": "8,300",
               "purchase_sl": 8300,
-              "ge_display": "or 260",
-              "ge_cost": 260
+              "ge_display": "or 270",
+              "ge_cost": 270
             }
           ]
         },
@@ -3470,8 +3472,8 @@
               "research_rp": 3100,
               "purchase_display": "5,200",
               "purchase_sl": 5200,
-              "ge_display": "or 160",
-              "ge_cost": 160
+              "ge_display": "or 170",
+              "ge_cost": 170
             },
             {
               "mod_id": "manual_extinguisher",
@@ -3483,8 +3485,8 @@
               "research_rp": 2800,
               "purchase_display": "4,700",
               "purchase_sl": 4700,
-              "ge_display": "or 145",
-              "ge_cost": 145
+              "ge_display": "or 155",
+              "ge_cost": 155
             },
             {
               "mod_id": "tank_medical_kit",
@@ -3492,12 +3494,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_reinforcement_ger.png",
               "tier": 3,
               "column": 1,
-              "research_display": "5,100",
-              "research_rp": 5100,
-              "purchase_display": "8,500",
-              "purchase_sl": 8500,
-              "ge_display": "or 260",
-              "ge_cost": 260
+              "research_display": "3,800",
+              "research_rp": 3800,
+              "purchase_display": "6,300",
+              "purchase_sl": 6300,
+              "ge_display": "or 210",
+              "ge_cost": 210
             }
           ]
         },
@@ -3514,8 +3516,8 @@
               "research_rp": 3100,
               "purchase_display": "5,200",
               "purchase_sl": 5200,
-              "ge_display": "or 160",
-              "ge_cost": 160,
+              "ge_display": "or 170",
+              "ge_cost": 170,
               "ammunition": [
                 {
                   "weapon": "30 毫米 MK 103/38 机炮",
@@ -3543,8 +3545,8 @@
               "research_rp": 3100,
               "purchase_display": "5,200",
               "purchase_sl": 5200,
-              "ge_display": "or 160",
-              "ge_cost": 160
+              "ge_display": "or 170",
+              "ge_cost": 170
             },
             {
               "mod_id": "30mm_mk_103_38_AP_ammo_pack",
@@ -3556,8 +3558,8 @@
               "research_rp": 2800,
               "purchase_display": "4,700",
               "purchase_sl": 4700,
-              "ge_display": "or 145",
-              "ge_cost": 145,
+              "ge_display": "or 155",
+              "ge_cost": 155,
               "ammunition": [
                 {
                   "weapon": "30 毫米 MK 103/38 机炮",
@@ -3585,47 +3587,60 @@
               "research_rp": 2800,
               "purchase_display": "4,700",
               "purchase_sl": 4700,
-              "ge_display": "or 145",
-              "ge_cost": 145
+              "ge_display": "or 155",
+              "ge_cost": 155
+            },
+            {
+              "mod_id": "30mm_mk_103_38_SAPHEI_ammo_pack",
+              "name": "PzSprBrGr",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_ammo.png",
+              "tier": 3,
+              "column": 1,
+              "research_display": "3,800",
+              "research_rp": 3800,
+              "purchase_display": "6,300",
+              "purchase_sl": 6300,
+              "ge_display": "or 210",
+              "ge_cost": 210,
+              "ammunition": [
+                {
+                  "weapon": "30 毫米 MK 103/38 机炮",
+                  "belts": [
+                    {
+                      "name": "半穿甲高爆燃烧",
+                      "rounds": [
+                        "PzSprBrGr"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_tank_vertical_aiming",
               "name": "Elevation Mechanism",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_vertical_aiming.png",
               "tier": 3,
-              "column": 1,
-              "research_display": "5,100",
-              "research_rp": 5100,
-              "purchase_display": "8,500",
-              "purchase_sl": 8500,
-              "ge_display": "or 260",
-              "ge_cost": 260
-            },
-            {
-              "mod_id": "art_support",
-              "name": "Artillery Support",
-              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/art_support.png",
-              "tier": 4,
-              "column": 1,
-              "research_display": "5,000",
-              "research_rp": 5000,
-              "purchase_display": "8,300",
-              "purchase_sl": 8300,
-              "ge_display": "or 260",
-              "ge_cost": 260
+              "column": 2,
+              "research_display": "3,800",
+              "research_rp": 3800,
+              "purchase_display": "6,300",
+              "purchase_sl": 6300,
+              "ge_display": "or 210",
+              "ge_cost": 210
             },
             {
               "mod_id": "30mm_mk_103_38_APCR_ammo_pack",
               "name": "Pz.Gr. H",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_ammo.png",
               "tier": 4,
-              "column": 2,
+              "column": 1,
               "research_display": "5,000",
               "research_rp": 5000,
               "purchase_display": "8,300",
               "purchase_sl": 8300,
-              "ge_display": "or 260",
-              "ge_cost": 260,
+              "ge_display": "or 270",
+              "ge_cost": 270,
               "ammunition": [
                 {
                   "weapon": "30 毫米 MK 103/38 机炮",
@@ -3641,13 +3656,27 @@
                   ]
                 }
               ]
+            },
+            {
+              "mod_id": "art_support",
+              "name": "Artillery Support",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/art_support.png",
+              "tier": 4,
+              "column": 2,
+              "research_display": "5,000",
+              "research_rp": 5000,
+              "purchase_display": "8,300",
+              "purchase_sl": 8300,
+              "ge_display": "or 270",
+              "ge_cost": 270
             }
           ]
         }
       ],
-      "mod_count": 16,
-      "total_research_rp": 61700,
-      "total_purchase_sl": 103000
+      "mod_count": 17,
+      "total_research_rp": 61600,
+      "total_purchase_sl": 102700,
+      "game_version": "2.63.0.32"
     },
     "germ_flakpanzer_iv_ostwind": {
       "vehicle": "Ostwind",
@@ -3918,7 +3947,8 @@
       ],
       "mod_count": 16,
       "total_research_rp": 19510,
-      "total_purchase_sl": 32100
+      "total_purchase_sl": 32100,
+      "game_version": "2.63.0.32"
     },
     "germ_flakpanzer_iv_ostwind_2": {
       "vehicle": "Ostwind II",
@@ -4189,7 +4219,8 @@
       ],
       "mod_count": 16,
       "total_research_rp": 35000,
-      "total_purchase_sl": 68100
+      "total_purchase_sl": 68100,
+      "game_version": "2.63.0.32"
     },
     "germ_flakpanzer_iv_ostwind_2_net": {
       "vehicle": "Ostwind Ost",
@@ -4486,7 +4517,8 @@
       ],
       "mod_count": 18,
       "total_research_rp": 0,
-      "total_purchase_sl": 0
+      "total_purchase_sl": 0,
+      "game_version": "2.63.0.32"
     },
     "germ_flakpanzer_iv_wirbelwind": {
       "vehicle": "Wirbelwind",
@@ -4758,7 +4790,8 @@
       ],
       "mod_count": 16,
       "total_research_rp": 24600,
-      "total_purchase_sl": 44600
+      "total_purchase_sl": 44600,
+      "game_version": "2.63.0.32"
     },
     "germ_flakpanzer_v_coelian": {
       "vehicle": "Flakpanzer 341",
@@ -5016,7 +5049,8 @@
       ],
       "mod_count": 16,
       "total_research_rp": 61400,
-      "total_purchase_sl": 102500
+      "total_purchase_sl": 102500,
+      "game_version": "2.63.0.32"
     },
     "germ_flakpanzer_zerstorer_45": {
       "vehicle": "Zerstörer 45",
@@ -5251,17 +5285,16 @@
             },
             {
               "mod_id": "30mm_mk_103_38_SAPHEI_ammo_pack",
-              "name": "30mm_mk_103_38_SAPHEI_ammo_pack",
-              "name_zh": "30mm_mk_103_38_SAPHEI_ammo_pack",
+              "name": "PzSprBrGr",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_ammo.png",
               "tier": 3,
+              "column": 1,
               "research_display": "3,300",
               "research_rp": 3300,
               "purchase_display": "5,700",
               "purchase_sl": 5700,
               "ge_display": "or 210",
               "ge_cost": 210,
-              "column": 1,
               "ammunition": [
                 {
                   "weapon": "30 毫米 MK 103/38 机炮",
@@ -5336,7 +5369,7 @@
       "mod_count": 18,
       "total_research_rp": 52900,
       "total_purchase_sl": 90900,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_flakpz_1a2_gepard": {
       "vehicle": "Gepard 1A2",
@@ -5665,7 +5698,8 @@
       ],
       "mod_count": 19,
       "total_research_rp": 184100,
-      "total_purchase_sl": 308000
+      "total_purchase_sl": 308000,
+      "game_version": "2.63.0.32"
     },
     "germ_flakpz_i_gepard": {
       "vehicle": "Gepard",
@@ -5955,7 +5989,8 @@
       ],
       "mod_count": 17,
       "total_research_rp": 112200,
-      "total_purchase_sl": 193400
+      "total_purchase_sl": 193400,
+      "game_version": "2.63.0.32"
     },
     "germ_flarakpz_1": {
       "vehicle": "FlaRakPz 1",
@@ -6214,7 +6249,7 @@
       "mod_count": 17,
       "total_research_rp": 242000,
       "total_purchase_sl": 409000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_flarakrad": {
       "vehicle": "FlaRakRad",
@@ -6460,7 +6495,7 @@
       "mod_count": 17,
       "total_research_rp": 277100,
       "total_purchase_sl": 467000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_garford_putilov": {
       "vehicle": "Garford-Beute",
@@ -6654,7 +6689,7 @@
       "mod_count": 13,
       "total_research_rp": 2970,
       "total_purchase_sl": 890,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_hummel": {
       "vehicle": "Hummel",
@@ -6965,10 +7000,10 @@
       "mod_count": 18,
       "total_research_rp": 10410,
       "total_purchase_sl": 13740,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_infanterie_kampfpanzer_churchill": {
-      "vehicle": "Pz.Kpfw. Churchill",
+      "vehicle": "▀Pz.Kpfw. Churchill",
       "source_url": "https://wiki.warthunder.com/unit/germ_infanterie_kampfpanzer_churchill",
       "categories": [
         {
@@ -7211,7 +7246,7 @@
       "mod_count": 15,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_iris_slm_fcs": {
       "vehicle": "IRIS-T SLM (TADS)",
@@ -7392,7 +7427,7 @@
       "mod_count": 12,
       "total_research_rp": 281700,
       "total_purchase_sl": 486000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_jaguar_2": {
       "vehicle": "Jaguar 2",
@@ -7638,7 +7673,7 @@
       "mod_count": 15,
       "total_research_rp": 133800,
       "total_purchase_sl": 229000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_jgdpz_38t": {
       "vehicle": "Jagdpanzer 38(t)",
@@ -7897,7 +7932,7 @@
       "mod_count": 15,
       "total_research_rp": 29700,
       "total_purchase_sl": 57900,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_jgdpz_iv_l48": {
       "vehicle": "Jagdpanzer IV",
@@ -8194,7 +8229,8 @@
       ],
       "mod_count": 18,
       "total_research_rp": 24300,
-      "total_purchase_sl": 44100
+      "total_purchase_sl": 44100,
+      "game_version": "2.63.0.32"
     },
     "germ_kanonenjagdpanzer": {
       "vehicle": "JPz 4-5",
@@ -8440,7 +8476,7 @@
       "mod_count": 15,
       "total_research_rp": 47100,
       "total_purchase_sl": 85800,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_kpz_70": {
       "vehicle": "KPz-70",
@@ -8712,10 +8748,10 @@
       "mod_count": 17,
       "total_research_rp": 160400,
       "total_purchase_sl": 268000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_kpz_t72m1": {
-      "vehicle": "T-72M1",
+      "vehicle": "◊T-72M1",
       "source_url": "https://wiki.warthunder.com/unit/germ_kpz_t72m1",
       "categories": [
         {
@@ -9036,10 +9072,10 @@
       "mod_count": 20,
       "total_research_rp": 185300,
       "total_purchase_sl": 305000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_kv_1_kwk_40": {
-      "vehicle": "KW I C 756 (r)",
+      "vehicle": "▀KW I C 756 (r)",
       "source_url": "https://wiki.warthunder.com/unit/germ_kv_1_kwk_40",
       "categories": [
         {
@@ -9269,10 +9305,10 @@
       "mod_count": 14,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_kv_1b_finland": {
-      "vehicle": "KV-IB",
+      "vehicle": "▀KV-IB",
       "source_url": "https://wiki.warthunder.com/unit/germ_kv_1b_finland",
       "categories": [
         {
@@ -9475,10 +9511,11 @@
       ],
       "mod_count": 13,
       "total_research_rp": 0,
-      "total_purchase_sl": 0
+      "total_purchase_sl": 0,
+      "game_version": "2.63.0.32"
     },
     "germ_kv_2_754r": {
-      "vehicle": "KW II 754 (r)",
+      "vehicle": "▀KW II 754 (r)",
       "source_url": "https://wiki.warthunder.com/unit/germ_kv_2_754r",
       "categories": [
         {
@@ -9682,7 +9719,7 @@
       "mod_count": 13,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_le_kpz_m41": {
       "vehicle": "leKPz M41",
@@ -9967,7 +10004,7 @@
       "mod_count": 18,
       "total_research_rp": 53100,
       "total_purchase_sl": 91300,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_leopard_1a5": {
       "vehicle": "Leopard 1A5",
@@ -10291,7 +10328,7 @@
       "mod_count": 20,
       "total_research_rp": 160100,
       "total_purchase_sl": 267000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_leopard_2_pt14": {
       "vehicle": "PT-16/T14 mod.",
@@ -10550,7 +10587,7 @@
       "mod_count": 16,
       "total_research_rp": 211200,
       "total_purchase_sl": 353000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_leopard_2a4": {
       "vehicle": "Leopard 2A4",
@@ -10848,7 +10885,7 @@
       "mod_count": 19,
       "total_research_rp": 244500,
       "total_purchase_sl": 405000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_leopard_2a4_pzbtl_123": {
       "vehicle": "Leopard 2 (PzBtl 123)",
@@ -11146,7 +11183,7 @@
       "mod_count": 19,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_leopard_2a4m_can": {
       "vehicle": "Leopard 2A4M",
@@ -11470,10 +11507,10 @@
       "mod_count": 21,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_leopard_2a4m_can_sm": {
-      "vehicle": "Leopard 2A4M",
+      "vehicle": "◍Leopard 2A4M",
       "source_url": "https://wiki.warthunder.com/unit/germ_leopard_2a4m_can_sm",
       "categories": [
         {
@@ -11781,7 +11818,7 @@
       "mod_count": 20,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_leopard_2a5": {
       "vehicle": "Leopard 2A5",
@@ -12040,7 +12077,7 @@
       "mod_count": 17,
       "total_research_rp": 277100,
       "total_purchase_sl": 467000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_leopard_2a5_pso": {
       "vehicle": "Leopard 2 PSO",
@@ -12338,10 +12375,10 @@
       "mod_count": 19,
       "total_research_rp": 284600,
       "total_purchase_sl": 471000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_leopard_2a5_yt_cup_2019": {
-      "vehicle": "Leopard 2A5",
+      "vehicle": "␙Leopard 2A5",
       "source_url": "https://wiki.warthunder.com/unit/germ_leopard_2a5_yt_cup_2019",
       "categories": [
         {
@@ -12597,7 +12634,7 @@
       "mod_count": 17,
       "total_research_rp": 277100,
       "total_purchase_sl": 467000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_leopard_2a6": {
       "vehicle": "Leopard 2A6",
@@ -12856,7 +12893,7 @@
       "mod_count": 17,
       "total_research_rp": 287700,
       "total_purchase_sl": 483000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_leopard_2a7v": {
       "vehicle": "Leopard 2A7V",
@@ -13154,7 +13191,7 @@
       "mod_count": 19,
       "total_research_rp": 290500,
       "total_purchase_sl": 477000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_leopard_2av": {
       "vehicle": "Leopard 2AV",
@@ -13452,7 +13489,7 @@
       "mod_count": 18,
       "total_research_rp": 211000,
       "total_purchase_sl": 354000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_leopard_2k": {
       "vehicle": "Leopard 2K",
@@ -13724,7 +13761,7 @@
       "mod_count": 17,
       "total_research_rp": 210200,
       "total_purchase_sl": 351000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_leopard_2pl": {
       "vehicle": "Leopard 2PL",
@@ -14009,7 +14046,7 @@
       "mod_count": 18,
       "total_research_rp": 281200,
       "total_purchase_sl": 473000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_leopard_a1a1_120": {
       "vehicle": "Leopard A1A1 (L/44)",
@@ -14268,7 +14305,7 @@
       "mod_count": 17,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_leopard_c2_mexas": {
       "vehicle": "C2A1",
@@ -14579,7 +14616,7 @@
       "mod_count": 19,
       "total_research_rp": 183800,
       "total_purchase_sl": 303000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_leopard_i": {
       "vehicle": "Leopard I",
@@ -14850,7 +14887,8 @@
       ],
       "mod_count": 17,
       "total_research_rp": 98500,
-      "total_purchase_sl": 166800
+      "total_purchase_sl": 166800,
+      "game_version": "2.63.0.32"
     },
     "germ_leopard_i_a1": {
       "vehicle": "Leopard A1A1",
@@ -15121,7 +15159,8 @@
       ],
       "mod_count": 17,
       "total_research_rp": 131000,
-      "total_purchase_sl": 227000
+      "total_purchase_sl": 227000,
+      "game_version": "2.63.0.32"
     },
     "germ_m109g": {
       "vehicle": "M109G",
@@ -15367,10 +15406,10 @@
       "mod_count": 15,
       "total_research_rp": 40400,
       "total_purchase_sl": 78400,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_m44": {
-      "vehicle": "M44",
+      "vehicle": "◄M44",
       "source_url": "https://wiki.warthunder.com/unit/germ_m44",
       "categories": [
         {
@@ -15574,10 +15613,10 @@
       "mod_count": 13,
       "total_research_rp": 14080,
       "total_purchase_sl": 20100,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_m55": {
-      "vehicle": "M55",
+      "vehicle": "◄M55",
       "source_url": "https://wiki.warthunder.com/unit/germ_m55",
       "categories": [
         {
@@ -15755,7 +15794,7 @@
       "mod_count": 12,
       "total_research_rp": 14080,
       "total_purchase_sl": 20000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_marder_1a1": {
       "vehicle": "Marder A1-",
@@ -16030,7 +16069,7 @@
       "mod_count": 18,
       "total_research_rp": 77600,
       "total_purchase_sl": 129800,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_marder_1a3": {
       "vehicle": "Marder 1A3",
@@ -16347,7 +16386,7 @@
       "mod_count": 20,
       "total_research_rp": 88100,
       "total_purchase_sl": 145400,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_marder_clovis": {
       "vehicle": "CLOVIS",
@@ -16619,7 +16658,7 @@
       "mod_count": 18,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_marder_df_105": {
       "vehicle": "DF105",
@@ -16878,7 +16917,7 @@
       "mod_count": 17,
       "total_research_rp": 98500,
       "total_purchase_sl": 166800,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_mkpz_m47": {
       "vehicle": "mKPz M47 G",
@@ -17228,7 +17267,7 @@
       "mod_count": 20,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_mkpz_m48a2c": {
       "vehicle": "M48A2 C",
@@ -17552,7 +17591,7 @@
       "mod_count": 19,
       "total_research_rp": 77600,
       "total_purchase_sl": 129400,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_mkpz_m48a2ga2": {
       "vehicle": "M48A2 G A2",
@@ -17567,10 +17606,10 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_traks.png",
               "tier": 1,
               "column": 1,
-              "research_display": "6,000",
-              "research_rp": 6000,
-              "purchase_display": "9,600",
-              "purchase_sl": 9600,
+              "research_display": "5,100",
+              "research_rp": 5100,
+              "purchase_display": "8,200",
+              "purchase_sl": 8200,
               "ge_display": "or 210",
               "ge_cost": 210
             },
@@ -17580,12 +17619,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_suspension.png",
               "tier": 2,
               "column": 1,
-              "research_display": "6,800",
-              "research_rp": 6800,
-              "purchase_display": "11,000",
-              "purchase_sl": 11000,
-              "ge_display": "or 240",
-              "ge_cost": 240
+              "research_display": "5,700",
+              "research_rp": 5700,
+              "purchase_display": "9,100",
+              "purchase_sl": 9100,
+              "ge_display": "or 230",
+              "ge_cost": 230
             },
             {
               "mod_id": "new_tank_brakes",
@@ -17593,12 +17632,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_break.png",
               "tier": 2,
               "column": 2,
-              "research_display": "6,800",
-              "research_rp": 6800,
-              "purchase_display": "11,000",
-              "purchase_sl": 11000,
-              "ge_display": "or 240",
-              "ge_cost": 240
+              "research_display": "5,700",
+              "research_rp": 5700,
+              "purchase_display": "9,100",
+              "purchase_sl": 9100,
+              "ge_display": "or 230",
+              "ge_cost": 230
             },
             {
               "mod_id": "new_tank_filter",
@@ -17606,12 +17645,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_filter.png",
               "tier": 3,
               "column": 1,
-              "research_display": "7,500",
-              "research_rp": 7500,
-              "purchase_display": "12,000",
-              "purchase_sl": 12000,
-              "ge_display": "or 270",
-              "ge_cost": 270
+              "research_display": "6,400",
+              "research_rp": 6400,
+              "purchase_display": "10,000",
+              "purchase_sl": 10000,
+              "ge_display": "or 260",
+              "ge_cost": 260
             },
             {
               "mod_id": "new_tank_transmission",
@@ -17619,12 +17658,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_transmission.png",
               "tier": 4,
               "column": 1,
-              "research_display": "7,900",
-              "research_rp": 7900,
-              "purchase_display": "13,000",
-              "purchase_sl": 13000,
-              "ge_display": "or 280",
-              "ge_cost": 280
+              "research_display": "6,600",
+              "research_rp": 6600,
+              "purchase_display": "11,000",
+              "purchase_sl": 11000,
+              "ge_display": "or 270",
+              "ge_cost": 270
             },
             {
               "mod_id": "new_tank_engine",
@@ -17632,12 +17671,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_engine.png",
               "tier": 4,
               "column": 2,
-              "research_display": "7,900",
-              "research_rp": 7900,
-              "purchase_display": "13,000",
-              "purchase_sl": 13000,
-              "ge_display": "or 280",
-              "ge_cost": 280
+              "research_display": "6,600",
+              "research_rp": 6600,
+              "purchase_display": "11,000",
+              "purchase_sl": 11000,
+              "ge_display": "or 270",
+              "ge_cost": 270
             }
           ]
         },
@@ -17650,10 +17689,10 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_tool_kit.png",
               "tier": 1,
               "column": 1,
-              "research_display": "1,800",
-              "research_rp": 1800,
-              "purchase_display": "9,600",
-              "purchase_sl": 9600,
+              "research_display": "3,300",
+              "research_rp": 3300,
+              "purchase_display": "8,200",
+              "purchase_sl": 8200,
               "ge_display": "or 210",
               "ge_cost": 210
             },
@@ -17663,12 +17702,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/extinguisher.png",
               "tier": 2,
               "column": 1,
-              "research_display": "2,000",
-              "research_rp": 2000,
-              "purchase_display": "11,000",
-              "purchase_sl": 11000,
-              "ge_display": "or 240",
-              "ge_cost": 240
+              "research_display": "3,700",
+              "research_rp": 3700,
+              "purchase_display": "9,100",
+              "purchase_sl": 9100,
+              "ge_display": "or 230",
+              "ge_cost": 230
             },
             {
               "mod_id": "tank_medical_kit",
@@ -17676,12 +17715,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_reinforcement_ger.png",
               "tier": 3,
               "column": 1,
-              "research_display": "7,500",
-              "research_rp": 7500,
-              "purchase_display": "12,000",
-              "purchase_sl": 12000,
-              "ge_display": "or 270",
-              "ge_cost": 270
+              "research_display": "6,400",
+              "research_rp": 6400,
+              "purchase_display": "10,000",
+              "purchase_sl": 10000,
+              "ge_display": "or 260",
+              "ge_cost": 260
             },
             {
               "mod_id": "tank_smoke_screen_system_mod",
@@ -17689,12 +17728,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/smoke_screen.png",
               "tier": 4,
               "column": 1,
-              "research_display": "7,900",
-              "research_rp": 7900,
-              "purchase_display": "13,000",
-              "purchase_sl": 13000,
-              "ge_display": "or 280",
-              "ge_cost": 280
+              "research_display": "6,600",
+              "research_rp": 6600,
+              "purchase_display": "11,000",
+              "purchase_sl": 11000,
+              "ge_display": "or 270",
+              "ge_cost": 270
             }
           ]
         },
@@ -17707,10 +17746,10 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_horizontal_aiming.png",
               "tier": 1,
               "column": 1,
-              "research_display": "6,000",
-              "research_rp": 6000,
-              "purchase_display": "9,600",
-              "purchase_sl": 9600,
+              "research_display": "5,100",
+              "research_rp": 5100,
+              "purchase_display": "8,200",
+              "purchase_sl": 8200,
               "ge_display": "or 210",
               "ge_cost": 210
             },
@@ -17720,10 +17759,10 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_ammo.png",
               "tier": 1,
               "column": 2,
-              "research_display": "6,000",
-              "research_rp": 6000,
-              "purchase_display": "9,600",
-              "purchase_sl": 9600,
+              "research_display": "5,100",
+              "research_rp": 5100,
+              "purchase_display": "8,200",
+              "purchase_sl": 8200,
               "ge_display": "or 210",
               "ge_cost": 210,
               "ammunition": [
@@ -17746,12 +17785,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_cannon.png",
               "tier": 2,
               "column": 1,
-              "research_display": "6,800",
-              "research_rp": 6800,
-              "purchase_display": "11,000",
-              "purchase_sl": 11000,
-              "ge_display": "or 240",
-              "ge_cost": 240
+              "research_display": "5,700",
+              "research_rp": 5700,
+              "purchase_display": "9,100",
+              "purchase_sl": 9100,
+              "ge_display": "or 230",
+              "ge_cost": 230
             },
             {
               "mod_id": "new_tank_vertical_aiming",
@@ -17759,12 +17798,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_vertical_aiming.png",
               "tier": 3,
               "column": 1,
-              "research_display": "7,500",
-              "research_rp": 7500,
-              "purchase_display": "12,000",
-              "purchase_sl": 12000,
-              "ge_display": "or 270",
-              "ge_cost": 270
+              "research_display": "6,400",
+              "research_rp": 6400,
+              "purchase_display": "10,000",
+              "purchase_sl": 10000,
+              "ge_display": "or 260",
+              "ge_cost": 260
             },
             {
               "mod_id": "105mm_usa_M735_APDS_FS_ammo_pack",
@@ -17772,12 +17811,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_ammo.png",
               "tier": 3,
               "column": 2,
-              "research_display": "7,500",
-              "research_rp": 7500,
-              "purchase_display": "12,000",
-              "purchase_sl": 12000,
-              "ge_display": "or 270",
-              "ge_cost": 270,
+              "research_display": "6,400",
+              "research_rp": 6400,
+              "purchase_display": "10,000",
+              "purchase_sl": 10000,
+              "ge_display": "or 260",
+              "ge_cost": 260,
               "ammunition": [
                 {
                   "weapon": "105 毫米 L7A3 坦克炮",
@@ -17798,12 +17837,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/art_support.png",
               "tier": 4,
               "column": 1,
-              "research_display": "7,900",
-              "research_rp": 7900,
-              "purchase_display": "13,000",
-              "purchase_sl": 13000,
-              "ge_display": "or 280",
-              "ge_cost": 280
+              "research_display": "6,600",
+              "research_rp": 6600,
+              "purchase_display": "11,000",
+              "purchase_sl": 11000,
+              "ge_display": "or 270",
+              "ge_cost": 270
             },
             {
               "mod_id": "modern_tank_stereo_rangefinder",
@@ -17811,20 +17850,20 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_rangefinder.png",
               "tier": 4,
               "column": 2,
-              "research_display": "7,900",
-              "research_rp": 7900,
-              "purchase_display": "13,000",
-              "purchase_sl": 13000,
-              "ge_display": "or 280",
-              "ge_cost": 280
+              "research_display": "6,600",
+              "research_rp": 6600,
+              "purchase_display": "11,000",
+              "purchase_sl": 11000,
+              "ge_display": "or 270",
+              "ge_cost": 270
             }
           ]
         }
       ],
       "mod_count": 17,
-      "total_research_rp": 111700,
-      "total_purchase_sl": 195400,
-      "game_version": "2.60.0.29"
+      "total_research_rp": 98000,
+      "total_purchase_sl": 164200,
+      "game_version": "2.63.0.32"
     },
     "germ_mkpz_super_m48": {
       "vehicle": "M48 Super",
@@ -18135,7 +18174,7 @@
       "mod_count": 19,
       "total_research_rp": 183800,
       "total_purchase_sl": 303000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_nbfz_vi": {
       "vehicle": "Nb.Fz.",
@@ -18406,7 +18445,8 @@
       ],
       "mod_count": 16,
       "total_research_rp": 0,
-      "total_purchase_sl": 0
+      "total_purchase_sl": 0,
+      "game_version": "2.63.0.32"
     },
     "germ_panther_ii": {
       "vehicle": "Panther II",
@@ -18677,7 +18717,8 @@
       ],
       "mod_count": 17,
       "total_research_rp": 80100,
-      "total_purchase_sl": 130000
+      "total_purchase_sl": 130000,
+      "game_version": "2.63.0.32"
     },
     "germ_panzerbefelhswagen_iv_ausf_j": {
       "vehicle": "Pz.Bef.Wg.IV J",
@@ -18974,7 +19015,8 @@
       ],
       "mod_count": 18,
       "total_research_rp": 0,
-      "total_purchase_sl": 0
+      "total_purchase_sl": 0,
+      "game_version": "2.63.0.32"
     },
     "germ_panzerbefelhswagen_jagdpanther": {
       "vehicle": "Bfw. Jagdpanther G1",
@@ -19220,7 +19262,7 @@
       "mod_count": 15,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_panzerbefelhswagen_vi_p": {
       "vehicle": "Pz.Bef.Wg.VI P",
@@ -19478,7 +19520,8 @@
       ],
       "mod_count": 15,
       "total_research_rp": 0,
-      "total_purchase_sl": 0
+      "total_purchase_sl": 0,
+      "game_version": "2.63.0.32"
     },
     "germ_panzerjager_1": {
       "vehicle": "Panzerjäger I",
@@ -19685,7 +19728,7 @@
       "mod_count": 13,
       "total_research_rp": 4450,
       "total_purchase_sl": 2680,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_panzerjager_nashorn": {
       "vehicle": "Nashorn",
@@ -19931,7 +19974,7 @@
       "mod_count": 15,
       "total_research_rp": 29600,
       "total_purchase_sl": 57700,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_panzerjager_panther": {
       "vehicle": "Jagdpanther G1",
@@ -20177,7 +20220,7 @@
       "mod_count": 15,
       "total_research_rp": 40500,
       "total_purchase_sl": 78500,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_panzerjager_tiger": {
       "vehicle": "Jagdtiger",
@@ -20397,7 +20440,7 @@
       "mod_count": 14,
       "total_research_rp": 61400,
       "total_purchase_sl": 102400,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_panzerjager_tiger_p_elefant": {
       "vehicle": "Elefant",
@@ -20629,7 +20672,8 @@
       ],
       "mod_count": 14,
       "total_research_rp": 0,
-      "total_purchase_sl": 0
+      "total_purchase_sl": 0,
+      "game_version": "2.63.0.32"
     },
     "germ_panzerjager_tiger_p_ferdinand": {
       "vehicle": "Ferdinand",
@@ -20861,7 +20905,8 @@
       ],
       "mod_count": 14,
       "total_research_rp": 52800,
-      "total_purchase_sl": 90700
+      "total_purchase_sl": 90700,
+      "game_version": "2.63.0.32"
     },
     "germ_panzerwerfer_42": {
       "vehicle": "15 cm Pz.W.42",
@@ -21042,7 +21087,7 @@
       "mod_count": 12,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_pz_iv_l70": {
       "vehicle": "Panzer IV/70(V)",
@@ -21287,7 +21332,8 @@
       ],
       "mod_count": 16,
       "total_research_rp": 29800,
-      "total_purchase_sl": 58000
+      "total_purchase_sl": 58000,
+      "game_version": "2.63.0.32"
     },
     "germ_pz_iv_l70_a": {
       "vehicle": "Panzer IV/70(A)",
@@ -21532,7 +21578,8 @@
       ],
       "mod_count": 16,
       "total_research_rp": 0,
-      "total_purchase_sl": 0
+      "total_purchase_sl": 0,
+      "game_version": "2.63.0.32"
     },
     "germ_pzh_2000": {
       "vehicle": "PzH 2000",
@@ -21817,7 +21864,7 @@
       "mod_count": 17,
       "total_research_rp": 77000,
       "total_purchase_sl": 129600,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_35t": {
       "vehicle": "Pz.35(t)",
@@ -22063,7 +22110,7 @@
       "mod_count": 15,
       "total_research_rp": 3870,
       "total_purchase_sl": 179,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_38t_aufklarungspanzer": {
       "vehicle": "Sd.Kfz. 140/1",
@@ -22334,7 +22381,8 @@
       ],
       "mod_count": 16,
       "total_research_rp": 0,
-      "total_purchase_sl": 0
+      "total_purchase_sl": 0,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_38t_ausf_a": {
       "vehicle": "Pz.38(t) A",
@@ -22579,7 +22627,8 @@
       ],
       "mod_count": 15,
       "total_research_rp": 2985,
-      "total_purchase_sl": 890
+      "total_purchase_sl": 890,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_38t_ausf_f": {
       "vehicle": "Pz.38(t) F",
@@ -22837,7 +22886,8 @@
       ],
       "mod_count": 16,
       "total_research_rp": 4440,
-      "total_purchase_sl": 2690
+      "total_purchase_sl": 2690,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_38t_marder_iii": {
       "vehicle": "Marder III",
@@ -23082,7 +23132,8 @@
       ],
       "mod_count": 15,
       "total_research_rp": 5990,
-      "total_purchase_sl": 4510
+      "total_purchase_sl": 4510,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_38t_marder_iii_ausf_h": {
       "vehicle": "Marder III H",
@@ -23340,7 +23391,8 @@
       ],
       "mod_count": 15,
       "total_research_rp": 6900,
-      "total_purchase_sl": 6720
+      "total_purchase_sl": 6720,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_38t_na": {
       "vehicle": "Pz.38(t) n.A.",
@@ -23586,7 +23638,7 @@
       "mod_count": 15,
       "total_research_rp": 5970,
       "total_purchase_sl": 4500,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_e_100": {
       "vehicle": "E-100",
@@ -23884,7 +23936,7 @@
       "mod_count": 17,
       "total_research_rp": 99200,
       "total_purchase_sl": 164000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_ii_ausf_c": {
       "vehicle": "Pz.II C",
@@ -24129,7 +24181,8 @@
       ],
       "mod_count": 15,
       "total_research_rp": 4450,
-      "total_purchase_sl": 2680
+      "total_purchase_sl": 2680,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_ii_ausf_c_dak": {
       "vehicle": "Pz.II C (DAK)",
@@ -24374,7 +24427,8 @@
       ],
       "mod_count": 15,
       "total_research_rp": 4620,
-      "total_purchase_sl": 465
+      "total_purchase_sl": 465,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_ii_ausf_c_td": {
       "vehicle": "Pz.II C TD",
@@ -24619,7 +24673,8 @@
       ],
       "mod_count": 15,
       "total_research_rp": 2985,
-      "total_purchase_sl": 905
+      "total_purchase_sl": 905,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_ii_ausf_f": {
       "vehicle": "Pz.II F",
@@ -24864,7 +24919,8 @@
       ],
       "mod_count": 15,
       "total_research_rp": 5970,
-      "total_purchase_sl": 4480
+      "total_purchase_sl": 4480,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_ii_ausf_h": {
       "vehicle": "Pz.Sfl.Ic",
@@ -25135,7 +25191,8 @@
       ],
       "mod_count": 17,
       "total_research_rp": 0,
-      "total_purchase_sl": 0
+      "total_purchase_sl": 0,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_iii_ausf_b": {
       "vehicle": "Pz.III B",
@@ -25367,7 +25424,8 @@
       ],
       "mod_count": 15,
       "total_research_rp": 4040,
-      "total_purchase_sl": 183
+      "total_purchase_sl": 183,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_iii_ausf_e": {
       "vehicle": "Pz.III E",
@@ -25612,7 +25670,8 @@
       ],
       "mod_count": 16,
       "total_research_rp": 4150,
-      "total_purchase_sl": 190
+      "total_purchase_sl": 190,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_iii_ausf_f": {
       "vehicle": "Pz.III F",
@@ -25857,7 +25916,8 @@
       ],
       "mod_count": 16,
       "total_research_rp": 4460,
-      "total_purchase_sl": 2700
+      "total_purchase_sl": 2700,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_iii_ausf_j": {
       "vehicle": "Pz.III J1",
@@ -26128,7 +26188,8 @@
       ],
       "mod_count": 17,
       "total_research_rp": 6960,
-      "total_purchase_sl": 6760
+      "total_purchase_sl": 6760,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_iii_ausf_j_l42": {
       "vehicle": "Pz.III J",
@@ -26373,7 +26434,8 @@
       ],
       "mod_count": 16,
       "total_research_rp": 5920,
-      "total_purchase_sl": 4460
+      "total_purchase_sl": 4460,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_iii_ausf_j_td": {
       "vehicle": "Pz.III J1 TD",
@@ -26644,7 +26706,8 @@
       ],
       "mod_count": 17,
       "total_research_rp": 6960,
-      "total_purchase_sl": 6760
+      "total_purchase_sl": 6760,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_iii_ausf_l": {
       "vehicle": "Pz.III L",
@@ -26902,7 +26965,8 @@
       ],
       "mod_count": 16,
       "total_research_rp": 10320,
-      "total_purchase_sl": 13820
+      "total_purchase_sl": 13820,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_iii_ausf_m": {
       "vehicle": "Pz.III M",
@@ -27173,7 +27237,8 @@
       ],
       "mod_count": 17,
       "total_research_rp": 13820,
-      "total_purchase_sl": 19950
+      "total_purchase_sl": 19950,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_iii_ausf_n": {
       "vehicle": "Pz.III N",
@@ -27470,7 +27535,8 @@
       ],
       "mod_count": 18,
       "total_research_rp": 0,
-      "total_purchase_sl": 0
+      "total_purchase_sl": 0,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_iv_ausf_c": {
       "vehicle": "Pz.IV C",
@@ -27728,7 +27794,8 @@
       ],
       "mod_count": 16,
       "total_research_rp": 2975,
-      "total_purchase_sl": 900
+      "total_purchase_sl": 900,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_iv_ausf_e": {
       "vehicle": "Pz.IV E",
@@ -28025,7 +28092,8 @@
       ],
       "mod_count": 18,
       "total_research_rp": 5970,
-      "total_purchase_sl": 4510
+      "total_purchase_sl": 4510,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_iv_ausf_f": {
       "vehicle": "Pz.IV F1",
@@ -28322,7 +28390,8 @@
       ],
       "mod_count": 18,
       "total_research_rp": 5970,
-      "total_purchase_sl": 4510
+      "total_purchase_sl": 4510,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_iv_ausf_f2": {
       "vehicle": "Pz.IV F2",
@@ -28632,7 +28701,8 @@
       ],
       "mod_count": 19,
       "total_research_rp": 8430,
-      "total_purchase_sl": 9480
+      "total_purchase_sl": 9480,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_iv_ausf_g": {
       "vehicle": "Pz.IV G",
@@ -28942,7 +29012,8 @@
       ],
       "mod_count": 19,
       "total_research_rp": 10430,
-      "total_purchase_sl": 13810
+      "total_purchase_sl": 13810,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_iv_ausf_h": {
       "vehicle": "Pz.IV H",
@@ -29239,7 +29310,8 @@
       ],
       "mod_count": 18,
       "total_research_rp": 10430,
-      "total_purchase_sl": 13800
+      "total_purchase_sl": 13800,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_iv_ausf_j": {
       "vehicle": "Pz.IV J",
@@ -29549,7 +29621,8 @@
       ],
       "mod_count": 19,
       "total_research_rp": 13810,
-      "total_purchase_sl": 19950
+      "total_purchase_sl": 19950,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_maus": {
       "vehicle": "Maus",
@@ -29846,7 +29919,8 @@
       ],
       "mod_count": 17,
       "total_research_rp": 99200,
-      "total_purchase_sl": 164000
+      "total_purchase_sl": 164000,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_v_ausf_a_panther": {
       "vehicle": "Panther A",
@@ -30091,7 +30165,8 @@
       ],
       "mod_count": 16,
       "total_research_rp": 40300,
-      "total_purchase_sl": 77400
+      "total_purchase_sl": 77400,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_v_ausf_d_panther": {
       "vehicle": "Panther D",
@@ -30310,7 +30385,8 @@
       ],
       "mod_count": 15,
       "total_research_rp": 30000,
-      "total_purchase_sl": 58500
+      "total_purchase_sl": 58500,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_v_ausf_f_panther": {
       "vehicle": "Panther F",
@@ -30555,7 +30631,8 @@
       ],
       "mod_count": 16,
       "total_research_rp": 52700,
-      "total_purchase_sl": 91100
+      "total_purchase_sl": 91100,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_v_ausf_g_panther": {
       "vehicle": "Panther G",
@@ -30800,7 +30877,8 @@
       ],
       "mod_count": 16,
       "total_research_rp": 46800,
-      "total_purchase_sl": 84800
+      "total_purchase_sl": 84800,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_v_ersatz_m10": {
       "vehicle": "Ersatz M10",
@@ -30993,7 +31071,8 @@
       ],
       "mod_count": 13,
       "total_research_rp": 0,
-      "total_purchase_sl": 0
+      "total_purchase_sl": 0,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_vi_ausf_b_tiger_iih": {
       "vehicle": "Tiger II",
@@ -31238,7 +31317,8 @@
       ],
       "mod_count": 15,
       "total_research_rp": 61600,
-      "total_purchase_sl": 102600
+      "total_purchase_sl": 102600,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_vi_ausf_b_tiger_iih_kwk46": {
       "vehicle": "Tiger II (10.5 cm Kw.K)",
@@ -31470,7 +31550,8 @@
       ],
       "mod_count": 15,
       "total_research_rp": 61600,
-      "total_purchase_sl": 102100
+      "total_purchase_sl": 102100,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_vi_ausf_b_tiger_iih_sla": {
       "vehicle": "Tiger II (Sla.16)",
@@ -31715,7 +31796,8 @@
       ],
       "mod_count": 15,
       "total_research_rp": 0,
-      "total_purchase_sl": 0
+      "total_purchase_sl": 0,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_vi_ausf_b_tiger_iip": {
       "vehicle": "Tiger II (Nr.1-50)",
@@ -31960,7 +32042,8 @@
       ],
       "mod_count": 15,
       "total_research_rp": 52900,
-      "total_purchase_sl": 90900
+      "total_purchase_sl": 90900,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_vi_ausf_e_tiger": {
       "vehicle": "Tiger E",
@@ -32231,7 +32314,8 @@
       ],
       "mod_count": 16,
       "total_research_rp": 35000,
-      "total_purchase_sl": 68100
+      "total_purchase_sl": 68100,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_vi_ausf_h1_tiger": {
       "vehicle": "Tiger H1",
@@ -32476,10 +32560,11 @@
       ],
       "mod_count": 15,
       "total_research_rp": 29700,
-      "total_purchase_sl": 57700
+      "total_purchase_sl": 57700,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_vi_ausf_h1_tiger_animal_version": {
-      "vehicle": "Tiger",
+      "vehicle": "␠Tiger",
       "source_url": "https://wiki.warthunder.com/unit/germ_pzkpfw_vi_ausf_h1_tiger_animal_version",
       "categories": [
         {
@@ -32721,7 +32806,8 @@
       ],
       "mod_count": 15,
       "total_research_rp": 0,
-      "total_purchase_sl": 0
+      "total_purchase_sl": 0,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_vi_ausf_h1_tiger_east": {
       "vehicle": "Tiger Ost",
@@ -32966,7 +33052,8 @@
       ],
       "mod_count": 15,
       "total_research_rp": 0,
-      "total_purchase_sl": 0
+      "total_purchase_sl": 0,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_vi_ausf_h1_tiger_west": {
       "vehicle": "Tiger West",
@@ -33224,7 +33311,8 @@
       ],
       "mod_count": 16,
       "total_research_rp": 0,
-      "total_purchase_sl": 0
+      "total_purchase_sl": 0,
+      "game_version": "2.63.0.32"
     },
     "germ_pzkpfw_vi_tiger_p": {
       "vehicle": "VK 45.01 (P)",
@@ -33456,7 +33544,8 @@
       ],
       "mod_count": 14,
       "total_research_rp": 0,
-      "total_purchase_sl": 0
+      "total_purchase_sl": 0,
+      "game_version": "2.63.0.32"
     },
     "germ_pzsfl_iva_dickermax": {
       "vehicle": "Dicker Max",
@@ -33662,7 +33751,8 @@
       ],
       "mod_count": 13,
       "total_research_rp": 14060,
-      "total_purchase_sl": 20050
+      "total_purchase_sl": 20050,
+      "game_version": "2.63.0.32"
     },
     "germ_pzsflk40_sturer_emil": {
       "vehicle": "Sturer Emil",
@@ -33882,7 +33972,7 @@
       "mod_count": 14,
       "total_research_rp": 19550,
       "total_purchase_sl": 32400,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_radpanzer_90": {
       "vehicle": "Radkampfwagen 90",
@@ -34219,7 +34309,7 @@
       "mod_count": 21,
       "total_research_rp": 212200,
       "total_purchase_sl": 350000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_raketenjagdpanzer_2": {
       "vehicle": "RakJPz 2",
@@ -34426,7 +34516,7 @@
       "mod_count": 13,
       "total_research_rp": 96700,
       "total_purchase_sl": 163000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_raketenjagdpanzer_2_hot": {
       "vehicle": "RakJPz 2 (HOT)",
@@ -34607,7 +34697,7 @@
       "mod_count": 12,
       "total_research_rp": 108500,
       "total_purchase_sl": 192000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_ru251": {
       "vehicle": "Ru 251",
@@ -34892,7 +34982,7 @@
       "mod_count": 18,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_schutzenpanzer_puma": {
       "vehicle": "Puma",
@@ -35242,7 +35332,7 @@
       "mod_count": 22,
       "total_research_rp": 248800,
       "total_purchase_sl": 407000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_schutzenpanzer_puma_vjtf": {
       "vehicle": "Puma VJTF",
@@ -35592,7 +35682,7 @@
       "mod_count": 22,
       "total_research_rp": 280900,
       "total_purchase_sl": 462000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_schutzenpanzer_puma_vjtf_mod": {
       "vehicle": "Puma u14",
@@ -35955,7 +36045,7 @@
       "mod_count": 23,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_sdkfz_221_s_pz_b_41": {
       "vehicle": "Sd.Kfz.221 (s.Pz.B.41)",
@@ -36149,7 +36239,7 @@
       "mod_count": 13,
       "total_research_rp": 4450,
       "total_purchase_sl": 2670,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_sdkfz_222": {
       "vehicle": "Sd.Kfz.222",
@@ -36434,7 +36524,7 @@
       "mod_count": 17,
       "total_research_rp": 4440,
       "total_purchase_sl": 2700,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_sdkfz_234_1": {
       "vehicle": "Sd.Kfz.234/1",
@@ -36706,7 +36796,7 @@
       "mod_count": 16,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_sdkfz_234_2": {
       "vehicle": "Sd.Kfz.234/2",
@@ -36991,7 +37081,7 @@
       "mod_count": 18,
       "total_research_rp": 10390,
       "total_purchase_sl": 13710,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_sdkfz_234_2_mod": {
       "vehicle": "Sd.Kfz.234/2 \"Biene\"",
@@ -37289,7 +37379,7 @@
       "mod_count": 19,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_sdkfz_234_2_td": {
       "vehicle": "Sd.Kfz.234/2 TD",
@@ -37574,7 +37664,7 @@
       "mod_count": 18,
       "total_research_rp": 6940,
       "total_purchase_sl": 6760,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_sdkfz_234_3": {
       "vehicle": "Sd.Kfz.234/3",
@@ -37833,7 +37923,7 @@
       "mod_count": 15,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_sdkfz_234_4": {
       "vehicle": "Sd.Kfz.234/4",
@@ -38118,7 +38208,7 @@
       "mod_count": 17,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_sdkfz_251_10": {
       "vehicle": "Sd.Kfz.251/10",
@@ -38325,7 +38415,7 @@
       "mod_count": 13,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_sdkfz_251_21": {
       "vehicle": "Sd.Kfz.251/21",
@@ -38476,7 +38566,7 @@
             },
             {
               "mod_id": "15mm_ger_he_ammo_pack",
-              "name": "Brsprgr. L'spur",
+              "name": "Brsprgr. L&#039;spur",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_ammo.png",
               "tier": 1,
               "column": 2,
@@ -38606,7 +38696,7 @@
       "mod_count": 16,
       "total_research_rp": 13860,
       "total_purchase_sl": 19950,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_sdkfz_251_22": {
       "vehicle": "Sd.Kfz.251/22",
@@ -38865,7 +38955,7 @@
       "mod_count": 15,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_sdkfz_251_9": {
       "vehicle": "Sd.Kfz.251/9",
@@ -39124,7 +39214,7 @@
       "mod_count": 15,
       "total_research_rp": 5950,
       "total_purchase_sl": 4460,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_sdkfz_6_2_flak36": {
       "vehicle": "Sd.Kfz. 6/2",
@@ -39396,7 +39486,7 @@
       "mod_count": 16,
       "total_research_rp": 5950,
       "total_purchase_sl": 4480,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_sdkfz_9_flak37": {
       "vehicle": "8,8 cm Flak 37 Sfl.",
@@ -39590,7 +39680,7 @@
       "mod_count": 13,
       "total_research_rp": 19700,
       "total_purchase_sl": 32100,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_sk105_a2": {
       "vehicle": "JaPz.K A2",
@@ -39914,7 +40004,7 @@
       "mod_count": 21,
       "total_research_rp": 157700,
       "total_purchase_sl": 260400,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_sppz2_luchs_a2": {
       "vehicle": "Luchs A2",
@@ -40218,7 +40308,7 @@
       "mod_count": 19,
       "total_research_rp": 77500,
       "total_purchase_sl": 129400,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_spz_12_3": {
       "vehicle": "SPz 12-3 LGS",
@@ -40451,7 +40541,7 @@
       "mod_count": 16,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_spz_oerlikon_raketenautomat": {
       "vehicle": "Raketenautomat",
@@ -40619,7 +40709,7 @@
       "mod_count": 11,
       "total_research_rp": 87000,
       "total_purchase_sl": 146400,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_stug_iii_ausf_a": {
       "vehicle": "StuG III A",
@@ -40890,7 +40980,8 @@
       ],
       "mod_count": 16,
       "total_research_rp": 5970,
-      "total_purchase_sl": 4490
+      "total_purchase_sl": 4490,
+      "game_version": "2.63.0.32"
     },
     "germ_stug_iii_ausf_f": {
       "vehicle": "StuG III F",
@@ -41174,7 +41265,8 @@
       ],
       "mod_count": 17,
       "total_research_rp": 10330,
-      "total_purchase_sl": 13810
+      "total_purchase_sl": 13810,
+      "game_version": "2.63.0.32"
     },
     "germ_stug_iii_ausf_g": {
       "vehicle": "StuG III G",
@@ -41189,12 +41281,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_traks.png",
               "tier": 1,
               "column": 1,
-              "research_display": "690",
-              "research_rp": 690,
-              "purchase_display": "1,000",
-              "purchase_sl": 1000,
-              "ge_display": "or 95",
-              "ge_cost": 95
+              "research_display": "990",
+              "research_rp": 990,
+              "purchase_display": "1,600",
+              "purchase_sl": 1600,
+              "ge_display": "or 110",
+              "ge_cost": 110
             },
             {
               "mod_id": "ostketten_tank_tracks",
@@ -41202,12 +41294,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_traks.png",
               "tier": 1,
               "column": 2,
-              "research_display": "690",
-              "research_rp": 690,
-              "purchase_display": "1,000",
-              "purchase_sl": 1000,
-              "ge_display": "or 95",
-              "ge_cost": 95
+              "research_display": "990",
+              "research_rp": 990,
+              "purchase_display": "1,600",
+              "purchase_sl": 1600,
+              "ge_display": "or 110",
+              "ge_cost": 110
             },
             {
               "mod_id": "new_tank_suspension",
@@ -41215,12 +41307,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_suspension.png",
               "tier": 2,
               "column": 1,
-              "research_display": "620",
-              "research_rp": 620,
-              "purchase_display": "890",
-              "purchase_sl": 890,
-              "ge_display": "or 85",
-              "ge_cost": 85
+              "research_display": "890",
+              "research_rp": 890,
+              "purchase_display": "1,500",
+              "purchase_sl": 1500,
+              "ge_display": "or 100",
+              "ge_cost": 100
             },
             {
               "mod_id": "new_tank_brakes",
@@ -41228,12 +41320,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_break.png",
               "tier": 2,
               "column": 2,
-              "research_display": "620",
-              "research_rp": 620,
-              "purchase_display": "890",
-              "purchase_sl": 890,
-              "ge_display": "or 85",
-              "ge_cost": 85
+              "research_display": "890",
+              "research_rp": 890,
+              "purchase_display": "1,500",
+              "purchase_sl": 1500,
+              "ge_display": "or 100",
+              "ge_cost": 100
             },
             {
               "mod_id": "new_tank_filter",
@@ -41241,12 +41333,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_filter.png",
               "tier": 3,
               "column": 1,
-              "research_display": "870",
-              "research_rp": 870,
-              "purchase_display": "1,300",
-              "purchase_sl": 1300,
-              "ge_display": "or 120",
-              "ge_cost": 120
+              "research_display": "990",
+              "research_rp": 990,
+              "purchase_display": "1,600",
+              "purchase_sl": 1600,
+              "ge_display": "or 110",
+              "ge_cost": 110
             },
             {
               "mod_id": "new_tank_transmission",
@@ -41254,12 +41346,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_transmission.png",
               "tier": 4,
               "column": 1,
-              "research_display": "1,100",
-              "research_rp": 1100,
-              "purchase_display": "1,600",
-              "purchase_sl": 1600,
-              "ge_display": "or 155",
-              "ge_cost": 155
+              "research_display": "1,600",
+              "research_rp": 1600,
+              "purchase_display": "2,600",
+              "purchase_sl": 2600,
+              "ge_display": "or 180",
+              "ge_cost": 180
             },
             {
               "mod_id": "new_tank_engine",
@@ -41267,12 +41359,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_engine.png",
               "tier": 4,
               "column": 2,
-              "research_display": "1,100",
-              "research_rp": 1100,
-              "purchase_display": "1,600",
-              "purchase_sl": 1600,
-              "ge_display": "or 155",
-              "ge_cost": 155
+              "research_display": "1,600",
+              "research_rp": 1600,
+              "purchase_display": "2,600",
+              "purchase_sl": 2600,
+              "ge_display": "or 180",
+              "ge_cost": 180
             }
           ]
         },
@@ -41285,12 +41377,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_tool_kit.png",
               "tier": 1,
               "column": 1,
-              "research_display": "690",
-              "research_rp": 690,
-              "purchase_display": "1,000",
-              "purchase_sl": 1000,
-              "ge_display": "or 95",
-              "ge_cost": 95
+              "research_display": "990",
+              "research_rp": 990,
+              "purchase_display": "1,600",
+              "purchase_sl": 1600,
+              "ge_display": "or 110",
+              "ge_cost": 110
             },
             {
               "mod_id": "manual_extinguisher",
@@ -41298,12 +41390,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/extinguisher.png",
               "tier": 2,
               "column": 1,
-              "research_display": "620",
-              "research_rp": 620,
-              "purchase_display": "890",
-              "purchase_sl": 890,
-              "ge_display": "or 85",
-              "ge_cost": 85
+              "research_display": "890",
+              "research_rp": 890,
+              "purchase_display": "1,500",
+              "purchase_sl": 1500,
+              "ge_display": "or 100",
+              "ge_cost": 100
             },
             {
               "mod_id": "tank_medical_kit",
@@ -41311,12 +41403,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_reinforcement_ger.png",
               "tier": 3,
               "column": 1,
-              "research_display": "870",
-              "research_rp": 870,
-              "purchase_display": "1,300",
-              "purchase_sl": 1300,
-              "ge_display": "or 120",
-              "ge_cost": 120
+              "research_display": "990",
+              "research_rp": 990,
+              "purchase_display": "1,600",
+              "purchase_sl": 1600,
+              "ge_display": "or 110",
+              "ge_cost": 110
             },
             {
               "mod_id": "tank_additional_armor",
@@ -41324,12 +41416,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_additional_armor.png",
               "tier": 4,
               "column": 1,
-              "research_display": "1,100",
-              "research_rp": 1100,
-              "purchase_display": "1,600",
-              "purchase_sl": 1600,
-              "ge_display": "or 155",
-              "ge_cost": 155
+              "research_display": "1,600",
+              "research_rp": 1600,
+              "purchase_display": "2,600",
+              "purchase_sl": 2600,
+              "ge_display": "or 180",
+              "ge_cost": 180
             }
           ]
         },
@@ -41342,12 +41434,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_horizontal_aiming.png",
               "tier": 1,
               "column": 1,
-              "research_display": "690",
-              "research_rp": 690,
-              "purchase_display": "1,000",
-              "purchase_sl": 1000,
-              "ge_display": "or 95",
-              "ge_cost": 95
+              "research_display": "990",
+              "research_rp": 990,
+              "purchase_display": "1,600",
+              "purchase_sl": 1600,
+              "ge_display": "or 110",
+              "ge_cost": 110
             },
             {
               "mod_id": "75mm_kwk_37_40_HEAT_ammo_pack",
@@ -41355,12 +41447,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_ammo.png",
               "tier": 2,
               "column": 1,
-              "research_display": "620",
-              "research_rp": 620,
-              "purchase_display": "890",
-              "purchase_sl": 890,
-              "ge_display": "or 85",
-              "ge_cost": 85,
+              "research_display": "890",
+              "research_rp": 890,
+              "purchase_display": "1,500",
+              "purchase_sl": 1500,
+              "ge_display": "or 100",
+              "ge_cost": 100,
               "ammunition": [
                 {
                   "weapon": "75 毫米 StuK 40 L/48 坦克炮",
@@ -41381,12 +41473,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_cannon.png",
               "tier": 2,
               "column": 2,
-              "research_display": "620",
-              "research_rp": 620,
-              "purchase_display": "890",
-              "purchase_sl": 890,
-              "ge_display": "or 85",
-              "ge_cost": 85
+              "research_display": "890",
+              "research_rp": 890,
+              "purchase_display": "1,500",
+              "purchase_sl": 1500,
+              "ge_display": "or 100",
+              "ge_cost": 100
             },
             {
               "mod_id": "75mm_kwk_40_APCR_ammo_pack",
@@ -41394,12 +41486,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_ammo.png",
               "tier": 3,
               "column": 1,
-              "research_display": "870",
-              "research_rp": 870,
-              "purchase_display": "1,300",
-              "purchase_sl": 1300,
-              "ge_display": "or 120",
-              "ge_cost": 120,
+              "research_display": "990",
+              "research_rp": 990,
+              "purchase_display": "1,600",
+              "purchase_sl": 1600,
+              "ge_display": "or 110",
+              "ge_cost": 110,
               "ammunition": [
                 {
                   "weapon": "75 毫米 StuK 40 L/48 坦克炮",
@@ -41420,12 +41512,25 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_vertical_aiming.png",
               "tier": 3,
               "column": 2,
-              "research_display": "870",
-              "research_rp": 870,
-              "purchase_display": "1,300",
-              "purchase_sl": 1300,
-              "ge_display": "or 120",
-              "ge_cost": 120
+              "research_display": "990",
+              "research_rp": 990,
+              "purchase_display": "1,600",
+              "purchase_sl": 1600,
+              "ge_display": "or 110",
+              "ge_cost": 110
+            },
+            {
+              "mod_id": "tank_smoke_screen_system_mod",
+              "name": "Smoke grenade",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/smoke_screen.png",
+              "tier": 3,
+              "column": 3,
+              "research_display": "990",
+              "research_rp": 990,
+              "purchase_display": "1,600",
+              "purchase_sl": 1600,
+              "ge_display": "or 110",
+              "ge_cost": 110
             },
             {
               "mod_id": "75mm_ger_Smoke_ammo_pack",
@@ -41433,12 +41538,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_ammo.png",
               "tier": 4,
               "column": 1,
-              "research_display": "1,100",
-              "research_rp": 1100,
-              "purchase_display": "1,600",
-              "purchase_sl": 1600,
-              "ge_display": "or 155",
-              "ge_cost": 155,
+              "research_display": "1,600",
+              "research_rp": 1600,
+              "purchase_display": "2,600",
+              "purchase_sl": 2600,
+              "ge_display": "or 180",
+              "ge_cost": 180,
               "ammunition": [
                 {
                   "weapon": "75 毫米 StuK 40 L/48 坦克炮",
@@ -41456,9 +41561,10 @@
           ]
         }
       ],
-      "mod_count": 17,
-      "total_research_rp": 13740,
-      "total_purchase_sl": 20050
+      "mod_count": 18,
+      "total_research_rp": 19760,
+      "total_purchase_sl": 32300,
+      "game_version": "2.63.0.32"
     },
     "germ_stuh_iii_ausf_g": {
       "vehicle": "StuH 42 G",
@@ -41477,8 +41583,8 @@
               "research_rp": 340,
               "purchase_display": "380",
               "purchase_sl": 380,
-              "ge_display": "or 65",
-              "ge_cost": 65
+              "ge_display": "or 70",
+              "ge_cost": 70
             },
             {
               "mod_id": "ostketten_tank_tracks",
@@ -41490,8 +41596,8 @@
               "research_rp": 340,
               "purchase_display": "380",
               "purchase_sl": 380,
-              "ge_display": "or 65",
-              "ge_cost": 65
+              "ge_display": "or 70",
+              "ge_cost": 70
             },
             {
               "mod_id": "new_tank_suspension",
@@ -41503,8 +41609,8 @@
               "research_rp": 380,
               "purchase_display": "430",
               "purchase_sl": 430,
-              "ge_display": "or 70",
-              "ge_cost": 70
+              "ge_display": "or 75",
+              "ge_cost": 75
             },
             {
               "mod_id": "new_tank_brakes",
@@ -41516,8 +41622,8 @@
               "research_rp": 380,
               "purchase_display": "430",
               "purchase_sl": 430,
-              "ge_display": "or 70",
-              "ge_cost": 70
+              "ge_display": "or 75",
+              "ge_cost": 75
             },
             {
               "mod_id": "new_tank_filter",
@@ -41525,12 +41631,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_filter.png",
               "tier": 3,
               "column": 1,
-              "research_display": "700",
-              "research_rp": 700,
-              "purchase_display": "790",
-              "purchase_sl": 790,
-              "ge_display": "or 135",
-              "ge_cost": 135
+              "research_display": "530",
+              "research_rp": 530,
+              "purchase_display": "600",
+              "purchase_sl": 600,
+              "ge_display": "or 105",
+              "ge_cost": 105
             },
             {
               "mod_id": "new_tank_transmission",
@@ -41542,8 +41648,8 @@
               "research_rp": 680,
               "purchase_display": "770",
               "purchase_sl": 770,
-              "ge_display": "or 130",
-              "ge_cost": 130
+              "ge_display": "or 135",
+              "ge_cost": 135
             },
             {
               "mod_id": "new_tank_engine",
@@ -41555,8 +41661,8 @@
               "research_rp": 680,
               "purchase_display": "770",
               "purchase_sl": 770,
-              "ge_display": "or 130",
-              "ge_cost": 130
+              "ge_display": "or 135",
+              "ge_cost": 135
             }
           ]
         },
@@ -41573,8 +41679,8 @@
               "research_rp": 340,
               "purchase_display": "380",
               "purchase_sl": 380,
-              "ge_display": "or 65",
-              "ge_cost": 65
+              "ge_display": "or 70",
+              "ge_cost": 70
             },
             {
               "mod_id": "manual_extinguisher",
@@ -41586,8 +41692,8 @@
               "research_rp": 380,
               "purchase_display": "430",
               "purchase_sl": 430,
-              "ge_display": "or 70",
-              "ge_cost": 70
+              "ge_display": "or 75",
+              "ge_cost": 75
             },
             {
               "mod_id": "tank_medical_kit",
@@ -41595,12 +41701,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_reinforcement_ger.png",
               "tier": 3,
               "column": 1,
-              "research_display": "700",
-              "research_rp": 700,
-              "purchase_display": "790",
-              "purchase_sl": 790,
-              "ge_display": "or 135",
-              "ge_cost": 135
+              "research_display": "530",
+              "research_rp": 530,
+              "purchase_display": "600",
+              "purchase_sl": 600,
+              "ge_display": "or 105",
+              "ge_cost": 105
             },
             {
               "mod_id": "tank_additional_armor",
@@ -41612,8 +41718,8 @@
               "research_rp": 680,
               "purchase_display": "770",
               "purchase_sl": 770,
-              "ge_display": "or 130",
-              "ge_cost": 130
+              "ge_display": "or 135",
+              "ge_cost": 135
             }
           ]
         },
@@ -41630,8 +41736,8 @@
               "research_rp": 340,
               "purchase_display": "380",
               "purchase_sl": 380,
-              "ge_display": "or 65",
-              "ge_cost": 65
+              "ge_display": "or 70",
+              "ge_cost": 70
             },
             {
               "mod_id": "105mm_germany_HEAT_B_ammo_pack",
@@ -41643,8 +41749,8 @@
               "research_rp": 340,
               "purchase_display": "380",
               "purchase_sl": 380,
-              "ge_display": "or 65",
-              "ge_cost": 65,
+              "ge_display": "or 70",
+              "ge_cost": 70,
               "ammunition": [
                 {
                   "weapon": "105 毫米 StuH 42 榴弹炮",
@@ -41669,8 +41775,8 @@
               "research_rp": 380,
               "purchase_display": "430",
               "purchase_sl": 430,
-              "ge_display": "or 70",
-              "ge_cost": 70
+              "ge_display": "or 75",
+              "ge_cost": 75
             },
             {
               "mod_id": "105mm_germany_HEAT_C_ammo_pack",
@@ -41682,8 +41788,8 @@
               "research_rp": 380,
               "purchase_display": "430",
               "purchase_sl": 430,
-              "ge_display": "or 70",
-              "ge_cost": 70,
+              "ge_display": "or 75",
+              "ge_cost": 75,
               "ammunition": [
                 {
                   "weapon": "105 毫米 StuH 42 榴弹炮",
@@ -41704,12 +41810,25 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_vertical_aiming.png",
               "tier": 3,
               "column": 1,
-              "research_display": "700",
-              "research_rp": 700,
-              "purchase_display": "790",
-              "purchase_sl": 790,
-              "ge_display": "or 135",
-              "ge_cost": 135
+              "research_display": "530",
+              "research_rp": 530,
+              "purchase_display": "600",
+              "purchase_sl": 600,
+              "ge_display": "or 105",
+              "ge_cost": 105
+            },
+            {
+              "mod_id": "tank_smoke_screen_system_mod",
+              "name": "Smoke grenade",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/smoke_screen.png",
+              "tier": 3,
+              "column": 2,
+              "research_display": "530",
+              "research_rp": 530,
+              "purchase_display": "600",
+              "purchase_sl": 600,
+              "ge_display": "or 105",
+              "ge_cost": 105
             },
             {
               "mod_id": "105mm_ger_Smoke_ammo_pack",
@@ -41721,8 +41840,8 @@
               "research_rp": 680,
               "purchase_display": "770",
               "purchase_sl": 770,
-              "ge_display": "or 130",
-              "ge_cost": 130,
+              "ge_display": "or 135",
+              "ge_cost": 135,
               "ammunition": [
                 {
                   "weapon": "105 毫米 StuH 42 榴弹炮",
@@ -41740,9 +41859,10 @@
           ]
         }
       ],
-      "mod_count": 17,
-      "total_research_rp": 8420,
-      "total_purchase_sl": 9500
+      "mod_count": 18,
+      "total_research_rp": 8440,
+      "total_purchase_sl": 9530,
+      "game_version": "2.63.0.32"
     },
     "germ_sturmmorser_sturmtiger": {
       "vehicle": "38 cm Sturmmörser",
@@ -41936,7 +42056,7 @@
       "mod_count": 13,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_sturmpanzer_ii": {
       "vehicle": "15cm sIG 33 B Sfl",
@@ -42116,7 +42236,8 @@
       ],
       "mod_count": 12,
       "total_research_rp": 2970,
-      "total_purchase_sl": 895
+      "total_purchase_sl": 895,
+      "game_version": "2.63.0.32"
     },
     "germ_sturmpanzer_iv_brummbar": {
       "vehicle": "Brummbär",
@@ -42309,10 +42430,11 @@
       ],
       "mod_count": 13,
       "total_research_rp": 0,
-      "total_purchase_sl": 0
+      "total_purchase_sl": 0,
+      "game_version": "2.63.0.32"
     },
     "germ_t_34_747": {
-      "vehicle": "T 34 747 (r)",
+      "vehicle": "▀T 34 747 (r)",
       "source_url": "https://wiki.warthunder.com/unit/germ_t_34_747",
       "categories": [
         {
@@ -42607,7 +42729,7 @@
       "mod_count": 17,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_th_400": {
       "vehicle": "R400",
@@ -42957,7 +43079,7 @@
       "mod_count": 22,
       "total_research_rp": 187200,
       "total_purchase_sl": 303000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_th_800_bismark": {
       "vehicle": "Class 3 (P)",
@@ -43294,7 +43416,7 @@
       "mod_count": 21,
       "total_research_rp": 186200,
       "total_purchase_sl": 304000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_thyssen_henschel_tam": {
       "vehicle": "TAM",
@@ -43631,7 +43753,7 @@
       "mod_count": 21,
       "total_research_rp": 134000,
       "total_purchase_sl": 223400,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_thyssen_henschel_tam_2c": {
       "vehicle": "TAM 2C",
@@ -43981,7 +44103,7 @@
       "mod_count": 22,
       "total_research_rp": 248800,
       "total_purchase_sl": 407000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_thyssen_henschel_tam_2ip": {
       "vehicle": "TAM 2IP",
@@ -44318,7 +44440,7 @@
       "mod_count": 21,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_vilkas": {
       "vehicle": "Vilkas",
@@ -44642,7 +44764,7 @@
       "mod_count": 21,
       "total_research_rp": 212800,
       "total_purchase_sl": 351000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_vk_3002m": {
       "vehicle": "VK 3002 (M)",
@@ -44849,7 +44971,7 @@
       "mod_count": 14,
       "total_research_rp": 24800,
       "total_purchase_sl": 44800,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_vsw_flak_41": {
       "vehicle": "VFW",
@@ -45082,7 +45204,7 @@
       "mod_count": 15,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_vt_1_2": {
       "vehicle": "VT1-2",
@@ -45315,7 +45437,7 @@
       "mod_count": 14,
       "total_research_rp": 154700,
       "total_purchase_sl": 265000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_waffentrager_krupp_steyr": {
       "vehicle": "Waffenträger",
@@ -45548,7 +45670,7 @@
       "mod_count": 14,
       "total_research_rp": 35000,
       "total_purchase_sl": 68000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_wiesel_1_mk20": {
       "vehicle": "Wiesel 1A4",
@@ -45852,7 +45974,7 @@
       "mod_count": 19,
       "total_research_rp": 69500,
       "total_purchase_sl": 116200,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_wiesel_1_tow": {
       "vehicle": "Wiesel 1A2",
@@ -46111,7 +46233,7 @@
       "mod_count": 16,
       "total_research_rp": 211000,
       "total_purchase_sl": 352000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_wiesel_2_adwc": {
       "vehicle": "Ozelot",
@@ -46383,7 +46505,7 @@
       "mod_count": 18,
       "total_research_rp": 159400,
       "total_purchase_sl": 265000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "us_m4a2_1944_germ": {
       "vehicle": "M4 748 (a)",
@@ -46681,10 +46803,10 @@
       "mod_count": 18,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_embt": {
-      "vehicle": "EMBT",
+      "vehicle": "◄EMBT",
       "source_url": "https://wiki.warthunder.com/unit/germ_embt",
       "categories": [
         {
@@ -46953,7 +47075,7 @@
       "mod_count": 18,
       "total_research_rp": 289700,
       "total_purchase_sl": 484000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_iris_slm_launcher": {
       "vehicle": "IRIS-T SLM (TADS)",
@@ -47134,11 +47256,309 @@
       "mod_count": 12,
       "total_research_rp": 281700,
       "total_purchase_sl": 486000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.32"
     },
     "germ_leopard_2a8": {
       "vehicle": "Leopard 2A8",
       "source_url": "https://wiki.warthunder.com/unit/germ_leopard_2a8",
+      "categories": [
+        {
+          "name": "Mobility",
+          "mods": [
+            {
+              "mod_id": "new_tank_tracks",
+              "name": "Tracks",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_traks.png",
+              "tier": 1,
+              "column": 1,
+              "research_display": "22,000",
+              "research_rp": 22000,
+              "purchase_display": "34,000",
+              "purchase_sl": 34000,
+              "ge_display": "or 490",
+              "ge_cost": 490
+            },
+            {
+              "mod_id": "new_tank_suspension",
+              "name": "Suspension",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_suspension.png",
+              "tier": 2,
+              "column": 1,
+              "research_display": "15,000",
+              "research_rp": 15000,
+              "purchase_display": "23,000",
+              "purchase_sl": 23000,
+              "ge_display": "or 340",
+              "ge_cost": 340
+            },
+            {
+              "mod_id": "new_tank_brakes",
+              "name": "Brake System",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_break.png",
+              "tier": 2,
+              "column": 2,
+              "research_display": "15,000",
+              "research_rp": 15000,
+              "purchase_display": "23,000",
+              "purchase_sl": 23000,
+              "ge_display": "or 340",
+              "ge_cost": 340
+            },
+            {
+              "mod_id": "new_tank_filter",
+              "name": "Filters",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_filter.png",
+              "tier": 3,
+              "column": 1,
+              "research_display": "16,000",
+              "research_rp": 16000,
+              "purchase_display": "24,000",
+              "purchase_sl": 24000,
+              "ge_display": "or 360",
+              "ge_cost": 360
+            },
+            {
+              "mod_id": "new_tank_transmission",
+              "name": "Transmission",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_transmission.png",
+              "tier": 4,
+              "column": 1,
+              "research_display": "17,000",
+              "research_rp": 17000,
+              "purchase_display": "26,000",
+              "purchase_sl": 26000,
+              "ge_display": "or 380",
+              "ge_cost": 380
+            },
+            {
+              "mod_id": "new_tank_engine",
+              "name": "Engine",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_engine.png",
+              "tier": 4,
+              "column": 2,
+              "research_display": "17,000",
+              "research_rp": 17000,
+              "purchase_display": "26,000",
+              "purchase_sl": 26000,
+              "ge_display": "or 380",
+              "ge_cost": 380
+            }
+          ]
+        },
+        {
+          "name": "Protection",
+          "mods": [
+            {
+              "mod_id": "tank_tool_kit",
+              "name": "Improved Parts",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_tool_kit.png",
+              "tier": 1,
+              "column": 1,
+              "research_display": "6,600",
+              "research_rp": 6600,
+              "purchase_display": "34,000",
+              "purchase_sl": 34000,
+              "ge_display": "or 490",
+              "ge_cost": 490
+            },
+            {
+              "mod_id": "manual_extinguisher",
+              "name": "Improved FPE",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/extinguisher.png",
+              "tier": 2,
+              "column": 1,
+              "research_display": "4,500",
+              "research_rp": 4500,
+              "purchase_display": "23,000",
+              "purchase_sl": 23000,
+              "ge_display": "or 340",
+              "ge_cost": 340
+            },
+            {
+              "mod_id": "tank_medical_kit",
+              "name": "Crew Replenishment",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_reinforcement_ger.png",
+              "tier": 3,
+              "column": 1,
+              "research_display": "16,000",
+              "research_rp": 16000,
+              "purchase_display": "24,000",
+              "purchase_sl": 24000,
+              "ge_display": "or 360",
+              "ge_cost": 360
+            },
+            {
+              "mod_id": "mine_protection_improvement",
+              "name": "Mine protection",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_additional_armor.png",
+              "tier": 4,
+              "column": 1,
+              "research_display": "17,000",
+              "research_rp": 17000,
+              "purchase_display": "26,000",
+              "purchase_sl": 26000,
+              "ge_display": "or 380",
+              "ge_cost": 380
+            }
+          ]
+        },
+        {
+          "name": "Firepower",
+          "mods": [
+            {
+              "mod_id": "new_tank_horizontal_aiming",
+              "name": "Horizontal Drive",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_horizontal_aiming.png",
+              "tier": 1,
+              "column": 1,
+              "research_display": "22,000",
+              "research_rp": 22000,
+              "purchase_display": "34,000",
+              "purchase_sl": 34000,
+              "ge_display": "or 490",
+              "ge_cost": 490
+            },
+            {
+              "mod_id": "tank_new_gun",
+              "name": "Adjustment of Fire",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_cannon.png",
+              "tier": 2,
+              "column": 1,
+              "research_display": "15,000",
+              "research_rp": 15000,
+              "purchase_display": "23,000",
+              "purchase_sl": 23000,
+              "ge_display": "or 340",
+              "ge_cost": 340
+            },
+            {
+              "mod_id": "120mm_DM_HE_FS_ammo_pack",
+              "name": "DM11",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_ammo.png",
+              "tier": 2,
+              "column": 2,
+              "research_display": "15,000",
+              "research_rp": 15000,
+              "purchase_display": "23,000",
+              "purchase_sl": 23000,
+              "ge_display": "or 340",
+              "ge_cost": 340,
+              "ammunition": [
+                {
+                  "weapon": "120 毫米 Rh120 L/55 A1 坦克炮",
+                  "belts": [
+                    {
+                      "name": "高爆",
+                      "rounds": [
+                        "DM11"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mod_id": "new_tank_vertical_aiming",
+              "name": "Elevation Mechanism",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_vertical_aiming.png",
+              "tier": 3,
+              "column": 1,
+              "research_display": "16,000",
+              "research_rp": 16000,
+              "purchase_display": "24,000",
+              "purchase_sl": 24000,
+              "ge_display": "or 360",
+              "ge_cost": 360
+            },
+            {
+              "mod_id": "tank_smoke_screen_system_mod",
+              "name": "Smoke grenade",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/smoke_screen.png",
+              "tier": 3,
+              "column": 2,
+              "research_display": "16,000",
+              "research_rp": 16000,
+              "purchase_display": "24,000",
+              "purchase_sl": 24000,
+              "ge_display": "or 360",
+              "ge_cost": 360
+            },
+            {
+              "mod_id": "night_vision_system",
+              "name": "NVD",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/thermal_sight.png",
+              "tier": 3,
+              "column": 3,
+              "research_display": "16,000",
+              "research_rp": 16000,
+              "purchase_display": "24,000",
+              "purchase_sl": 24000,
+              "ge_display": "or 360",
+              "ge_cost": 360
+            },
+            {
+              "mod_id": "art_support",
+              "name": "Artillery Support",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/art_support.png",
+              "tier": 4,
+              "column": 1,
+              "research_display": "17,000",
+              "research_rp": 17000,
+              "purchase_display": "26,000",
+              "purchase_sl": 26000,
+              "ge_display": "or 380",
+              "ge_cost": 380
+            },
+            {
+              "mod_id": "120mm_DM_APDS_FS_ammo_pack",
+              "name": "DM53",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_ammo.png",
+              "tier": 4,
+              "column": 2,
+              "research_display": "17,000",
+              "research_rp": 17000,
+              "purchase_display": "26,000",
+              "purchase_sl": 26000,
+              "ge_display": "or 380",
+              "ge_cost": 380,
+              "ammunition": [
+                {
+                  "weapon": "120 毫米 Rh120 L/55 A1 坦克炮",
+                  "belts": [
+                    {
+                      "name": "尾翼稳定脱壳穿甲",
+                      "rounds": [
+                        "DM53"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mod_id": "modern_tank_laser_rangefinder",
+              "name": "Laser rangefinder",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_laser_rangefinder.png",
+              "tier": 4,
+              "column": 3,
+              "research_display": "17,000",
+              "research_rp": 17000,
+              "purchase_display": "26,000",
+              "purchase_sl": 26000,
+              "ge_display": "or 380",
+              "ge_cost": 380
+            }
+          ]
+        }
+      ],
+      "mod_count": 19,
+      "total_research_rp": 297100,
+      "total_purchase_sl": 493000,
+      "game_version": "2.63.0.32"
+    },
+    "germ_leopard_1a3": {
+      "vehicle": "Leopard A3A1",
+      "source_url": "https://wiki.warthunder.com/unit/germ_leopard_1a3",
       "source": "datamine",
       "categories": [
         {
@@ -47150,12 +47570,12 @@
               "name_zh": "履带",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_traks.png",
               "tier": 1,
-              "research_display": "22,000",
-              "research_rp": 22000,
-              "purchase_display": "34,000",
-              "purchase_sl": 34000,
-              "ge_display": "or 490",
-              "ge_cost": 490,
+              "research_display": "8,100",
+              "research_rp": 8100,
+              "purchase_display": "13,000",
+              "purchase_sl": 13000,
+              "ge_display": "or 290",
+              "ge_cost": 290,
               "column": 1
             },
             {
@@ -47164,12 +47584,12 @@
               "name_zh": "悬挂系统",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_suspension.png",
               "tier": 2,
-              "research_display": "15,000",
-              "research_rp": 15000,
-              "purchase_display": "23,000",
-              "purchase_sl": 23000,
-              "ge_display": "or 340",
-              "ge_cost": 340,
+              "research_display": "5,400",
+              "research_rp": 5400,
+              "purchase_display": "8,600",
+              "purchase_sl": 8600,
+              "ge_display": "or 190",
+              "ge_cost": 190,
               "column": 1
             },
             {
@@ -47178,12 +47598,12 @@
               "name_zh": "刹车装置",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_break.png",
               "tier": 2,
-              "research_display": "15,000",
-              "research_rp": 15000,
-              "purchase_display": "23,000",
-              "purchase_sl": 23000,
-              "ge_display": "or 340",
-              "ge_cost": 340,
+              "research_display": "5,400",
+              "research_rp": 5400,
+              "purchase_display": "8,600",
+              "purchase_sl": 8600,
+              "ge_display": "or 190",
+              "ge_cost": 190,
               "column": 2
             },
             {
@@ -47192,10 +47612,10 @@
               "name_zh": "滤清器",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_filter.png",
               "tier": 3,
-              "research_display": "16,000",
-              "research_rp": 16000,
-              "purchase_display": "24,000",
-              "purchase_sl": 24000,
+              "research_display": "10,000",
+              "research_rp": 10000,
+              "purchase_display": "16,000",
+              "purchase_sl": 16000,
               "ge_display": "or 360",
               "ge_cost": 360,
               "column": 1
@@ -47206,12 +47626,12 @@
               "name_zh": "传动装置",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_transmission.png",
               "tier": 4,
-              "research_display": "17,000",
-              "research_rp": 17000,
-              "purchase_display": "26,000",
-              "purchase_sl": 26000,
-              "ge_display": "or 380",
-              "ge_cost": 380,
+              "research_display": "6,500",
+              "research_rp": 6500,
+              "purchase_display": "10,000",
+              "purchase_sl": 10000,
+              "ge_display": "or 230",
+              "ge_cost": 230,
               "column": 1
             },
             {
@@ -47220,12 +47640,12 @@
               "name_zh": "发动机",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_engine.png",
               "tier": 4,
-              "research_display": "17,000",
-              "research_rp": 17000,
-              "purchase_display": "26,000",
-              "purchase_sl": 26000,
-              "ge_display": "or 380",
-              "ge_cost": 380,
+              "research_display": "6,500",
+              "research_rp": 6500,
+              "purchase_display": "10,000",
+              "purchase_sl": 10000,
+              "ge_display": "or 230",
+              "ge_cost": 230,
               "column": 2
             }
           ]
@@ -47239,12 +47659,12 @@
               "name_zh": "进阶维修套件",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_tool_kit.png",
               "tier": 1,
-              "research_display": "6,600",
-              "research_rp": 6600,
-              "purchase_display": "34,000",
-              "purchase_sl": 34000,
-              "ge_display": "or 490",
-              "ge_cost": 490,
+              "research_display": "5,300",
+              "research_rp": 5300,
+              "purchase_display": "13,000",
+              "purchase_sl": 13000,
+              "ge_display": "or 290",
+              "ge_cost": 290,
               "column": 1
             },
             {
@@ -47253,12 +47673,12 @@
               "name_zh": "进阶灭火套件",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/extinguisher.png",
               "tier": 2,
-              "research_display": "4,500",
-              "research_rp": 4500,
-              "purchase_display": "23,000",
-              "purchase_sl": 23000,
-              "ge_display": "or 340",
-              "ge_cost": 340,
+              "research_display": "3,500",
+              "research_rp": 3500,
+              "purchase_display": "8,600",
+              "purchase_sl": 8600,
+              "ge_display": "or 190",
+              "ge_cost": 190,
               "column": 1
             },
             {
@@ -47267,26 +47687,26 @@
               "name_zh": "补充乘员",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_reinforcement_ger.png",
               "tier": 3,
-              "research_display": "16,000",
-              "research_rp": 16000,
-              "purchase_display": "24,000",
-              "purchase_sl": 24000,
+              "research_display": "10,000",
+              "research_rp": 10000,
+              "purchase_display": "16,000",
+              "purchase_sl": 16000,
               "ge_display": "or 360",
               "ge_cost": 360,
               "column": 1
             },
             {
-              "mod_id": "mine_protection_improvement",
-              "name": "Mine protection",
-              "name_zh": "地雷防护",
-              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_additional_armor.png",
+              "mod_id": "tank_smoke_screen_system_mod",
+              "name": "Smoke grenade",
+              "name_zh": "烟雾弹",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/smoke_screen.png",
               "tier": 4,
-              "research_display": "17,000",
-              "research_rp": 17000,
-              "purchase_display": "26,000",
-              "purchase_sl": 26000,
-              "ge_display": "or 380",
-              "ge_cost": 380,
+              "research_display": "6,500",
+              "research_rp": 6500,
+              "purchase_display": "10,000",
+              "purchase_sl": 10000,
+              "ge_display": "or 230",
+              "ge_cost": 230,
               "column": 1
             }
           ]
@@ -47300,12 +47720,12 @@
               "name_zh": "方向机",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_horizontal_aiming.png",
               "tier": 1,
-              "research_display": "22,000",
-              "research_rp": 22000,
-              "purchase_display": "34,000",
-              "purchase_sl": 34000,
-              "ge_display": "or 490",
-              "ge_cost": 490,
+              "research_display": "8,100",
+              "research_rp": 8100,
+              "purchase_display": "13,000",
+              "purchase_sl": 13000,
+              "ge_display": "or 290",
+              "ge_cost": 290,
               "column": 1
             },
             {
@@ -47314,27 +47734,40 @@
               "name_zh": "校准主炮",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_cannon.png",
               "tier": 2,
-              "research_display": "15,000",
-              "research_rp": 15000,
-              "purchase_display": "23,000",
-              "purchase_sl": 23000,
-              "ge_display": "or 340",
-              "ge_cost": 340,
+              "research_display": "5,400",
+              "research_rp": 5400,
+              "purchase_display": "8,600",
+              "purchase_sl": 8600,
+              "ge_display": "or 190",
+              "ge_cost": 190,
               "column": 1
             },
             {
-              "mod_id": "120mm_DM_HE_FS_ammo_pack",
-              "name": "120mm_DM_HE_FS_ammo_pack",
-              "name_zh": "120mm_DM_HE_FS_ammo_pack",
+              "mod_id": "105mm_usa_HESH_ammo_pack",
+              "name": "105mm_usa_HESH_ammo_pack",
+              "name_zh": "105mm_usa_HESH_ammo_pack",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_ammo.png",
               "tier": 2,
-              "research_display": "15,000",
-              "research_rp": 15000,
-              "purchase_display": "23,000",
-              "purchase_sl": 23000,
-              "ge_display": "or 340",
-              "ge_cost": 340,
-              "column": 2
+              "research_display": "5,400",
+              "research_rp": 5400,
+              "purchase_display": "8,600",
+              "purchase_sl": 8600,
+              "ge_display": "or 190",
+              "ge_cost": 190,
+              "column": 2,
+              "ammunition": [
+                {
+                  "weapon": "105 毫米 L7A3 坦克炮",
+                  "belts": [
+                    {
+                      "name": "碎甲",
+                      "rounds": [
+                        "DM512"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_tank_vertical_aiming",
@@ -47342,41 +47775,13 @@
               "name_zh": "高低机",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_vertical_aiming.png",
               "tier": 3,
-              "research_display": "16,000",
-              "research_rp": 16000,
-              "purchase_display": "24,000",
-              "purchase_sl": 24000,
+              "research_display": "10,000",
+              "research_rp": 10000,
+              "purchase_display": "16,000",
+              "purchase_sl": 16000,
               "ge_display": "or 360",
               "ge_cost": 360,
               "column": 1
-            },
-            {
-              "mod_id": "tank_smoke_screen_system_mod",
-              "name": "Smoke grenade",
-              "name_zh": "烟雾弹",
-              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/smoke_screen.png",
-              "tier": 3,
-              "research_display": "16,000",
-              "research_rp": 16000,
-              "purchase_display": "24,000",
-              "purchase_sl": 24000,
-              "ge_display": "or 360",
-              "ge_cost": 360,
-              "column": 2
-            },
-            {
-              "mod_id": "night_vision_system",
-              "name": "NVD",
-              "name_zh": "夜视仪",
-              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/thermal_sight.png",
-              "tier": 3,
-              "research_display": "16,000",
-              "research_rp": 16000,
-              "purchase_display": "24,000",
-              "purchase_sl": 24000,
-              "ge_display": "or 360",
-              "ge_cost": 360,
-              "column": 3
             },
             {
               "mod_id": "art_support",
@@ -47384,49 +47789,334 @@
               "name_zh": "火炮支援",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/art_support.png",
               "tier": 4,
-              "research_display": "17,000",
-              "research_rp": 17000,
-              "purchase_display": "26,000",
-              "purchase_sl": 26000,
-              "ge_display": "or 380",
-              "ge_cost": 380,
+              "research_display": "6,500",
+              "research_rp": 6500,
+              "purchase_display": "10,000",
+              "purchase_sl": 10000,
+              "ge_display": "or 230",
+              "ge_cost": 230,
               "column": 1
             },
             {
-              "mod_id": "120mm_DM_APDS_FS_ammo_pack",
-              "name": "120mm_DM_APDS_FS_ammo_pack",
-              "name_zh": "120mm_DM_APDS_FS_ammo_pack",
+              "mod_id": "105mm_usa_HEAT_FS_ammo_pack",
+              "name": "105mm_usa_HEAT_FS_ammo_pack",
+              "name_zh": "105mm_usa_HEAT_FS_ammo_pack",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_ammo.png",
               "tier": 4,
-              "research_display": "17,000",
-              "research_rp": 17000,
-              "purchase_display": "26,000",
-              "purchase_sl": 26000,
-              "ge_display": "or 380",
-              "ge_cost": 380,
-              "column": 2
+              "research_display": "6,500",
+              "research_rp": 6500,
+              "purchase_display": "10,000",
+              "purchase_sl": 10000,
+              "ge_display": "or 230",
+              "ge_cost": 230,
+              "column": 2,
+              "ammunition": [
+                {
+                  "weapon": "105 毫米 L7A3 坦克炮",
+                  "belts": [
+                    {
+                      "name": "尾翼稳定破甲",
+                      "rounds": [
+                        "DM12"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
-              "mod_id": "modern_tank_laser_rangefinder",
-              "name": "Laser rangefinder",
-              "name_zh": "激光测距仪",
-              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_laser_rangefinder.png",
+              "mod_id": "tank_rangefinder",
+              "name": "Rangefinder",
+              "name_zh": "测距仪",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_rangefinder.png",
               "tier": 4,
-              "research_display": "17,000",
-              "research_rp": 17000,
-              "purchase_display": "26,000",
-              "purchase_sl": 26000,
-              "ge_display": "or 380",
-              "ge_cost": 380,
+              "research_display": "6,500",
+              "research_rp": 6500,
+              "purchase_display": "10,000",
+              "purchase_sl": 10000,
+              "ge_display": "or 230",
+              "ge_cost": 230,
               "column": 3
             }
           ]
         }
       ],
-      "mod_count": 19,
-      "total_research_rp": 297100,
-      "total_purchase_sl": 493000,
-      "game_version": "2.60.0.29"
+      "mod_count": 17,
+      "total_research_rp": 115600,
+      "total_purchase_sl": 190000,
+      "game_version": "2.63.0.32"
+    },
+    "germ_panzerjager_panther_g2": {
+      "vehicle": "Jagdpanther G2",
+      "source_url": "https://wiki.warthunder.com/unit/germ_panzerjager_panther_g2",
+      "categories": [
+        {
+          "name": "Mobility",
+          "mods": [
+            {
+              "mod_id": "new_tank_tracks",
+              "name": "Tracks",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_traks.png",
+              "tier": 1,
+              "column": 1,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null
+            },
+            {
+              "mod_id": "new_tank_suspension",
+              "name": "Suspension",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_suspension.png",
+              "tier": 2,
+              "column": 1,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null
+            },
+            {
+              "mod_id": "new_tank_brakes",
+              "name": "Brake System",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_break.png",
+              "tier": 2,
+              "column": 2,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null
+            },
+            {
+              "mod_id": "new_tank_filter",
+              "name": "Filters",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_filter.png",
+              "tier": 3,
+              "column": 1,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null
+            },
+            {
+              "mod_id": "new_tank_transmission",
+              "name": "Transmission",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_transmission.png",
+              "tier": 4,
+              "column": 1,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null
+            },
+            {
+              "mod_id": "new_tank_engine",
+              "name": "Engine",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_engine.png",
+              "tier": 4,
+              "column": 2,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null
+            }
+          ]
+        },
+        {
+          "name": "Protection",
+          "mods": [
+            {
+              "mod_id": "tank_tool_kit",
+              "name": "Improved Parts",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_tool_kit.png",
+              "tier": 1,
+              "column": 1,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null
+            },
+            {
+              "mod_id": "manual_extinguisher",
+              "name": "Improved FPE",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/extinguisher.png",
+              "tier": 2,
+              "column": 1,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null
+            },
+            {
+              "mod_id": "tank_medical_kit",
+              "name": "Crew Replenishment",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_reinforcement_ger.png",
+              "tier": 3,
+              "column": 1,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null
+            },
+            {
+              "mod_id": "camouflage_net",
+              "name": "Camouflage net",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_camouflage.png",
+              "tier": 4,
+              "column": 1,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null
+            }
+          ]
+        },
+        {
+          "name": "Firepower",
+          "mods": [
+            {
+              "mod_id": "new_tank_horizontal_aiming",
+              "name": "Horizontal Drive",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_horizontal_aiming.png",
+              "tier": 1,
+              "column": 1,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null
+            },
+            {
+              "mod_id": "tank_new_gun",
+              "name": "Adjustment of Fire",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_cannon.png",
+              "tier": 2,
+              "column": 1,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null
+            },
+            {
+              "mod_id": "88mm_kwk_36_43_HEAT_ammo_pack",
+              "name": "Hl.Gr 39",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_ammo.png",
+              "tier": 2,
+              "column": 2,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "ammunition": [
+                {
+                  "weapon": "88 毫米 PaK 43 反坦克炮",
+                  "belts": [
+                    {
+                      "name": "破甲",
+                      "rounds": [
+                        "Gr. 39 Hl"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mod_id": "new_tank_vertical_aiming",
+              "name": "Elevation Mechanism",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_vertical_aiming.png",
+              "tier": 3,
+              "column": 1,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null
+            },
+            {
+              "mod_id": "88mm_kwk_36_43_APCR_ammo_pack",
+              "name": "PzGr 40/43",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_ammo.png",
+              "tier": 4,
+              "column": 1,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "ammunition": [
+                {
+                  "weapon": "88 毫米 PaK 43 反坦克炮",
+                  "belts": [
+                    {
+                      "name": "硬芯穿甲",
+                      "rounds": [
+                        "PzGr. 40/43"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mod_id": "tank_rangefinder",
+              "name": "Rangefinder",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_rangefinder.png",
+              "tier": 4,
+              "column": 2,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null
+            },
+            {
+              "mod_id": "tank_smoke_screen_system_mod",
+              "name": "Smoke grenade",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/smoke_screen.png",
+              "tier": 4,
+              "column": 3,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null
+            }
+          ]
+        }
+      ],
+      "mod_count": 17,
+      "total_research_rp": 0,
+      "total_purchase_sl": 0,
+      "game_version": "2.63.0.32"
     }
   }
 }

@@ -1,4 +1,7 @@
 // Display translations only. Source IDs, numeric values and downloadable JSON stay intact.
+import { siteLanguage } from '../shared/site-language';
+import eraGameNames from './era-game-names.json';
+
 const projectileNames: Record<string, string> = {
   sam: '地对空导弹', aam: '空对空导弹', atgm: '反坦克导弹', atgm_tandem: '串联战斗部反坦克导弹',
   atgm_he: '高爆战斗部反坦克导弹', atgm_vt_fuze: '近炸引信反坦克导弹', atgm_ke: '动能反坦克导弹',
@@ -179,7 +182,7 @@ export const extraFieldNames: Record<string, string> = {
   segment: '分段参数', radiusScale: '半径倍率', penetrationScale: '穿透倍率', damageScale: '伤害倍率',
   angles: '角度范围', breachConeAngle: '破口锥角', offset: '偏移',
   DamageParts: '可损伤部件', DamageEffects: '损伤效果', body: '弹体', part: '部件',
-  hp: '生命值', armorClass: '装甲材质', armorThickness: '装甲厚度', name: '内部名称',
+  hp: '生命值', armorClass: '装甲材质', name: '内部名称',
   onHit: '命中效果', onKill: '摧毁效果', shellState: '弹药状态',
   fx: '特效', ricochetFx: '跳弹特效', pierceFx: '穿透特效', collisions: '碰撞参数',
   groundCollisionEffect: '地面碰撞特效', waterCollisionEffect: '水面碰撞特效',
@@ -199,8 +202,79 @@ export const extraFieldNames: Record<string, string> = {
   buildings: '建筑', ships: '舰船', ship_metal: '舰船金属', ship_armor: '舰船装甲',
   tank_structural_steel: '结构钢', aluminum_armor: '铝合金装甲', tank_rubber_screens: '橡胶侧裙',
   road: '道路', rocks: '岩石', fabric: '织物', rubber: '橡胶', plastic: '塑料', ceramic: '陶瓷',
+  // Vehicle, ship and flight model files. "parent.name" is for a name that says too little alone, "#" stands for a
+  // number at the end. Only fields whose meaning is certain from the name and the values.
+  attachables: '附加部件', xray_viewer_data: '透视查看器数据', xrayOverride: '透视查看器覆盖设置', Sound: '声音资源', gunConvergence: '火炮归零设置',
+  'gunConvergence.defaultDistance': '默认归零距离（米）', 'gunConvergence.vertical': '垂直方向归零', 'gunConvergence.horizontal': '水平方向归零',
+  updateFromRangefinder: '按测距结果更新距离', auxiliaryPowerUnit: '辅助动力装置', 'auxiliaryPowerUnit.startDelay': '启动延迟（秒）',
+  'auxiliaryPowerUnit.stopDelay': '停机延迟（秒）', wreckedParts: '击毁后脱落的部件', unitFx: '载具特效', commanderView: '车长视角', cockpit: '座舱与瞄具视角',
+  default_skin: '默认涂装', user_skin: '用户涂装', skin: '涂装列表', stopSignalLights: '刹车灯', trackEffects: '履带特效', controlDevices: '车内操纵装置',
+  repairParts: '可维修部件', SoundEmission: '噪声辐射', passiveDetectionRangeBySpeedKts: '按航速（节）的被动探测距离', passiveDetectionRangeByThrottle: '按油门挡位的被动探测距离',
+  supportPlane: '舰载机', shipDamageControl: '损管', shipDamageControlEnabled: '启用损管', breaches: '船体破口与进水', Effects: '特效', defaultShipFlag: '默认舰旗',
+  availableShipFlags: '可用舰旗', shipSinkingFx: '沉没特效', shipFuelLeakFxParams: '燃油泄漏特效参数', difficulty: '各难度的设置', propellers: '螺旋桨 / 旋翼',
+  helicopter: '直升机', gunnerFps: '炮手第一人称视角', gunnerOpticFps: '炮手光学瞄具视角', turbulence: '尾流', fireParams: '起火参数', fireParamsPreset: '起火参数预设',
+  cutting: '机体断裂', arcadeOverride: '街机模式专用数值', balanceData: '平衡数据', bailout: '跳伞', flexWing: '机翼弹性变形', parachutes: '减速伞',
+  fuelDumpingSettings: '空中放油设置', countermeasure: '对抗措施', ircmProjector: '红外干扰机', 'AfterBurner#': '加力火焰特效', AvailableControls: '可用操纵',
+  'EngineType#': '发动机', 'PropellerType#': '螺旋桨 / 旋翼', 'Propeller#': '螺旋桨 / 旋翼', 'Transmission#': '传动机构', hasQualityModels: '有不同画质的模型',
+  'collisionSphere#': '碰撞球（中心坐标与半径）', useSimpleDeathConditionsAndEffects: '使用简化的摧毁判定与特效', maxAngAccel: '最大角加速度参数', expClass: '载具分类标识',
+  destroysRendInstances: '可撞毁场景物体', destroysTrees: '可撞倒树木', partDamageFx: '部件受损特效', fireFx: '起火特效', exhaustFx: '排气特效', damagedExhaustFx: '受损时的排气特效',
+  thermalExhaustFx: '热成像中的排气特效', exhaustEffectsBlk: '排气特效配置文件', dustFx: '扬尘特效', formatVersion: '数据格式版本', onRadarAs: '雷达上的显示类型',
+  support_unit_class: '火力支援单位型号', support_unit_tag: '火力支援类型', canReloadNonGuns: '火炮以外的武器可重新装填', rearmSmokeTimeOnField: '战场上补充烟幕弹的时间（秒）',
+  autoSightDistanceCorrection: '瞄具自动修正距离', debrisPreset: '残骸碎片预设', depthTraceWarningDepth: '水深警告值（米）', depthTraceCriticalDepth: '水深危险值（米）',
+  SoundMove: '移动声音资源', smokeScreenActivateTime: '烟幕生效时间（秒）', smokeScreenEffectTime: '烟幕持续时间（秒）', smokeScreenRad: '烟幕半径（米）', smokeScreenFx: '烟幕特效',
+  sabot: '弹托', stability: '飞行稳定性', armorThickness: '装甲厚度（毫米）', variableThickness: '厚度不均匀', armorEffectiveThicknessMax: '等效厚度上限（毫米）',
+  allowRicochet: '允许跳弹', pressureDamageMult: '超压伤害倍率', napalmDamageMult: '凝固汽油伤害倍率', shatterDamageMult: '破片伤害倍率', 'onKill.fire': '起火概率',
+  'onHit.fire': '起火概率', 'onKill.expl': '爆炸概率', 'onHit.expl': '爆炸概率', 'onKill.nothing': '无后果的概率', 'onHit.nothing': '无后果的概率', detonateProb: '殉爆概率',
+  combustionTime: '燃烧时间（秒）', fatalFire: '起火会导致摧毁', fatalExplosion: '爆炸会导致摧毁', fireEvent: '起火事件', explosionEvent: '爆炸事件', weaponTrigger: '对应的武器扳机组',
+  replenishmentDelay: '弹药补充延迟（秒）', replenishmentTime: '弹药补充时间（秒）', changeTimeMult: '乘员换位时间倍率', minCrewMemberRepairCount: '维修所需的最少乘员数',
+  minCrewMemberAliveCount: '最少存活乘员数', xrayDmPart: '损伤部件', nightVisionDmPart: '夜视设备所在的损伤部件', trackMass: '履带质量（千克）', maxBrakeForce: '最大制动力参数',
+  driveGearRadius: '主动轮半径（米）', defaultGearRadius: '负重轮半径（米）', frontBackGearRadius: '首尾轮半径（米）', topGearRadius: '托带轮半径（米）', mainGearRatio: '主减速比',
+  sideGearRatio: '侧减速比', 'gearRatios.ratio': '各挡传动比', steerType: '转向方式', 'mechanics.tracked': '履带式底盘', dampeningRelaxationRatio: '悬挂回弹阻尼比',
+  dampeningCompressionRatio: '悬挂压缩阻尼比', trackMesh: '履带模型资源', trackLen: '每块履带板长度（米）', trackCount: '履带板数量', trackEmitSparks: '履带产生火花',
+  maxReverseSpeed: '最大倒车速度参数（原始单位）', hullMagneticMoment: '船体磁矩', repairSpeed: '修复速度参数', fatalBreachDrownTime: '致命破口的沉没时间（秒）',
+  maxHeelingAngle: '最大横倾角（度）', maxHeelingTime: '最大横倾的允许时间（秒）', maxTrimmingAngle: '最大纵倾角（度）', maxTrimmingTime: '最大纵倾的允许时间（秒）', waterSplashFx: '水花特效',
+  waterSplashFxBow: '船首水花特效', TrackSoundPath: '行走声音资源路径', TrackSoundPathStudio: '行走声音事件路径', TrackSoundName: '行走声音名称',
+  TrackSoundNameCockpit: '行走声音名称（内部视角）', TrackSoundNameAi: '行走声音名称（AI 载具）', EngineName: '发动机声音名称', 'Sound.Engine': '发动机声音名称',
+  EngineNameAi: '发动机声音名称（AI 载具）', turret_turn: '炮塔转动声音', voiceWarningSystem: '语音告警', headPos: '视点位置', headPosOnShooting: '射击时的视点位置',
+  zoomOutFov: '最小放大时的视场角（度）', sightOutFov: '最小放大时的视场角（度）', zoomInFov: '最大放大时的视场角（度）', sightInFov: '最大放大时的视场角（度）', sightName: '瞄具名称',
+  crosshairPreset: '准星预设', binoculars: '望远镜样式', angularLimits: '转动角度范围（度）', resolution: '分辨率', noiseFactor: '图像噪点强度', lightMult: '亮度倍率',
+  ghosting: '残影强度', 'lightPos#': '座舱灯位置', 'lightColor#': '座舱灯颜色', 'lightRadius#': '座舱灯照射半径', 'devices.compass#': '罗盘',
+  'devices.altitude_hour#': '高度表短针', 'devices.altitude_min#': '高度表长针', 'devices.radio_altitude#': '无线电高度表', 'devices.vario#': '升降速度表',
+  'devices.aviahorizon_pitch#': '地平仪俯仰', 'devices.aviahorizon_roll#': '地平仪滚转', 'devices.oil_pressure#': '滑油压力表', 'devices.oil_temperature#': '滑油温度表',
+  'devices.fuel#': '燃油表', 'devices.fuel_pressure#': '燃油压力表', 'devices.rpm#': '转速表', 'devices.rpm_hour#': '转速表', 'devices.rpm_min#': '转速表',
+  'devices.mach#': '马赫表', 'devices.g_meter#': '过载表', 'devices.g_meter_min#': '过载表', 'devices.g_meter_max#': '过载表',
+  'devices.manifold_pressure#': '进气压力表', 'devices.head_temperature#': '气缸头温度表', 'devices.clock_hour#': '时钟', 'devices.clock_min#': '时钟',
+  'devices.clock_sec#': '时钟', 'devices.throttle#': '油门杆', 'devices.pedals#': '脚舵', 'devices.stick_elevator#': '驾驶杆（俯仰）',
+  'devices.stick_ailerons#': '驾驶杆（滚转）', 'modifications.tier': '改装等级', modClass: '改装类别', prevModification: '前置改装件', reqModification: '必需的改装件',
+  deactivationIsAllowed: '允许停用', image: '图标资源', blk: '配置文件', Weapon: '武器', 'commonWeapons.bullets': '备弹量', 'Weapon.bullets': '备弹量',
+  'Weapon.speedYaw': '水平转速（度/秒）', 'Weapon.speedPitch': '俯仰转速（度/秒）', WeaponSlot: '挂载槽位', maxloadMass: '最大挂载质量（千克）',
+  maxloadMassLeftConsoles: '左翼最大挂载质量（千克）', maxloadMassRightConsoles: '右翼最大挂载质量（千克）', maxDisbalance: '左右挂载的最大质量差（千克）', modelFlagTexture: '旗帜贴图',
+  unlockId: '解锁条目编号', nameLocId: '名称文本编号', descLocId: '说明文本编号', texture: '贴图资源', paratrooper: '跳伞人员模型', MetaPartsBlk: '组合部件配置文件', MetaParts: '组合部件',
+  explosion_dmBlk: '爆炸损伤配置文件', overheatBlk: '过热参数配置文件', damagePartsToFmPartsMapBlk: '损伤部件与飞行模型部件的对应表', damagePartsToWeaponsMapBlk: '损伤部件与武器的对应表',
+  damagePartsToAvionicsPartsMapBlk: '损伤部件与航电的对应表', damagePartsToAvionicsPartsMap: '损伤部件与航电的对应表', damagePartsToVisualEffectsMapBlk: '损伤部件与视觉特效的对应表',
+  fightAiBehaviour: 'AI 战斗行为', gyroSight: '陀螺瞄准具', 'fireParams.nonExtinguishFireTime': '无法熄灭的起火时间（秒）', 'balanceData.climbSpeed': '爬升率（米/秒）',
+  'balanceData.turnTime': '盘旋一周时间（秒）', airframeInfraRedBrightnessMult: '机身红外亮度倍率', engineInfraRedBrightnessAspectMultRear: '发动机红外亮度倍率（后方）',
+  engineInfraRedBrightnessAspectMultSide: '发动机红外亮度倍率（侧面）', engineInfraRedBrightnessAspectMultFront: '发动机红外亮度倍率（前方）', maxHeadHorAngle: '头部最大水平转角（度）',
+  maxHeadUpAngle: '头部最大上仰角（度）', maxHeadDownAngle: '头部最大下俯角（度）', hasAileronControl: '副翼', 'Areas.Aileron': '副翼', hasAileronTrimControl: '副翼配平',
+  hasElevatorControl: '升降舵', 'Areas.Elevator': '升降舵', hasElevatorTrimControl: '升降舵配平', hasRudderControl: '方向舵', 'Areas.Rudder': '方向舵',
+  hasRudderTrimControl: '方向舵配平', hasFlapsControl: '襟翼', hasAirbrake: '减速板', hasGearControl: '起落架', hasArrestorControl: '着舰钩',
+  hasCockpitDoorControl: '座舱盖', hasWheelBrakeControl: '机轮刹车', AileronEffectiveSpeed: '副翼有效速度参数', RudderEffectiveSpeed: '方向舵有效速度参数',
+  ElevatorsEffectiveSpeed: '升降舵有效速度参数', GearDestructionIndSpeed: '起落架损坏表速（千米/时）', OilMass: '滑油质量（千克）', GearCd: '起落架阻力系数', RadiatorCd: '散热器阻力系数',
+  OilRadiatorCd: '滑油散热器阻力系数', FuseCd: '机身阻力系数', AirbrakeCd: '减速板阻力系数', CockpitDoorCd: '座舱盖阻力系数', BombBayCd: '弹舱阻力系数', CdMin: '最小阻力系数', Cl0: '零攻角升力系数',
+  alphaCritHigh: '正临界攻角（度）', alphaCritLow: '负临界攻角（度）', ClCritHigh: '正临界攻角的升力系数', ClCritLow: '负临界攻角的升力系数', lineClCoeff: '升力线斜率',
+  OswaldsEfficiencyNumber: '奥斯瓦尔德效率因子', 'Main.Cylinders': '气缸数', 'Main.Thrust': '推力参数', 'Main.Power': '功率参数', RPMMin: '最低转速', RPMMax: '最高转速',
+  RPMAfterburner: '加力时的转速', RPMMaxAllowed: '允许的最高转速', FuelConsumptionOnIdle: '怠速油耗参数', FuelConsumptionOnHalfThr: '半油门油耗参数',
+  FuelConsumptionOnFullThr: '全油门油耗参数', FuelConsumptionOnWEP: '紧急功率（WEP）油耗参数', IsWaterCooled: '液冷发动机', EngineInertiaMoment: '发动机转动惯量',
+  OilTemperature: '滑油温度（℃）', Altitude: '高度（米）', 'Compressor.NumSteps': '增压器级数', 'FireExtinguisher.Num': '灭火器数量', Throttle: '油门参数',
+  WorkTime: '允许持续时间（秒）', RecoverTime: '恢复时间（秒）', RadiatorAuto: '散热器自动控制', OilRadiatorAuto: '滑油散热器自动控制', hasThrottleControl: '油门操纵',
+  hasRadiatorControl: '散热器操纵', hasOilRadiatorControl: '滑油散热器操纵',
 };
 
+// The names the game itself shows for ERA materials, in every site language: lang menu.csv
+// "armor_class/<id>" (2.61). The game calls three of them only "ERA", so those carry a short
+// qualifier (M60, 59D hull / turret); a Chinese column that just repeats the English is skipped.
+const gameEraNames: Readonly<Record<string, Readonly<Record<string, string>>>> = eraGameNames;
+// Our own names: the fallback where the game has none (event FCV), and extra search words (Relikt, Kontakt…).
 const eraNames: Record<string, string> = {
   ERA_tank: '通用爆反', ERA_K_I: '接触-1（Kontakt-1）', ERA_K_V: '接触-5（Kontakt-5）',
   ERA_Nizh: 'Nizh 爆反', ERA_Duplet: 'Duplet 爆反', ERA_Relict: 'Relikt 爆反',
@@ -210,7 +284,9 @@ const eraNames: Record<string, string> = {
   uk_era_romor_a: 'ROMOR-A 爆反', cn_era_type_59d_hull: '59D 车体爆反',
   cn_era_type_59d_turret: '59D 炮塔爆反', fcv_light_era: '轻型活动载具爆反', fcv_heavy_era: '重型活动载具爆反',
 };
-export function eraLabel(id: string) { return eraNames[id] ?? id; }
+export function eraLabel(id: string) { return gameEraNames[id]?.[siteLanguage] ?? eraNames[id] ?? id; }
+/** Every name of a material, so a search for Relikt, 化石 or "Relict" finds it whatever the page language. */
+export function eraSearchNames(id: string) { return [...Object.values(gameEraNames[id] ?? {}), eraNames[id] ?? ''].join(' '); }
 export function moduleLabel(path: string) {
   const words: Record<string, string> = { era: '爆反', turret: '炮塔', hull: '车体', front: '正面', rear: '后部', side: '侧面', inner: '内层', outer: '外层', main: '主模块', driver: '驾驶员区域', bag: '软包', left: '左侧', right: '右侧', top: '顶部', bottom: '底部', upper: '上部', lower: '下部', relict: 'Relikt', kontakt: 'Kontakt', roof: '顶面', screen: '屏障', screens: '屏障' };
   return path.split(/[_.]/).map(word => words[word.toLowerCase()] ?? word).join(' · ');
@@ -237,7 +313,7 @@ export function valueLabel(path: string, value: unknown): string {
     const label = typeLabel(value.replace(/_ground$/, ''));
     return label !== value.replace(/_ground$/, '') ? label : '';
   }
-  if (key === 'armorClass') return eraNames[value] ?? extraFieldNames[value] ?? '';
+  if (key === 'armorClass') { const era = eraLabel(value); return era !== value ? era : extraFieldNames[value] ?? ''; }
   if (key === 'type') { const translated = typeLabel(value); return translated !== value ? translated : ''; }
   return enumNames[key === 'constantDesignationSourceType' ? 'designationSourceType' : key]?.[value] ?? '';
 }

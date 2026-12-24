@@ -48,7 +48,7 @@ for (const mobile of [false, true])
     const data = page.getByRole('region', { name: '玩家数据' });
     // The newest battle arrives with the sync.
     await expect(data.locator('h2')).toContainText('本站保存 4 局');
-    await expect(page.locator('.player-status')).toContainText('已同步最近 20 局');
+    await expect(page.locator('.player-status')).toContainText('已同步最近 1 局');
     await expect(data.locator('.player-totals')).toContainText('75.0%');
     await expect(data.locator('.player-totals')).toContainText('3 胜 / 1 负');
     const rows = data.locator('tbody tr');
@@ -82,7 +82,8 @@ test('an unknown player shows that the site has no battles yet', async ({ page }
       : route.fulfill({ json: { nickname: 'nobody', fetchedAt: '2026-10-11T00:00:00Z', items: [] } }),
   );
   await page.goto('/player/?nickname=nobody');
-  await expect(page.getByRole('region', { name: '玩家数据' })).toContainText('本站还没有这名玩家的对局');
+  await expect(page.getByRole('region', { name: '玩家数据' })).toContainText('未找到该昵称的对局记录');
+  await expect(page.locator('.player-status')).toHaveCount(0);
 });
 
 test.describe('time range', () => {

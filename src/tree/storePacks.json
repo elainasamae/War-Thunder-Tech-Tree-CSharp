@@ -1,0 +1,574 @@
+{
+  "date": "2026-12-17",
+  "base": "USD",
+  "prices": {
+    "4194": 29.99,
+    "5185": 39.99,
+    "5266": 39.99,
+    "5267": 29.99,
+    "5560": 44.99,
+    "5731": 49.99,
+    "6384": 59.99,
+    "6385": 59.99,
+    "6951": 4.99,
+    "6999": 49.99,
+    "8167": 7.99,
+    "8203": 64.99,
+    "9258": 9.99,
+    "9264": 9.99,
+    "9265": 9.99,
+    "9313": 44.99,
+    "9510": 9.99,
+    "9584": 64.99,
+    "9855": 9.99,
+    "10174": 64.99,
+    "10895": 9.99,
+    "10896": 59.99,
+    "10928": 49.99,
+    "11226": 64.99,
+    "11228": 64.99,
+    "11230": 4.99,
+    "11444": 59.99,
+    "11806": 69.99,
+    "11807": 69.99,
+    "11810": 69.99,
+    "12047": 59.99,
+    "12048": 69.99,
+    "12204": 69.99,
+    "12205": 64.99,
+    "12781": 49.99,
+    "12930": 69.99,
+    "13035": 69.99,
+    "13214": 69.99,
+    "13228": 69.99,
+    "13238": 69.99,
+    "13446": 69.99,
+    "13454": 69.99,
+    "13679": 69.99,
+    "13771": 79.99,
+    "13968": 34.99,
+    "13976": 69.99,
+    "13977": 59.99,
+    "14166": 59.99,
+    "14171": 49.99,
+    "14176": 79.99,
+    "14190": 69.99,
+    "14191": 79.99,
+    "14439": 79.99,
+    "14446": 79.99,
+    "14460": 79.99,
+    "14467": 49.99,
+    "14474": 79.99,
+    "14488": 49.99,
+    "14489": 34.99,
+    "14490": 34.99,
+    "14491": 34.99,
+    "14510": 69.99,
+    "14577": 79.99,
+    "14716": 79.99,
+    "14723": 79.99,
+    "14766": 79.99,
+    "14767": 49.99,
+    "14836": 79.99,
+    "14839": 79.99,
+    "14840": 69.99,
+    "14841": 69.99,
+    "14842": 69.99,
+    "14843": 79.99,
+    "14960": 69.99,
+    "14975": 79.99,
+    "15060": 39.99,
+    "15162": 59.99,
+    "15163": 69.99,
+    "15531": 69.99,
+    "15532": 69.99,
+    "15533": 69.99,
+    "15552": 59.99,
+    "15553": 69.99,
+    "15554": 79.99,
+    "15555": 79.99,
+    "15556": 59.99,
+    "15557": 39.99,
+    "15558": 69.99,
+    "15800": 49.99,
+    "15801": 49.99,
+    "15802": 69.99,
+    "15803": 79.99,
+    "15804": 59.99,
+    "15805": 39.99,
+    "15831": 79.99,
+    "15836": 59.99,
+    "15842": 59.99,
+    "15848": 79.99,
+    "15854": 59.99,
+    "15948": 79.99,
+    "16167": 79.99,
+    "16168": 79.99,
+    "16169": 79.99,
+    "16170": 79.99,
+    "16171": 79.99,
+    "16172": 79.99,
+    "16173": 69.99,
+    "16174": 29.99,
+    "16175": 29.99
+  },
+  "titles": {
+    "4194": "Mustang-Pack-1",
+    "5185": "King-Tiger-Pack-1",
+    "5266": "T29-Pack",
+    "5267": "Wyvern-Pack-1",
+    "5560": "IS-6-Pack",
+    "5731": "Object-120-Pack-1",
+    "6384": "Leopard-Pack",
+    "6385": "T-55AM-1-Pack",
+    "6951": "US-Starter-Pack",
+    "6999": "Black-Shark-Pack",
+    "8167": "USSR-Starter-Pack",
+    "8203": "CV-90105-XC-8-Pack",
+    "9258": "Italian-Starter-Pack",
+    "9264": "Japanese-Starter-Pack",
+    "9265": "British-Starter-Pack",
+    "9313": "Somua-SM-Pack",
+    "9510": "French-Starter-Pack",
+    "9584": "T-72AV-(TURMS-T)-Pack",
+    "9855": "Swedish-Starter-Pack",
+    "10174": "F-5C-Pack",
+    "10895": "Chinese-Starter-Pack",
+    "10896": "-10A-Thunderbolt-(Early)-Pack",
+    "10928": "Turm-III-Pack",
+    "11226": "Challenger-DS-Pack",
+    "11228": "Leopard-2A4-Pack",
+    "11230": "German-Beginners-Pack",
+    "11444": "Su-25K-Pack",
+    "11806": "MiG-21bis-Lazur-M-Pack",
+    "11807": "MiG-23ML-Pack",
+    "11810": "Mirage-F1C-200-Pack",
+    "12047": "Type-16-(FPS)-Pack",
+    "12048": "F-4S-Phantom-II-Pack",
+    "12204": "Su-39-Pack",
+    "12205": "M1-KVT-Pack",
+    "12781": "K9-VIDAR-Pack-1",
+    "12930": "M1A1-HC-Click-Bait-Pack",
+    "13035": "Tornado-IDS-WTD-61-Pack",
+    "13214": "Type-90B-Fuji-Pack",
+    "13228": "Strv-121B-Christian-II-Pack",
+    "13238": "Merkava-Mk-3-Raam-Sagol-Pack",
+    "13446": "Leopard-2A4M-CAN-Pack",
+    "13454": "T-80U-E1-Pack",
+    "13679": "Al-Khalid-I-Pack",
+    "13771": "Saab-JA-37DI-Viggen-F21-Pack",
+    "13968": "Two-Fronts-Pack",
+    "13976": "RDF/LT-Pack",
+    "13977": "BMD-4M-Pack",
+    "14166": "Tigre-HAD-E-Pack",
+    "14171": "Marder-CLOVIS-Pack-1",
+    "14176": "F-16A-Netz-Pack-1",
+    "14190": "Ariete-Certezza-Pack",
+    "14191": "F/-18С-Early-(US)-Pack",
+    "14439": "KMS-Gneisenau-Pack",
+    "14446": "Sevastopol-Pack",
+    "14460": "F/-18C-Hornet-(Swiss)-Pack",
+    "14467": "L-39ZA-Albatros-Pack",
+    "14474": "MiG-29-Sniper-Pack",
+    "14488": "RAH-66-Comanche-Pack",
+    "14489": "Echoes-Overlord-Pack",
+    "14490": "Hell-on-Wheels-Pack",
+    "14491": "In-May-45-Pack",
+    "14510": "Leopard-2-(OTCo)-Pack",
+    "14577": "F-2A-ADTW-Pack",
+    "14716": "USS-Maryland-Pack",
+    "14723": "HMS-Nelson-Pack",
+    "14766": "CF-188A-Hornet-Pack",
+    "14767": "T58-Pack",
+    "14836": "Su-30MK2-AMV-Pack",
+    "14839": "IJN-Nagato-Pack",
+    "14840": "Senrai-Maidens-Elsa-1",
+    "14841": "Senrai-Maidens-Kate-1",
+    "14842": "Senrai-Maidens-Maria-1",
+    "14843": "Jean-Bart-Pack",
+    "14960": "BMPT-72-Pack",
+    "14975": "Su-30MKK-(China)-Pack",
+    "15060": "Type-61-(B)-Pack",
+    "15162": "Alpha-Jet-Pack",
+    "15163": "ZTZ96B-Pack-1",
+    "15531": "Senrai-Maidens-Emily",
+    "15532": "Senrai-Maidens-Ling",
+    "15533": "Senrai-Maidens-Usagi",
+    "15552": "M60A1-Predator-Pack-1",
+    "15553": "Puma-u14-Pack-1",
+    "15554": "F-14D-Pack",
+    "15555": "F-16AM-Pack",
+    "15556": "J-22M1A-Pack",
+    "15557": "IA_58A-Pucara-Pack",
+    "15558": "AJS37-Viggen-(Early)-Pack-1",
+    "15800": "Arado-234-B-2-(WB-151)-Pack",
+    "15801": "Hawk-T-Mk-1A-(FRP)-Pack",
+    "15802": "-7E-Greece-Pack",
+    "15803": "Giulio-Cesare-Pack",
+    "15804": "Be-Prepared!-Pack",
+    "15805": "PLZ45-Pack",
+    "15831": "HMS-Duke-York-Pack",
+    "15836": "Stingray-II-Pack",
+    "15842": "Olifant-Optimering-Pack",
+    "15848": "JAS39-5-Pack",
+    "15854": "Q-5D-Pack",
+    "15948": "F/-18D-Pack",
+    "16167": "F-4F-KWS-LV-WTD-61-Pack",
+    "16168": "F-16BM-Pack",
+    "16169": "J-15-Pack",
+    "16170": "MiG-29K-Pack",
+    "16171": "MiG-29M2-Pack",
+    "16172": "Mirage-2000-9EAD-Pack",
+    "16173": "VBCI/T40-Pack",
+    "16174": "Type-VII-B-Pack",
+    "16175": "USS-Plunger-(SS-179)-Pack"
+  },
+  "units": {
+    "4194": [
+      "p-51d-20-na"
+    ],
+    "5185": [
+      "germ_pzkpfw_vi_ausf_b_tiger_iih_sla"
+    ],
+    "5266": [
+      "us_t29"
+    ],
+    "5267": [
+      "wyvern_s4"
+    ],
+    "5560": [
+      "ussr_is_6"
+    ],
+    "5731": [
+      "ussr_object_120"
+    ],
+    "6384": [
+      "germ_leopard_a1a1_120"
+    ],
+    "6385": [
+      "ussr_t_55_am"
+    ],
+    "6951": [
+      "p-36a_rasmussen",
+      "us_m3a1_stuart_usmc"
+    ],
+    "6999": [
+      "ka_50"
+    ],
+    "8167": [
+      "i-153_m62_zhukovskiy",
+      "ussr_t_126sp"
+    ],
+    "8203": [
+      "sw_cv_90105_tml"
+    ],
+    "9258": [
+      "re_2001_serie1_ep",
+      "it_m14_41_47_40"
+    ],
+    "9264": [
+      "ki_44_1_ep",
+      "jp_type_1_chi_he_5th_regiment"
+    ],
+    "9265": [
+      "spitfiremkiia_ep",
+      "uk_crusader_mk_2_the_saint"
+    ],
+    "9313": [
+      "fr_somua_sm"
+    ],
+    "9510": [
+      "p-40f-5_france_ep",
+      "fr_b1_ter"
+    ],
+    "9584": [
+      "ussr_t_72av_turms"
+    ],
+    "9855": [
+      "fokker_d21_mod20",
+      "sw_strv_m41_s1"
+    ],
+    "10174": [
+      "f-5c"
+    ],
+    "10895": [
+      "p-40c_china",
+      "cn_m3a3_stuart_1st_ptg"
+    ],
+    "10896": [
+      "a_10a_early"
+    ],
+    "10928": [
+      "germ_erprobungstrager_3_achs_turm"
+    ],
+    "11226": [
+      "uk_challenger_1_mk_3_gulf"
+    ],
+    "11228": [
+      "germ_leopard_2a4_pzbtl_123"
+    ],
+    "11230": [
+      "ju-87r-2_snake",
+      "germ_pzkpfw_38t_aufklarungspanzer"
+    ],
+    "11444": [
+      "su_25k"
+    ],
+    "11806": [
+      "mig-21_bis_lazur"
+    ],
+    "11807": [
+      "mig_23ml"
+    ],
+    "11810": [
+      "mirage_f1c_200"
+    ],
+    "12047": [
+      "jp_type_16_mod"
+    ],
+    "12048": [
+      "f-4s"
+    ],
+    "12204": [
+      "su_25tm"
+    ],
+    "12205": [
+      "us_m1_abrams_kvt"
+    ],
+    "12781": [
+      "sw_k9_vidar"
+    ],
+    "12930": [
+      "us_m1a1_hc_usmc"
+    ],
+    "13035": [
+      "tornado_ids_de_wtd61"
+    ],
+    "13214": [
+      "jp_type_90b_camo"
+    ],
+    "13228": [
+      "sw_strv121b_christian2"
+    ],
+    "13238": [
+      "il_merkava_mk_3_raam_segol"
+    ],
+    "13446": [
+      "germ_leopard_2a4m_can"
+    ],
+    "13454": [
+      "ussr_t_80ue1"
+    ],
+    "13679": [
+      "cn_al_khalid_1"
+    ],
+    "13771": [
+      "saab_ja37di_f21"
+    ],
+    "13968": [
+      "germ_pzkpfw_vi_ausf_h1_tiger_east",
+      "germ_pzkpfw_vi_ausf_h1_tiger_west",
+      "germ_flakpanzer_iv_ostwind_2_net"
+    ],
+    "13976": [
+      "us_rdf_lt"
+    ],
+    "13977": [
+      "ussr_bmd_4m"
+    ],
+    "14166": [
+      "tiger_had_spain"
+    ],
+    "14171": [
+      "germ_marder_clovis"
+    ],
+    "14176": [
+      "f_16a_block_10_netz_mod"
+    ],
+    "14190": [
+      "it_c1_ariete_certezza"
+    ],
+    "14191": [
+      "fa_18c_early"
+    ],
+    "14439": [
+      "germ_battleship_gneisenau_380mm"
+    ],
+    "14446": [
+      "ussr_battlecruiser_sevastopol"
+    ],
+    "14460": [
+      "fa_18c_switzerland"
+    ],
+    "14467": [
+      "l_39za"
+    ],
+    "14474": [
+      "mig_29_9_12_sniper"
+    ],
+    "14488": [
+      "rah_66"
+    ],
+    "14489": [
+      "uk_sherman_vc_firefly_kit_3rank",
+      "uk_a30_sp_avenger_kit_3rank",
+      "uk_crusader_aa_mk_2_kit_3rank"
+    ],
+    "14490": [
+      "us_m4a3e8_76w_sherman_kit_3rank",
+      "us_m18_hellcat_kit_3rank",
+      "us_skink_aa_kit_3rank"
+    ],
+    "14491": [
+      "ussr_is_1_kit_3rank",
+      "ussr_t_34_85_zis_53_kit_3rank",
+      "ussr_sdkfz_251_21_kit_3rank"
+    ],
+    "14510": [
+      "fr_leopard_2a4nl_les"
+    ],
+    "14577": [
+      "f_2a_adtw"
+    ],
+    "14716": [
+      "us_battleship_colorado_class_maryland"
+    ],
+    "14723": [
+      "uk_battleship_nelson"
+    ],
+    "14766": [
+      "cf_188a_canada"
+    ],
+    "14767": [
+      "us_t58"
+    ],
+    "14836": [
+      "su_30mk2v_venezuela"
+    ],
+    "14839": [
+      "jp_battleship_nagato"
+    ],
+    "14840": [
+      "germ_leopard_2a4m_can_sm"
+    ],
+    "14841": [
+      "us_m1a1_hc_usmc_sm"
+    ],
+    "14842": [
+      "ussr_t_80ue1_sm"
+    ],
+    "14843": [
+      "fr_battleship_richelieu_class_jean_bart"
+    ],
+    "14960": [
+      "ussr_bmpt_72"
+    ],
+    "14975": [
+      "su_30mkk"
+    ],
+    "15060": [
+      "jp_type_61_mod"
+    ],
+    "15162": [
+      "alpha_jet_a_jabog41"
+    ],
+    "15163": [
+      "cn_ztz_96b"
+    ],
+    "15531": [
+      "uk_challenger_2_megatron_sm"
+    ],
+    "15532": [
+      "cn_mbt2000_sm"
+    ],
+    "15533": [
+      "jp_type_90b_sm"
+    ],
+    "15552": [
+      "us_m60a1_rise_mod"
+    ],
+    "15553": [
+      "germ_schutzenpanzer_puma_vjtf_mod"
+    ],
+    "15554": [
+      "f_14d"
+    ],
+    "15555": [
+      "f_16am_block_20_mlu_netherlands"
+    ],
+    "15556": [
+      "j_22m1a"
+    ],
+    "15557": [
+      "ia_58a_pucara"
+    ],
+    "15558": [
+      "saab_ajs37_early"
+    ],
+    "15800": [
+      "arado_234b_2_mt"
+    ],
+    "15801": [
+      "hawk_t1a"
+    ],
+    "15802": [
+      "a_7e_greece"
+    ],
+    "15803": [
+      "it_battleship_giulio_cesare"
+    ],
+    "15804": [
+      "ussr_t_44_kit_4rank",
+      "ussr_is_2m_kit_4rank",
+      "ussr_m53_59_kit_4rank"
+    ],
+    "15805": [
+      "cn_plz_45"
+    ],
+    "15831": [
+      "uk_battleship_duke_of_york"
+    ],
+    "15836": [
+      "us_stingray_2"
+    ],
+    "15842": [
+      "uk_olifant_optimering"
+    ],
+    "15848": [
+      "saab_jas39_pre_serie"
+    ],
+    "15854": [
+      "q_5d"
+    ],
+    "15948": [
+      "fa_18d_late"
+    ],
+    "16167": [
+      "f_4f_kws_lv_wtd61"
+    ],
+    "16168": [
+      "f_16bm_indonesia"
+    ],
+    "16169": [
+      "j_15"
+    ],
+    "16170": [
+      "mig_29k_india"
+    ],
+    "16171": [
+      "mig_29m2_egypt"
+    ],
+    "16172": [
+      "mirage_2000_9ead_uae"
+    ],
+    "16173": [
+      "fr_vbci_philoctetes"
+    ],
+    "16174": [
+      "germ_sub_type_7b"
+    ],
+    "16175": [
+      "us_sub_plunger"
+    ]
+  }
+}

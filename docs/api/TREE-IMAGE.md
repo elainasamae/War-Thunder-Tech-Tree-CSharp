@@ -28,6 +28,12 @@ GET https://wtwiki.pw/api/tree/image?country=usa&type=ground&mode=rb&selected=us
 
 首次生成某个科技树时需要下载载具图片，约数秒；之后图片保存在服务器上，通常一秒内返回。数据随网站发布更新；标题中的日期为北京时间。
 
+## 价格与折扣
+
+- 卡片价格与 `/tree/` 页面规则相同：研发载具和联队载具显示银狮，金币载具显示金鹰或商店礼包的美元价，没有出售的载具不显示价格。
+- 打折时划掉原价并显示现价，合计也按现价计算；研发点、原价和现价放不下时改用短写法（“102万”，英文名称时为“1.02M”）。
+- 折扣来自 `/var/lib/wt-sales/sales.json`（`SALES_FILE`，由 `tools/update-sales.mjs` 每半小时更新，见 `docs/DATAMINE.md`）。折扣变化后会重新绘制；文件缺失或损坏时显示原价。
+
 ## 实现
 
 - `src/self-host/tree-image.ts`：参数校验、布局（复用 `src/tree/layout.ts` 的 `buildLayout`）、绘制（@napi-rs/canvas）与缓存。颜色、字号和卡片内各元素位置取自 `/tree/` 页面的计算样式。

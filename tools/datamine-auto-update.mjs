@@ -44,6 +44,7 @@ const has = (key) => (d) => Object.values(d.vehicles).filter((v) => v[key]).leng
  * the first step (new and moved vehicles, prices; vehicle-names-zh.json gains missing names and replaces English placeholders);
  * the second gives the vehicles it added their wiki details.
  */
+const NAME_LANGUAGES = ['en', 'de', 'es', 'fr', 'ja', 'ko', 'pl', 'pt', 'ru'];
 export const SITE_DATA = [
   { script: 'update-tech-trees.mjs', outputs: [...TREE_FILES, 'countries.json', 'vehicle-names-zh.json'],
     measure: (d) => Object.keys(d.vehicles ?? d.countries ?? {}).length },
@@ -72,8 +73,10 @@ export const SITE_DATA = [
   { script: 'update-modification-tier-requirements.mjs', outputs: ['modification-tier-requirements.json'] },
   { script: 'update-ground-maps.mjs', outputs: ['maps/ground.json'] },
   { script: 'update-air-sim-maps.mjs', outputs: ['maps/air-sim.json'] },
+  // optional: these steps download from the game's CDN; when they fail (seeds down, 2026-12-16) the live
+  // release's files of the step stay and the rest of the update is still published.
   { script: 'build-ground-map-images.mjs', outputs: ['maps/ground.json', 'maps/air-sim.json', 'maps/air-replay.json', 'maps/images.json'],
-    assets: ['maps/ground', 'maps/air'], measure: (d, file) => file === 'maps/images.json'
+    assets: ['maps/ground', 'maps/air'], optional: true, measure: (d, file) => file === 'maps/images.json'
       ? Object.values(d.images ?? {}).filter(image => image.url && image.sha256).length : d.maps?.length },
   // Overlays on the wiki loadout and ammunition tables, measured by what they add.
   { script: 'update-preset-loadouts.mjs', outputs: ['aircraft-loadouts.json'], measure: has('presets') },
@@ -83,6 +86,8 @@ export const SITE_DATA = [
   { script: 'update-custom-loadouts.mjs', outputs: ['custom-loadouts/index.json'], assets: ['custom-loadouts'] },
   // Add current game options missing from successful but outdated Wiki grids.
   { script: 'update-loadout-grid.mjs', outputs: ['aircraft-loadouts.json'] },
+  // The heaviest preset of aircraft without custom loadouts (they state no limit), and its lines' weights.
+  { script: 'update-preset-maximum-load.mjs', outputs: ['aircraft-loadouts.json'], measure: has('maximum_load') },
   // Exact current projectile facts for game-backed rows, after their grids are rebuilt.
   { script: 'update-loadout-parameters.mjs', outputs: ['aircraft-loadouts.json'], measure: (d) => Object.values(d.vehicles ?? {}).flatMap((v) => v.weapons ?? []).filter((w) => w.game_parameter_source?.parameters?.length).length },
   // Reads the weapon names the preset step cached.
@@ -106,15 +111,35 @@ export const SITE_DATA = [
   { script: 'update-loadout-names.mjs', outputs: ['loadout-names-zh.json'] },
   // Keyed by the ammunition index ids of this snapshot, so it is rebuilt with every update.
   { script: 'build-weapon-usage.mjs', outputs: ['weapon-usage.json'], measure: (d) => Object.keys(d.weapons ?? {}).length },
+  // The game's Traditional Chinese names of the vehicles and weapons for the pages in that language. A failure keeps the
+  // live table; a name it lacks shows in Simplified Chinese.
+  { script: 'build-traditional-names.mjs', outputs: ['names-zh-TW.json'], optional: true, measure: (d) => Object.keys(d.names ?? {}).length },
+  // The game's names of vehicles, weapons, rounds and maps for the pages in every other language, in the same way.
+  { script: 'build-language-names.mjs', outputs: NAME_LANGUAGES.map((code) => `names-${code}.json`), optional: true, measure: (d) => Object.keys(d.names ?? {}).length },
+  // Which aircraft carry each missile (the index and weapon-usage.json above), for the 3D page's launch-aircraft list.
+  { script: 'build-missile-carriers.mjs', outputs: ['missile-carriers.json'] },
   // The shot simulator's targets, rounds (with their game parameters) and the game's damage-model tables.
   { script: 'build-shot-data.mjs', outputs: ['shot/targets.json', 'shot/attackers.json', 'shot/damage-model.json'],
     measure: (d) => (d.ricochet ? Object.keys(d.ricochet).length : size(d)) },
+  // Missing or updated tank damage-model meshes from the official YUP CDN, mirrored to /shot/rollback-20261111/.
+  { script: 'sync-shot-models.mjs', optional: true,
+    outputs: ['shot/geometry/index.json', 'shot/rollback-20261111/targets.json', 'shot/rollback-20261111/attackers.json',
+      'shot/rollback-20261111/damage-model.json', 'shot/rollback-20261111/geometry/index.json'],
+    assets: ['shot/geometry', 'shot/mesh', 'shot/rollback-20261111/geometry', 'shot/rollback-20261111/mesh', 'shot/rollback-20261111/datamine'],
+    measure: (d) => (d.ricochet ? Object.keys(d.ricochet).length : size(d)) },
+  // The game's own in-flight models of new rounds (missiles, rockets, gun shells) for /models/;
+  // incremental, and a failure keeps the live index.
+  { script: 'sync-round-models.mjs', outputs: ['shot/rounds/index.json'], assets: ['shot/rounds'],
+    measure: (d) => Object.keys(d).length },
+  // The game's x-ray meshes of the internal parts for /models/; new or changed packs only.
+  { script: 'sync-xray-models.mjs', outputs: ['shot/xray/index.json'], assets: ['shot/xray'], optional: true,
+    measure: (d) => Object.keys(d).length },
 ];
-const LIBRARIES = ['aircraft-radars.mjs', 'dynamic-battle-ratings.mjs', 'missing-ground-naval-specs.mjs', 'datamine-ammunition.mjs', 'datamine-vehicles.mjs', 'missile-catalog.mjs', 'update-missile-ballistics.mjs', 'loadout-release-limits.mjs', 'loadout-seeker-ranges.mjs', 'radar-bands.mjs',
+const LIBRARIES = ['aircraft-radars.mjs', 'dynamic-battle-ratings.mjs', 'missing-ground-naval-specs.mjs', 'datamine-ammunition.mjs', 'datamine-vehicles.mjs', 'missile-catalog.mjs', 'update-missile-ballistics.mjs', 'loadout-release-limits.mjs', 'loadout-seeker-ranges.mjs', 'radar-bands.mjs', 'wt-collision.mjs', 'build-shot-geometry.mjs',
   // The wiki page parsers.
-  'game-data-priority.mjs', 'bombing-rewards.mjs', 'physical-explosion.mjs', 'bombing-zone-targets.mjs', 'fixed-loadout-presets.mjs', 'update-ground-specs-wiki.mjs', 'update-aircraft-specs-wiki.mjs', 'update-aircraft-loadouts-wiki.mjs', 'update-missing-mods-wiki.mjs', 'update-naval-wiki.mjs'];
+  'game-data-priority.mjs', 'bombing-rewards.mjs', 'physical-explosion.mjs', 'bombing-zone-targets.mjs', 'fixed-loadout-presets.mjs', 'update-ground-specs-wiki.mjs', 'update-aircraft-specs-wiki.mjs', 'update-aircraft-loadouts-wiki.mjs', 'update-missing-mods-wiki.mjs', 'update-naval-wiki.mjs', 'official-ammunition-tables.mjs', 'build-mod-names.mjs'];
 export const SCRIPTS = ['update-datamine-ammunition.mjs', 'update-datamine-vehicles.mjs',
-  'ground-map-spawns.mjs', 'ground-map-captures.mjs', 'air-replay-maps.mjs', 'air-map-objects.mjs', 'map-textures.mjs', 'sync-map-texture-pack.mjs', 'oodle.mjs', ...LIBRARIES, ...SITE_DATA.map((s) => s.script)];
+  'traditional-characters.json', 'ground-map-spawns.mjs', 'ground-map-captures.mjs', 'air-replay-maps.mjs', 'air-map-objects.mjs', 'map-textures.mjs', 'sync-map-texture-pack.mjs', 'oodle.mjs', ...LIBRARIES, ...SITE_DATA.map((s) => s.script)];
 
 const MAIN = ['vehicles', 'missiles', 'aircraft', 'maps', 'targets', 'attackers', 'names'];
 const size = (d) => Object.keys(d[MAIN.find((key) => d[key])] ?? {}).length;
@@ -188,16 +213,28 @@ export async function buildSiteData(work, current, sha, steps = SITE_DATA) {
     }
   const env = { ...process.env, GAME_FIRST: '1', DATAMINE_COMMIT: sha, MISSILE_COMMIT: sha, MAP_IMAGE_ROOT: current,
     MAP_CANVAS_MODULE: process.env.MAP_CANVAS_MODULE || path.join(TOOLS, '../node_modules/@napi-rs/canvas/index.js'),
-    MAP_TEXTURE_CACHE: process.env.MAP_TEXTURE_CACHE || path.join(WORK, 'map-textures') };
-  const files = new Set(), assets = new Set();
+    MAP_TEXTURE_CACHE: process.env.MAP_TEXTURE_CACHE || path.join(WORK, 'map-textures'),
+    SHOT_MODEL_CACHE: process.env.SHOT_MODEL_CACHE || path.join(WORK, 'shot-models') };
+  const files = new Set(), assets = new Set(), skipped = [];
   for (const step of steps) {
     log(`starting ${step.script}`);
     if (await runIsolatedStep(work, step, sha, env)) {
       for (const file of step.outputs) files.add(file);
       for (const dir of step.assets ?? []) assets.add(dir);
+    } else if (step.optional) {
+      // The live release keeps every file this step writes (also what earlier steps wrote to them, e.g.
+      // maps/ground.json without its images), so nothing half-built is published.
+      for (const file of step.outputs) files.delete(file);
+      for (const dir of step.assets ?? []) assets.delete(dir);
+      for (const file of step.outputs) {
+        const live = path.join(current, file), copy = path.join(work, 'Data', file);
+        if (existsSync(live)) { await fs.mkdir(path.dirname(copy), { recursive: true }); await fs.copyFile(live, copy); }
+      }
+      skipped.push(step.script);
+      log(`${step.script} failed; the live ${step.outputs.join(', ')} stay and the update goes on`);
     } else throw Error(`SITE_DATA_FAILED ${step.script}; the entire release remains unpublished`);
   }
-  return { files: [...files], assets: [...assets] };
+  return { files: [...files], assets: [...assets], skipped };
 }
 
 /**
@@ -294,6 +331,11 @@ async function workFolder(sha) {
     await fs.rename(cache, path.join(work, 'artifacts'));
   }
   for (const script of SCRIPTS) await fs.copyFile(path.join(TOOLS, script), path.join(work, 'tools', script));
+  // The name tables read the site's own strings; on the server they lie beside the tools.
+  for (const code of ['zh-TW', ...NAME_LANGUAGES]) {
+    const strings = ['.', '../src/shared'].map((dir) => path.join(TOOLS, dir, `site-messages.${code}.json`)).find((file) => existsSync(file));
+    if (strings) await fs.copyFile(strings, path.join(work, `tools/site-messages.${code}.json`));
+  }
   return work;
 }
 
@@ -302,7 +344,7 @@ async function workFolder(sha) {
  * changed it, with an atomic switch of `current`.
  */
 async function publish(current, label, fill) {
-  // Named by the CET day (the site's day, user 2026-11-07).
+  // Named by the CET day (the site's day).
   const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' })
     .formatToParts(new Date()).filter((p) => p.type !== 'literal').map((p) => p.value).join('');
   let name = `${day}-${label}`;
@@ -321,10 +363,13 @@ async function publish(current, label, fill) {
   await fs.symlink(release, `${ROOT}/current.tmp`);
   await fs.rename(`${ROOT}/current.tmp`, `${ROOT}/current`);
   try {
-    // Ask the actual HTTPS virtual host, including its compressed-data route.
+    // Ask the site's own virtual host, including its compressed-data route. Since the move to 34 (2026-12-07)
+    // public traffic comes through the Cloudflare tunnel to the main nginx at 127.0.0.1:11444 (port 443 on
+    // this host is not the site), so the old https://…:443 check timed out and rolled every update back.
+    const origin = process.env.SITE_ORIGIN || 'http://127.0.0.1:11444';
     for (const file of ['game-data-sync.json', 'vehicle-details/index.json', 'datamine/vehicles/index.json']) {
       const { stdout } = await run('curl', ['--fail', '--silent', '--show-error', '--compressed', '--max-time', '30',
-        '--resolve', 'wtwiki.pw:443:127.0.0.1', `https://wtwiki.pw/${file}?sync=${Date.now()}`], { maxBuffer: 32 * 1048576 });
+        '-H', 'Host: wtwiki.pw', `${origin}/${file}?sync=${Date.now()}`], { maxBuffer: 32 * 1048576 });
       if (sha256(Buffer.from(stdout)) !== sha256(await fs.readFile(path.join(release, file)))) throw Error(`HTTPS verification mismatch: ${file}`);
     }
   } catch (error) {
@@ -363,7 +408,7 @@ async function siteDataOnly(current, old) {
   const only = process.env.SITE_DATA_STEPS?.split(',').map((s) => s.trim()).filter(Boolean);
   const steps = only ? SITE_DATA.filter((s) => only.includes(s.script)) : SITE_DATA;
   if (only && steps.length !== only.length) throw Error(`UNKNOWN_STEP ${only.filter((s) => !SITE_DATA.some((d) => d.script === s)).join(',')}`);
-  if (steps.some(step => step.script === 'build-ground-map-images.mjs') && !await matchingMapTextureSource(version))
+  if (steps.some(step => ['build-ground-map-images.mjs', 'sync-shot-models.mjs'].includes(step.script)) && !await matchingMapTextureSource(version))
     return 'WAITING_FOR_MAP_VERSION';
   const work = await workFolder(sha);
   // The steps only read the snapshot.
@@ -413,6 +458,7 @@ export async function main() {
       await fs.symlink(path.join(current, 'datamine'), path.join(work, 'Data/datamine'));
       const steps = SITE_DATA.filter(step => ['update-ground-maps.mjs', 'update-air-sim-maps.mjs', 'build-ground-map-images.mjs'].includes(step.script));
       const site = await buildSiteData(work, current, sha, steps);
+      if (site.skipped.length) throw Error(`MAP_IMAGES_FAILED ${site.skipped.join(', ')}; nothing published`);
       if (process.env.DRY_RUN) return 'DRY_RUN';
       const name = await publish(current, `map-textures-${version}`, async partial => {
         await installSiteData(work, partial, site);

@@ -134,7 +134,9 @@ export function vehicleClassification(unit, type, basicRoles, locales, roleIcons
   const names = locales.get(`mainmenu/${code}`);
   if (!names?.en || !names?.zh) throw Error(`missing English/Chinese locale: mainmenu/${code}`);
   const icon = roleIcons?.[basicRole];
-  if (!CLASSIFICATION_ICONS.includes(icon)) throw Error(`missing supported icon for basic role: ${basicRole} (${icon ?? 'unmapped'})`);
+  // The submarine badge is drawn inline. The other roles use the bundled Wiki sprites.
+  const inlineIcon = basicRole === 'type_submarine' && icon === 'submarine';
+  if (!inlineIcon && !CLASSIFICATION_ICONS.includes(icon)) throw Error(`missing supported icon for basic role: ${basicRole} (${icon ?? 'unmapped'})`);
   const colorTag = tags.find((tag) => Object.hasOwn(roleColors?.byTag ?? {}, tag));
   if (!colorTag) throw Error(`missing game color role: ${tags.filter((tag) => tag.startsWith('type_')).join(', ')}`);
   const color = resolveRoleColor(roleColors.byTag[colorTag], roleColors.palette);

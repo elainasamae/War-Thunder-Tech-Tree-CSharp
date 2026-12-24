@@ -5,11 +5,11 @@ export const labels: Record<string, string> = {
   reverse_speed: '倒车极速',
   weight: '战斗全重',
   engine_power: '发动机功率',
-  power_to_weight: '推重比',
+  power_to_weight: '功重比',
   turret_horizontal: '炮塔水平转速',
   turret_vertical: '炮塔垂直转速',
   reload: '装填时间（基础 / 王牌）',
-  vertical_guidance: '俯仰角',
+  vertical_guidance: '火炮俯仰角',
   maximum_speed: '最大速度',
   climb_rate: '爬升率',
   turn_time: '转弯时间',
@@ -44,6 +44,15 @@ export const labels: Record<string, string> = {
   'Firing range': '射程',
   displacement: '排水量',
   sections: '舱段数',
+};
+
+// Headings of the penetration tables. Whole phrases: two joined words repeat themselves (最大穿深 + 穿深) and
+// run together in languages that write spaces.
+export const penetrationTitles: Record<string, string> = {
+  Kinetic: '动能穿深',
+  'Cumulative jet': '破甲射流穿深',
+  HESH: '碎甲穿深',
+  'Armor penetration (max.)': '最大穿深',
 };
 
 // Feature names as the official wiki shows them (protection, optics, gun features, optical devices).

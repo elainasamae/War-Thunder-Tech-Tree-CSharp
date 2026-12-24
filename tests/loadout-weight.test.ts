@@ -22,7 +22,7 @@ test('weight formatting preserves integers, missing values, and unrelated fields
   const weapon = Object.freeze({ weight: '168.92 kg', release_limit_by_slot: { '1': { mach: 1.01 } } });
   assert.equal(formatLoadoutWeight(weapon.weight), '168 kg');
   assert.equal(weapon.weight, '168.92 kg');
-  assert.equal(releaseSpeedDetails(weapon), 'Mach 1.01');
+  assert.equal(releaseSpeedDetails(weapon), '1.01 马赫');
 });
 
 test('integer formatting is scoped to total weight table and popup, not weapon parameters', () => {

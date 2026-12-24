@@ -49,6 +49,32 @@ test('locale CSV handles quoted fields and embedded newlines without shifting Ch
   );
   assert.equal(weaponNames(locales, 'su_pl5b.blkx', 'su_pl5b').nameZh, '霹雳-5B');
 });
+test('missiles without a game name borrow a sibling variant name or spell the designation, never the raw id', () => {
+  const row = (key, en, zh) => `"${key}";"${en}";"${zh}"`;
+  const locales = weaponLocales(
+    [
+      '"<ID|readonly|noverify>";"<English>";"<Chinese>"',
+      row('weapons/us_hellfire_agm_114_b', 'AGM-114B Hellfire air-to-ground missiles', 'AGM-114B 地狱火 空对地导弹'),
+      row('weapons/us_hellfire_agm_114_k', 'AGM-114K Hellfire II air-to-ground missiles', 'AGM-114K 地狱火 II 空对地导弹'),
+      row('weapons/us_aim_54a', 'AIM-54A Phoenix air-to-air missiles', 'AIM-54A 不死鸟 空对空导弹'),
+      row('weapons/su_kh_31p_l_111', 'Kh-31P L-111 anti-radiation air-to-ground missiles', 'Kh-31P L-111 反辐射 空对地导弹'),
+      row('weapons/su_9m336', '9M336 Verba air-to-air missiles', '9M336 柳树 空对空导弹'),
+      row('weapons/su_pl5b/short', 'PL-5B', '霹雳-5B'),
+    ].join('\n'),
+  );
+  const names = (id) => {
+    const n = weaponNames(locales, `${id}.blkx`, id);
+    return [n.nameEn, n.nameZh];
+  };
+  assert.deepEqual(names('us_hellfire_agm_114_a'), ['AGM-114A Hellfire', 'AGM-114A 地狱火']);
+  assert.deepEqual(names('us_aim_54b'), ['AIM-54B Phoenix', 'AIM-54B 不死鸟']);
+  assert.deepEqual(names('su_kh_31pk_l_111'), ['Kh-31PK L-111 anti-radiation', 'Kh-31PK L-111 反辐射']);
+  // Other digits are another missile: 9M342 is not a Verba.
+  assert.deepEqual(names('su_9M342'), ['9M342', undefined]);
+  assert.deepEqual(names('cn_pl9'), ['PL-9', '霹雳-9']);
+  assert.deepEqual(names('tr_umtas_missile'), ['UMTAS', undefined]);
+  assert.deepEqual(names('cn_ba_7'), ['BA-7', undefined]);
+});
 test('shared bullet names do not erase physically different missiles, while packaging stays deduplicated', () => {
   const missile = (file, mass) => ({
     id: 'spike_er',

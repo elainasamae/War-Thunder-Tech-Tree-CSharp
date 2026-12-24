@@ -1,4 +1,5 @@
 import { uiText } from '../shared/site-language';
+import { sortByName } from '../shared/search-key';
 import { SiteHeader } from '../shared/SiteHeader';
 import { BallisticViews } from '../shared/BallisticViews';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -143,7 +144,7 @@ function PointCard({
 
 function App() {
   const vehicleNames = useVehicleNames();
-  const { missileName, chinese, toggleChinese } = useMissileNames();
+  const { missileName, chinese } = useMissileNames();
   const [initialMode] = useState(queryMode);
   const initialPoints: Points =
     initialMode === 'sam' ? { launcher: [0, 0, 0], target: [10000, 3000, 0] } : INITIAL;
@@ -233,9 +234,10 @@ function App() {
     : report;
   const missile = missiles.find((m) => m.id === missileId);
   const matching = missiles.filter((m) => matchesMissile(m, query));
-  const options = missiles
-    .filter((m) => m.id === missileId || matching.includes(m))
-    .sort((a, b) => missileName(a).localeCompare(missileName(b)));
+  const options = sortByName(
+    missiles.filter((m) => m.id === missileId || matching.includes(m)),
+    (m) => uiText(missileName(m)),
+  );
   const flight = useMemo(() => {
     if (!missile || distance(committed.launcher, committed.target) < 20) return null;
     return simulateScene(missile, committed, settings, aircraft);
@@ -467,9 +469,6 @@ function App() {
             <h2>{uiText("飞行条件")}</h2>
           </div>
           <label className="field-label" htmlFor="missile-search">{uiText("导弹型号")}</label>
-          <button className="button" onClick={toggleChinese} aria-label={uiText("切换导弹名称语言")}>
-            {uiText(chinese ? '中文名称' : 'English names')}
-          </button>
           <input
             id="missile-search"
             className="missile-search"

@@ -52,7 +52,8 @@ test('new propulsion fields preserve ignition delay and instantaneous mass chang
 });
 
 test('missiles with loft parameters loft by themselves, higher the farther the target', () => {
-  const ap = aim.rocket.guidance!.guidanceAutopilot!;
+  // Current game data calls the block selfHomingAutopilot.
+  const ap = (aim.rocket.guidance!.guidanceAutopilot ?? aim.rocket.guidance!.selfHomingAutopilot)!;
   assert.ok(ap.loftEnabled && ap.loftElevation && ap.loftTargetElevation !== undefined);
   const peak = (distance: number, m = aim) => {
     const f = simulate(m, { ...DEFAULTS, distance, launchAltitude: 8000, targetAltitude: 8000 });
@@ -64,7 +65,7 @@ test('missiles with loft parameters loft by themselves, higher the farther the t
   assert.ok(near < 500 && mid > 1500 && far > mid + 1000, `${near} / ${mid} / ${far}`);
   // The same shot without loft stays level.
   const flat = structuredClone(aim);
-  flat.rocket.guidance!.guidanceAutopilot!.loftEnabled = false;
+  (flat.rocket.guidance!.guidanceAutopilot ?? flat.rocket.guidance!.selfHomingAutopilot)!.loftEnabled = false;
   assert.ok(peak(60000, flat) < 300);
   // Loft never exceeds loftElevation.
   const f = simulate(aim, { ...DEFAULTS, distance: 60000, launchAltitude: 8000, targetAltitude: 8000 });
@@ -87,8 +88,8 @@ test('the lock state changes over the flight: inertial and datalink, then the se
   // An infrared missile is locked from launch.
   const r73 = data.missiles.find((m) => m.id === 'su_r_73')!;
   assert.equal(lockAt(simulate(r73, { ...DEFAULTS, distance: 8000 }), 5), '红外锁定');
-  // A lost lock is the last state (AIM-54C at 20 km, level at 5 km).
-  const phoenix = simulate(data.missiles.find((m) => m.id === 'us_aim_54c')!, { ...DEFAULTS, launchAltitude: 5000, targetAltitude: 5000 });
+  // A lost lock is the last state (AIM-54C at a target crossing 6 km ahead, level at 5 km: it leaves the seeker's view).
+  const phoenix = simulate(data.missiles.find((m) => m.id === 'us_aim_54c')!, { ...DEFAULTS, launchAltitude: 5000, targetAltitude: 5000, targetCourse: 90, distance: 6000 });
   assert.equal(phoenix.outcome, 'lockLost');
   assert.equal(phoenix.lockPhases.at(-1)!.label, '脱锁');
 });

@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import { setTheme } from './theme-helper';
 
 test.beforeEach(async ({ page }) => {
   await page.route(/https:\/\/(?:static\.encyclopedia\.warthunder\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//,
@@ -81,7 +82,7 @@ test('ordinary vehicles use distinct loaded game icons with localized accessible
   const light = await findCard(page, 'us_m2a4');
   await expectClassIcon(page, light.locator('.card-classification'), '轻型坦克', 'light_tank', colors.get('us_m2a4'));
   const lightHref = await light.locator('.vehicle-class-icon use').getAttribute('href');
-  expect(await light.evaluate((element) => (element as HTMLElement).offsetHeight)).toBe(98);
+  expect(await light.evaluate((element) => (element as HTMLElement).offsetHeight)).toBe(76);
   await expectDetailClass(page, light, '轻型坦克', 'light_tank', colors.get('us_m2a4'));
 
   const medium = await findCard(page, 'us_m4_sherman');
@@ -105,12 +106,12 @@ test('premium, squadron and event cards show only the game icon, with category i
     const label = card.locator('.card-classification');
     await expectClassIcon(page, label, name, icon, colors.get(id));
     await expect(label).toHaveAttribute('title', `${identity} · ${name}`);
-    expect(await card.evaluate((element) => (element as HTMLElement).offsetHeight)).toBe(98);
+    expect(await card.evaluate((element) => (element as HTMLElement).offsetHeight)).toBe(76);
   }
   const premium = await findCard(page, 'us_m2a4_1st_armor_div');
   const label = premium.locator('.card-classification');
-  for (const theme of ['light', 'dark']) {
-    await page.getByRole('combobox', { name: '页面主题' }).selectOption(theme);
+  for (const theme of ['light', 'dark'] as const) {
+    await setTheme(page, theme);
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
     await expect(label.locator('svg')).toHaveCSS('color', await shownClassColor(page, colors.get('us_m2a4_1st_armor_div')!));
     // Removing the visible category leaves both the game icon color and the

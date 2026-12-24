@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { missileName, matchesMissile, motor, simulate, DEFAULTS, type Dataset } from '../src/missiles/physics';
 import { sampleAtTime } from '../src/missiles/telemetry';
+import { sortByName } from '../src/shared/search-key';
 const air: Dataset = JSON.parse(fs.readFileSync('Data/air-to-air-ballistics.json', 'utf8'));
 const ground: Dataset = JSON.parse(fs.readFileSync('Data/air-to-ground-ballistics.json', 'utf8'));
 const get = (id: string, data = air) => {
@@ -21,6 +22,13 @@ test('previously omitted aircraft families and helicopter missiles are available
   assert.ok(!air.missiles.some(m => m.id === 'cn_ld10'));
   assert.ok(!ground.missiles.some(m => m.id === 'fr_mm38_exocet'));
   assert.ok(!ground.missiles.some(m => m.id === 'su_9m133_kornet'));
+});
+test('lists sort missiles by the numbers in their names', () => {
+  const names = (data: Dataset, chinese: boolean) => sortByName(data.missiles, m => missileName(m, chinese)).map(m => missileName(m, chinese));
+  const inOrder = (list: string[], ...wanted: string[]) => assert.deepEqual(list.filter(n => wanted.includes(n)), wanted);
+  inOrder(names(air, true), '霹雳-2', '霹雳-5B', '霹雳-9', '霹雳-12', '霹雳-15');
+  inOrder(names(air, false), 'AIM-9B', 'AIM-54A', 'PL-2', 'PL-15');
+  inOrder(names(ground, false), 'AGM-65D', 'AGM-114B');
 });
 test('game Chinese names retain English/designation searches and safely fall back', () => {
   const pl = get('su_pl5b');
@@ -59,5 +67,5 @@ test('a dual-pulse motor waits for its ignition conditions before the second pul
   assert.equal(motor(pl15.rocket, 20, {}).mass, first.massEnd);
   // Close in, the time to hit is short already, so it lights as soon as the first pulse is done.
   const near = simulate(pl15, { ...DEFAULTS, distance: 10000 });
-  assert.ok(near.ignitions[1] === undefined || near.ignitions[1] - first.duration < 0.1);
+  assert.ok(near.ignitions[1] === undefined || near.ignitions[1] - (first.start + first.duration) < 0.1);
 });

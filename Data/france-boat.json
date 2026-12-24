@@ -17,8 +17,8 @@
     "missing_research_count": 0
   },
   "unlock_requirements": {
-    "1": 3,
-    "2": 3,
+    "1": 4,
+    "2": 4,
     "3": 4,
     "4": 3
   },
@@ -307,7 +307,8 @@
         "name_zh": "鱼雷艇",
         "icon": "gun_boat",
         "color": "#00d5e2"
-      }
+      },
+      "purchase_ge": 250
     },
     {
       "rank": "I",
@@ -342,7 +343,8 @@
         "name_zh": "鱼雷艇",
         "icon": "gun_boat",
         "color": "#00d5e2"
-      }
+      },
+      "purchase_ge": 400
     },
     {
       "rank": "II",
@@ -371,14 +373,14 @@
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "tree_order": 10,
       "added_from_game": "2.60.0.21",
-      "in_development": true,
       "classification": {
         "code": "type_gun_boat",
         "name": "Motor Gun Boat",
         "name_zh": "炮艇",
         "icon": "gun_boat",
         "color": "#00d5e2"
-      }
+      },
+      "purchase_ge": 1000
     },
     {
       "rank": "II",
@@ -442,7 +444,6 @@
       "fetch_status": "OK",
       "tree_order": 12,
       "added_from_game": "2.60.0.21",
-      "in_development": true,
       "classification": {
         "code": "type_gun_boat",
         "name": "Motor Gun Boat",
@@ -534,8 +535,8 @@
       "premium_kind": null,
       "unit_id": "fr_adroit_class",
       "vehicle": "L'Intrépide",
-      "requirement_id": "fr_type40k_vedette",
-      "requirement_name": "VTB-19",
+      "requirement_id": "fr_vc1",
+      "requirement_name": "VC-1",
       "role": "Boat",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/fr_adroit_class.png",
       "url": "https://wiki.warthunder.com/unit/fr_adroit_class",
@@ -694,7 +695,8 @@
         "name_zh": "猎潜艇",
         "icon": "heavy_gun_boat",
         "color": "#a3b1ff"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "III",
@@ -729,7 +731,8 @@
         "name_zh": "炮艇",
         "icon": "gun_boat",
         "color": "#00d5e2"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "III",
@@ -764,7 +767,8 @@
         "name_zh": "炮艇",
         "icon": "destroyer",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 1750
     },
     {
       "rank": "IV",
@@ -904,7 +908,8 @@
         "name_zh": "鱼雷艇",
         "icon": "gun_boat",
         "color": "#00d5e2"
-      }
+      },
+      "purchase_ge": 4880
     },
     {
       "rank": "IV",
@@ -939,7 +944,8 @@
         "name_zh": "护卫舰",
         "icon": "destroyer",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 6090
     },
     {
       "rank": "V",
@@ -1012,7 +1018,8 @@
       }
     }
   ],
-  "game_data_version": "2.60.0.29",
+  "game_data_version": "2.63.0.32",
   "game_data_source": "War Thunder shop.blkx / wpcost.blkx",
-  "game_data_synced_at": "2026-11-04T12:08:03.072Z"
+  "game_data_synced_at": "2026-12-22T14:03:56.026Z",
+  "game_data_commit": "b25b9c9d0532a8ebd95bdc891fac4b81439c524c"
 }

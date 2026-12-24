@@ -142,7 +142,8 @@ test('flight couples changing attitude to forces and AoA is stable under smaller
     { ...aim, rocket: { ...aim.rocket, finsAoaHor: 0, finsAoaVer: 0, thrustVectoringAngle: 0 } },
     DEFAULTS,
   );
-  assert.ok(Math.abs(sampleAtTime(changedControl, 1)!.bodyPitch - at1.bodyPitch) > 0.1);
+  // Guidance starts after the autopilot's timeOut (0.6 s), so the fins show by 2 s.
+  assert.ok(Math.abs(sampleAtTime(changedControl, 2)!.bodyPitch - sampleAtTime(flight, 2)!.bodyPitch) > 0.1);
   assert.ok(Math.abs(sampleAtTime(changedControl, 3)!.y - at3.y) > 1);
   // A hit's last sample is moved to the detonation point between steps; its forces stay the step's own.
   for (const sample of flight.samples.slice(0, flight.outcome === 'hit' ? -1 : undefined)) {

@@ -34,6 +34,18 @@ async function cached(path) {
   }
 }
 
+// From the most to the least armour-piercing: sub-calibre cores and long rods, AP, semi-AP, the rest.
+const PIERCING = [/^(?:APFSDS|APDS|APCR|HVAP)|\(c\)$/, /^(?:AP(?!HE)|IAI)/, /^(?:SAP|APHE)/];
+const rank = (type) => { const at = PIERCING.findIndex((pattern) => pattern.test(type)); return at < 0 ? PIERCING.length : at; };
+/**
+ * Whether the table of a vehicle's round is the table of the shell `name`. A belt shows its best round, so a belt
+ * with other rounds counts only for the most armour-piercing of them: "30 mm HEI" is no 65 mm for the AP-T beside it.
+ */
+export function ownTable(round, name) {
+  if (!round?.belt || !round.rounds?.length) return !!round;
+  const own = round.rounds.filter((item) => key(item.name) === key(name)), none = PIERCING.length;
+  return own.length > 0 && round.rounds.every((item) => own.includes(item) || rank(own[0].type) < rank(item.type) || (rank(own[0].type) === none && rank(item.type) === none));
+}
 /** The shell's penetration as one vehicle's ammunition tab shows it. */
 export function penetrationOf(round, vehicle) {
   if (!Array.isArray(round?.penetration_profiles) || !round.penetration_profiles.length) return null;
@@ -108,7 +120,7 @@ if (process.argv[1]?.endsWith('build-weapon-usage.mjs')) {
         const rounds = ammunition[id]?.naval
           ? (ammunition[id].weapons ?? []).flatMap((w) => w.ammunition ?? [])
           : (ammunition[id]?.ammunition ?? []);
-        const round = rounds.find((r) => key(r.name) === key(entry.nameEn));
+        const round = rounds.find((r) => key(r.name) === key(entry.nameEn) && ownTable(r, entry.nameEn));
         const penetration = penetrationOf(round, id);
         if (penetration) {
           record.penetration = penetration;

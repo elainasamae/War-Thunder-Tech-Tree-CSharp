@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import type { Plugin } from 'vite';
@@ -18,6 +19,7 @@ import {
   siteLocale,
   siteLocales,
   splitLanguagePath,
+  traditionalChineseTag,
   type SiteLanguage,
 } from '../src/shared/site-locales';
 
@@ -64,7 +66,7 @@ const languageRedirect = `<script>
             for (const tag of navigator.languages?.length ? navigator.languages : [navigator.language]) {
               const parts = String(tag).toLowerCase().split(/[-_]/);
               const match = parts[0] === 'zh'
-                ? (parts.some((part) => ['tw', 'hk', 'mo', 'hant'].includes(part)) ? 'zh-TW' : 'zh')
+                ? (${traditionalChineseTag}.test(tag) ? 'zh-TW' : 'zh')
                 : parts[0];
               if (known(match)) { language = match; break; }
             }
@@ -92,9 +94,19 @@ function chineseHtml(html: string, path: string) {
     : withAlternates.replace('</body>', `  ${languageNav}\n  </body>`);
 }
 
+// Use the same labels before React mounts, including for visitors without JavaScript.
+const fallbackLabels = new Map(prefixedLocales.map(({ code }) => {
+  const strings = JSON.parse(readFileSync(resolve(`src/shared/site-messages.${code}.json`), 'utf8'));
+  return [code, {
+    tools: escapeHtml(strings['功能入口']),
+    notice: escapeHtml(strings['本站为社区工具站，与游戏官方无隶属关系。交互工具需要启用 JavaScript。']),
+  }];
+}));
+
 function localizedHtml(html: string, path: string, language: SiteLanguage) {
   const locale = siteLocale(language);
   const page = pageText(language, path);
+  const labels = fallbackLabels.get(language)!;
   const url = site + locale.prefix + path;
   const title = page.title + ' | WTWIKI';
   const links = Object.keys(pages).filter((href) => href !== path).map((href) =>
@@ -126,8 +138,8 @@ function localizedHtml(html: string, path: string, language: SiteLanguage) {
         <h1>${escapeHtml(page.heading)}</h1>
         <p>${escapeHtml(page.description)}</p>
         ${page.intro ? `<p>${escapeHtml(page.intro)}</p>` : ''}
-        <nav aria-label="WTWIKI tools"><ul>${links.join('')}${otherLanguages.join('')}</ul></nav>
-        <p lang="en">WTWIKI is a community project. Enable JavaScript to use the interactive tool.</p>
+        <nav aria-label="${labels.tools}"><ul>${links.join('')}${otherLanguages.join('')}</ul></nav>
+        <p>${labels.notice}</p>
       </main>
     </div>`;
 

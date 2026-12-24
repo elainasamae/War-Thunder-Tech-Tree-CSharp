@@ -210,7 +210,8 @@ function vehicleState(data: Uint8Array, wide: boolean, turrets: number, aim: boo
   }
   s.bit();
   let x: number, z: number;
-  if (s.bit()) {
+  const fullPosition = s.bit();
+  if (fullPosition) {
     x = s.f32();
     s.f32();
     z = s.f32();
@@ -223,29 +224,16 @@ function vehicleState(data: Uint8Array, wide: boolean, turrets: number, aim: boo
   }
   if (!aim || yaw === undefined || turrets < 1 || turrets > 16) return { x, z };
   const heading = -yaw * ANGLE;
-  // Velocity, angular velocity, then flags and optional blocks up to the turret states.
+  // Velocity, angular velocity, an optional 4-byte block and one byte. The current layout then has
+  // a fixed 29-bit block before the main weapon's aim bearing (from the hull); the turret-state
+  // layout older parsers describe no longer applies. Found and checked against 2026-12 replays
+  // (versions 101421 and 101431): at hits the bearing points at the victim (median error 1–2°),
+  // and it changes smoothly between the ~40 ms states. Only this layout (packed position, block
+  // present), which every ground record of those replays had, is read.
   s.skip(48 + 24);
-  if (s.bit()) s.skip(32);
-  s.skip(8);
-  if (s.bit()) {
-    s.skip(48);
-    if (s.bit()) s.skip(16);
-    s.skip(1 + 32);
-  }
-  s.skip(2);
-  if (s.bit()) s.skip(8 + 7 + 16 + 5 + 4 + 4 + 2 + 3 + 4);
-  if (s.bit()) {
-    const subVehicles = s.byte();
-    if (subVehicles > 4) return { x, z, heading };
-    s.skip(subVehicles * (48 + 24 + 96));
-  }
-  const angles = s.bit();
-  s.bit();
-  // Turret 0 is the main weapon; its first packed value is the turret angle from the hull.
-  s.skip(1 + 8);
-  if (s.bit()) s.skip(8);
-  s.skip(2);
-  if (!angles || !s.bit()) return { x, z, heading };
+  const block = s.bit();
+  if (fullPosition || !block) return { x, z, heading };
+  s.skip(32 + 8 + 29);
   const turret = signed16(s.u16()) * ANGLE;
   return { x, z, heading, gun: heading - turret };
 }

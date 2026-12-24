@@ -31,8 +31,14 @@ export interface ShotResult {
 
 export const FAMILY_LABELS: Record<Family, string> = {
   apfsds: '尾翼稳定脱壳穿甲弹', apds: '脱壳穿甲弹', apcr: '硬芯穿甲弹', ap: '实心穿甲弹',
-  aphe: '穿甲爆破弹', heat: '破甲弹 / 反坦克导弹', hesh: '碎甲弹', he: '高爆弹',
+  aphe: '穿甲爆破弹', heat: '破甲弹', hesh: '碎甲弹', he: '高爆弹',
 };
+/** A missile is named as a missile: ATGMs share the heat (or he) family with shells for the simulation. */
+export function shellKindLabel(shell: Pick<Shell, 'family' | 'type'>) {
+  if (shell.type === 'ATGM-HE') return '高爆战斗部反坦克导弹';
+  if (shell.type === 'ATGM-VT') return '近炸引信反坦克导弹';
+  return /^ATGM/.test(shell.type) ? '反坦克导弹' : FAMILY_LABELS[shell.family];
+}
 const KINETIC: Family[] = ['apfsds', 'apds', 'apcr', 'ap', 'aphe'];
 
 /** Deterministic PRNG so a shot can be replayed exactly. */

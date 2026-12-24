@@ -30,12 +30,25 @@ export function runwayLines(geometry?: FieldGeometry, models?: RunwayModels): Ru
 export interface AirRatingSample { title:string; mode:string; min:number; max:number; n:number }
 export interface AirRatings { windowDays:number; missions:AirRatingSample[] }
 export const airModeNames: Record<string,string> = { historical:'历史', arcade:'街机', simulator:'全真', enduring_confrontation:'持久对抗' };
-export function airMissionLabels(map: AirBattleMap, layouts?: Record<string,MissionLayout> | null) {
+export function airMissionLabels(
+  map: AirBattleMap,
+  layouts?: Record<string,MissionLayout> | null,
+  language: 'zh' | 'en' = 'zh',
+  translate: (value: string) => string = value => value,
+) {
   return numberedLabels(map.missions.map(id => {
     const layout = layouts?.[id];
     const mode = layout && airModeNames[layout.mode];
-    const name = map.missionNames?.[id] || layout?.replayTitle || '任务';
-    return mode ? mode + ' · ' + name : name;
+    const title = map.missionNames?.[id];
+    const category = title?.match(/^【([^ 】]+)([^】]*)】(.*)$/);
+    // Keep the game's mission-specific place name and variant symbols when translating the category.
+    const place = layout?.replayTitle?.replace(/^\[[^\]]+\]\s*/, '') || map.name.en;
+    const name = category
+      ? language === 'zh'
+        ? '【' + translate(category[1]) + category[2] + '】' + category[3]
+        : '[' + translate(category[1]) + category[2] + '] ' + place
+      : (language === 'zh' && title) || layout?.replayTitle || translate('任务');
+    return mode ? translate(mode) + ' · ' + name : name;
   }));
 }
 const titleKey = (s:string) => s.trim().toLowerCase().replace(/\s+/g,' ');

@@ -8,6 +8,8 @@ import {
   battleRejection,
   samplerError,
   retryAfterDelay,
+  samplePriorities,
+  supplementalPicks,
   createNationWinrates,
   dateOf,
   memoryWinrates,
@@ -83,6 +85,130 @@ const listed = (...ids: [string, string][]) => ({
     })) as typeof fetch,
 });
 
+test('supplemental selection prioritizes missing BRs without using the outcome', () => {
+  const monthly = (bracket: number, games: number, appearances: number): Total[] => [
+    { kind: 'br_battles', bracket, games, wins: 0, item: '' },
+    { kind: 'br_nation', bracket, games: appearances, wins: 0, item: 'usa' },
+  ];
+  const totals = [...monthly(20, 3, 10), ...monthly(30, 100, 299), ...monthly(40, 100, 300), ...monthly(50, 300, 12)];
+  const gaps = samplePriorities(totals, 'air');
+  assert.ok(gaps.get(10)! > gaps.get(20)! && gaps.get(20)! > gaps.get(30)!);
+  assert.deepEqual(gaps, samplePriorities(totals.map(t => ({ ...t, wins: t.games })), 'air'));
+  assert.ok(!gaps.has(40) && !gaps.has(50) && gaps.has(150));
+  assert.ok(!samplePriorities([], 'ground').has(150));
+  const picks = supplementalPicks(
+    ['common', 'new', 'rare', 'rare'].map((missionName, i) => ({ sessionId: String(i), missionName })),
+    [{ mission: 'rare', br: 10, battles: 50 }, { mission: 'common', br: 40, battles: 50 }], gaps,
+  );
+  assert.deepEqual(picks.map(p => p.missionName), ['rare', 'new', 'common']);
+  assert.deepEqual(supplementalPicks(picks, [], new Map()), []);
+});
+
+test('extra passes share IDs with normal rounds, check actual BR and leave the tank ranking random', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'winrate-extra-'));
+  const file = join(dir, 'seen.json');
+  const startTime = Math.floor(Date.now() / 1000);
+  const month = dateOf(startTime * 1000).slice(0, 7);
+  const store = memoryWinrates();
+  await store.add('ground', [{ month, kind: 'br_battles', bracket: 97, item: '', games: 300, wins: 0 }]);
+  const session = listed();
+  let regular = 0, lookups = 0;
+  session.fetch = async (_, init) => {
+    const { page, limit } = JSON.parse(String(init?.body));
+    if (page === 1 && limit === 20) regular++;
+    const ids = page === 1 ? ['1', '3'] : ['1', '2', '1', '4'];
+    return Response.json({ items: ids.map(id => ({
+      sessionId: id, missionName: id, isCompleted: true, gameType: 'randomBattle', gameMode: 'realistic',
+      statisticGroup: 'tank', startTime: id === '4' ? startTime - 86400 : startTime,
+    })) });
+  };
+  const rates = createNationWinrates({
+    file, store: { ...store, missionRatings: async () => { lookups++; return []; } },
+    session, intervalMs: 40, busy: () => false, isTank, log: () => {},
+    readTeams: async id => ({ ...(id === '2' ? battle() : topBattle()), startTime }),
+  });
+  const stop = rates.start();
+  try {
+    await wait(145);
+    assert.ok(regular > 0);
+    assert.equal(lookups, 1);
+    assert.equal(rates.health().extraAccepted, 1);
+    assert.equal(rates.health().lastExtraBR, 13);
+    const totals = byKey(await store.month('ground', month));
+    assert.deepEqual(totals['br_battles 130 '], [0, 2]);
+    assert.deepEqual(totals['br_battles 97 '], [0, 300]);
+    assert.deepEqual(totals['tank_battles 0 '], [0, 1]);
+    assert.deepEqual(JSON.parse(readFileSync(file, 'utf8')).seen.sort(), ['1', '2', '3']);
+  } finally { stop(); rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('a missing file allows a replacement, a busy download stops the supplemental pass', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'winrate-replacement-'));
+  try {
+    for (const failure of ['RESULTS_DOWNLOAD_MISSING', 'RESULTS_DOWNLOAD_BUSY', '']) {
+      const startTime = Math.floor(Date.now() / 1000);
+      const session = listed();
+      let reads = 0;
+      session.fetch = async () => Response.json({ items: ['1', '2', '3'].map(id => ({
+        sessionId: id, missionName: id, isCompleted: true, gameType: 'randomBattle',
+        gameMode: 'realistic', statisticGroup: 'aircraft', startTime,
+      })) });
+      const rates = createNationWinrates({
+        file: join(dir, failure + '.json'), session, intervalMs: 100, mode: 'air',
+        store: { ...memoryWinrates(), missionRatings: async () => [] },
+        busy: () => false, log: () => {},
+        readTeams: async () => {
+          if (++reads === 1 && failure) throw Error(failure);
+          return battle({ startTime, statisticGroup: 'aircraft' });
+        },
+      });
+      const stop = rates.start();
+      await wait(76);
+      stop();
+      assert.equal(reads, failure === 'RESULTS_DOWNLOAD_BUSY' ? 1 : failure ? 3 : 2);
+      assert.equal(rates.health().extraAccepted, failure === 'RESULTS_DOWNLOAD_BUSY' ? 0 : 2);
+    }
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('extra passes skip busy hosts, completed months and cooldowns', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'winrate-cooldown-'));
+  try {
+    for (const scenario of ['busy', 'covered', 'limited']) {
+      const store = memoryWinrates();
+      const session = listed();
+      const pages: number[] = [];
+      let lookups = 0;
+      const month = dateOf(Date.now()).slice(0, 7);
+      if (scenario === 'covered') {
+        await store.add('ground', [...samplePriorities([], 'ground').keys()].map(bracket =>
+          ({ kind: 'br_battles', item: '', wins: 0, games: 300, bracket, month })));
+      }
+      session.fetch = async (_, init) => {
+        pages.push(JSON.parse(String(init?.body)).page);
+        return scenario === 'limited' ? new Response('', { status: 429, headers: { 'Retry-After': '3600' } })
+          : Response.json({ items: [] });
+      };
+      const rates = createNationWinrates({
+        file: join(dir, scenario + '.json'), session, intervalMs: 20, maxGapMs: 1,
+        store: { ...store, missionRatings: async () => { lookups++; return []; } },
+        busy: () => scenario === 'busy', log: () => {},
+      });
+      const stop = rates.start();
+      await wait(85);
+      stop();
+      if (scenario === 'limited') {
+        assert.equal(pages.length, 1);
+        assert.ok(pages[0] > 1);
+        assert.equal(rates.health().result, 'cooldown');
+      } else {
+        assert.equal(lookups, 0);
+        assert.ok(pages.length && pages.every(page => page === 1));
+      }
+    }
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
 test('a battle adds every known player for their nation to its month, by whole room BR', () => {
   const added = battleTotals(battle())!;
   assert.equal(added.month, '2026-10');
@@ -92,7 +218,26 @@ test('a battle adds every known player for their nation to its month, by whole r
     'nation 9 sweden': [0, 1],
     'nation 9 ussr': [1, 1],
     'nation 9 germany': [1, 1],
+    'br_battles 97 ': [0, 1],
+    'br_nation 97 usa': [0, 2],
+    'br_nation 97 sweden': [0, 1],
+    'br_nation 97 ussr': [1, 1],
+    'br_nation 97 germany': [1, 1],
   });
+});
+
+test('heatmap separates fractional BRs without attributing legacy totals or counting battles twice', () => {
+  const totals = [1, 1.3, 1.7, 14].flatMap((roomBattleRating) => battleTotals(battle({ roomBattleRating }))!.totals);
+  totals.push({ kind: 'battles', bracket: 1, item: '', games: 8, wins: 0 });
+  const { brackets, heatmap: { ratings, ranges } } = summarize(totals, '2026-10', [], now);
+  assert.equal(brackets[0].battles, 12);
+  assert.equal(ranges[0].battles, 11);
+  assert.equal(ratings.length, 40);
+  assert.deepEqual(ratings.slice(0, 4).map(r => [r.br, r.battles]), [[1, 1], [1.3, 1], [1.7, 1], [2, 0]]);
+  assert.equal(ratings[1].nations.find(n => n.nation === 'usa')?.winRate, 0);
+  assert.equal(ratings.at(-1)?.br, 14);
+  assert.equal(summarize([], '2026-10', [], now, [], 'air').heatmap.ratings.at(-1)?.br, 15);
+  assert.equal(summarize(battleTotals(battle({ roomBattleRating: 15.3 }))!.totals, '2026-10', [], now).heatmap.ratings.at(-1)?.br, 15.3);
 });
 
 test('a double-zero ending is a defeat for both teams; other battles do not count', () => {

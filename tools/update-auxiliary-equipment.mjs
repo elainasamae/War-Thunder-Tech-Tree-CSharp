@@ -116,7 +116,7 @@ const sharpest = (...sights) =>
   sights.filter((s) => s?.resolution).sort((a, b) => b.resolution[0] * b.resolution[1] - a.resolution[0] * a.resolution[1])[0];
 
 const AIR_ORDER = [
-  'countermeasures', 'missile-approach-warning', 'ircm', 'dircm', 'ldircm', 'ircm-unknown', 'radar-optical-detection', 'fire-control-radar',
+  'countermeasures', 'missile-approach-warning', 'distributed-aperture-system', 'ircm', 'dircm', 'ldircm', 'ircm-unknown', 'radar-optical-detection', 'fire-control-radar',
   'radar-warning-receiver', 'laser-warning-system', 'ballistic-computer', 'helmet-designator', 'night-vision',
   'thermal-imager', 'voice-warning-system', 'laser-designator', 'countermeasure-dispenser',
 ];
@@ -229,6 +229,30 @@ export function sensorSpecs(sensor) {
   return rows;
 }
 /** Each differently named sensor of a type once, with its details. */
+// World markers distinguish DAS from ordinary MLWS. displayDistance sets the
+// marker cutoff, while targetRangeFinder controls the target range readout.
+export function distributedApertureSpecs(sensors) {
+  const specs = new Map();
+  for (const s of sensors) {
+    if (s.type !== 'mlws' || setting(s.showWorldMarkers) !== true) continue;
+    const supported = flag => setting(flag) === true ? '支持' : '不支持';
+    const distance = metres => Number.isFinite(metres) && metres > 0 ? km(metres) : '未标明';
+    const limit = setting(s.targetsMax);
+    const rows = [
+      ['导弹识别', '支持'],
+      ['飞机识别', supported(s.aircraftAsTarget)],
+      ['敌我识别', supported(s.friendFoeId)],
+      ['目标距离显示', supported(s.targetRangeFinder)],
+      ['探测距离', distance(setting(s.range))],
+      ['标记显示距离', distance(setting(s.displayDistance))],
+      ['最大同时跟踪目标数', Number.isSafeInteger(limit) && limit > 0 ? `${limit} 个` : '未标明'],
+    ];
+    const name = s.name === 'MLWS' ? '' : s.name ?? '';
+    specs.set(JSON.stringify([name, rows]), { name, rows });
+  }
+  return [...specs.values()];
+}
+
 const specsOf = (sensors, type) => {
   const seen = new Set();
   return sensors
@@ -463,6 +487,8 @@ export function aircraftEquipment(model, sensor, platform, countermeasure = () =
     found['countermeasure-dispenser'] = `干扰弹投放器（${dispenser}）`;
   }
   if (names('mlws').length) found['missile-approach-warning'] = '导弹逼近告警系统（MAWS）';
+  const das = distributedApertureSpecs(sensors);
+  if (das.length) found['distributed-aperture-system'] = '分布式孔径系统（DAS）';
   for (const item of infrared) found[item.id] = item.label;
   if (names('lds').length || sensors.some((s) => s.type === 'radar' && optical(s))) found['radar-optical-detection'] = '雷达/光电探测系统';
   // A helicopter's own radar (not an optical tracker): the Longbow's AN/APG-78.
@@ -483,6 +509,7 @@ export function aircraftEquipment(model, sensor, platform, countermeasure = () =
   // Ranges, angles, bands and what the warning receivers tell, from their sensor files.
   const specs = {
     'missile-approach-warning': specsOf(sensors, 'mlws'),
+    'distributed-aperture-system': das,
     'radar-warning-receiver': specsOf(sensors, 'rwr'),
     'laser-warning-system': specsOf(sensors, 'lws'),
   };

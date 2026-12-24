@@ -391,7 +391,7 @@ export default function AccountPage() {
                   setMode('register');
                   setError('');
                 }}
-              >{uiText("注册账户")}</button>
+              >{document.documentElement.lang === "ru" ? "Регистрация" : uiText("注册账户")}</button>
             </div>
             <form className="account-form" onSubmit={authenticate} aria-busy={busy}>
               <label htmlFor="account-username">{uiText("用户名")}<input

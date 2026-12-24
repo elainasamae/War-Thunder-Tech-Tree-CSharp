@@ -1,4 +1,6 @@
-import { uiText } from '../shared/site-language';
+import { chineseSite, siteLanguage, uiText } from '../shared/site-language';
+import { Cost, GoldenEagles, PurchasePrice, SilverSale } from './storePrices';
+import { modSale } from './sales';
 import { hasAircraftFlightPerformance } from './specificationSource';
 import {
   Check,
@@ -15,7 +17,8 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 're
 import { modDescriptions } from './modDescriptions';
 import { loadoutName, matchesLoadout } from './loadoutNames';
 import { formatLoadoutWeight } from './loadoutWeight';
-import { formatLoadoutParameter } from './loadoutParameterDisplay';
+import { characteristicValue, chineseModification, chineseWeapon, modificationName } from './displayNames';
+import { formatLoadoutParameter, visibleLoadoutParameters } from './loadoutParameterDisplay';
 import { equipmentCards } from './equipmentCards';
 import { modificationAmmunitionRows, modificationStoreRows } from './modificationAmmunition';
 import { releaseMachBySlot, releaseSpeedLabel, releaseSpeedDetails } from './releaseLimits';
@@ -31,6 +34,7 @@ import {
   featureNames,
   labels,
   navalRoles,
+  penetrationTitles,
 } from './detailNames';
 import { formatNumber, loadDetail, loadModNames, vehicleName } from './data';
 import type {
@@ -177,7 +181,7 @@ function AircraftSpecifications({
         rows={rows([
           ['乘员', data.crew == null ? null : `${text(data.crew)} 人`],
           ['发动机', value('engine')],
-          ['机长', value('length')],
+          ['机身长度', value('length')],
           ['翼展', value('wingspan')],
           ['旋翼直径', value('rotor_diameter')],
           ['翼载荷', value('wing_loading')],
@@ -263,7 +267,7 @@ function NavalSpecifications({
   const name = (item: JsonObject) => text(chinese && item.name_zh ? item.name_zh : item.name);
   return (
     <>
-      <p className="detail-note">{uiText("当前为")}{uiText(modeLabel(mode))}{uiText("模式。区间值为未改装到满改装，装填时间为基础乘员 / 王牌乘员。")}</p>
+      <p className="detail-note">{uiText(`当前为${modeLabel(mode)}模式。`)}{sentenceGap}{uiText("区间值为未改装到满改装，装填时间为基础乘员 / 王牌乘员。")}</p>
       <h3>{uiText("基本参数")}</h3>
       <Rows
         rows={[
@@ -336,7 +340,7 @@ function NavalSpecifications({
               items(setup.items)
                 .map((item) => {
                   const traits = items(item.characteristics)
-                    .map((c) => `${labels[text(c.label)] || text(c.label)} ${text(c.value)}`)
+                    .map((c) => `${labels[text(c.label)] || text(c.label)} ${characteristicValue(text(c.label), text(c.value), siteLanguage)}`)
                     .join('，');
                   return `${text(item.count)} × ${name(item)}${traits ? `（${traits}）` : ''}`;
                 })
@@ -390,7 +394,7 @@ function Specifications({ data, mode }: { data: JsonObject; mode: Mode }) {
   );
   return (
     <>
-      <p className="detail-note">{uiText("当前为")}{uiText(modeLabel(mode))}{uiText("模式。区间值随改装与乘员熟练度变化。")}</p>
+      <p className="detail-note">{uiText(`当前为${modeLabel(mode)}模式。`)}{sentenceGap}{uiText("区间值随改装与乘员熟练度变化。")}</p>
       <Rows rows={basics.map(([key, value]) => [labels[key] || key, modeValue(value, mode)])} />
       {data.protection != null && (
         <>
@@ -827,7 +831,7 @@ function RoundCard({
               ['初速', text(round.muzzle_velocity)],
               ...items(round.characteristics).map((entry): [string, string] => [
                 labels[text(entry.label)] || text(entry.label),
-                text(entry.value),
+                characteristicValue(text(entry.label), text(entry.value), siteLanguage),
               ]),
               ...(round.fragmentation_penetration_mm != null
                 ? [['破片穿深', `${text(round.fragmentation_penetration_mm)} mm`] as [string, string]]
@@ -840,7 +844,7 @@ function RoundCard({
         )}
         {items(round.penetration_profiles).map((profile, profileIndex) => (
           <div className="penetration" key={profileIndex}>
-            <h4>{uiText(labels[text(profile.mechanism)] || text(profile.mechanism))}{uiText("穿深")}</h4>
+            <h4>{uiText(penetrationTitles[text(profile.mechanism)] ?? '穿深')}</h4>
             <PenetrationTable
               rows={items(profile.penetration_mm)}
               angles={Array.isArray(profile.angles_deg) ? profile.angles_deg.map(text) : []}
@@ -927,8 +931,10 @@ function dispenserCalibres(entry: JsonObject, calibres: JsonObject) {
     </span>
   );
 }
+/** Between two sentences: a space, but not in Chinese and Japanese. */
+const sentenceGap = /^(?:zh|ja)/.test(siteLanguage) ? '' : ' ';
 const weaponLabel = (item: JsonObject, chinese: boolean) =>
-  (chinese && item.name_zh ? text(item.name_zh) : text(item.name)).replace(/\s+/g, ' ');
+  (chinese ? chineseWeapon(text(item.name_zh || item.name)) : text(item.name)).replace(/\s+/g, ' ');
 function PresetLoadouts({ data, chinese }: { data: JsonObject; chinese: boolean }) {
   const fixed = items(data.fixed_armament);
   const presets = items(data.presets);
@@ -952,7 +958,7 @@ function PresetLoadouts({ data, chinese }: { data: JsonObject; chinese: boolean 
         rows={presets.map((preset) => {
           const guns = items(preset.items).filter((item) => item.kind === 'gun');
           const mod = text(
-            preset.required_mod_name_zh ?? preset.required_mod_name ?? preset.required_mod,
+            (chinese ? preset.required_mod_name_zh : null) ?? preset.required_mod_name ?? preset.required_mod,
           );
           return [
             chinese ? text(preset.name_zh) : text(preset.name),
@@ -1117,7 +1123,7 @@ function Loadouts({ data, chinese }: { data: JsonObject; chinese: boolean }) {
                     ] as [string, string],
                   ]
                 : []),
-              ...items(active.weapon.parameters).map((entry): [string, string] => [
+              ...visibleLoadoutParameters(items(active.weapon.parameters)).map((entry): [string, string] => [
                 labels[text(entry.label)] || text(entry.label),
                 formatLoadoutParameter(text(entry.label), text(entry.value)),
               ]),
@@ -1168,6 +1174,7 @@ function ModIcon({ url }: { url: Json | undefined }) {
   );
 }
 interface ModPopoverProps {
+  vehicle: Vehicle;
   mod: JsonObject;
   name: string;
   anchor: HTMLButtonElement;
@@ -1281,6 +1288,7 @@ function DetailPopover({
   );
 }
 function ModPopover({
+  vehicle,
   mod,
   name,
   anchor,
@@ -1297,12 +1305,12 @@ function ModPopover({
   const tier = ['', 'I', 'II', 'III', 'IV', 'V'][numeric(mod.tier)] || text(mod.tier);
   const ammunitionRows = modificationAmmunitionRows(mod.ammunition);
   const storeRows = modificationStoreRows(mod.stores);
+  const sale = modSale(vehicle, numeric(mod.purchase_sl));
   return (
     <DetailPopover
       anchor={anchor}
       className="mod-detail-popover"
       title={uiText(name)}
-      subtitle={uiText(name !== text(mod.name) ? text(mod.name) : undefined)}
       label={uiText(`${name} 改装件详情`)}
       closeLabel="关闭改装件详情"
       icon={<ModIcon url={mod.icon_url} />}
@@ -1327,21 +1335,23 @@ function ModPopover({
           [
             '研发点',
             allUnlocked
-              ? '0 RP'
+              ? <Cost kind="rp" value={0} />
               : mod.research_rp == null
                 ? text(mod.research_display)
-                : `${formatNumber(numeric(mod.research_rp))} RP`,
-          ],
+                : <Cost kind="rp" value={numeric(mod.research_rp)} />,
+          ] as [string, ReactNode],
           [
             '购买费用',
             allUnlocked
-              ? '0 SL'
-              : mod.purchase_sl == null
-                ? text(mod.purchase_display)
-                : `${formatNumber(numeric(mod.purchase_sl))} SL`,
-          ],
+              ? <Cost kind="sl" value={0} />
+              : sale
+                ? <SilverSale sale={sale} />
+                : mod.purchase_sl == null
+                  ? text(mod.purchase_display)
+                  : <Cost kind="sl" value={numeric(mod.purchase_sl)} />,
+          ] as [string, ReactNode],
           ...(!allUnlocked && mod.ge_cost != null
-            ? [['金鹰替代费用', `${formatNumber(numeric(mod.ge_cost))} GE`] as [string, string]]
+            ? [['金鹰替代费用', <GoldenEagles value={numeric(mod.ge_cost)} />] as [string, ReactNode]]
             : []),
         ]}
       />
@@ -1419,21 +1429,18 @@ function Modifications({
     : mods
         .filter((mod) => chosen.has(text(mod.mod_id)))
         .reduce((sum, mod) => sum + numeric(mod.research_rp), 0);
-  const sl = allUnlocked
-    ? 0
-    : mods
-        .filter((mod) => chosen.has(text(mod.mod_id)))
-        .reduce((sum, mod) => sum + numeric(mod.purchase_sl), 0);
+  const prices = allUnlocked ? [] : mods.filter((mod) => chosen.has(text(mod.mod_id))).map((mod) => numeric(mod.purchase_sl));
+  const fullSl = prices.reduce((sum, price) => sum + price, 0);
+  const sl = prices.reduce((sum, price) => sum + (modSale(vehicle, price)?.now ?? price), 0);
   const translated = (mod: JsonObject) => {
-    const name = text(mod.name);
+    const name = modificationName(mod);
+    // Other languages have the game's names by id or English name; without one the English name stays.
+    if (siteLanguage !== 'zh') return dictionary?.ids?.[text(mod.mod_id)] || dictionary?.mods[name] || name;
     // Modifications taken from the game files carry the game's own Chinese name.
-    if (typeof mod.name_zh === 'string' && mod.name_zh) return mod.name_zh;
+    if (typeof mod.name_zh === 'string' && /\p{Script=Han}/u.test(mod.name_zh)) return mod.name_zh;
     const fromDictionary = dictionary?.mods[name] || dictionary?.mods[text(mod.mod_id)];
     if (fromDictionary) return fromDictionary;
-    return name
-      .replace(/^Offensive (.+) belts$/, '$1 进攻弹链')
-      .replace(/^New (.+) cannons$/, '新 $1 机炮')
-      .replace(/^New (.+) MGs$/, '新 $1 机枪');
+    return chineseModification(name);
   };
   const byId = new Map(mods.map((mod) => [text(mod.mod_id), mod]));
   const requiredMods = (mod: JsonObject) =>
@@ -1566,14 +1573,15 @@ function Modifications({
           )}
         </div>
         <div className="mod-resource-totals">
-          <span>{uiText("研发点 ")}<strong>{uiText(formatNumber(rp))} RP</strong>
+          <span>{uiText("研发点 ")}<strong><Cost kind="rp" value={rp} /></strong>
           </span>
-          <span>{uiText("购买银狮 ")}<strong>{uiText(formatNumber(sl))} SL</strong>
+          <span>{uiText("购买银狮 ")}<strong><Cost kind="sl" value={sl} sale={sl < fullSl ? { percent: 0, end: 0, now: sl, full: fullSl } : null} /></strong>
           </span>
         </div>
       </section>
       {active && (
         <ModPopover
+          vehicle={vehicle}
           mod={active.mod}
           name={translated(active.mod)}
           anchor={active.anchor}
@@ -1699,9 +1707,11 @@ export default function VehicleDetails({
       setCopied('复制失败，请手动复制下方 ID');
     }
   }
-  const basicRows: [string, string][] = [
-    ['中文名称', names?.vehicles[vehicle.unit_id] || vehicle.vehicle],
-    ['英文名称', vehicle.vehicle],
+  const chineseName = names?.vehicles[vehicle.unit_id] || vehicle.vehicle;
+  const basicRows: [string, ReactNode][] = [
+    // Pages in other languages show their own name above and the English one here, never the Chinese one.
+    ...(chineseSite ? [['中文名称', chineseName] as [string, ReactNode]] : []),
+    ['英文名称', <span lang="en">{vehicle.vehicle_en ?? vehicle.vehicle}</span>],
     ['载具 ID', vehicle.unit_id],
     ['等级', vehicle.rank],
     ['街机权重 AB', battleRatingLabel(vehicle, 'ab')],
@@ -1721,13 +1731,11 @@ export default function VehicleDetails({
         ? '—'
         : vehicle.research_rp === 0
           ? '免费'
-          : `${formatNumber(vehicle.research_rp)} RP`,
+          : <Cost kind="rp" value={vehicle.research_rp} />,
     ],
     [
       '购买费用',
-      vehicle.purchase_sl == null
-        ? vehicle.purchase_display || '—'
-        : `${formatNumber(vehicle.purchase_sl)} SL`,
+      <PurchasePrice vehicle={vehicle} />,
     ],
     [
       '前置载具',

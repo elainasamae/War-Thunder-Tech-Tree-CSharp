@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { setTheme } from './theme-helper';
 
 async function base(page: Page) {
   await page.route('https://raw.githubusercontent.com/**', (route) =>
@@ -83,7 +84,7 @@ test('administrator save immediately updates the public list and survives reload
     } else await route.fulfill({ json: { Players: players } });
   });
   await page.goto('/blacklist/?manage=1#manage');
-  await page.getByRole('combobox', { name: '页面主题' }).selectOption('dark');
+  await setTheme(page, 'dark');
   await page.locator('#admin-uid').fill('18446744073709551614');
   await page.locator('#admin-nickname').fill('browser-test-player');
   await page.locator('#admin-reason').fill('测试原因，仅用于浏览器测试');
@@ -182,13 +183,13 @@ test('administrator edits feed records, cancels then confirms deletion, and relo
   await page.getByRole('button', { name: '删除 UID 123456789', exact: true }).click();
   await page.getByRole('button', { name: '取消删除', exact: true }).click();
   expect(writes).toBe(1);
-  await page.getByRole('combobox', { name: '页面主题' }).selectOption('dark');
+  await setTheme(page, 'dark');
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
   ).toBeLessThanOrEqual(1);
   await page.screenshot({ path: 'artifacts/uid-management/admin-mobile-dark.png', fullPage: true });
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.getByRole('combobox', { name: '页面主题' }).selectOption('light');
+  await setTheme(page, 'light');
   await page.screenshot({ path: 'artifacts/uid-management/admin-desktop.png', fullPage: true });
   await page.getByRole('button', { name: '删除 UID 123456789', exact: true }).click();
   await page.getByRole('button', { name: '确认删除', exact: true }).click();

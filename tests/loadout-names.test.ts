@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 import path from 'node:path';
+import { chineseWeapon } from '../src/tree/displayNames';
 // @ts-expect-error Shared data-import utility uses native ESM.
 import { generateLoadoutNames } from '../tools/update-loadout-names.mjs';
 import { loadoutName, matchesLoadout } from '../src/tree/loadoutNames';
@@ -14,7 +15,7 @@ const untranslatedGameNames = new Set(['1 × 250 kg 250-3 cluster bomb']);
 test('every current loadout has Chinese or a reviewed untranslated game name', () => {
   for (const vehicle of Object.values(vehicles) as { weapons: { name: string }[] }[]) {
     for (const weapon of vehicle.weapons || []) {
-      const label = labels[weapon.name];
+      const label = chineseWeapon(labels[weapon.name]);
       if (untranslatedGameNames.has(weapon.name) && label === weapon.name) continue;
       assert.match(label, /[\u3400-\u9fff]/u, weapon.name);
       assert.doesNotMatch(
@@ -29,12 +30,12 @@ test('missiles, combined loads and weight prefixes keep the correct equipment an
   assert.equal(labels['AIM-120A AMRAAM air-to-air missiles'], 'AIM-120A AMRAAM 空对空导弹');
   assert.equal(labels['4 × AS.11 missiles'], '4 × AS.11 反坦克导弹');
   assert.equal(
-    labels['160 × Countermeasures (BOL)AIM-120A AMRAAM air-to-air missiles'],
-    '160 × BOL 干扰弹 + AIM-120A AMRAAM 空对空导弹',
+    labels['160 × Countermeasures (BOL) + AIM-120A AMRAAM air-to-air missiles'],
+    '160 × 干扰弹 (BOL 复合干扰系统) + AIM-120A AMRAAM 空对空导弹',
   );
   assert.equal(labels['1500 kg KAB-1500L guided bomb'], '1500 千克 KAB-1500L 制导炸弹');
   assert.equal(
-    labels['Conformal fuel tankGBU-10 Paveway II guided bomb'],
+    [labels['Conformal fuel tank'], labels['GBU-10 Paveway II guided bomb']].join(' + '),
     '保形油箱 + GBU-10 宝石路 II 制导炸弹',
   );
   // The wiki now names this load properly instead of the raw "ter us mk77 mod4 x2 left wing".

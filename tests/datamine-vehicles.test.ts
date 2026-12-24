@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { searchEntries, resolveBlock, fieldLabel, type AmmoIndex } from '../src/datamine/core';
 import { summary, entryName } from '../src/datamine/catalogues';
-import { valueLabel, typeLabel } from '../src/datamine/translations';
+import { valueLabel, typeLabel, eraLabel, eraSearchNames } from '../src/datamine/translations';
 // @ts-expect-error Native ESM importer.
 import { eraMaterialIds, eraModules } from '../tools/datamine-vehicles.mjs';
 const vehicles: AmmoIndex = JSON.parse(readFileSync('Data/datamine/vehicles/index.json', 'utf8'));
@@ -63,7 +63,13 @@ test('ERA extraction excludes NERA, lookalike names and unassigned armor, preser
 test('vehicle and ERA field explanations translate known values without replacing source JSON', () => {
   assert.equal(fieldLabel('VehiclePhys.engine.horsePowers'), '发动机功率（马力）');
   assert.equal(fieldLabel('DamageParts.era.kineticProtectionEquivalent'), '动能防护等效参数（毫米）');
-  assert.equal(valueLabel('armorClass', 'ERA_K_I'), '接触-1（Kontakt-1）');
+  // ERA materials use the game's own Chinese name (menu.csv armor_class/<id>).
+  assert.equal(valueLabel('armorClass', 'ERA_K_I'), '“接触”-1 爆炸反应装甲');
+  assert.equal(eraLabel('ERA_Relict'), '“化石”爆炸反应装甲');
+  assert.equal(eraLabel('us_era_m_60'), '爆炸反应装甲（M60）');
+  assert.equal(eraLabel('fcv_light_era'), '轻型活动载具爆反');
+  // The old names and the English game name still find the material.
+  for (const word of ['Relikt', 'Relict', '化石', 'Kontakt-1']) assert.ok(eraSearchNames(word === 'Kontakt-1' ? 'ERA_K_I' : 'ERA_Relict').includes(word), word);
   assert.equal(valueLabel('armorClass', 'unrecognized_material'), '');
   assert.equal(typeLabel('typeDestroyer'), '驱逐舰');
 });

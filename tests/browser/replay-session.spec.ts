@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { setTheme } from './theme-helper';
 const owner = { id: 'owner', username: 'admin', role: 'admin', createdAt: '2026-10-03T00:00:00Z' };
 const safeStatus = {
   configured: true,
@@ -45,7 +46,7 @@ test('owner updates authorization only on confirmed save; mobile/dark layout nev
   await panel.getByRole('button', { name: '验证并保存授权' }).click();
   await expect(panel.getByText('授权已验证并保存。')).toBeVisible();
   await expect(page.getByLabel('新的官网登录态')).toHaveValue('');
-  await page.getByRole('combobox', { name: '页面主题' }).selectOption('dark');
+  await setTheme(page, 'dark');
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
   ).toBeLessThanOrEqual(1);

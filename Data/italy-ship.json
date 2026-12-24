@@ -20,7 +20,7 @@
     "1": 5,
     "2": 4,
     "3": 5,
-    "4": 4,
+    "4": 5,
     "5": 5,
     "6": 2,
     "7": 5
@@ -48,13 +48,12 @@
       "research_display": "73,000",
       "purchase_sl": 230000,
       "purchase_display": "230,000",
-      "battle_rating_ab": "5.7",
-      "battle_rating_rb": "5.7",
+      "battle_rating_ab": "5.3",
+      "battle_rating_rb": "5.3",
       "battle_rating_sb": null,
       "fetch_status": "OK",
       "tree_order": 1,
       "added_from_game": "2.60.0.21",
-      "in_development": true,
       "classification": {
         "code": "type_destroyer",
         "name": "Destroyer",
@@ -271,7 +270,8 @@
         "name_zh": "驱逐舰",
         "icon": "destroyer",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 250
     },
     {
       "rank": "I",
@@ -306,7 +306,8 @@
         "name_zh": "驱逐舰",
         "icon": "destroyer",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 400
     },
     {
       "rank": "II",
@@ -481,7 +482,8 @@
         "name_zh": "驱逐舰",
         "icon": "destroyer",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 1150
     },
     {
       "rank": "III",
@@ -691,7 +693,8 @@
         "name_zh": "驱逐舰",
         "icon": "destroyer",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 1750
     },
     {
       "rank": "III",
@@ -726,7 +729,8 @@
         "name_zh": "驱逐舰",
         "icon": "destroyer",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "III",
@@ -761,7 +765,8 @@
         "name_zh": "驱逐舰",
         "icon": "destroyer",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 3850
     },
     {
       "rank": "III",
@@ -796,7 +801,8 @@
         "name_zh": "轻巡洋舰",
         "icon": "light_cruiser",
         "color": "#ffaaaa"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "IV",
@@ -971,7 +977,8 @@
         "name_zh": "重巡洋舰",
         "icon": "cruiser",
         "color": "#ffaaaa"
-      }
+      },
+      "purchase_ge": 8020
     },
     {
       "rank": "V",
@@ -1181,7 +1188,8 @@
         "name_zh": "战列舰",
         "icon": "battleship",
         "color": "#ff6666"
-      }
+      },
+      "purchase_ge": 8380
     },
     {
       "rank": "VI",
@@ -1286,7 +1294,8 @@
         "name_zh": "战列舰",
         "icon": "battleship",
         "color": "#ff6666"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "VII",
@@ -1359,7 +1368,8 @@
       }
     }
   ],
-  "game_data_version": "2.60.0.29",
+  "game_data_version": "2.63.0.32",
   "game_data_source": "War Thunder shop.blkx / wpcost.blkx",
-  "game_data_synced_at": "2026-11-04T12:08:03.072Z"
+  "game_data_synced_at": "2026-12-22T14:03:56.026Z",
+  "game_data_commit": "b25b9c9d0532a8ebd95bdc891fac4b81439c524c"
 }

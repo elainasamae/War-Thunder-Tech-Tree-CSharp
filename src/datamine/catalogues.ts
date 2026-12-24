@@ -14,7 +14,7 @@ export function entryName(entry: AmmoEntry, dataset: Dataset) {
   return entry.group === 'material' ? uiText(eraLabel(entry.type)) : `${entry.weapon} · ${uiText(moduleLabel(entry.path.slice(1).join('.')))}`;
 }
 export function summary(entry: AmmoEntry, dataset: Dataset): [string, string][] {
-  if (dataset === 'ammunition') return [['口径', numberValue(entry.caliber, '毫米', 1000)], ['质量', numberValue(entry.mass, '千克')], ['初速 / 发射初速', numberValue(entry.speed, '米/秒')], ['装药质量', numberValue(entry.explosiveMass, '千克')]];
-  if (dataset === 'era') return entry.group === 'material' ? [['动能装甲品质系数', numberValue(entry.genericQuality, '')], ['聚能装甲品质系数', numberValue(entry.cumulativeQuality, '')], ['串联前级装药品质系数', numberValue(entry.tandemQuality, '')], ['聚能伤害倍率', numberValue(entry.cumulativeDamage, '')]] : [['动能防护等效参数', numberValue(entry.kineticProtection, '毫米')], ['聚能防护等效参数', numberValue(entry.cumulativeProtection, '毫米')], ['装甲厚度参数', numberValue(entry.armorThickness, '')], ['生命值参数', numberValue(entry.hp, '')]];
+  if (dataset === 'ammunition') return [['口径', numberValue(entry.caliber, '毫米', 1000)], ['质量', numberValue(entry.mass, '千克')], ['初速', numberValue(entry.speed, '米/秒')], ['装药质量', numberValue(entry.explosiveMass, '千克')]];
+  if (dataset === 'era') return entry.group === 'material' ? [['动能装甲品质系数', numberValue(entry.genericQuality, '')], ['聚能装甲品质系数', numberValue(entry.cumulativeQuality, '')], ['串联前级装药品质系数', numberValue(entry.tandemQuality, '')], ['聚能伤害倍率', numberValue(entry.cumulativeDamage, '')]] : [['动能防护等效参数', numberValue(entry.kineticProtection, '毫米')], ['聚能防护等效参数', numberValue(entry.cumulativeProtection, '毫米')], ['装甲厚度参数', numberValue(entry.armorThickness, '毫米')], ['生命值参数', numberValue(entry.hp, '点')]];
   return [['空载质量参数', numberValue(entry.emptyMass, '千克')], ['发动机马力参数', numberValue(entry.enginePower, '马力')], ['配置类型', typeLabel(entry.type)], ['飞行模型', entry.related?.length ? '可查看独立文件' : '—']];
 }

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { DEFAULTS, motor, simulate, type Dataset } from '../src/missiles/physics';
-import { sampleAtTime } from '../src/missiles/telemetry';
+import { hitWithin, sampleAtTime } from '../src/missiles/telemetry';
 import { simulateScene, FLIGHT_DEFAULTS } from '../src/missiles3d/geometry';
 
 const data: Dataset = JSON.parse(fs.readFileSync('Data/air-to-air-ballistics.json', 'utf8'));
@@ -46,6 +46,15 @@ test('the displayed terminal sample is where the proximity fuse fired', () => {
   assert.ok(flight.samples.at(-1)!.distance <= radius + 1e-9, `${flight.samples.at(-1)!.distance} m`);
   assert.ok(Math.abs(flight.samples.at(-1)!.distance - flight.closest) < 1e-9);
   assert.equal(sampleAtTime(flight, 1000)!.distance, flight.samples.at(-1)!.distance);
+});
+
+test('a hit gives the distance that counts as one, not where in a time step it was noticed', () => {
+  const flight = simulate(aim, DEFAULTS);
+  assert.equal(hitWithin(flight), 12);
+  assert.match(flight.reason, /近炸引信 12 m 内起爆/);
+  assert.ok(flight.closest <= 12);
+  assert.equal(hitWithin({ ...flight, reason: '命中：直接命中' }), 3);
+  assert.equal(hitWithin({ ...flight, outcome: 'miss', reason: '未命中：触地（最近距离 8 m）' }), undefined);
 });
 
 test('flight path pitch records velocity direction and is invariant under 3D yaw/translation', () => {
