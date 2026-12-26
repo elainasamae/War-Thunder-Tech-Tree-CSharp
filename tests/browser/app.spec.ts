@@ -1,4 +1,10 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator } from '@playwright/test';
+
+async function expectModCosts(container: Locator, rp: string, sl: string) {
+  // The currency is an icon beside the amount, not a text suffix.
+  await expect(container.locator('.wt-cost:has([data-currency="rp"])')).toHaveText(rp);
+  await expect(container.locator('.wt-cost:has([data-currency="sl"])')).toHaveText(sl);
+}
 
 test.beforeEach(async ({ page }) => {
   // Network assets are optional; exercise the offline image/font fallback too.
@@ -59,7 +65,7 @@ test('selection, groups, search, details and route planning work in the static p
     .first()
     .click();
   expect(await page.locator('.vehicle-card').count()).toBe(before);
-  await page.getByRole('button', { name: '街机 AB', exact: true }).click();
+  await page.getByRole('button', { name: '街机', exact: true }).click();
   await expect(page.getByRole('button', { name: '街机 AB', exact: true })).toHaveAttribute(
     'aria-pressed',
     'true',
@@ -116,7 +122,7 @@ test('selection, groups, search, details and route planning work in the static p
 
 test('country and type switching, 13-slot loadouts, mobile layout and escape', async ({ page }) => {
   await page.goto('/tree/');
-  await page.getByRole('button', { name: /苏联 USSR/ }).click();
+  await page.getByRole('button', { name: '苏联', exact: true }).click();
   await page.getByRole('button', { name: '空军', exact: true }).click();
   await page.getByRole('textbox', { name: '搜索载具', exact: true }).fill('su_30sm2');
   await expect(page.locator('.vehicle-card')).toHaveCount(1);
@@ -182,7 +188,7 @@ test('fixed helicopter loadouts show local weapon icons and numbered launch posi
   page,
 }) => {
   await page.goto('/tree/');
-  await page.getByRole('button', { name: /德国 Germany/ }).click();
+  await page.getByRole('button', { name: '德国', exact: true }).click();
   await page.getByRole('button', { name: '直升机', exact: true }).click();
   await page.getByRole('textbox', { name: '搜索载具', exact: true }).fill('sa_313b');
   await page.getByRole('button', { name: /查看 .* 详情/ }).click();
@@ -221,6 +227,7 @@ test('fixed helicopter loadouts show local weapon icons and numbered launch posi
   await page.keyboard.press('Escape');
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole('button', { name: /瑞典/ }).click();
+  await page.getByRole('button', { name: '搜索载具', exact: true }).click();
   await page.getByRole('textbox', { name: '搜索载具', exact: true }).fill('hkp3c');
   await page.getByRole('button', { name: /查看 .* 详情/ }).click();
   await page.getByRole('tab', { name: '挂载数据' }).click();
@@ -305,8 +312,9 @@ test('aircraft ground battle ratings update cards and details and reset on type 
   page,
 }) => {
   await page.goto('/tree/');
-  const trb = page.getByRole('button', { name: '历史（陆战） TRB', exact: true });
-  const tsb = page.getByRole('button', { name: '全真（陆战） TSB', exact: true });
+  // At desktop test width only the selected mode shows its code. Phones hide all codes.
+  const trb = page.getByRole('button', { name: /^历史（陆战）( TRB)?$/ });
+  const tsb = page.getByRole('button', { name: /^全真（陆战）( TSB)?$/ });
   await expect(trb).toHaveCount(0);
   await expect(tsb).toHaveCount(0);
   await page.getByRole('button', { name: '空军', exact: true }).click();
@@ -348,7 +356,7 @@ test('aircraft ground battle ratings update cards and details and reset on type 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.getByRole('button', { name: '陆军', exact: true }).click();
   await expect(trb).toHaveCount(0);
-  await expect(page.getByRole('button', { name: '历史 RB', exact: true })).toHaveAttribute(
+  await expect(page.getByRole('button', { name: '历史', exact: true })).toHaveAttribute(
     'aria-pressed',
     'true',
   );
@@ -358,27 +366,30 @@ test('modification prerequisite arrows follow the real chain and resize with the
   page,
 }) => {
   await page.goto('/tree/');
-  await page.getByRole('button', { name: /苏联 USSR/ }).click();
+  await page.getByRole('button', { name: '苏联', exact: true }).click();
   await page.getByRole('button', { name: '空军', exact: true }).click();
   await page.getByRole('textbox', { name: '搜索载具', exact: true }).fill('su_30sm2');
   await page.getByRole('button', { name: /查看 .* 详情/ }).click();
   await page.getByRole('tab', { name: '改装件' }).click();
-  await expect(page.locator('.mod-connection')).toHaveCount(5);
+  await expect(page.locator('.mod-connection')).toHaveCount(6);
   for (const [from, to] of [
-    ['mig_29_r_27et', 'mig_29_r_73'],
-    ['mig_29_r_73', 'mig_29_r_27er'],
+    ['mig_29_r_27et', 'su_r_74m'],
+    ['su_r_74m', 'mig_29_r_27er'],
     ['mig_29_r_27er', 'su_r_77_1'],
+    ['su_r_77_1', 'su_r_74m2'],
+    ['t_220', 'su_kab_laser'],
+    ['GSh_301_belt_pack', 'GSh_301_new_gun'],
   ]) {
     await expect(page.locator(`.mod-connection[data-from="${from}"][data-to="${to}"]`)).toHaveCount(
       1,
     );
   }
-  await expect(page.locator('.mod-connection[data-to="su_x29td_x59m"]')).toHaveCount(0);
+  await expect(page.locator('.mod-connection[data-to="structure_str"]')).toHaveCount(0);
   const alignment = () =>
     page.locator('.mod-grid').evaluate((grid) => {
       const from = grid.querySelector<HTMLButtonElement>('[data-mod-id="mig_29_r_27et"]')!;
-      const to = grid.querySelector<HTMLButtonElement>('[data-mod-id="mig_29_r_73"]')!;
-      const path = grid.querySelector('.mod-connection[data-to="mig_29_r_73"]')!;
+      const to = grid.querySelector<HTMLButtonElement>('[data-mod-id="su_r_74m"]')!;
+      const path = grid.querySelector('.mod-connection[data-to="su_r_74m"]')!;
       return (
         path.getAttribute('d') ===
         `M ${from.offsetLeft + from.offsetWidth / 2} ${from.offsetTop + from.offsetHeight} L ${to.offsetLeft + to.offsetWidth / 2} ${to.offsetTop}`
@@ -395,7 +406,7 @@ test('modification prerequisite arrows follow the real chain and resize with the
   await expect(popup).toContainText('R-27ER');
   await expect(popup).toContainText('第 III 层需 3 项');
   await expect(page.locator('.mod-grid button.chosen')).toHaveCount(0);
-  await expect(resources).toContainText('0 RP');
+  await expectModCosts(resources, '0', '0');
   await page.keyboard.press('Escape');
   await target.click();
   await expect(popup).not.toBeVisible();
@@ -403,8 +414,8 @@ test('modification prerequisite arrows follow the real chain and resize with the
   await expect(page.locator('.mod-plan-note')).toContainText('目标 1 项 · 自动补齐 7 项');
   await expect(page.locator('.mod-grid button.chosen')).toHaveCount(8);
   await expect(page.locator('.mod-tier-progress.ready')).toHaveCount(4);
-  await expect(resources).toContainText('95,000 RP');
-  await expect(resources).toContainText('145,000 SL');
+  // Tiers I–IV contribute 1, 3, 3 and 1 modifications respectively.
+  await expectModCosts(resources, '93,000', '142,000');
   expect(
     await resources.evaluate(
       (summary) =>
@@ -422,8 +433,7 @@ test('modification prerequisite arrows follow the real chain and resize with the
   await expect(page.locator('.mod-grid button.chosen')).toHaveCount(0);
   await expect(page.locator('.mod-plan-note')).toHaveCount(0);
   await expect(popup).not.toBeVisible();
-  await expect(resources).toContainText('0 RP');
-  await expect(resources).toContainText('0 SL');
+  await expectModCosts(resources, '0', '0');
   await expect(page.locator('dialog.vehicle-dialog')).toBeVisible();
 });
 
@@ -431,7 +441,7 @@ test('premium vehicle modifications are already unlocked and do not create resea
   page,
 }) => {
   await page.goto('/tree/');
-  await page.getByRole('button', { name: /英国 Great Britain/ }).click();
+  await page.getByRole('button', { name: '英国', exact: true }).click();
   await page.getByRole('button', { name: '空军', exact: true }).click();
   await page.getByRole('textbox', { name: '搜索载具', exact: true }).fill('cf_188a_canada');
   await page.getByRole('button', { name: /查看 .* 详情/ }).click();
@@ -450,8 +460,7 @@ test('premium vehicle modifications are already unlocked and do not create resea
   ]);
   const resources = page.getByRole('region', { name: '改装件所需资源' });
   await expect(resources).toContainText('无需研发或购买');
-  await expect(resources).toContainText('0 RP');
-  await expect(resources).toContainText('0 SL');
+  await expectModCosts(resources, '0', '0');
   await cards.last().click();
   await expect(page.locator('.mod-grid button.chosen')).toHaveCount(0);
   await expect(page.locator('.mod-detail-popover')).toHaveCount(0);
@@ -460,8 +469,7 @@ test('premium vehicle modifications are already unlocked and do not create resea
   const popup = page.locator('.mod-detail-popover');
   await expect(popup).toBeVisible();
   await expect(popup).toContainText('已解锁');
-  await expect(popup).toContainText('0 RP');
-  await expect(popup).toContainText('0 SL');
+  await expectModCosts(popup, '0', '0');
   await expect(popup).not.toContainText('本层解锁');
   await expect(popup).not.toContainText('金鹰替代费用');
   await page.keyboard.press('Escape');

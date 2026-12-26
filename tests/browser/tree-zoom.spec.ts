@@ -69,8 +69,13 @@ test('real two-finger touch zooms only the tree, anchors the midpoint and preser
       .toBeGreaterThan(after.top + 30);
     await expect(zoom).toHaveText('130%');
 
-    await page.getByRole('button', { name: '重置缩放', exact: true }).click();
-    await expect(zoom).toHaveText('100%');
+    // The compact phone toolbar omits reset. Use the visible zoom control.
+    await expect(page.getByRole('button', { name: '重置缩放', exact: true })).toBeHidden();
+    const smaller = page.getByRole('button', { name: '缩小科技树', exact: true });
+    for (const level of ['120%', '110%', '100%']) {
+      await smaller.tap();
+      await expect(zoom).toHaveText(level);
+    }
     await viewport.evaluate((el) => {
       el.scrollLeft = 0;
       el.scrollTop = 0;
@@ -104,7 +109,7 @@ test('real two-finger touch zooms only the tree, anchors the midpoint and preser
     ]);
     await expect(zoom).toHaveText('30%');
     await touch(cdp, 'touchEnd', []);
-    await expect(page.getByRole('button', { name: '缩小科技树', exact: true })).toBeDisabled();
+    await expect(smaller).toBeDisabled();
   } finally {
     await context.close();
   }
