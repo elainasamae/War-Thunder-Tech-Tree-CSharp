@@ -102,6 +102,7 @@ export function decalProjector(
   marksIn: ((setup: number, part: Part) => Uint8Array<ArrayBuffer>) | undefined,
   /** Where the layer over the whole vehicle is measured from (whole.ts). */
   frame: Frame,
+  wheelAt: (place: Placement, size: number) => { id: number; depth: number } | undefined,
 ) {
   const targets = new Map<Part, T.WebGLRenderTarget>();
   /** Whom the pictures on the layer over the whole vehicle are meant for. */
@@ -335,13 +336,25 @@ export function decalProjector(
     if (!found) dots.set(image, (found = dotsOf(image.image as HTMLCanvasElement)));
     return found;
   }
-  const ruleOf = (d: Decal): Rule => ({
-    protect: !!d.protected || !!d.pair,
-    cover: !!d.cover,
-    // Nor may the picture show reversed on the other side.
-    paired: !!d.pair || !!d.protected,
-    only: d.only,
-  });
+  function layoutOf(d: Decal, placement: Placement, width: number, height: number) {
+    const rule: Rule = {
+      protect: !!d.protected || !!d.pair,
+      cover: !!d.cover,
+      // Nor may the picture show reversed on the other side.
+      paired: !!d.pair || !!d.protected,
+      only: placement !== d.placement && d.only !== undefined && d.only >= 0 ? placement.group : d.only,
+    };
+    const reach = reachOf(width, height),
+      wheel = wheelAt(placement, Math.max(width, height));
+    // The step from the hub to the disc does not shrink with the picture.
+    // Cross it only on this wheel, keeping material and shared UV exclusions.
+    if (wheel && (rule.only === undefined || rule.only === wheel.id)) {
+      rule.only = wheel.id;
+      reach.step = Math.max(reach.step, wheel.depth);
+      reach.slope = Math.max(reach.slope, wheel.depth);
+    }
+    return { rule, reach };
+  }
   function print(d: Decal) {
     let ready = prints.get(d);
     if (ready) return ready;
@@ -350,7 +363,6 @@ export function decalProjector(
     // A texel is often much longer than wide on the vehicle, and transparent corners have no colour to mix in.
     d.image.anisotropy = renderer.capabilities.getMaxAnisotropy();
     d.image.premultiplyAlpha = true;
-    const rule = ruleOf(d);
     ready = places(d).map((placement, i) => {
       const turned = (at: Placement) => {
           const right = at.right.clone().applyAxisAngle(at.normal, -T.MathUtils.degToRad(d.angle));
@@ -369,14 +381,15 @@ export function decalProjector(
         if (flipped) up.crossVectors(n, right.negate());
       }
       // Laid on the configuration at placement, including when the preview changes.
+      const { rule, reach } = layoutOf(d, placement, width, height);
       const { region, patches } = layOut(
         surfaceOf(d),
         { origin: placement.center, right, up, normal: placement.normal, width, height },
         placement.surface.setup,
-        // On the other side a locked part has its own counterpart.
-        i && rule.only !== undefined && rule.only >= 0 ? { ...rule, only: placement.group } : rule,
+        rule,
         box,
         (part) => savedMask(placement.surface.setup, part).image.data as Uint8Array,
+        reach,
       );
       const texture = new T.DataTexture(
         region.cells,
@@ -698,14 +711,15 @@ export function decalProjector(
           width: width + around,
           height: height + around,
         };
+      const { rule, reach } = layoutOf(d, placement, width, height);
       const { region, heights } = layOut(
           surfaceOf(d),
           field,
           placement.surface.setup,
-          ruleOf(d),
+          rule,
           box,
           (part) => savedMask(placement.surface.setup, part).image.data as Uint8Array,
-          reachOf(width, height),
+          reach,
         ),
         { cols, rows, good } = region;
       const ground = { cols, rows, good, width: field.width, height: field.height },

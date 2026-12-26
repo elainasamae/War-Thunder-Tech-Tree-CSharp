@@ -36,7 +36,9 @@ export async function loadCatalog(mode: MissileMode, signal: AbortSignal): Promi
   const data: Dataset = await response.json();
   if (!Array.isArray(data?.missiles) || !data.missiles.length || data.missiles.some(m =>
     typeof m?.id !== 'string' || !m.id || typeof m.name !== 'string' || typeof m.file !== 'string' ||
-    !Number.isFinite(m.rocket?.mass) || !Number.isFinite(m.rocket.caliber) || !Number.isFinite(m.rocket.timeLife)
+    !Number.isFinite(m.rocket?.mass) || !Number.isFinite(m.rocket.caliber) || !Number.isFinite(m.rocket.timeLife) ||
+    (m.rocket.guidance?.opticalSeeker?.targetSignatureType != null &&
+      typeof m.rocket.guidance.opticalSeeker.targetSignatureType !== 'string')
   )) throw Error();
   return data;
 }

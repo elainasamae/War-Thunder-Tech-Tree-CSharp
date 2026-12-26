@@ -797,6 +797,7 @@ async function start() {
     masks,
     armor && marksIn,
     frame,
+    wheelAt,
   );
   stage.append(canvas);
   const controls = new OrbitControls(camera, canvas);
@@ -1691,6 +1692,17 @@ async function start() {
   function repeatingGroup(group: Int32Array) {
     if (every) every.surface.group = group;
     return group;
+  }
+  /** Small decals on one wheel. Look up the face again for moves, mirrored copies and restored drafts. */
+  function wheelAt({ center, normal, surface }: Placement, size: number) {
+    // A disc in findParts has a centre below 1.2 m and a diameter below 1.5 m.
+    if (skins || !isSide(normal) || center.y > 1.2 + 1.5 / 2 || size > 1.5) return;
+    const { block, core } = findGroups(),
+      id = single.find(center, normal, 0.02, surface.setup)?.group;
+    if (id === undefined || !block(id).disc) return;
+    const diameter = core(id).max[0] - core(id).min[0];
+    if (diameter > 0.25 && size <= diameter)
+      return { id, depth: block(id).max[2] - block(id).min[2] };
   }
   /** The same part on the other side. */
   function counterpart(part: number) {

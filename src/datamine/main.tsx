@@ -80,8 +80,11 @@ function validIndex(data: AmmoIndex) {
       typeof entry.nameEn === 'string' && typeof entry.weapon === 'string' && typeof entry.file === 'string' &&
       typeof entry.detailUrl === 'string' && Array.isArray(entry.path) &&
       (entry.groups == null || Array.isArray(entry.groups)) &&
-      (entry.usedBy == null || (Array.isArray(entry.usedBy) && entry.usedBy.every(use => typeof use?.weapon === 'string'))) &&
-      (entry.related == null || (Array.isArray(entry.related) && entry.related.every(file => Array.isArray(file?.path)))));
+      (entry.usedBy == null || (Array.isArray(entry.usedBy) && entry.usedBy.every(use =>
+        typeof use?.weapon === 'string' && typeof use.file === 'string' && Array.isArray(use.path)))) &&
+      (entry.related == null || (Array.isArray(entry.related) && entry.related.every(file =>
+        typeof file?.name === 'string' && typeof file.file === 'string' &&
+        typeof file.detailUrl === 'string' && Array.isArray(file.path)))));
 }
 
 function AmmunitionPage() {

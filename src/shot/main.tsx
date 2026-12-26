@@ -72,7 +72,8 @@ function ShotPage({ switcher }: { switcher: ReactNode }) {
         if (controller.signal.aborted) return;
         // Compute the defaults before publishing either list. An empty rank filter has no first vehicle.
         if (!targetList.length || !attackerList.length ||
-          targetList.some(t => !t.id || !t.name || !t.armor || !t.era) ||
+          targetList.some(t => !t.id || !t.name || !t.armor || !t.era ||
+            !Array.isArray(t.crew) || t.crew.some(role => typeof role !== 'string')) ||
           attackerList.some(a => !a.id || !a.name || !a.shells?.length ||
             a.shells.some(s => !s.table?.[0]?.length || !s.distances?.length))) throw Error();
         setTargets(targetList); setAttackers(attackerList); setBullets(a.bullets ?? {});

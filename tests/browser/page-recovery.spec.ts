@@ -380,3 +380,141 @@ test('UID manager does not confirm a save for a different UID', async ({ page })
   await expect(page.locator('#admin-uid')).toHaveValue('12345');
   await expect(page.locator('.uid-record')).toHaveCount(0);
 });
+
+test('UID management requires a consistent second permission check', async ({ page }) => {
+  await page.route('https://raw.githubusercontent.com/**', route =>
+    route.fulfill({ json: { Players: [] } }),
+  );
+  await page.route('**/api/uid/blacklist', route =>
+    route.fulfill({ json: { Players: [{ Uid: '12345', Aliases: ['Sample'], Note: 'test' }] } }),
+  );
+  for (const signedIn of [false, true]) {
+    let reads = 0;
+    await page.route('**/api/uid/admin', route =>
+      route.fulfill({
+        json: ++reads === 1
+          ? { signedIn: true, canManage: true, canEdit: true }
+          : { signedIn, canManage: !signedIn, canEdit: true },
+      }),
+    );
+    await page.goto('/blacklist/?manage=1');
+    await expect(page.locator('.uid-admin-panel')).toContainText(signedIn ? '没有直接添加权限' : '请先登录');
+    await expect(page.locator('.uid-admin-form, .uid-admin-records')).toHaveCount(0);
+  }
+});
+
+test('player rejects another nickname’s history and malformed rows before rendering', async ({ page }) => {
+  const valid = battle('1', '2026-03-29T01:00Z');
+  let stage = 0;
+  await page.route('**/api/replays?*', route => {
+    const history = new URL(route.request().url()).searchParams.has('history');
+    return route.fulfill({ json: history
+      ? { nickname: stage === 0 ? 'Other' : 'Pilot', battles: stage === 1 ? [null] : [valid] }
+      : { nickname: 'Pilot', items: [] },
+    });
+  });
+  await page.goto('/player/?nickname=Pilot');
+  while (stage < 2) {
+    await expect(page.locator('.replay-error')).toContainText('读取本站保存的战绩失败');
+    await expect(page.locator('.player-data tbody tr')).toHaveCount(0);
+    stage++;
+    const loaded = page.waitForResponse('**/api/replays?*');
+    await page.locator('.player-search button[type=submit]').click();
+    await loaded;
+  }
+  await expect(page.locator('.player-data h2')).toContainText('本站保存 1 局');
+});
+
+test('player keeps saved battles when recent sorties are malformed', async ({ page }) => {
+  const saved = battle('1', '2026-03-29T01:00Z');
+  const recent = battle('2', '2026-03-30T01:00Z');
+  await page.route('**/api/replays?*', route => route.fulfill({
+    json: new URL(route.request().url()).searchParams.has('history')
+      ? { nickname: 'Pilot', battles: [saved] }
+      : {
+          nickname: 'Pilot',
+          items: [{ id: recent.replayId, startTime: recent.startTime }],
+          battlePerformances: [{ ...recent, sortieVehicles: [null] }],
+        },
+  }));
+  await page.goto('/player/?nickname=Pilot');
+  await expect(page.locator('.replay-error')).toContainText('查询服务未返回有效回放数据');
+  await expect(page.locator('.player-data h2')).toContainText('本站保存 1 局');
+  await expect(page.locator('.player-data tbody')).toContainText('F-15A');
+});
+
+test('map rejects incomplete track lives without replacing a good replay', async ({ page }) => {
+  let invalid = false;
+  await page.route('**/api/replays/track?*', route => route.fulfill({
+    contentType: 'application/x-ndjson',
+    body: JSON.stringify({ result: {
+      replayId: invalid ? '222' : '111', mission: 'poland_dom', durationMs: 2000,
+      battleKind: 'ground', players: [{ name: 'Driver', slot: 1, lives: invalid ? null : [] }],
+    } }) + '\n',
+  }));
+  await page.goto('/map/?map=poland&replay=111');
+  await expect(page.getByLabel('选择玩家')).toBeVisible();
+  invalid = true;
+  await page.getByLabel('回放链接').fill('222');
+  await page.getByRole('button', { name: '查看走线' }).click();
+  await expect(page.locator('.maps-replay-note[role=alert]')).toBeVisible();
+  await expect(page).toHaveURL(/replay=111/);
+  await expect(page.getByLabel('选择玩家')).toBeVisible();
+});
+
+test('a missing crew list is retryable on the shot page', async ({ page }) => {
+  await page.route('**/shot/targets.json', async route => {
+    const data = await (await route.fetch()).json();
+    const vehicle = data.targets.find((t: { rank: number }) => t.rank >= 7);
+    delete vehicle.crew;
+    await route.fulfill({ json: { targets: [vehicle] } });
+  }, { times: 1 });
+  await page.goto('/models/');
+  await page.locator('.shot-empty[role=alert] button').click({ timeout: 5000 });
+  await expect(page.locator('.shot-crew-line')).toContainText('乘员');
+});
+
+test('tank rankings reject a missing rate instead of rendering NaN and still accept zero', async ({ page }) => {
+  let ready = false;
+  await page.route('**/api/stats/nation-winrates*', route => route.fulfill({ json: {
+    month: '2026-10', months: ['2026-10'], from: '2026-10-01', to: '2026-10-31',
+    brackets: [{ id: 'all', label: '全部', battles: 30, nations: [] }],
+    tanks: { battles: 30, vehicles: [{
+      id: 'test', name: 'Sample', br: 12.0, games: 30, wins: 0, winRate: ready ? 0 : undefined,
+    }] },
+  } }));
+  await page.goto('/winrates/?view=tanks');
+  const retry = page.locator('.winrate-status[role=alert] button');
+  await expect(retry).toBeVisible();
+  ready = true;
+  await retry.click();
+  await expect(page.locator('.winrate-tanks strong')).toHaveText('0.0%');
+});
+
+test('datamine rejects a related file with a missing ammunition path', async ({ page }) => {
+  await page.route('**/datamine/ammunition/index.json', async route => {
+    const data = await (await route.fetch()).json();
+    data.entries = [{ ...data.entries[0], usedBy: [{ weapon: 'Test', file: 'test.blkx' }] }];
+    await route.fulfill({ json: data });
+  }, { times: 1 });
+  await page.goto('/gamedata/');
+  const failure = page.locator('.datamine-empty[role=alert]');
+  await expect(failure).toContainText('索引加载失败');
+  await failure.getByText('重试').click();
+  await expect(page.locator('.datamine-list tbody tr').first()).toBeVisible();
+});
+
+test('3D retries an invalid seeker type before calculating a flight', async ({ page }) => {
+  await page.route('**/air-to-air-ballistics.json', async route => {
+    const data = await (await route.fetch()).json();
+    data.missiles = data.missiles.slice(0, 1);
+    data.missiles[0].rocket.guidance = { opticalSeeker: { targetSignatureType: {} } };
+    await route.fulfill({ json: data });
+  }, { times: 1 });
+  await page.goto('/missiles/3d/');
+  const failure = page.locator('.catalog-error[role=alert]');
+  await expect(failure).toContainText('导弹参数加载失败');
+  await failure.getByText('重新加载').click();
+  await expect(page.locator('#missile')).toHaveValue('us_aim_120a');
+  await expect(page.locator('#missile optgroup option').first()).toBeAttached();
+});

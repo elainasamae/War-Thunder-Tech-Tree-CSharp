@@ -56,7 +56,7 @@ try {
   const begin = Date.now();
   await page.click('#inspect');
   await page.waitForFunction(() =>
-    /^正在检查 \d+%$/.test(document.querySelector('#notice').textContent),
+    /^正在检查 \d+% · \S+/.test(document.querySelector('#notice').textContent),
   );
   // Neither the keyboard nor the mouse gets at the painting.
   await page.keyboard.press('Control+z');
@@ -66,7 +66,7 @@ try {
     { steps, longest } = await page.evaluate(() => {
       clearInterval(window.seen.timer);
       return {
-        steps: [...window.seen.said].filter((x) => /\d+%/.test(x)).length,
+        steps: [...window.seen.said].filter((x) => /^正在检查 \d+% · \S+/.test(x)).length,
         longest: Math.round(window.seen.longest),
       };
     });

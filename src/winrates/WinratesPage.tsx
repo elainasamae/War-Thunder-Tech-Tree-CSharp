@@ -39,12 +39,13 @@ function validMonth(value: string | null): value is string {
 }
 
 function validStats(d: Data) {
+  const validRate = ({ games, wins, winRate }: Pick<Nation, 'games' | 'wins' | 'winRate'>) =>
+    Number.isFinite(games) && Number.isFinite(wins) && wins >= 0 && games >= wins &&
+    (winRate == null ? games === 0 : Number.isFinite(winRate) && winRate >= 0 && winRate <= 1);
   const row = (b: Pick<Bracket, 'battles' | 'nations'>) => Number.isFinite(b?.battles) &&
-    Array.isArray(b.nations) && b.nations.every(n => typeof n?.nation === 'string' &&
-      Number.isFinite(n.games) && Number.isFinite(n.wins));
+    Array.isArray(b.nations) && b.nations.every(n => typeof n?.nation === 'string' && validRate(n));
   const tanks = (list: Tank[]) => Array.isArray(list) && list.every(t => typeof t?.id === 'string' &&
-    typeof t.name === 'string' && (t.br === null || Number.isFinite(t.br)) &&
-    Number.isFinite(t.games) && Number.isFinite(t.wins));
+    typeof t.name === 'string' && (t.br === null || Number.isFinite(t.br)) && validRate(t));
   return validMonth(d?.month) && Array.isArray(d.months) && d.months.every(validMonth) &&
     validDay(d.from) && validDay(d.to) && d.from <= d.to &&
     Array.isArray(d.brackets) && d.brackets.every(row) && d.brackets.some(b => b.id === 'all') &&

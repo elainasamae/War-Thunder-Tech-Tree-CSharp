@@ -603,7 +603,9 @@ const jobs = {
     const page = await open(context, 'ussr_2s38');
     await view(page, '左侧');
     await line(page, 0.6);
-    assert.match(await status(page), /已绘制/);
+    // The failed autosave can replace the transient stroke message before we read it.
+    assert(await page.isEnabled('#undo'), 'the stroke is in the history');
+    await page.waitForFunction(() => document.querySelector('#status').textContent.includes('草稿未保存'));
     await page.click('#vehicle');
     await page.fill('#fleet input', 'it_ab_41');
     await page.locator('#matches button').first().click();

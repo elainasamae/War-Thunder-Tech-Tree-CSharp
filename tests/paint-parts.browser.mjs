@@ -131,6 +131,29 @@ try {
   seen = await magenta(row);
   // The wheels stand turned in two ways, with a texture each.
   assert(seen.filter((n) => n > 100).length >= 3, 'the same wheels take colour together: ' + seen);
+  await clear(page);
+  await page.uncheck('#linked');
+
+  // A small picture centred on the raised hub must still reach the disc around it.
+  const square = createCanvas(128, 128),
+    ink = square.getContext('2d');
+  ink.fillStyle = '#ff00ff';
+  ink.fillRect(0, 0, 128, 128);
+  await page.setInputFiles('#file', {
+    name: 'wheel.png',
+    mimeType: 'image/png',
+    buffer: square.toBuffer('image/png'),
+  });
+  await page.waitForSelector('#layers button');
+  await page.uncheck('#both', { force: true });
+  await page.fill('#scale', '42');
+  const [x, y] = row[3];
+  await page.mouse.click(x + 4, y - 1);
+  seen = await magenta(row, 21);
+  assert(seen[3] > 500, 'the picture covers both the hub and the wheel disc: ' + seen);
+  assert(seen.every((n, i) => i === 3 || n < 4), 'no picture on neighbouring wheels: ' + seen);
+  await page.click('#undo');
+  assert((await magenta([row[3]], 21))[0] < 4, 'undo takes the whole picture off');
   assert.deepEqual(errors, []);
   console.log('Leopard 2A6: single wheels, lock, export and all of a kind passed');
 } finally {

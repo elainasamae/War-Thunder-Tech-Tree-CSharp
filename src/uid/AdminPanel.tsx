@@ -100,7 +100,10 @@ export default function AdminPanel({
       .then((data) => {
         if (typeof data.signedIn !== 'boolean' || typeof data.canManage !== 'boolean')
           throw new Error();
-        if (!controller.signal.aborted) setIdentity({ ...data, canEdit: data.canEdit === true });
+        // The session can change between opening the page and checking the panel.
+        const canManage = data.signedIn && data.canManage;
+        if (!controller.signal.aborted)
+          setIdentity({ signedIn: data.signedIn, canManage, canEdit: canManage && data.canEdit === true });
       })
       .catch(() => {
         if (!controller.signal.aborted) setError('无法确认管理员权限，请重试。');

@@ -21,6 +21,15 @@ const percent = (value: number | null) => (value === null ? '—' : `${(value * 
 const normalize = (text: string) => text.normalize('NFKC').toLowerCase().replace(/[\s\p{P}\p{S}]+/gu, '');
 type Available = Extract<BattlePerformance, { status: 'available' }>;
 
+// Both the saved list and the live sync feed the same vehicle aggregate.
+function validPerformance(b: Available) {
+  return b?.status === 'available' && typeof b.replayId === 'string' &&
+    (b.sortieVehicles == null || (Array.isArray(b.sortieVehicles) &&
+      b.sortieVehicles.every(v => typeof v?.id === 'string' && typeof v.name === 'string'))) &&
+    (b.vehicleStats == null || Array.isArray(b.vehicleStats.vehicles)) &&
+    (b.pr == null || (Number.isFinite(b.pr.value) && b.pr.byVehicle != null && typeof b.pr.byVehicle === 'object'));
+}
+
 type SortKey = 'country' | 'rank' | 'name' | 'wins' | 'battles' | 'winRate' | 'pr' | 'deaths' | 'air' | 'ground' | 'naval' | 'aiKills';
 // The columns of the game's own vehicle statistics (without respawns, which replays do not tell
 // per vehicle), plus AI kills.
@@ -114,8 +123,10 @@ export default function PlayerPage() {
     const params = new URLSearchParams({ nickname: name, history: '1', limit: '10', mode: 'all' });
     const response = await fetch(`/api/replays?${params}`, { credentials: 'omit', cache: 'no-store', signal });
     const value = (await response.json().catch(() => null)) as (BattleHistory & { error?: string }) | null;
-    if (!response.ok || !value || !Array.isArray(value.battles)) throw Error(value?.error || '读取本站保存的战绩失败，请稍后重试。');
-    return value.battles as ProfileBattle[];
+    if (!response.ok || !value || (value.nickname != null && value.nickname !== name) ||
+        !Array.isArray(value.battles) || value.battles.some(b => !validPerformance(b) || !Number.isFinite(b.startTime)))
+      throw Error(value?.error || '读取本站保存的战绩失败，请稍后重试。');
+    return value.battles;
   }
   /** Reads the newest battles from the official site; the site keeps every one it reads. */
   async function syncRecent(name: string, limit: number, signal: AbortSignal) {
@@ -127,14 +138,15 @@ export default function PlayerPage() {
       setSync(`正在同步最近 ${update.value.items.length} 局：已读取 ${read} 局战绩…`);
     });
     signal.throwIfAborted();
+    const recent = (result.battlePerformances ?? []).filter((p): p is Available => p?.status === 'available');
+    if ((result.nickname != null && result.nickname !== name) || recent.some(p => !validPerformance(p)))
+      throw Error('查询服务未返回有效回放数据。');
     setUnlisted(result.items.length ? '' : name);
     const items = new Map(result.items.map((i) => [i.id, i]));
-    return (result.battlePerformances ?? [])
-      .filter((p): p is Available => p?.status === 'available')
-      .map((p) => {
-        const item = items.get(p.replayId);
-        return { ...p, startTime: item?.startTime ?? 0, mode: item?.mode, vehicleType: item?.vehicleType };
-      });
+    return recent.map((p) => {
+      const item = items.get(p.replayId);
+      return { ...p, startTime: item?.startTime ?? 0, mode: item?.mode, vehicleType: item?.vehicleType };
+    });
   }
   const merge = (a: ProfileBattle[], b: ProfileBattle[]) => [...new Map([...a, ...b].map((x) => [x.replayId, x])).values()];
 
