@@ -1,3 +1,4 @@
+import os
 """Pinned SSH connections used by the WTWIKI backups."""
 from pathlib import Path
 
@@ -14,4 +15,4 @@ def control(request):
             '-o', 'StrictHostKeyChecking=yes', '-o', 'ConnectTimeout=15',
             '-o', 'ServerAliveInterval=30', '-o', 'ServerAliveCountMax=4',
             '-i', str(Path.home()/'.ssh/wtwiki_daily_34_ed25519'),
-            'root@34.84.135.50', 'wtwiki-daily ' + request]
+            os.environ['WTWIKI_BACKUP_SSH_TARGET'], 'wtwiki-daily ' + request]

@@ -3,9 +3,9 @@ $ErrorActionPreference = 'Stop'
 try {
     $client = Join-Path $env:LOCALAPPDATA 'Programs\Headlamp\Headlamp.exe'
     $ssh = Join-Path $env:WINDIR 'System32\OpenSSH\ssh.exe'
-    $key = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..\..\..\key\34.84.135.50')).Path
+    $key = if ($env:WTWIKI_SSH_KEY) { (Resolve-Path -LiteralPath $env:WTWIKI_SSH_KEY).Path } else { throw 'Set WTWIKI_SSH_KEY to your SSH private key path.' }
     $opts = @('-T','-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','IdentitiesOnly=yes','-o','ConnectTimeout=10','-o','ServerAliveInterval=30','-o','ServerAliveCountMax=3')
-    $target = 'root@34.84.135.50'
+    $target = if ($env:WTWIKI_SSH_TARGET) { $env:WTWIKI_SSH_TARGET } else { throw 'Set WTWIKI_SSH_TARGET (e.g. root@<host>).' }
     $tunnel = '127.0.0.1:16443:127.0.0.1:6443'
     $listener = Get-NetTCPConnection -LocalPort 16443 -State Listen -ErrorAction SilentlyContinue
     if ($listener) {

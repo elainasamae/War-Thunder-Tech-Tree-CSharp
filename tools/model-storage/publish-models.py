@@ -21,7 +21,7 @@ marker='.wtwiki-model-set'
 ssh=['ssh','-F','/dev/null','-T','-o','BatchMode=yes','-o','IdentitiesOnly=yes','-o','StrictHostKeyChecking=yes',
      '-o','UserKnownHostsFile=/etc/wtwiki-models/known_hosts','-o','ConnectTimeout=15',
      '-o','ServerAliveInterval=20','-o','ServerAliveCountMax=4','-i','/etc/wtwiki-models/publish_ed25519',
-     'wtmodels@34.84.135.50']
+     os.environ['WTWIKI_MODELS_SSH_TARGET']]
 
 
 def reference(folder):
