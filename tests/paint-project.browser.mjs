@@ -587,6 +587,64 @@ const jobs = {
     await context.close();
     console.log('IndexedDB blocked: stroke and decal survive a round trip');
   },
+  // Quota runs out after a successful save. A recovery file must work without switching vehicles.
+  async quota() {
+    const context = await browser.newContext({ viewport });
+    await context.addInitScript(() => {
+      const put = IDBObjectStore.prototype.put,
+        set = Storage.prototype.setItem;
+      window.writes = { primary: 0, fallback: 0 };
+      IDBObjectStore.prototype.put = function (...args) {
+        if (this.name === 'drafts') {
+          window.writes.primary++;
+          if (window.full) throw new DOMException('full', 'QuotaExceededError');
+        }
+        return put.apply(this, args);
+      };
+      Storage.prototype.setItem = function (key, value) {
+        if (window.full && key.startsWith('wtwiki-paint:backup:')) {
+          window.writes.fallback++;
+          throw new DOMException('full', 'QuotaExceededError');
+        }
+        return set.call(this, key, value);
+      };
+    });
+    const page = await open(context, 'ussr_2s38');
+    await view(page, '左侧');
+    await line(page, 0.6);
+    await page.waitForFunction(() => window.writes.primary > 0);
+    await page.evaluate(() => (window.full = true));
+    await page.click('#addText');
+    await page.fill('#words', '629');
+    await page.press('#words', 'Enter');
+    await page.waitForFunction(() => window.writes.fallback > 0);
+    const rescue = page.getByRole('button', { name: /下载工程文件/ });
+    assert(await rescue.isVisible(), 'offer a project download right where autosave failed');
+    assert.match(await page.innerText('.paint-panel > .paint-warning'), /草稿未保存.*离开/);
+    await page.click('#undo');
+    assert(await rescue.isVisible(), 'the warning survives other status messages');
+    assert(await page.isEnabled('#redo'));
+    const pending = page.waitForEvent('download');
+    await rescue.click();
+    const file = await pending,
+      data = await readFile(await file.path());
+    assert.match(file.suggestedFilename(), /\.wtpaint$/);
+    assert(await page.isEnabled('#redo'), 'the live project keeps its redo stack');
+    await page.click('#redo');
+    assert.match(await page.innerText('#layers'), /629/);
+    await page.evaluate(() => (window.full = false));
+    await rescue.waitFor({ state: 'hidden', timeout: 15000 });
+    await page.reload();
+    await ready(page, 'ussr_2s38');
+    assert.match(await page.innerText('#layers'), /629/);
+    await clear(page);
+    assert.match(await bring(page, file.suggestedFilename(), data), /已导入/);
+    assert(await page.isEnabled('#redo'), 'the recovery file includes undone work');
+    await page.click('#redo');
+    assert.match(await page.innerText('#layers'), /629/);
+    await context.close();
+    console.log('Quota: downloaded in place, retried, restored and reopened with redo');
+  },
   // Where nothing can be stored, painting works and leaving asks as it always did.
   async without() {
     const context = await browser.newContext({ viewport });

@@ -129,16 +129,23 @@ let leaving = false,
   exported: Action | undefined,
   keep: Keeper | undefined,
   /** Downloads the painting as a project file. Whether that worked. */
-  projectToFile: (() => Promise<boolean>) | undefined;
+  projectToFile: ((recovery?: boolean) => Promise<boolean>) | undefined;
 const unsaved = () => history.length > 0 && history.at(-1) !== exported;
-const draftNotice = document.createElement('p');
+const draftNotice = document.createElement('p'),
+  rescue = document.createElement('button');
+rescue.type = 'button';
+rescue.textContent = '下载工程文件';
 draftNotice.className = 'paint-warning';
 draftNotice.setAttribute('role', 'status');
 draftNotice.hidden = true;
 document.querySelector('.paint-panel')!.prepend(draftNotice);
-function draftStatus(message: string) {
+function draftStatus(message: string, failed = false) {
   draftNotice.textContent = message;
   draftNotice.hidden = !message;
+  if (failed) {
+    draftNotice.append(rescue, ' 含撤销和清空前的记录');
+    draftNotice.scrollIntoView({ block: 'nearest' });
+  }
 }
 /** The brush and the switches stay as they are when the page is loaded anew, as for another vehicle. */
 const KEPT = 'paint-tools',
@@ -1694,7 +1701,7 @@ async function start() {
     return group;
   }
   /** Small decals on one wheel. Look up the face again for moves, mirrored copies and restored drafts. */
-  function wheelAt({ center, normal, surface }: Placement, size: number) {
+  function wheelAt({ center, normal, surface }: Placement, size = 0) {
     // A disc in findParts has a centre below 1.2 m and a diameter below 1.5 m.
     if (skins || !isSide(normal) || center.y > 1.2 + 1.5 / 2 || size > 1.5) return;
     const { block, core } = findGroups(),
@@ -2803,11 +2810,14 @@ async function start() {
     if (!item?.placement) return;
     const { placement } = item,
       barrel = placement.part.endsWith('_gun'),
+      // Identify the original wheel even when the picture is wider than its disc.
+      wheel = barrel ? undefined : wheelAt(placement),
       size = Math.max(...field(item)),
+      narrow = projector.cut(item) > 0.5,
       toViewer = camera.position.clone().sub(placement.center).normalize(),
       /** The plates beside it that look at the viewer: below the edge of a deck there may be far more room. */
       walls =
-        !barrel && item.only === undefined && !item.linked
+        !barrel && !wheel && item.only === undefined && !item.linked
           ? wallsBeside(single.surface, placement.center, toViewer, size, placement.surface.setup)
               .filter(({ normal }) => normal.dot(placement.normal) < 0.95)
               .flatMap(({ normal, middle }) => {
@@ -2827,6 +2837,7 @@ async function start() {
     const front =
       item.lettering &&
       !barrel &&
+      !wheel &&
       !skins &&
       !item.linked &&
       item.only === undefined &&
@@ -2847,7 +2858,9 @@ async function start() {
     let best: Decal | undefined,
       price = Infinity;
     for (const { center, width, cost, on } of [
-      ...projector.rooms(item).map((room) => ({ ...room, on: placement })),
+      ...projector
+        .rooms(wheel && item.only === undefined ? { ...item, only: wheel.id } : item)
+        .map((room) => ({ ...room, on: placement })),
       ...facing,
       ...walls,
     ].sort((a, b) => a.cost - b.cost)) {
@@ -2858,7 +2871,10 @@ async function start() {
       if (width < fitWidth(item) * (barrel ? 0.8 : TINY)) continue;
       if (barrel && far > Math.min(0.12, item.width / 4)) continue;
       const viewer = camera.position.clone().sub(center).normalize();
-      if (barrel) {
+      // With most of the picture missing the search can find a clear patch
+      // behind a small fitting. Keep its centre in reach and in view.
+      if (narrow && far > size / 2) continue;
+      if (barrel || narrow) {
         const hit = single.look(
           new T.Ray(camera.position, viewer.clone().negate()),
           placement.surface.setup,
@@ -2883,6 +2899,7 @@ async function start() {
             placement: { ...on, center, normal, right: right.normalize() },
           };
         if (right.lengthSq() < 0.99) continue;
+        if (wheel && wheelAt(next.placement!, Math.max(...field(next)))?.id !== wheel.id) continue;
         if (item.pair) next.pair = otherPlacement(next.placement!, next);
         if (item.pair && !next.pair) continue;
         // Best where one sees it now, not on a face that looks elsewhere.
@@ -3550,13 +3567,14 @@ async function start() {
     while (active || drag !== undefined);
     return !opening && !occupied;
   }
+  type Progress = (share: number, detail?: string) => Promise<void>;
   /**
    * Does something long on the painting, which nobody can change meanwhile. How far it is shows on the stage as soon as
    * somebody would wonder. `step` takes the share of the work that is done.
    */
   async function takeTime<V>(
     doing: string,
-    work: (step: (share: number) => Promise<void>) => Promise<V>,
+    work: (step: Progress) => Promise<V>,
   ) {
     const page = document.querySelector<HTMLElement>('.paint-app')!,
       state = stage.dataset.state,
@@ -3565,7 +3583,7 @@ async function start() {
       percent = 0;
     occupied = page.inert = true;
     stage.dataset.state = 'opening';
-    const show = () => {
+    const show = (detail?: string) => {
       const phase =
         percent < 5
           ? '整理图层'
@@ -3576,17 +3594,17 @@ async function start() {
               : percent < 63
                 ? '对比各视角'
                 : '核对差异';
-      notice.textContent = '正在' + doing + ' ' + percent + '% · ' + phase;
+      notice.textContent = '正在' + doing + ' ' + percent + '% · ' + (detail ?? phase);
       status.textContent = notice.textContent;
     };
     try {
       show();
       await breathe();
-      return await work(async (share) => {
+      return await work(async (share, detail) => {
         const now = performance.now();
         if (share < 0.98 && now - last < 60) return;
         percent = Math.max(percent, Math.min(99, Math.round(share * 100)));
-        show();
+        show(detail);
         await breathe();
         last = performance.now();
       });
@@ -3637,11 +3655,7 @@ async function start() {
     return sheet;
   }
   /** Keeps the layer over the whole vehicle off what merely stands before or behind the painted places. */
-  async function prepare(review: boolean, tell: (share: number) => Promise<void>) {
-    let done = 0;
-    const step = (share: number) => tell((done = share)),
-      /** Between two pieces of the same step. */
-      pause = () => tell(done);
+  async function prepare(review: boolean, step: Progress) {
     await step(0);
     await baseReady();
     const report = flatten(review);
@@ -3660,7 +3674,8 @@ async function start() {
         ? inkTexture({ width: 1, height: 1, data: new Uint8ClampedArray(4) })
         : undefined;
     let most: T.DataTexture | undefined;
-    const made = new Map<string, Looks | undefined>();
+    const rankedLooks = new Map<Part, Looks | undefined>(),
+      unrankedLooks = new Map<Part, Looks | undefined>();
     try {
       const original = new Map(flat),
         lower = new Map<Part, Below>();
@@ -3680,20 +3695,25 @@ async function start() {
           : undefined;
       if (cloth && all) most = sheetOf(all);
       const looksFor = (ranked: boolean) => (part: Part) => {
-        const name = part + ' ' + ranked;
-        if (!made.has(name)) made.set(name, looksOf(part, most ?? cloth!, ranked));
-        return made.get(name);
+        const made = ranked ? rankedLooks : unrankedLooks;
+        if (!made.has(part)) {
+          const possible = ranked ? undefined : rankedLooks.get(part)?.maybe();
+          made.set(part, looksOf(part, most ?? cloth!, ranked, possible));
+        }
+        return made.get(part);
       };
       let views: Views | undefined;
       if (cloth) {
-        await restore(flat, cloth, lower, looksFor(true), pause);
+        await restore(flat, cloth, lower, looksFor(true), (share, part) =>
+          step(0.17 + share * 0.03, '合成贴图 ' + part),
+        );
         await step(0.2);
         const zone = all && new Uint8Array(all.width * all.width),
           maybe = new Map<number, Uint8Array>();
         if (zone) for (let i = 0; i < zone.length; i++) zone[i] = all!.data[i * 4 + 3];
         for (const part of original.keys()) {
-          await pause();
-          const marks = part === WHOLE ? undefined : looksFor(true)(part)?.maybe();
+          await step(0.2);
+          const marks = part === WHOLE ? undefined : looksFor(true)(part)?.maybe().slice();
           if (!marks) continue;
           // What is painted on the texture itself shows as well.
           const { data } = original.get(part)!;
@@ -3731,7 +3751,7 @@ async function start() {
           layers.get(WHOLE)?.width ?? 1,
           maybe,
           soft || small,
-          (x) => step(0.22 + x * 0.4),
+          (view, total) => step(0.22 + ((view - 1) / total) * 0.4, `对比各视角 ${view}/${total}`),
         );
       }
       /** What the game will show differently from the workshop, seen from all around the vehicle. */
@@ -3790,10 +3810,12 @@ async function start() {
             texels[i] = now;
           }
           if (!old.size) return;
-          await step(0.65 + tries++ * 0.09);
+          const start = 0.65 + tries++ * 0.09;
           renew(old.keys());
           const next = new Map(original);
-          await restore(next, cloth!, lower, looksFor(order), pause);
+          await restore(next, cloth!, lower, looksFor(order), (share, part) =>
+            step(start + share * 0.08, `核对差异 · 避让第 ${tries} 轮 · ${part}`),
+          );
           const left = differences(next, result!.layer);
           const better = left.total < apart!.total;
           if (better) {
@@ -3857,12 +3879,13 @@ async function start() {
     } finally {
       cloth?.dispose();
       most?.dispose();
-      for (const looks of made.values()) looks?.dispose();
+      for (const made of [rankedLooks, unrankedLooks])
+        for (const looks of made.values()) looks?.dispose();
     }
   }
   type Looks = ReturnType<typeof partLooks>;
   /** What the places of a part need as a look of their own (restore.ts), if it has any that take camouflage. */
-  function looksOf(part: Part, most: T.Texture, ranked: boolean): Looks | undefined {
+  function looksOf(part: Part, most: T.Texture, ranked: boolean, possible?: Uint8Array): Looks | undefined {
     if (!looks.size) throw Error('未加载迷彩材质，请等模型显示后重试');
     const near = meshes.flatMap((mesh) => {
       const { name } = mesh.material as T.Material,
@@ -3889,7 +3912,7 @@ async function start() {
       decalOwner: decalOwner.value,
       frame,
       sheer: sheer.value,
-    });
+    }, possible);
   }
   /** Writes what the places need into the textures of their parts. */
   async function restore(
@@ -3898,11 +3921,12 @@ async function start() {
     /** What lies below the sheer paint of each part, once it is known. */
     lower: Map<Part, Below>,
     of: (part: Part) => Looks | undefined,
-    pause: () => Promise<void>,
+    progress: Progress,
   ) {
-    for (const [part, layer] of [...flat]) {
-      if (part === WHOLE) continue;
-      await pause();
+    const parts = [...flat].filter(([part]) => part !== WHOLE);
+    for (const [i, [part, layer]] of parts.entries()) {
+      const label = `部件 ${i + 1}/${parts.length}`;
+      await progress(i / parts.length, label);
       const own = of(part);
       if (!own) continue;
       const { width } = layer;
@@ -3911,6 +3935,9 @@ async function start() {
         border(layer.data, below, width);
         lower.set(part, below);
       }
+      // Yield between the all-face mask and the more expensive colour readbacks.
+      own.maybe();
+      await progress((i + 0.5) / parts.length, label + ' · 合成颜色');
       const look = own.look(cloth),
         below = lower.get(part);
       if (!look && !below) continue;
@@ -4247,20 +4274,31 @@ async function start() {
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 60000);
   }
-  projectToFile = async () => {
+  projectToFile = async (recovery = false) => {
     try {
-      const painting = shownOnly(history);
+      // Only an explicit recovery copy includes removed pictures and redo history.
+      const undone = recovery ? future.length : 0,
+        painting = recovery ? [...history, ...[...future].reverse()] : shownOnly(history);
       await pictures.write(imagesOf(painting));
-      const packed = written(painting, 0, false);
+      const packed = written(painting, undone, false);
       if (!packed) throw wrong('贴花尚未准备好，请稍后重试');
       download(new Blob([projectFile(packed).slice()]), vehicle.folder + ENDING);
       status.textContent = '已下载 ' + vehicle.folder + ENDING + ' · 用“导入涂装”可以重新打开';
       // The browser takes it over before the page goes.
-      await new Promise((done) => setTimeout(done, 1200));
+      if (!recovery) await new Promise((done) => setTimeout(done, 1200));
       return true;
     } catch (error) {
       status.textContent = '下载失败 · ' + faultOf(error);
       return false;
+    }
+  };
+  rescue.onclick = async () => {
+    if (busy()) return;
+    rescue.disabled = true;
+    try {
+      await projectToFile?.(true);
+    } finally {
+      rescue.disabled = false;
     }
   };
   const chooser = get<HTMLInputElement>('importFile');
@@ -4394,8 +4432,8 @@ async function start() {
           ? store.backedUp()
             ? backupMessage
             : ''
-          : '草稿未保存，正在重试 · 切换时请选“下载工程文件并切换”';
-        draftStatus(warning);
+          : '草稿未保存，正在重试 · 当前修改仅在本页，离开或刷新前请下载工程文件';
+        draftStatus(warning, !stored);
         status.textContent = warning || '草稿已经存上';
       },
     });

@@ -154,6 +154,48 @@ try {
   assert(seen.every((n, i) => i === 3 || n < 4), 'no picture on neighbouring wheels: ' + seen);
   await page.click('#undo');
   assert((await magenta([row[3]], 21))[0] < 4, 'undo takes the whole picture off');
+  // At 80 cm the square overhangs the wheel. The skirt above it is not a fit.
+  await page.fill('#scale', '80');
+  const [first, level] = row[0];
+  await page.mouse.click(first, level - 1);
+  assert(await page.isVisible('#fit'));
+  const places = [row[0], [first, level - 38]];
+  const beforeFit = await magenta(places);
+  assert(beforeFit[0] > 400 && beforeFit[1] < 4, 'starts on the wheel: ' + beforeFit);
+  await page.click('#fit');
+  const afterFit = await magenta(places);
+  assert(afterFit[0] > 200 && afterFit[1] < 4, 'fit stays on the same wheel: ' + afterFit);
+  assert(Number(await page.inputValue('#scale')) >= 28);
+  if (await page.isVisible('#fit')) {
+    assert.equal(await page.inputValue('#scale'), '80');
+    assert.deepEqual(afterFit, beforeFit);
+  }
+  // A small fitting above the 2S38 gun used to send a square behind the turret.
+  await page.goto(url + '?vehicle=ussr_2s38');
+  await page.waitForFunction(() => !document.querySelector('#upload').disabled);
+  await fixStage(page);
+  await page.uncheck('#preview');
+  await page.getByText('右侧', { exact: true }).click();
+  await page.setInputFiles('#file', {
+    name: 'sight.png',
+    mimeType: 'image/png',
+    buffer: square.toBuffer('image/png'),
+  });
+  await page.waitForSelector('#layers button');
+  await page.uncheck('#both', { force: true });
+  await page.fill('#scale', '80');
+  const sight = [420, 68 + 276];
+  await page.mouse.click(...sight);
+  assert.match(await page.innerText('#status'), /炮塔.*太窄/);
+  const [visible] = await magenta([sight], 32);
+  assert(visible > 50, 'the square starts in view');
+  await page.click('#fit');
+  const [remaining] = await magenta([sight], 32);
+  assert(remaining > 50, 'fit must not hide the picture behind armour: ' + remaining);
+  if (await page.isVisible('#fit')) {
+    assert.equal(await page.inputValue('#scale'), '80');
+    assert.equal(remaining, visible);
+  }
   assert.deepEqual(errors, []);
   console.log('Leopard 2A6: single wheels, lock, export and all of a kind passed');
 } finally {

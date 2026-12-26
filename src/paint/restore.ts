@@ -45,6 +45,9 @@ export function partLooks(
   marks: Uint8Array,
   /** `most`: a baked layer with all the paint that any later one has. */
   paint: Omit<Paint, 'baked'> & { most: T.Texture },
+  // The maximum over all faces (ask 4, AlwaysDepth) ignores their depth ranking.
+  // Only reuse it within the same bake, before adding any direct part paint.
+  possible?: Uint8Array,
 ) {
   const target = new T.WebGLRenderTarget(size, size),
     camera = new T.Camera(),
@@ -231,10 +234,13 @@ export function partLooks(
   /** The texels that may ever need a look of their own, whichever of their faces asks for it. */
   function maybe() {
     if (needs) return needs;
-    baked.value = paint.most;
-    const found = draw(4, T.MaxEquation);
-    needs = new Uint8Array(size * size);
-    for (let i = 0; i < needs.length; i++) needs[i] = found[i * 4 + 3];
+    if (possible) needs = possible;
+    else {
+      baked.value = paint.most;
+      const found = draw(4, T.MaxEquation);
+      needs = new Uint8Array(size * size);
+      for (let i = 0; i < needs.length; i++) needs[i] = found[i * 4 + 3];
+    }
     needy.value = new T.DataTexture(needs, size, size, T.RedFormat);
     needy.value.needsUpdate = true;
     trash.push(needy.value);

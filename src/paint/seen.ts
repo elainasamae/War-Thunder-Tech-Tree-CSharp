@@ -249,7 +249,7 @@ export async function lookAround(
   maybe: Map<number, Uint8Array>,
   /** For computers without a graphics card, and phones: half as many pixels. */
   small: boolean,
-  step: (share: number) => Promise<void>,
+  step: (view: number, total: number) => Promise<void>,
 ): Promise<Views> {
   const width = small ? 1000 : 1400,
     height = small ? 643 : 900,
@@ -416,7 +416,7 @@ export async function lookAround(
   }
   try {
     for (const [n, view] of VIEWS.entries()) {
-      await step(n / VIEWS.length);
+      await step(n + 1, VIEWS.length);
       lookFrom(camera, box, view);
       const [from, to] = rowsOf(camera, box, height),
         first4 = from * width * 4,
