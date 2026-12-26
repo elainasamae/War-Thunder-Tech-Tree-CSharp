@@ -1,3 +1,4 @@
+import { validDay } from '../shared/local-time';
 import { uiText } from '../shared/site-language';
 import { OfficialPlayerProfile } from '../shared/OfficialPlayerProfile';
 import { useVehicleNames } from '../shared/vehicle-display-names';
@@ -42,8 +43,16 @@ const daysAgo = (days: number) => {
 };
 const dayStart = (day: string) => Math.floor(new Date(`${day}T00:00:00`).getTime() / 1000);
 const dayEnd = (day: string) => Math.floor(new Date(`${day}T23:59:59`).getTime() / 1000);
-const validDay = (day: string | null) => (day && /^\d{4}-\d{2}-\d{2}$/.test(day) ? day : '');
 export type ReplayFilter = Pick<ReplayQuery, 'country' | 'vehicle' | 'from' | 'to'>;
+/** What is wrong with one field alone, whatever the others hold; '' when it can be sent. */
+const fieldProblem = (field: { nickname: string } | { vehicle: string }) => {
+  try {
+    queryFromParams(new URLSearchParams({ nickname: 'x', ...field }));
+    return '';
+  } catch (failure) {
+    return (failure as Error).message;
+  }
+};
 
 function Scoreboard({
   stats,
@@ -180,6 +189,15 @@ export default function ReplayPage() {
   const [toDate, setToDate] = useState(() => validDay(new URLSearchParams(location.search).get('to')));
   const [applied, setApplied] = useState<ReplayFilter>({});
   const today = dayText(new Date());
+  const futureDate = fromDate > today || toDate > today;
+  const wrongDates = futureDate || !!(fromDate && toDate && fromDate > toDate);
+  // A field the last try could not send is judged again with every change, on its own.
+  const [checked, setChecked] = useState(false);
+  const nameField = useRef<HTMLInputElement>(null),
+    vehicleField = useRef<HTMLInputElement>(null);
+  const nameProblem = fieldProblem({ nickname }),
+    vehicleProblem = vehicle.trim() ? fieldProblem({ vehicle: names.replayFilter(vehicle.trim()) }) : '';
+  const problems = checked ? [nameProblem, vehicleProblem].filter(Boolean) : [];
   const filtering = !!(country || vehicle.trim() || fromDate || toDate);
   const presets: [string, string, string][] = [
     ['不限', '', ''],
@@ -225,7 +243,7 @@ export default function ReplayPage() {
   );
   async function search(event: React.SyntheticEvent, performance = false) {
     event.preventDefault();
-    if (loading) return;
+    if (loading || wrongDates) return;
     const params = new URLSearchParams({ nickname, limit, mode, details: '1', stream: '1' });
     if (performance) params.set('performance', 'all');
     if (onlyWithPerformance) params.set('onlyWithPerformance', '1');
@@ -238,9 +256,14 @@ export default function ReplayPage() {
       const query = queryFromParams(params);
       filter = { country: query.country, vehicle: query.vehicle, from: query.from, to: query.to };
     } catch (failure) {
-      setError((failure as Error).message);
+      if (nameProblem || vehicleProblem) {
+        setError('');
+        setChecked(true);
+        (nameProblem ? nameField : vehicleField).current?.focus();
+      } else setError((failure as Error).message);
       return;
     }
+    setChecked(false);
     const narrowed = onlyWithPerformance || !!filter.country || !!filter.vehicle;
     active.current?.abort();
     const controller = new AbortController();
@@ -286,7 +309,9 @@ export default function ReplayPage() {
       if (filter.vehicle) address.set('vehicle', filter.vehicle);
       if (fromDate) address.set('from', fromDate);
       if (toDate) address.set('to', toDate);
-      history.replaceState(null, '', `?${address}`);
+      const lang = new URLSearchParams(location.search).get('lang');
+      if (lang) address.set('lang', lang);
+      history.replaceState(history.state, '', `?${address}${location.hash}`);
     } catch (failure) {
       if (active.current !== controller || controller.signal.aborted) return;
       finishPending();
@@ -317,6 +342,8 @@ export default function ReplayPage() {
         </div>
         <form className="replay-search" onSubmit={(event) => void search(event)}>
           <label className="replay-name">{uiText("玩家昵称")}<input
+              ref={nameField}
+              aria-invalid={(checked && !!nameProblem) || undefined}
               required
               maxLength={64}
               autoComplete="off"
@@ -378,6 +405,8 @@ export default function ReplayPage() {
             </div>
             <div className="replay-filter-grid">
               <label>{uiText("载具")}<input
+                  ref={vehicleField}
+                  aria-invalid={(checked && !!vehicleProblem) || undefined}
                   value={vehicle}
                   maxLength={64}
                   autoComplete="off"
@@ -406,14 +435,18 @@ export default function ReplayPage() {
                 <div className="replay-date-inputs">
                   <input
                     type="date"
+                    aria-invalid={wrongDates}
+                    aria-describedby={wrongDates ? 'wt-date-error' : undefined}
                     aria-label={uiText("开始日期")}
                     value={fromDate}
-                    max={toDate || today}
+                    max={toDate && toDate < today ? toDate : today}
                     onChange={(e) => setFromDate(e.target.value)}
                   />
                   <span>{uiText("至")}</span>
                   <input
                     type="date"
+                    aria-invalid={wrongDates}
+                    aria-describedby={wrongDates ? 'wt-date-error' : undefined}
                     aria-label={uiText("结束日期")}
                     value={toDate}
                     min={fromDate || undefined}
@@ -441,9 +474,15 @@ export default function ReplayPage() {
             </div>
             {filtering && (
               <p className="replay-filter-note">
-                {uiText(country || vehicle.trim()
-                  ? '按国家或载具筛选时，只显示符合条件且有战绩的对局；本站已保存的对局无需重复读取。'
-                  : '只显示所选日期内的对局。')}
+                {wrongDates ? (
+                  <span id="wt-date-error" role="alert" className="uid-form-error">
+                    {uiText(futureDate ? '日期不能晚于今天。' : '开始日期不能晚于结束日期。')}
+                  </span>
+                ) : (
+                  uiText(country || vehicle.trim()
+                    ? '按国家或载具筛选时，只显示符合条件且有战绩的对局；本站已保存的对局无需重复读取。'
+                    : '只显示所选日期内的对局。')
+                )}
                 <button
                   type="button"
                   className="replay-clear-filters"
@@ -461,12 +500,12 @@ export default function ReplayPage() {
           <div className="replay-search-actions">
             <button
               className="uid-primary"
-              disabled={loading}
+              disabled={loading || wrongDates}
               type="button"
               onClick={(event) => void search(event, true)}
             >
               <Search size={18} />{uiText("查询战绩")}</button>
-            <button className="uid-secondary" disabled={loading} type="submit">
+            <button className="uid-secondary" disabled={loading || wrongDates} type="submit">
               {uiText(loading ? '正在查询…' : '查询回放')}
             </button>
             {uiText((loading || progress) && (
@@ -484,6 +523,11 @@ export default function ReplayPage() {
         <OfficialPlayerProfile nickname={profileNickname} />
         <p className="replay-help">{uiText("保留完整昵称及 @live / @psn 等后缀。点击回放后，在官网选择开始播放，并保持游戏客户端已启动。")}</p>
         <div aria-live="polite" aria-busy={loading}>
+          {problems.length > 0 && (
+            <div className="replay-message replay-error" role="alert">
+              {problems.map((problem) => <div key={problem}>{uiText(problem)}</div>)}
+            </div>
+          )}
           {uiText(error && (
             <div className="replay-message replay-error" role="alert">
               {uiText(error)}
@@ -500,7 +544,7 @@ export default function ReplayPage() {
               {uiText(progress)}
             </div>
           ))}
-          {!loading && !error && !result && (
+          {!loading && !error && !problems.length && !result && (
             <div className="replay-empty">
               <Film size={34} />
               <h2>{uiText("查找一名玩家的最近战斗")}</h2>

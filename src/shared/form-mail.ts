@@ -19,6 +19,13 @@ export async function sendAnonymousForm(fields: Record<string, string>, page: '/
     signal: AbortSignal.timeout(20000),
     body: JSON.stringify({ ...fields, _url: window.location.origin + page }),
   });
-  if (!response.ok) throw new Error('邮件服务暂时无法接收，请稍后重试。');
-  return submissionResult(await response.json());
+  const body = await response.json().catch((error: unknown) => {
+    // Upstream proxies may send an HTML error page. Keep cancellation and timeout errors intact.
+    if (!(error instanceof SyntaxError)) throw error;
+    return null;
+  });
+  const result = submissionResult(body);
+  // An activation request can also arrive with a non-success HTTP status.
+  if (!response.ok && result !== 'activation') throw new Error('邮件服务暂时无法接收，请稍后重试。');
+  return result;
 }

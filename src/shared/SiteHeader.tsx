@@ -1,12 +1,16 @@
-import { chineseSite, localizedSiteHref, saveLanguagePreference, siteLanguage, siteLocales, uiText, type SiteLanguage } from './site-language';
-import { Crosshair, Languages, Menu, X } from 'lucide-react';
+import { localizedSiteHref, uiText } from './site-language';
+import { Crosshair, Menu, X } from 'lucide-react';
+import { LanguagePicker } from './LanguagePicker';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { SiteNavigation } from './SiteNavigation';
+import { installGlassTabs } from './glass-tabs';
+import { installSidebarToggle } from './sidebar-toggle';
 import { ThemeControl } from './theme';
 import { useClickStars } from './useClickStars';
 import './site-header.css';
 import './header-feedback.css';
+import './workbench-theme.css';
 
 // One body-level host keeps the bar full width and sticky regardless of the
 // padding or overflow of each page's own wrapper.
@@ -14,6 +18,8 @@ const headerRoot =
   document.getElementById('site-header-root') ??
   Object.assign(document.createElement('div'), { id: 'site-header-root' });
 if (!headerRoot.isConnected) document.body.prepend(headerRoot);
+installSidebarToggle();
+installGlassTabs();
 
 /** The single top bar every page renders: brand, site links and theme switch. */
 export function SiteHeader({ current }: { current: string }) {
@@ -33,7 +39,8 @@ export function SiteHeader({ current }: { current: string }) {
         trigger.current?.focus();
       }
     };
-    const wide = window.matchMedia(chineseSite ? '(min-width: 1280px)' : '(min-width: 1600px)');
+    // Same breakpoint as the CSS that shows the links side by side, in every language.
+    const wide = window.matchMedia('(min-width: 1280px)');
     const close = () => wide.matches && setOpen(false);
     document.addEventListener('pointerdown', outside);
     document.addEventListener('keydown', escape);
@@ -78,20 +85,7 @@ export function SiteHeader({ current }: { current: string }) {
             onClick={current === '/feedback/' ? event => event.preventDefault() : undefined}
           >{uiText("反馈")}</a>
           <ThemeControl />
-          <label className="site-language-control">
-            <Languages size={16} aria-hidden="true" />
-            <select
-              aria-label={uiText('网站语言')}
-              value={siteLanguage}
-              onChange={(event) => saveLanguagePreference(event.target.value as SiteLanguage)}
-            >
-              {siteLocales.map((locale) => (
-                <option key={locale.code} value={locale.code} lang={locale.tag} aria-label={locale.name}>
-                  {locale.short}
-                </option>
-              ))}
-            </select>
-          </label>
+          <LanguagePicker />
           <button
             ref={trigger}
             type="button"

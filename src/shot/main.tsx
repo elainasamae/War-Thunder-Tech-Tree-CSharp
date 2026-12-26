@@ -4,9 +4,14 @@ import { renderSite } from '../shared/render-site';
 import { Eye, EyeOff, Play, RotateCcw, Repeat, ShieldCheck } from 'lucide-react';
 import { SiteHeader } from '../shared/SiteHeader';
 import { useVehicleNames } from '../shared/vehicle-display-names';
-import { buildModel, defaultSlopes, ROLE_LABELS, ZONE_LABELS, type DamageMesh, type Geometry, type Target, type Vec3, type Zone } from './model';
-import { FAMILY_LABELS, simulate, simulateMany, type Shell, type ShotResult, type Statistics } from './sim';
-import { prepareTarget, simulateGame, simulateGameMany, type TankDoc } from './engine';
+import { buildModel, defaultSlopes, ROLE_LABELS, ZONE_LABELS, type Target, type Vec3, type Zone } from './model';
+import { GroundInspection, GroundViewModes } from './GroundInspection';
+import { projectileKey, projectilePreview } from './projectileArt';
+import projectileSheet from './projectile-sprites.webp';
+import { readGroundView, saveGroundView } from './ground-view';
+import { useGroundModelFiles } from './groundModelFiles';
+import { shellKindLabel, simulate, simulateMany, type Shell, type ShotResult, type Statistics } from './sim';
+import { prepareTarget, simulateGame, simulateGameMany } from './engine';
 import { armorPower, DEFAULT_XRAY_COLORS, type DamageModel, type GameBullet, type Points } from './game';
 import { ShotScene, type CameraView, type ShotSceneHandle } from './ShotScene';
 import { exteriorAssets, type ExteriorView } from './exteriorView';
@@ -27,6 +32,8 @@ const OUTCOME_LABELS = { miss: '未命中', ricochet: '跳弹', noPen: '未击�
 function ShotPage({ switcher }: { switcher: ReactNode }) {
   const vehicleNames = useVehicleNames();
   const params = new URLSearchParams(location.search);
+  const [groundView, setGroundView] = useState(readGroundView);
+  useEffect(() => saveGroundView(groundView), [groundView]);
   const [targets, setTargets] = useState<(Target & { dm?: string })[]>([]);
   const [attackers, setAttackers] = useState<Attacker[]>([]);
   // The game's damage-model tables and every round's own parameters.
@@ -38,7 +45,12 @@ function ShotPage({ switcher }: { switcher: ReactNode }) {
   const [attackerId, setAttackerId] = useState(params.get('a') ?? '');
   const [shellName, setShellName] = useState(params.get('s') ?? '');
   const [targetId, setTargetId] = useState(params.get('t') ?? '');
-  const [range, setRange] = useState(Number(params.get('r')) || 1000);
+  const [range, setRange] = useState(() => {
+    const requested = Number(params.get('r'));
+    return Number.isFinite(requested) && requested > 0
+      ? Math.max(10, Math.min(2500, Math.round(requested / 10) * 10)) : 1000;
+  });
+  const [attempt, setAttempt] = useState(0);
   const [viewMode, setViewMode] = useState<'exterior' | 'protection' | 'xray'>('exterior');
   const [exteriorShot, setExteriorShot] = useState<{ count: number; hit: boolean; history: ExteriorDamageHistory } | null>(null);
   const [visibleCrewGroups, setVisibleCrewGroups] = useState(0);
@@ -51,16 +63,27 @@ function ShotPage({ switcher }: { switcher: ReactNode }) {
   const exterior = useRef<ExteriorView>(null);
 
   useEffect(() => {
-    Promise.all(['/shot/targets.json', '/shot/attackers.json'].map((url) => fetch(url).then((r) => { if (!r.ok) throw Error('模拟数据加载失败'); return r.json(); })))
+    const controller = new AbortController();
+    const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(30000)]);
+    setError('');
+    Promise.all(['/shot/targets.json', '/shot/attackers.json'].map((url) => fetch(url, { signal }).then((r) => { if (!r.ok) throw Error('模拟数据加载失败'); return r.json(); })))
       .then(([t, a]) => {
         const targetList: Target[] = t.targets.filter(modern), attackerList: Attacker[] = a.attackers.filter(modern);
+        if (controller.signal.aborted) return;
+        // Compute the defaults before publishing either list. An empty rank filter has no first vehicle.
+        if (!targetList.length || !attackerList.length ||
+          targetList.some(t => !t.id || !t.name || !t.armor || !t.era) ||
+          attackerList.some(a => !a.id || !a.name || !a.shells?.length ||
+            a.shells.some(s => !s.table?.[0]?.length || !s.distances?.length))) throw Error();
         setTargets(targetList); setAttackers(attackerList); setBullets(a.bullets ?? {});
         setTargetId((id) => id && targetList.some((x) => x.id === id) ? id : (targetList.find((x) => x.name === '豹 2A6') ?? targetList[0]).id);
         setAttackerId((id) => id && attackerList.some((x) => x.id === id) ? id : (attackerList.find((x) => x.name === 'T-90M') ?? attackerList[0]).id);
       })
-      .catch((e) => setError(e.message));
-    fetch('/shot/damage-model.json').then((r) => (r.ok ? r.json() : null)).then(setDamageModel).catch(() => undefined);
-  }, []);
+      .catch(() => { if (!controller.signal.aborted) setError('模拟数据加载失败'); });
+    fetch('/shot/damage-model.json', { signal }).then((r) => (r.ok ? r.json() : null))
+      .then(data => { if (!controller.signal.aborted && data?.classes) setDamageModel(data); }).catch(() => undefined);
+    return () => controller.abort();
+  }, [attempt]);
   const attacker = attackers.find((a) => a.id === attackerId);
   // Default to the most armour-piercing kinetic round, as players usually would.
   const preferred = ['apfsds', 'apds', 'apcr', 'ap', 'aphe', 'heat', 'hesh', 'he'];
@@ -68,36 +91,13 @@ function ShotPage({ switcher }: { switcher: ReactNode }) {
   const damageHistory = useMemo<ExteriorDamageHistory>(() => ({}), [targetId, attackerId, shell, range]);
   const target = targets.find((t) => t.id === targetId);
   const exteriorUrl = exteriorAssets[targetId];
-  // Plate angles are not in the game files: start from the estimate, let the user correct it.
-  const [slopes, setSlopes] = useState<{ upper: number; lower: number } | null>(null);
-  useEffect(() => { setSlopes(null); }, [targetId]);
   // Geometry measured from the game's damage model, and the model's mesh, loaded per target.
-  const [measuredIds, setMeasuredIds] = useState<Set<string> | null>(null);
-  const [indexFailed, setIndexFailed] = useState(false);
-  const [geometry, setGeometry] = useState<{ id: string; data?: Geometry; mesh?: DamageMesh; doc?: TankDoc } | null>(null);
-  useEffect(() => {
-    fetch('/shot/geometry/index.json').then((r) => {
-      if (!r.ok) throw Error('车辆内构目录未能加载');
-      return r.json();
-    }).then((d) => setMeasuredIds(new Set(d.vehicles))).catch(() => { setIndexFailed(true); setMeasuredIds(new Set()); });
-  }, []);
-  useEffect(() => {
-    // The vehicle's own file (part strengths, what each part does when hit) is named in the target list.
-    if (!targetId || !targets.length || !measuredIds?.has(targetId) || geometry?.id === targetId) return;
-    const controller = new AbortController();
-    // The damage model mesh is optional: without it the page falls back to the schematic shape.
-    const load = (url: string) => fetch(url, { signal: controller.signal }).then((r) => (r.ok ? r.json() : null));
-    const dm = targets.find((t) => t.id === targetId)?.dm;
-    Promise.all([load(`/shot/geometry/${targetId}.json`), load(`/shot/mesh/${targetId}.json`).catch(() => null), dm ? load(dm).catch(() => null) : null])
-      // A load cut short (the target changed) must not leave a model without its mesh.
-      .then(([data, mesh, doc]) => { if (!controller.signal.aborted) setGeometry({ id: targetId, data: data ?? undefined, mesh: mesh ?? undefined, doc: doc ?? undefined }); })
-      .catch(() => { if (!controller.signal.aborted) setGeometry({ id: targetId }); });
-    return () => controller.abort();
-  }, [targetId, measuredIds, geometry?.id, targets]);
-  const measured = geometry?.id === targetId ? geometry.data : undefined;
-  const damageMesh = geometry?.id === targetId ? geometry.mesh : undefined;
-  const vehicleDoc = geometry?.id === targetId ? geometry.doc : undefined;
-  const slope = slopes ?? (target ? defaultSlopes(target, measured) : { upper: 0, lower: 0 });
+  const modelFiles = useGroundModelFiles(target?.id ?? '', target?.dm, '/shot');
+  const { files: geometry, indexFailed } = modelFiles;
+  const measuredIds = modelFiles.indexed ? modelFiles.index : null;
+  const measured = geometry?.data, damageMesh = geometry?.mesh, vehicleDoc = geometry?.doc;
+  // Plate angles: measured from the damage model once it loads, an estimate until then (not adjustable).
+  const slope = target ? defaultSlopes(target, measured) : { upper: 0, lower: 0 };
   const model = useMemo(() => (target ? buildModel(target, slope, measured, damageMesh) : null), [target, slope.upper, slope.lower, measured, damageMesh]);
   // The game's damage model of the target, ready for ray tracing (needs its mesh and its file).
   const gameTarget = useMemo(() => (model?.mesh && vehicleDoc && damageModel ? prepareTarget(model, vehicleDoc, damageModel) : null), [model, vehicleDoc, damageModel]);
@@ -120,17 +120,21 @@ function ShotPage({ switcher }: { switcher: ReactNode }) {
   useEffect(() => {
     const url = new URL(location.href);
     const set = (key: string, value?: string) => { if (value) url.searchParams.set(key, value); else url.searchParams.delete(key); };
-    set('a', attackerId); set('s', shell?.name); set('t', targetId); set('r', String(range));
-    history.replaceState(null, '', url);
-  }, [attackerId, shell, targetId, range]);
+    // Keep the requested round in the URL while the catalogue is loading or being retried.
+    if (attacker && target) {
+      set('a', attackerId); set('s', shell?.name); set('t', targetId);
+    }
+    set('r', String(range));
+    history.replaceState(history.state, '', url);
+  }, [attacker, attackerId, shell, target, targetId, range]);
   // A new matchup invalidates the previous result.
   useEffect(() => { setResult(null); setStats(null); lastShot.current = null; }, [attackerId, shell, targetId, range, model]);
 
   // A measured target fires on its damage model only once that has loaded (a shot before would be dropped
   // when the model switches).
   const loadingModel = !!target && !!measuredIds?.has(target.id) && geometry?.id !== target.id;
-  const interiorMessage = !measuredIds || loadingModel ? '正在加载本车游戏内构…'
-    : indexFailed || measuredIds.has(targetId) ? '本车游戏内构未能加载，可刷新重试。' : '本车暂无游戏内构，可继续在外观上开火。';
+  const interiorMessage = (!measuredIds && !indexFailed) || loadingModel ? '正在加载本车游戏内构…'
+    : indexFailed || measuredIds?.has(targetId) ? '本车游戏内构未能加载，可刷新重试。' : '本车暂无游戏内构，可继续在外观上开火。';
   function exteriorFired(hit: boolean) {
     setVisibleCrewGroups(0);
     setExteriorShot(previous => ({ count: (previous?.history === damageHistory ? previous.count : 0) + 1, hit, history: damageHistory }));
@@ -161,9 +165,15 @@ function ShotPage({ switcher }: { switcher: ReactNode }) {
           <span className="shot-eyebrow">VEHICLE MODELS</span>
           <h1>{uiText("载具模型")}</h1>
           {uiText(switcher)}
+          <GroundViewModes value={groundView} onChange={setGroundView} />
+          <a href={target?.id ? '/paint/?vehicle='+encodeURIComponent(target.id) : '/paint/'} style={{display:'inline-flex',alignItems:'center',minHeight:38,padding:'0 15px',background:'var(--tile)',color:'var(--text)',borderRadius:12,fontSize:14,fontWeight:500,textDecoration:'none'}}>涂装工坊</a>
           <p>{uiText("点击车体在当前视角观看命中轨迹。拖动可旋转查看，点击「重播」可再次播放。当前开放 Ⅶ 级及以上车辆。")}</p>
         </div>
-        {error ? <div role="alert" className="shot-empty">{uiText(error)}</div> : !model || !target || !attacker ? <div role="status" className="shot-empty">{uiText("正在加载模拟数据…")}</div> : (
+        {error ? <div role="alert" className="shot-empty">{uiText(error)}<button onClick={() => setAttempt(n => n + 1)}>{uiText("重试")}</button></div> : groundView !== 'exterior' && target ? (
+          <GroundInspection key={target.id} mode={groundView} source={modelFiles} armorClasses={damageModel?.classes}
+            id={target.id} name={vehicleNames.label(target.id, target.name)}
+            picker={<GroundVehiclePicker side="target" items={targets} value={targetId} onChange={setTargetId} />} />
+        ) : !model || !target || !attacker ? <div role="status" className="shot-empty">{uiText("正在加载模拟数据…")}</div> : (
           <div className="shot-layout">
             <section className="shot-panel shot-controls" aria-label={uiText("射击设置")}>
               <h2>{uiText("攻击方")}</h2>
@@ -172,13 +182,15 @@ function ShotPage({ switcher }: { switcher: ReactNode }) {
                 setAttackerId(id);
                 setShellName('');
               }} />
-              <label className="shot-field"><span>{uiText("弹药")}</span>
+              <label className="shot-field"><span style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', minHeight: 24 }}>
+                {uiText("弹药")}{shell && <i {...projectilePreview(shell, projectileSheet)} />}
+              </span>
                 <select value={shell?.name} onChange={(event) => setShellName(event.target.value)}>
-                  {attacker.shells.map((s) => <option key={s.name} value={s.name}>{uiText(s.belt ? (s.name === 'Default' ? '默认弹链' : `${s.name}（弹链）`) : s.name)} · {uiText(FAMILY_LABELS[s.family])}</option>)}
+                  {attacker.shells.map((s) => <option key={s.name} value={s.name}>{uiText(s.belt ? (s.name === 'Default' ? '默认弹链' : `${s.name}（弹链）`) : s.name)} · {uiText(shellKindLabel(s))}</option>)}
                 </select>
               </label>
               {shell && <dl className="shot-facts">
-                <div><dt>{uiText("弹种")}</dt><dd>{uiText(FAMILY_LABELS[shell.family])}（{uiText(shell.type)}）</dd></div>
+                <div><dt>{uiText("弹种")}</dt><dd>{uiText(shellKindLabel(shell))}（{uiText(shell.type)}）</dd></div>
                 {shell.belt && <p className="shot-muted">{uiText("弹链按其中穿深最高的弹种，模拟单发命中。")}</p>}
                 {shell.caliber && <div><dt>{uiText("口径")}</dt><dd>{shell.caliber}{uiText(" 毫米")}</dd></div>}
                 {shell.velocity && <div><dt>{uiText("初速")}</dt><dd>{shell.velocity}{uiText(" 米/秒")}</dd></div>}
@@ -200,18 +212,7 @@ function ShotPage({ switcher }: { switcher: ReactNode }) {
                 {uiText(measured ? ' · 装甲与内部布局：游戏损伤模型实测' : target.armor.turretFront?.volumetric ? ' · 炮塔正面数值可能偏低' : '')}{uiText(target.autoloader ? ' · 自动装弹机' : '')}{uiText(target.bustle ? (target.blowout ? ' · 尾舱弹药带泄压板' : ' · 尾舱弹药') : '')}</p>
               {measured?.hullProfile ? <div className="shot-slopes">
                 <p className="shot-muted">{uiText("车体外形为游戏损伤模型实测：首上倾角 ")}<b>{slope.upper}°</b>{uiText("、首下倾角 ")}<b>{slope.lower}°</b>{uiText("（与竖直方向夹角）。")}</p>
-              </div> : <div className="shot-slopes">
-                <label className="shot-field"><span>{uiText("车体上首倾角 ")}<b>{slope.upper}°</b></span>
-                  <input type="range" min={0} max={85} step={1} value={slope.upper} onChange={(event) => setSlopes({ ...slope, upper: Number(event.target.value) })} />
-                </label>
-                <label className="shot-field"><span>{uiText("车体下首倾角 ")}<b>{slope.lower}°</b></span>
-                  <input type="range" min={0} max={70} step={1} value={slope.lower} onChange={(event) => setSlopes({ ...slope, lower: Number(event.target.value) })} />
-                </label>
-                <p className="shot-muted">{uiText(slopes ? '已手动调整倾角。' : defaultSlopes(target, measured).source === 'measured' ? '倾角为游戏损伤模型实测值。' : defaultSlopes(target).source === 'reference'
-                  ? '游戏文件不含装甲倾角，当前为该车系的参考实车倾角。'
-                  : `游戏文件不含装甲倾角，当前按车辆级别估算（${target.rank ? `${'Ⅰ Ⅱ Ⅲ Ⅳ Ⅴ Ⅵ Ⅶ Ⅷ'.split(' ')[target.rank - 1] ?? target.rank} 级` : '级别未知'}），可按实车调整。`)}
-                  {slopes && <button type="button" className="shot-link" onClick={() => setSlopes(null)}>{uiText("恢复默认值")}</button>}</p>
-              </div>}
+              </div> : null}
               {loadingModel && <p className="shot-muted" role="status">{uiText("正在加载游戏损伤模型…")}</p>}
             </section>
 
@@ -235,14 +236,14 @@ function ShotPage({ switcher }: { switcher: ReactNode }) {
                 key: target.id, className: 'shot-scene', ref: exterior, src: exteriorUrl, damageHistory, 'aria-label': vehicleNames.label(target.id, target.name) + ' · ' + uiText('游戏外观'),
                 onreplaytier: (event: CustomEvent<number>) => setVisibleCrewGroups(event.detail), onexteriorshot: (event: CustomEvent<boolean>) => exteriorFired(event.detail),
               })}
-              {!showExterior && <ShotScene ref={scene} vehicleId={target.id} skin={target.paint} colors={colors} model={model} result={result} xray={xray} onShoot={xray ? undefined : fire} onHover={setHover} />}
+              {!showExterior && <ShotScene ref={scene} vehicleId={target.id} skin={target.paint} colors={colors} model={model} result={result} xray={xray} onShoot={xray ? undefined : fire} onHover={setHover} ammo={shell?.family} caliber={shell?.caliber} shellType={shell?.type} bullet={projectileKey(shell)} />}
               <div className="shot-hint" role="status">{uiText(inspectHit ? (hasInterior ? '轨迹示意 · 拖动可旋转查看，点击车体可再次开火。' : interiorMessage) : showExterior ? (exteriorShot ? `第 ${exteriorShot.count} 发 · ${exteriorShot.hit ? '命中车体' : '未命中'}` : '左键拖动旋转，按住右键拖动平移，滚轮缩放。点击车体开火。')
                 : xray ? '左键拖动旋转，按住右键拖动平移，滚轮或双指缩放。'
                 : hoverArmor ? `${ZONE_LABELS[hover!]}：动能等效 ${hoverArmor.k} 毫米 · 化学能等效 ${hoverArmor.c} 毫米${target.era[hover!] ? ' · 有爆炸反应装甲' : ''}`
                 : '左键拖动旋转，按住右键拖动平移，滚轮缩放。点击车体开火。')}</div>
               {inspectHit && <ul className="shot-legend" aria-label={uiText("命中轨迹")}><li><i className="lg-shell" />{uiText("弹道")}</li><li><i className="lg-pen" />{uiText("弹芯")}</li><li><i className="lg-spall" />{uiText("破片")}</li></ul>}
               {!showExterior && <ul className="shot-legend">
-                {!xray && <><li><i className="lg-shell" />{uiText("弹道")}</li><li><i className="lg-aim" />{uiText("原弹道（被爆反偏转）")}</li><li><i className="lg-pen" />{uiText("弹芯")}</li><li><i className="lg-spall" />{uiText("装甲破片")}</li><li><i className="lg-jet" />{uiText("金属射流")}</li><li><i className="lg-frag" />{uiText("弹体破片")}</li><li><i className="lg-pressure" />{uiText("超压")}</li></>}
+                {!xray && <><li><i className="lg-shell" style={{ width: 8, height: 15, borderRadius: '50% 50% 2px 2px / 62% 62% 2px 2px', background: 'linear-gradient(#ffd24a 0 64%,#c9812f 64% 100%)', verticalAlign: '-3px' }} />{uiText("发射弹药")}</li><li><i className="lg-aim" />{uiText("原弹道（被爆反偏转）")}</li><li><i className="lg-spall" />{uiText("装甲破片")}</li><li><i className="lg-jet" />{uiText("金属射流")}</li><li><i className="lg-frag" />{uiText("弹体破片")}</li><li><i className="lg-pressure" />{uiText("超压")}</li></>}
                 <li><i className="lg-crew" style={swatch(colors.crew)} />{uiText("乘员")}</li><li><i className="lg-ammo" style={swatch(colors.ammo)} />{uiText("弹药")}</li><li><i className="lg-fuel" style={swatch(colors.fuel)} />{uiText("燃油")}</li>{model.mesh?.some(({ part }) => part.l) && <li><i className="lg-liner" style={swatch(colors.liner)} />{uiText("防崩落内衬")}</li>}{!xray && <><li><i className="lg-dmg" />{uiText("受损")}</li><li><i className="lg-dead" />{uiText("摧毁 / 阵亡")}</li></>}
               </ul>}
             </section>

@@ -1,3 +1,4 @@
+import { silverTotal } from './sales';
 import type { TreeData, Vehicle, VehicleType } from './types';
 
 /** Vehicles of a rank needed to open the next one: the tree's own game rule, else the usual rule. */
@@ -8,6 +9,10 @@ export const unlockRequirement = (
 ) =>
   requirements?.[rank] ??
   (type === 'helicopter' ? 1 : type === 'aviation' && rank === 8 ? 3 : rank >= 5 ? 5 : 6);
+
+/** Some vehicles stand in the research tree without a price: only their owners still see them there (A7V, R2Y2). */
+export const canResearch = (vehicle: Pick<Vehicle, 'tree_section' | 'purchase_sl'>) =>
+  vehicle.tree_section === 'researchable' && vehicle.purchase_sl != null;
 
 // Preserve the native planner's greedy RP strategy and tier unlock rules.
 // This is an estimate, not a proof of global optimality. Vehicles already chosen (`keep`) stay in
@@ -56,6 +61,9 @@ function planTogether(tree: TreeData, targets: Vehicle[], keep: Iterable<string>
     [...keep].flatMap((id) => (byId.has(id) ? [[id, byId.get(id)!] as const] : [])),
   );
   const selected = new Map(kept);
+  // Every vehicle of a rank counts toward opening the next one in the game: the researchable ones the
+  // plan adds and also the premium, squadron and event vehicles the user has chosen (owns).
+  const counted = (vehicle: Vehicle) => canResearch(vehicle) || kept.has(vehicle.unit_id);
   /** RP still to spend on a line: vehicles already in the plan cost nothing. */
   const cost = (line: Vehicle[]) =>
     line.reduce((sum, item) => sum + (selected.has(item.unit_id) ? 0 : (item.research_rp ?? 0)), 0);
@@ -68,6 +76,7 @@ function planTogether(tree: TreeData, targets: Vehicle[], keep: Iterable<string>
     // vehicle can itself need another one of the folder (IPM1 needs M1A1), and prefer a line the
     // plan already has.
     const line = (groups.get(vehicle.requirement_id) ?? [])
+      .filter(counted)
       .map((member) => chain(member, next))
       .sort((a, b) => cost(a) - cost(b) || a.length - b.length)[0];
     return [...(line ?? []), vehicle];
@@ -77,9 +86,6 @@ function planTogether(tree: TreeData, targets: Vehicle[], keep: Iterable<string>
   const ranks = [...new Set(vehicles.map((vehicle) => vehicle.rank_number))]
     .filter((rank) => rank < topRank)
     .sort((a, b) => a - b);
-  // Every vehicle of a rank counts toward opening the next one in the game: the researchable ones the
-  // plan adds and also the premium, squadron and event vehicles the user has chosen (owns).
-  const counted = (vehicle: Vehicle) => vehicle.tree_section === 'researchable' || kept.has(vehicle.unit_id);
   const requiredAt = (rank: number) =>
     Math.min(
       unlockRequirement(tree.vehicle_type, rank, tree.unlock_requirements),
@@ -152,7 +158,7 @@ function planTogether(tree: TreeData, targets: Vehicle[], keep: Iterable<string>
   return {
     vehicles: route,
     totalRp: route.reduce((sum, vehicle) => sum + (vehicle.research_rp ?? 0), 0),
-    totalSl: route.reduce((sum, vehicle) => sum + (vehicle.purchase_sl ?? 0), 0),
+    totalSl: silverTotal(route),
     extraCount: extras.size,
     /** Vehicles the plan adds to those already chosen. */
     addedCount: route.filter((vehicle) => !kept.has(vehicle.unit_id)).length,

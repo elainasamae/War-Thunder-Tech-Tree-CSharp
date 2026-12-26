@@ -1,7 +1,8 @@
 import { chineseSite, uiText } from '../shared/site-language';
 import type { AirGroundUnit } from '../replays/air-ground-units';
 import { runwayLines, type MissionLayout, type MissionMarker, type RunwayLine, type RunwayModels } from './airReplayMap';
-import { AirTargetIcon, AirTargetSymbols, airTeamColors, targetSize } from './AirTargetSymbols';
+import { AirTargetIcon, AirTargetSymbols, targetSize } from './AirTargetSymbols';
+import { AirfieldIcon, AirRunway, airTeamColors } from './AirMapSymbols';
 
 const labels: Record<string,string> = {
   field:'机场', armor:'装甲车辆', vehicle:'地面车辆', fort:'工事', bridge:'桥梁', aaa:'高射炮', radar:'雷达',
@@ -75,10 +76,10 @@ export function limitBombingBases(markers: AirMarker[]): AirMarker[] {
   });
 }
 
-export function bombingBaseSummary(markers: AirMarker[]) {
+export function bombingBaseSummary(markers: AirMarker[], blueTeam=1) {
   const counts = [0,0,0];
   for (const {kind,team} of markers) if (kind==='base' && (team===1 || team===2)) counts[team]++;
-  return `蓝方战区 ${counts[1]} 个，红方战区 ${counts[2]} 个。`;
+  return `蓝方战区 ${counts[blueTeam]} 个，红方战区 ${counts[3-blueTeam]} 个。`;
 }
 
 export function replayMarkers(units: AirGroundUnit[], timeMs: number, targetKinds?: Record<string,string>, vehicleLabel?: (id: string, fallback: string) => string): AirMarker[] {
@@ -159,7 +160,16 @@ function visibleGroundSymbols(markers: AirMarker[], pixel: number, overview: boo
     const bucket = cells.get(key);
     if (bucket) bucket.push(box); else cells.set(key,[box]);
   }
-  for (const {marker} of groups) if (marker.kind==='base') reserve(boxFor(marker));
+  // Use the smaller HUD bombing-zone size (14 × 18) for crowded positions.
+  // Neither the shield nor the crosshair may move or disappear at low zoom.
+  const bases = groups.filter(g=>g.marker.kind==='base');
+  for (const group of bases) {
+    const {marker} = group;
+    if (bases.some(g=>g!==group && Math.hypot(marker.x-g.marker.x,marker.z-g.marker.z)<19*pixel)) {
+      group.scale = 14 / 21;
+    }
+    reserve(boxFor(marker,group.scale));
+  }
   // Use compact group symbols when a kilometre covers fewer than four screen pixels.
   const compactScale = Math.min(1,Math.max(0.75,groundGroupingMetres/(4*pixel)));
   return groups.filter(group=>{
@@ -173,7 +183,7 @@ function visibleGroundSymbols(markers: AirMarker[], pixel: number, overview: boo
         const dx=Math.abs(box.x-other.x), dy=Math.abs(box.y-other.y);
         if (other.base) {
           // The bombing-zone glyph paints a circle inside its padded SVG viewport.
-          if (Math.hypot(Math.max(0,dx-box.width/2),Math.max(0,dy-box.height/2)) < 9.5) return false;
+          if (Math.hypot(Math.max(0,dx-box.width/2),Math.max(0,dy-box.height/2)) < 9.5*other.width/21) return false;
         } else {
           const gap = overview && other.team===box.team ? 6 : 0;
           if (dx<(box.width+other.width)/2+gap && dy<(box.height+other.height)/2+gap) return false;
@@ -185,8 +195,8 @@ function visibleGroundSymbols(markers: AirMarker[], pixel: number, overview: boo
   });
 }
 
-export function AirMapObjects({markers, pixel, zoom, selected, onSelect}: {
-  markers: AirMarker[]; pixel: number; zoom?: number; selected: string | null; onSelect: (key: string | null) => void;
+export function AirMapObjects({markers, pixel, zoom, selected, onSelect, blueTeam=1}: {
+  markers: AirMarker[]; pixel: number; zoom?: number; selected: string | null; onSelect: (key: string | null) => void; blueTeam?:number;
 }) {
   const keyOf = (m: AirMarker) => m.id!==undefined ? 'unit/'+m.id : [m.kind,m.team,m.x,m.z,m.name].join('/');
   // Keep a site together on small screens until there is room to expand its unit types.
@@ -205,17 +215,16 @@ export function AirMapObjects({markers, pixel, zoom, selected, onSelect}: {
       +(bands.length ? ' '+uiText('· 点位配置 BR')+' '+bands.join(separator) : '');
     const toggle = () => onSelect(selected===key ? null : key);
     const lines = first.runways ?? [];
-    const side=first.team===1 || first.team===2 ? first.team : 0;
+    const side=first.team===blueTeam ? 1 : first.team===3-blueTeam ? 2 : 0;
     const color=airTeamColors[side];
     return <g key={key} className={field?'maps-airfield-marker':'maps-ground-marker'} data-kind={first.kind} data-count={count} color={color} transform={`translate(${x} ${-z}) scale(${pixel})`}
       role="button" tabIndex={0} data-replay-tip={first.name && first.id !== undefined ? true : undefined} aria-label={label} aria-pressed={selected===key} onClick={toggle} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}}}>
       {(!first.name || first.id === undefined) && <title>{label}</title>}
-      {field ? (lines.length ? lines.map(([ax,az,bx,bz])=>`M${(ax-x)/pixel} ${(z-az)/pixel} L${(bx-x)/pixel} ${(z-bz)/pixel}`) : ['M-6 0H6']).map((d,i)=>
-        <g key={i} fill="none" strokeLinecap="square">
-          <path d={d} stroke="transparent" strokeWidth="14"/><path d={d} stroke="white" strokeWidth="5.5"/>
-          <path className="maps-runway-line" d={d} stroke="currentColor" strokeWidth="3"/>
-        </g>) : <AirTargetIcon kind={first.kind} team={side} scale={scale}/>}
-      {selected===key && <text textAnchor="middle" y={field ? -14 : -21} className="maps-symbol-label" pointerEvents="none">{label}</text>}
+      {field && !lines.length && <AirfieldIcon team={side}/>}
+      {field && lines.map(([ax,az,bx,bz],i)=><AirRunway key={i}
+        x1={(ax-x)/pixel} y1={(z-az)/pixel} x2={(bx-x)/pixel} y2={(z-bz)/pixel}/>)}
+      {!field && <AirTargetIcon kind={first.kind} team={side} scale={scale} selected={selected===key}/>}
+      {selected===key && <text textAnchor="middle" y={-21} className="maps-symbol-label" pointerEvents="none">{label}</text>}
     </g>;
   })}</g>;
 }

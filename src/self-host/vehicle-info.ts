@@ -66,7 +66,7 @@ const DEFAULT_SECTIONS: Section[] = [
   'ammunition',
   'loadouts',
 ];
-const ORIGIN = 'https://wtwiki.pw';
+const ORIGIN = 'https://wtwikiapp.com';
 
 const reply = (body: unknown, status = 200, headers: Record<string, string> = {}) =>
   new Response(JSON.stringify(body), {

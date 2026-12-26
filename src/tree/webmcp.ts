@@ -1,4 +1,4 @@
-import { planResearch } from './planner';
+import { canResearch, planResearch } from './planner';
 import type { TreeData, Vehicle } from './types';
 
 interface ModelContext {
@@ -33,7 +33,7 @@ export function registerResearchTool(tree: TreeData, selectRoute: (vehicle: Vehi
             Object.keys(input).length !== 1 || !('unit_id' in input) ||
             typeof input.unit_id !== 'string') throw new Error('Provide only a string unit_id.');
         const vehicle = tree.vehicles.find((item) => item.unit_id === input.unit_id);
-        if (!vehicle || vehicle.tree_section !== 'researchable')
+        if (!vehicle || !canResearch(vehicle))
           throw new Error('Choose a researchable vehicle in the currently displayed tech tree.');
         const route = planResearch(tree, vehicle);
         selectRoute(vehicle);

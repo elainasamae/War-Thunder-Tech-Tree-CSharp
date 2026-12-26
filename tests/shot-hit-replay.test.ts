@@ -6,18 +6,32 @@ import { createCanvas, loadImage } from '@napi-rs/canvas';
 import { createHitInspectionStyle, replayPartGroups, replayCrewCondition, visibleReplayGroups } from '../src/shot/hitInspectionStyle';
 import { drawReplayFragments, fragmentTime, sheddingTime } from '../src/shot/replayFragments';
 import { followFrame, replayTimes } from '../src/shot/followShot';
-import { drawProjectile, projectileArt, type ReplayAmmunition } from '../src/shot/projectileArt';
+import { drawProjectile, projectileArt, projectileKey, type ReplayAmmunition } from '../src/shot/projectileArt';
+import { atlasRound } from '../src/shot/atlasRound';
 import artIndex from '../src/shot/projectile-sprites.json';
 
 test('all selectable rounds resolve to artwork and the T-90M rounds draw their own profiles', async () => {
   const { attackers } = JSON.parse(readFileSync('Data/shot/attackers.json', 'utf8')) as {
     attackers: { id: string; rank: number; shells: ReplayAmmunition[] }[];
   };
-  for (const vehicle of attackers.filter(a => a.rank >= 7)) {
-    for (const shell of vehicle.shells) assert.ok(shell.bullet && Object.hasOwn(artIndex.rounds, shell.bullet), shell.name);
+  for (const vehicle of attackers) {
+    for (const shell of vehicle.shells) {
+      const key = projectileKey(shell);
+      assert.ok(key && Object.hasOwn(artIndex.rounds, key), vehicle.id + ' / ' + shell.name);
+    }
   }
   const shells = attackers.find(a => a.id === 'ussr_t_90m_2020')!.shells;
   const sheet = await loadImage('src/shot/projectile-sprites.webp');
+  assert.deepEqual([sheet.width, sheet.height], artIndex.size);
+  for (const model of new Set(Object.values(artIndex.rounds))) {
+    const sprite = artIndex.sprites[model as keyof typeof artIndex.sprites];
+    assert.ok(sprite && sprite.edge.length >= 2, model);
+    const [x, y, width, height] = sprite.rect;
+    assert.ok(x >= 0 && y >= 0 && x + width <= sheet.width && y + height <= sheet.height, model);
+    const sample = createCanvas(width, height).getContext('2d');
+    sample.drawImage(sheet, x, y, width, height, 0, 0, width, height);
+    assert.ok(sample.getImageData(0, 0, width, height).data.some((v, i) => i % 4 === 3 && v > 127), model);
+  }
   const canvas = createCanvas(84, 64), ctx = canvas.getContext('2d');
   const images = new Set<string>();
   for (const [name, model] of [
@@ -35,6 +49,24 @@ test('all selectable rounds resolve to artwork and the T-90M rounds draw their o
     images.add(canvas.toDataURL());
   }
   assert.equal(images.size, 4);
+});
+
+test('registered missiles keep their shape with no GLB and no downloaded texture', () => {
+  const type03 = projectileArt({ name: 'Type 03', bullet: 'jp_type_03@1120', family: 'he' });
+  assert.equal(type03.model, 'type_03_chusam_rocket_deployed');
+  assert.notEqual(type03.model, artIndex.families.he);
+  for (const key of ['jp_type_03@1120', '140mm_hj_12@150', '140mm_hj_12@160', '152mm_zur_9m311_1m@910', '70mm_m247@739']) {
+    const group = atlasRound(key, 100);
+    const body = group?.children[0];
+    assert.ok(body && body.name === artIndex.rounds[key as keyof typeof artIndex.rounds]);
+    assert.ok('geometry' in body);
+    const canvas = createCanvas(80, 72);
+    const ctx = canvas.getContext('2d');
+    ctx.translate(70, 36);
+    drawProjectile(ctx as unknown as CanvasRenderingContext2D, projectileArt({ name: key, bullet: key, family: 'he' }));
+    assert.ok(ctx.getImageData(0, 0, 80, 72).data.some(v => v > 0), key);
+  }
+  assert.equal(atlasRound('not-a-round'), undefined);
 });
 
 test('the exterior stays framed as the tip advances, then the interior camera follows and releases', () => {

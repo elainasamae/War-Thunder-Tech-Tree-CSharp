@@ -1,4 +1,5 @@
-import { uiText } from '../shared/site-language';
+import { validDay } from '../shared/local-time';
+import { siteLanguageTag, uiText } from '../shared/site-language';
 import { useEffect, useState } from 'react';
 import { SiteHeader } from '../shared/SiteHeader';
 import { useVehicleNames } from '../shared/vehicle-display-names';
@@ -27,8 +28,32 @@ type Data = {
   from: string;
   to: string;
   brackets: Bracket[];
+  heatmap?: {
+    ratings: (Pick<Bracket, 'battles' | 'nations'> & { br: number })[];
+    ranges: (Pick<Bracket, 'battles' | 'nations'> & { min: number; max: number })[];
+  };
   tanks?: { battles: number; vehicles: Tank[]; pending?: Tank[] };
 };
+function validMonth(value: string | null): value is string {
+  return !!value && /^\d{4}-(0[1-9]|1[0-2])$/.test(value);
+}
+
+function validStats(d: Data) {
+  const row = (b: Pick<Bracket, 'battles' | 'nations'>) => Number.isFinite(b?.battles) &&
+    Array.isArray(b.nations) && b.nations.every(n => typeof n?.nation === 'string' &&
+      Number.isFinite(n.games) && Number.isFinite(n.wins));
+  const tanks = (list: Tank[]) => Array.isArray(list) && list.every(t => typeof t?.id === 'string' &&
+    typeof t.name === 'string' && (t.br === null || Number.isFinite(t.br)) &&
+    Number.isFinite(t.games) && Number.isFinite(t.wins));
+  return validMonth(d?.month) && Array.isArray(d.months) && d.months.every(validMonth) &&
+    validDay(d.from) && validDay(d.to) && d.from <= d.to &&
+    Array.isArray(d.brackets) && d.brackets.every(row) && d.brackets.some(b => b.id === 'all') &&
+    (!d.heatmap || (Array.isArray(d.heatmap.ratings) && Array.isArray(d.heatmap.ranges) &&
+      d.heatmap.ratings.every(r => row(r) && Number.isFinite(r.br)) &&
+      d.heatmap.ranges.every(r => row(r) && Number.isFinite(r.min) && Number.isFinite(r.max)))) &&
+    (!d.tanks || (tanks(d.tanks.vehicles) && tanks(d.tanks.pending ?? [])));
+}
+
 type View = 'nations' | 'tanks' | 'air';
 const views: [View, string][] = [
   ['nations', '陆战系别'],
@@ -42,10 +67,11 @@ const FEW_GAMES = 300;
 const TANK_MIN_GAMES = 30;
 /** Each half spans 50 percentage points, so the full track covers 0–100 %. */
 const SPAN = 0.5;
-const percent = (rate: number) => `${(rate * 100).toFixed(1)}%`;
-const monthLabel = (month: string) => `${month.slice(0, 4)} 年 ${Number(month.slice(5, 7))} 月`;
-const dayLabel = (date: string) => `${Number(date.slice(5, 7))} 月 ${Number(date.slice(8, 10))} 日`;
-const count = (n: number) => n.toLocaleString('zh-CN');
+const percent = (rate: number) => uiText(`${(rate * 100).toFixed(1)}%`);
+const monthLabel = (month: string) => new Date(month + '-01T12:00:00').toLocaleDateString(siteLanguageTag, { year: 'numeric', month: 'long' });
+const dateRange = ({ from, to }: Data) => new Intl.DateTimeFormat(siteLanguageTag, { month: 'short', day: 'numeric' })
+  .formatRange(new Date(from + 'T12:00:00'), new Date(to + 'T12:00:00'));
+const count = (n: number) => n.toLocaleString(siteLanguageTag);
 
 /** A bar centred on 50 %, growing right above it and left below. */
 function RateBar({ rate }: { rate: number }) {
@@ -60,45 +86,108 @@ function RateBar({ rate }: { rate: number }) {
   );
 }
 
-function NationView({ data, bracketId, onBracket }: { data: Data; bracketId: string; onBracket: (id: string) => void }) {
-  const bracket = data.brackets.find((b) => b.id === bracketId) ?? data.brackets[0];
-  const games = bracket.nations.reduce((sum, n) => sum + n.games, 0);
+type HeatRow = Pick<Bracket, 'battles' | 'nations'> & { label: string };
+const countries = Object.entries(replayCountries);
+const tones = ['#a43737', '#b44434', '#ed9983', '#f7c4ae', '#f7dfd3', '#edf0ed', '#d2ebe3', '#a6dfcf', '#67c7b5', '#137765', '#086252'];
+const tone = (rate: number) => Math.max(0, Math.min(10, Math.round((rate - 0.5) * 25) + 5));
+const brLabel = (min: number, max: number) => min === max ? min.toFixed(1) : `${min.toFixed(1)}–${max.toFixed(1)}`;
+
+function NationView({ data, precision, onPrecision }: {
+  data: Data;
+  precision: string;
+  onPrecision: (value: string) => void;
+}) {
+  const [tip, setTip] = useState<{ text: string; x: number; y: number; below: boolean } | null>(null);
+  useEffect(() => {
+    const hide = () => setTip(null);
+    window.addEventListener('scroll', hide, true);
+    window.addEventListener('resize', hide);
+    return () => {
+      window.removeEventListener('scroll', hide, true);
+      window.removeEventListener('resize', hide);
+    };
+  }, []);
+  const all = data.brackets.find(b => b.id === 'all')!;
+  const heat = data.heatmap;
+  const detailed = heat?.ratings.reduce((sum, r) => sum + r.battles, 0) ?? 0;
+  const exact = !!heat && (precision === 'exact' || (!precision && detailed === all.battles));
+  // Older cached responses contain only the original broad brackets.
+  const rows: HeatRow[] = !heat ? data.brackets.filter(b => b.id !== 'all')
+    : exact ? heat.ratings.map(r => ({ ...r, label: r.br.toFixed(1) }))
+    : heat.ranges.map(r => ({ ...r, label: brLabel(r.min, r.max) }));
+  const battles = exact ? detailed : all.battles;
+  const totals = new Map<string, Nation>();
+  for (const row of rows) {
+    for (const n of row.nations) {
+      const entry = totals.get(n.nation) ?? { ...n, wins: 0, games: 0 };
+      entry.wins += n.wins;
+      entry.games += n.games;
+      entry.winRate = entry.games ? entry.wins / entry.games : null;
+      totals.set(n.nation, entry);
+    }
+  }
+  const combined = exact ? [...totals.values()] : all.nations;
+  const games = combined.reduce((sum, n) => sum + n.games, 0);
+  function show(target: HTMLElement, text: string) {
+    const box = target.getBoundingClientRect();
+    setTip({ text, below: box.top < 85, x: Math.max(145, Math.min(innerWidth - 145, box.left + box.width / 2)), y: box.top < 85 ? box.bottom + 8 : box.top - 8 });
+  }
+  function renderRow(row: HeatRow) {
+    return (
+      <tr key={row.label}>
+        <th scope="row">{row.label}</th>
+        {countries.map(([id, c]) => {
+          const n = row.nations.find(entry => entry.nation === id);
+          if (!n?.games || n.winRate == null) return <td key={id}><span aria-label={uiText("暂无样本")}>—</span></td>;
+          const level = tone(n.winRate);
+          const rate = percent(n.winRate);
+          const text = `${uiText(c.name)} · ${row.label === uiText('全部') ? row.label : 'BR ' + row.label} · ${rate} · ${uiText(`胜 ${count(n.wins)} / ${count(n.games)} 人次`)}`;
+          const reveal = (event: React.SyntheticEvent<HTMLButtonElement>) => show(event.currentTarget, text);
+          return (
+            <td key={id}>
+              <button type="button" aria-label={text} className={n.games < FEW_GAMES ? 'is-few' : ''}
+                style={{ backgroundColor: tones[level], color: level < 2 || level > 8 ? '#fff' : '#16242b' }}
+                onMouseEnter={reveal} onMouseLeave={() => setTip(null)}
+                onFocus={reveal} onBlur={() => setTip(null)} onClick={reveal}>
+                {rate}
+              </button>
+            </td>
+          );
+        })}
+      </tr>
+    );
+  }
   return (
     <>
       <div className="winrate-toolbar">
-        <div className="winrate-tabs" role="group" aria-label={uiText("对局权重")}>
-          {data.brackets.map((b) => (
-            <button key={b.id} type="button" aria-pressed={b.id === bracket.id} onClick={() => onBracket(b.id)}>
-              {uiText(b.label)}
-              <small>{uiText(count(b.battles))}{uiText(" 局")}</small>
-            </button>
-          ))}
-        </div>
+        {heat && <div className="winrate-tabs" role="group" aria-label={uiText("对局权重")}>
+          <button type="button" aria-pressed={!exact} onClick={() => onPrecision('range')}>{uiText("权重区间")}</button>
+          <button type="button" aria-pressed={exact} onClick={() => onPrecision('exact')}>{uiText("逐档权重")}</button>
+        </div>}
         <p className="winrate-meta">
-          {uiText(dayLabel(data.from))}{uiText("至")}{uiText(dayLabel(data.to))}{uiText(" · 抽样 ")}{uiText(count(bracket.battles))}{uiText(" 局 · ")}{uiText(count(games))}{uiText(" 人次")}</p>
+          {dateRange(data)}{uiText(" · 抽样 ")}{count(battles)}{uiText(" 局 · ")}{count(games)}{uiText(" 人次")}
+        </p>
       </div>
-      {bracket.nations.length ? (
-        <ol className="winrate-list">
-          {bracket.nations.map((n, i) => {
-            const country = replayCountries[n.nation];
-            const rate = n.winRate ?? 0.5;
-            return (
-              <li key={n.nation} className={n.games < FEW_GAMES ? 'is-few' : ''}>
-                <span className="winrate-rank">{i + 1}</span>
-                <span className="winrate-nation">
-                  {country && <img src={country.flag} alt="" />}
-                  {uiText(country?.name ?? n.nation)}
-                </span>
-                <RateBar rate={rate} />
-                <strong className={rate >= 0.5 ? 'is-up' : 'is-down'}>{uiText(percent(rate))}</strong>
-                <small title={uiText(`胜 ${count(n.wins)} / ${count(n.games)} 人次`)}>{uiText(count(n.games))}{uiText(" 人次")}</small>
-              </li>
-            );
-          })}
-        </ol>
-      ) : (
-        <p className="winrate-status">{uiText("这个月的这个权重段还没有抽到对局，正在持续抽样。")}</p>
-      )}
+      <div className="wr-key">
+        <strong>{uiText("系别胜率热力图")}</strong>
+        <span className="wr-scale">≤30% <i style={{ background: `linear-gradient(to right, ${tones.slice(0, 6).join(',')})` }} /> 50% <i style={{ background: `linear-gradient(to right, ${tones.slice(5).join(',')})` }} /> ≥70%</span>
+        <span>• {uiText("样本少于 300 人次")}</span>
+        <span>— {uiText("暂无样本")}</span>
+      </div>
+      {heat && detailed < all.battles && <p className="winrate-meta wr-note">{uiText("早期样本只记录了权重区间，逐档胜率仅统计有具体权重的对局。")}</p>}
+      <div key={String(exact)} className="wr-scroll" onKeyDown={event => { if (event.key === 'Escape') setTip(null); }}>
+        <table className="wr-grid" aria-label={uiText("系别胜率热力图")}>
+          <thead><tr>
+            <th scope="col">BR</th>
+            {countries.map(([id, c]) => <th scope="col" key={id}><img src={c.flag} alt="" />{uiText(c.name)}</th>)}
+          </tr></thead>
+          <tbody>
+            {rows.map(renderRow)}
+          </tbody>
+          <tfoot>{renderRow({ label: uiText('全部'), battles, nations: combined })}</tfoot>
+        </table>
+      </div>
+      {tip && <div className="wr-tooltip" role="tooltip" style={{ left: tip.x, top: tip.y, transform: tip.below ? 'translateX(-50%)' : 'translate(-50%, -100%)' }}>{tip.text}</div>}
     </>
   );
 }
@@ -141,7 +230,7 @@ function TankView({ data }: { data: Data }) {
   return (
     <>
       <p className="winrate-meta winrate-tank-meta">
-        {uiText(dayLabel(data.from))}{uiText("至")}{uiText(dayLabel(data.to))}{uiText(" · 12.0 以上对局 ")}{uiText(count(data.tanks?.battles ?? 0))}{uiText(" 局 · ")}{uiText(count(sorties))}{uiText(" 次出击")}</p>
+        {dateRange(data)}{document.documentElement.lang === "en" ? " · BR 12.0+ · " : uiText(" · 12.0 以上对局 ")}{uiText(count(data.tanks?.battles ?? 0))}{uiText(" 局 · ")}{uiText(count(sorties))}{uiText(" 次出击")}</p>
       {ranked.length ? (
         <ol className="winrate-list winrate-tanks">
           {ranked.map((tank, i) => <TankRow key={tank.id} tank={tank} rank={i + 1} />)}
@@ -172,44 +261,51 @@ function TankView({ data }: { data: Data }) {
 
 export default function WinratesPage() {
   const [cache, setCache] = useState<Record<string, Data>>({});
-  const [error, setError] = useState('');
+  const [failedKey, setFailedKey] = useState('');
+  const [attempt, setAttempt] = useState(0);
   const [view, setView] = useState<View>(() => {
     const wanted = new URLSearchParams(location.search).get('view');
     return views.some(([id]) => id === wanted) ? (wanted as View) : 'nations';
   });
-  const [bracketId, setBracketId] = useState(() => new URLSearchParams(location.search).get('br') ?? 'all');
+  const [precision, setPrecision] = useState(() => new URLSearchParams(location.search).get('br') ?? '');
   // Empty: the current month.
-  const [month, setMonth] = useState(() => new URLSearchParams(location.search).get('month') ?? '');
+  const [month, setMonth] = useState(() => {
+    const value = new URLSearchParams(location.search).get('month');
+    return validMonth(value) ? value : '';
+  });
   const mode = view === 'air' ? 'air' : 'ground';
   const key = `${mode} ${month}`;
   const data = cache[key];
 
   useEffect(() => {
+    setFailedKey('');
     if (cache[key]) return;
     const controller = new AbortController();
-    setError('');
     const query = new URLSearchParams({ ...(mode === 'air' ? { mode } : {}), ...(month ? { month } : {}) });
-    fetch(`/api/stats/nation-winrates${query.size ? `?${query}` : ''}`, { signal: controller.signal })
+    fetch(`/api/stats/nation-winrates${query.size ? `?${query}` : ''}`, { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(30000)]) })
       .then((r) => {
         if (!r.ok) throw Error('胜率数据加载失败，请稍后再试。');
         return r.json();
       })
-      .then((d: Data) => setCache((all) => ({ ...all, [key]: d })))
-      .catch((e) => {
-        if (!controller.signal.aborted) setError(e.message);
+      .then((d: Data) => {
+        if (!validStats(d)) throw Error();
+        if (!controller.signal.aborted) setCache((all) => ({ ...all, [key]: d }));
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setFailedKey(key);
       });
     return () => controller.abort();
-  }, [key, mode, month, cache]);
+  }, [key, mode, month, cache, attempt]);
   useEffect(() => {
     const url = new URL(location.href);
     if (view === 'nations') url.searchParams.delete('view');
     else url.searchParams.set('view', view);
-    if (view === 'tanks' || bracketId === 'all') url.searchParams.delete('br');
-    else url.searchParams.set('br', bracketId);
+    if (view === 'tanks' || !['range', 'exact'].includes(precision)) url.searchParams.delete('br');
+    else url.searchParams.set('br', precision);
     if (month) url.searchParams.set('month', month);
     else url.searchParams.delete('month');
     history.replaceState(null, '', url);
-  }, [view, bracketId, month]);
+  }, [view, precision, month]);
 
   return (
     <div className="uid-page winrate-page">
@@ -224,37 +320,39 @@ export default function WinratesPage() {
           </div>
         </div>
         {uiText(data?.updated_at && (
-          <p className="winrate-meta" role="status">{uiText("数据更新于 ")}{uiText(new Date(data.updated_at).toLocaleString('zh-CN'))}{uiText("（本地时间）")}{uiText(Date.now() - Date.parse(data.updated_at) > 3600000 && ' · 最近暂无新增有效样本，以下为已累计数据。')}
+          <p className="winrate-meta" role="status">{uiText("数据更新于 ")}{uiText(new Date(data.updated_at).toLocaleString(siteLanguageTag))}{uiText("（本地时间）")}{uiText(Date.now() - Date.parse(data.updated_at) > 3600000 && ' · 最近暂无新增有效样本，以下为已累计数据。')}
           </p>
         ))}
-        {error ? (
-          <p className="winrate-status" role="alert">{uiText(error)}</p>
-        ) : (
-          <section className="winrate-panel" aria-label={uiText("胜率统计")}>
-            <div className="winrate-toolbar">
-              <div className="winrate-views" role="group" aria-label={uiText("统计内容")}>
-                {views.map(([id, label]) => (
-                  <button key={id} type="button" aria-pressed={view === id} onClick={() => setView(id)}>
-                    {uiText(label)}
-                  </button>
-                ))}
-              </div>
-              {data && (
-                <label className="winrate-month">{uiText("统计月份")}<select value={data.month} onChange={(e) => setMonth(e.target.value === data.months[0] ? '' : e.target.value)}>
-                    {data.months.map((m) => <option key={m} value={m}>{uiText(monthLabel(m))}</option>)}
-                  </select>
-                </label>
-              )}
+        <section className="winrate-panel" aria-label={uiText("胜率统计")}>
+          <div className="winrate-toolbar">
+            <div className="winrate-views" role="group" aria-label={uiText("统计内容")}>
+              {views.map(([id, label]) => (
+                <button key={id} type="button" aria-pressed={view === id} onClick={() => setView(id)}>
+                  {uiText(label)}
+                </button>
+              ))}
             </div>
-            {!data ? (
-              <p className="winrate-status" role="status">{uiText("正在加载胜率数据…")}</p>
-            ) : view === 'tanks' ? (
-              <TankView data={data} />
-            ) : (
-              <NationView data={data} bracketId={bracketId} onBracket={setBracketId} />
+            {data && (
+              <label className="winrate-month">{uiText("统计月份")}<select value={data.month} onChange={(e) => setMonth(e.target.value === data.months[0] ? '' : e.target.value)}>
+                  {data.months.map((m) => <option key={m} value={m}>{uiText(monthLabel(m))}</option>)}
+                </select>
+              </label>
             )}
-          </section>
-        )}
+          </div>
+          {failedKey === key ? (
+            <div className="winrate-status" role="alert">
+              {uiText("胜率数据加载失败，请稍后再试。")}
+              <button onClick={() => setAttempt(n => n + 1)}>{uiText("重试")}</button>
+              {month && <button onClick={() => setMonth('')}>{uiText("本月")}</button>}
+            </div>
+          ) : !data ? (
+            <p className="winrate-status" role="status">{uiText("正在加载胜率数据…")}</p>
+          ) : view === 'tanks' ? (
+            <TankView data={data} />
+          ) : (
+            <NationView key={key} data={data} precision={precision} onPrecision={setPrecision} />
+          )}
+        </section>
       </main>
     </div>
   );

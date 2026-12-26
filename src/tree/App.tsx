@@ -1,11 +1,13 @@
-import { chineseSite, chineseVehicleNames, saveVehicleNameLanguage, uiText } from '../shared/site-language';
+import { reviewLabel, watchExpandedTree } from '../shared/desktop-review';
+import { searchMatcher } from '../shared/search-key';
+import { revealMatch } from '../shared/tablet';
+import { chineseVehicleNames, siteLanguage, uiText } from '../shared/site-language';
 import { SiteHeader } from '../shared/SiteHeader';
 import { replayCountries } from '../replays/countries';
 import {
   Anchor,
   Download,
   Helicopter,
-  Languages,
   Minus,
   Plane,
   Plus,
@@ -15,16 +17,26 @@ import {
   Shield,
   Ship,
   Trash2,
+  Undo2,
   X,
 } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { registerResearchTool } from './webmcp';
+import './compact-search.css';
+import { followTreeAddress, writeTreeAddress } from './detail-history';
 import { formatNumber, loadCountries, loadNames, loadTree, vehicleName } from './data';
-import { planResearch } from './planner';
+import { canResearch, planResearch } from './planner';
+import { usePlan, type Plan } from './savedPlans';
 import { availableModes, modeLabel, modes, normalizeMode } from './modes';
 import { download, renderTreeImage } from './exportImage';
+import { silverTotal } from './sales';
+import { Was } from './storePrices';
 import TechTree from './TechTree';
+import FoundElsewhere, { type FoundVehicle } from './FoundElsewhere';
+import { countText } from './count-text';
+import MobileTreeControls from './MobileTreeControls';
+import './mobileTree.css';
 import { Tank } from './TankIcon';
 import { useTreeZoom, MIN_TREE_ZOOM, MAX_TREE_ZOOM } from './useTreeZoom';
 import VehicleDetails from './VehicleDetails';
@@ -62,36 +74,71 @@ function readSettings(): { country: string; type: VehicleType; mode: Mode } {
     return { country: 'usa', type: 'ground', mode: 'rb' };
   }
 }
-const initial = readSettings();
+const entryParams = new URLSearchParams(location.search);
+const entryCountry = entryParams.get('country');
+const entryType = types.find(t => t.code === entryParams.get('type'))?.code;
+const linkedTree = entryCountry && Object.hasOwn(replayCountries, entryCountry) && entryType;
+const entryMode = modes.find((mode) => mode.code === entryParams.get('mode'))?.code ?? 'rb';
+const initial = linkedTree
+  ? { country: entryCountry, type: entryType, mode: normalizeMode(entryMode, entryType) }
+  : readSettings();
 /** Quick research plans at most this many targets together. */
 const MAX_ROUTE_TARGETS = 5;
+/** How long an emptied plan can be brought back (ms). */
+const UNDO_TIME = 10_000;
 export default function App() {
   const [index, setIndex] = useState<CountriesIndex | null>(null);
   const [names, setNames] = useState<NameIndex | null>(null);
   const [countryCode, setCountryCode] = useState(initial.country);
   const [type, setType] = useState<VehicleType>(initial.type);
   const [mode, setMode] = useState<Mode>(initial.mode);
-  const [chinese, setChinese] = useState(chineseVehicleNames);
+  const chinese = chineseVehicleNames();
   const [tree, setTree] = useState<TreeData | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [indexError, setIndexError] = useState('');
+  const [treeError, setTreeError] = useState('');
+  const error = indexError || treeError;
   const [retry, setRetry] = useState(0);
-  const [selected, setSelected] = useState(new Set<string>());
   const [expanded, setExpanded] = useState(new Set<string>());
   const [query, setQuery] = useState('');
   const [rank, setRank] = useState('all');
-  const [special, setSpecial] = useState(true);
   const [zoom, setZoom] = useState(1);
   const [detail, setDetail] = useState<Vehicle | null>(null);
-  const [routeInfo, setRouteInfo] = useState('');
+  const linkedVehicle = useRef(linkedTree ? entryParams.get('vehicle') : null);
   const [quickPlanOpen, setQuickPlanOpen] = useState(false);
   const [targetId, setTargetId] = useState('');
   const [targetQuery, setTargetQuery] = useState('');
-  /** Targets added to the quick research list, planned together. */
-  const [targetIds, setTargetIds] = useState<string[]>([]);
+  const planKey = `${countryCode}/${type}`;
+  const activeTree =
+    tree?.country_code === countryCode && tree.vehicle_type === type && !loading ? tree : null;
+  const [plan, updatePlan] = usePlan(planKey, activeTree);
+  const { selected, route: plannedRoute, goals: targetIds } = plan;
+  const setTargetIds = (change: (ids: string[]) => string[]) =>
+    updatePlan((previous) => ({ ...previous, goals: change(previous.goals) }));
+  /** The plan the bin has just emptied. */
+  const [cleared, setCleared] = useState<{ tree: string; plan: Plan; at: number } | null>(null);
+  useEffect(() => {
+    if (!cleared) return;
+    const timer = setTimeout(() => setCleared(null), UNDO_TIME);
+    return () => clearTimeout(timer);
+  }, [cleared]);
   const viewport = useRef<HTMLDivElement>(null);
   const flags = useRef<HTMLElement>(null);
   const planPanel = useRef<HTMLElement>(null);
+  const planBar = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const bar = planBar.current;
+    const main = bar?.closest<HTMLElement>('.main');
+    if (!bar || !main) return;
+    const measure = () => main.style.setProperty('--wt-dock-h', `${Math.ceil(bar.getBoundingClientRect().height)}px`);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(bar);
+    return () => {
+      observer.disconnect();
+      main.style.removeProperty('--wt-dock-h');
+    };
+  }, []);
   /** How far the open quick research panel covers the tree, so its last rows can scroll above it. */
   const [planOverlap, setPlanOverlap] = useState(0);
   useEffect(() => {
@@ -125,6 +172,7 @@ export default function App() {
 
   useEffect(() => {
     let alive = true;
+    setIndexError('');
     Promise.all([loadCountries(), loadNames()])
       .then(([countries, translations]) => {
         if (alive) {
@@ -133,7 +181,7 @@ export default function App() {
         }
       })
       .catch((error) => {
-        if (alive) setError(error.message);
+        if (alive) setIndexError(error.message);
       });
     return () => {
       alive = false;
@@ -142,21 +190,23 @@ export default function App() {
   useEffect(() => {
     let alive = true;
     setLoading(true);
-    setError('');
+    setTreeError('');
     setDetail(null);
-    setSelected(new Set());
     setExpanded(new Set());
-    setRouteInfo('');
     setQuery('');
     setRank('all');
     setQuickPlanOpen(false);
     setTargetId('');
     setTargetQuery('');
-    setTargetIds([]);
     loadTree(countryCode, type)
       .then((data) => {
         if (alive) {
           setTree(data);
+          if (linkedVehicle.current) {
+            const vehicle = data.vehicles.find(v => v.unit_id === linkedVehicle.current);
+            linkedVehicle.current = null;
+            if (vehicle) setDetail(vehicle);
+          }
           setLoading(false);
           viewport.current?.scrollTo(0, 0);
         }
@@ -165,15 +215,26 @@ export default function App() {
         if (alive) {
           setTree(null);
           setLoading(false);
-          setError(error.message);
+          setTreeError(error.message);
         }
       });
     return () => {
       alive = false;
     };
   }, [countryCode, type, retry]);
+  const moved = useRef(false);
   useEffect(() => {
     try {
+      // Opening a link leaves the last own choice as it is.
+      if (
+        linkedTree &&
+        !moved.current &&
+        countryCode === initial.country &&
+        type === initial.type &&
+        mode === initial.mode
+      )
+        return;
+      moved.current = true;
       localStorage.setItem(
         'wt-settings',
         JSON.stringify({ country: countryCode, type, mode }),
@@ -182,12 +243,11 @@ export default function App() {
       /* Private browsing can disable storage. */
     }
   }, [countryCode, type, mode]);
-
-  function toggleVehicleNames() {
-    const next = !chinese;
-    setChinese(next);
-    saveVehicleNameLanguage(next);
-  }
+  useEffect(() => followTreeAddress(countryCode, type, activeTree?.vehicles, linkedVehicle,
+    setDetail, setCountryCode, setType, setMode), [countryCode, type, activeTree]);
+  useEffect(() => {
+    writeTreeAddress({ country: countryCode, type, mode }, detail?.unit_id ?? linkedVehicle.current);
+  }, [countryCode, type, mode, detail, activeTree]);
 
   const country = index?.countries.find((country) => country.code === countryCode);
   // A saved fleet tree for a nation that has none falls back to its ground tree.
@@ -197,17 +257,25 @@ export default function App() {
       setMode((previous) => normalizeMode(previous, 'ground'));
     }
   }, [country, type]);
-  const activeTree =
-    tree?.country_code === countryCode && tree.vehicle_type === type && !loading ? tree : null;
   const selectedVehicles =
     activeTree?.vehicles.filter((vehicle) => selected.has(vehicle.unit_id)) ?? [];
+  const undoable = cleared?.tree === planKey && !!activeTree && !selectedVehicles.length;
   const totalRp = selectedVehicles.reduce((sum, vehicle) => sum + (vehicle.research_rp ?? 0), 0);
-  const totalSl = selectedVehicles.reduce((sum, vehicle) => sum + (vehicle.purchase_sl ?? 0), 0);
+  const totalSl = silverTotal(selectedVehicles);
+  const fullSl = selectedVehicles.reduce((sum, vehicle) => sum + (vehicle.purchase_sl ?? 0), 0);
+  const squadronRp = selectedVehicles.reduce((sum, vehicle) => sum + (vehicle.squadron_research_rp ?? 0), 0);
   const [exporting, setExporting] = useState(false);
-  // The tree as it looks on screen (selection highlighted, at 100 % zoom) with the plan totals, as a PNG.
+  const routeInfo = plannedRoute
+    ? `目标：${plannedRoute.targets
+        .flatMap((id) => activeTree?.vehicles.filter((vehicle) => vehicle.unit_id === id) ?? [])
+        .map((vehicle) => vehicleName(vehicle, names, chinese))
+        .join('、')} · 新增 ${plannedRoute.added} 辆（其中 ${plannedRoute.extra} 辆用于满足等级解锁），已选载具保留`
+    : '';
+  // Export the full tree and the displayed plan together at 100 % zoom.
   async function exportPlan() {
     const canvas = viewport.current?.querySelector<HTMLElement>('.tree-canvas');
-    if (!activeTree || !canvas || exporting) return;
+    const plan = planBar.current;
+    if (!activeTree || !canvas || !plan || exporting) return;
     setExporting(true);
     try {
       const country = index?.countries.find((c) => c.code === countryCode)?.name ?? activeTree.country;
@@ -216,11 +284,7 @@ export default function App() {
         title: `${country} ${activeTree.vehicle_type_name}科技树`,
         subtitle: `${modeLabel(mode)} · ${new Date().toLocaleDateString('zh-CN')}${routeInfo ? ` · ${routeInfo}` : ''}`,
         flag: replayCountries[countryCode]?.flag,
-        totals: [
-          ['已选择', `${selectedVehicles.length} 辆`],
-          ['研发点', `${formatNumber(totalRp)} RP`, true],
-          ['购买银狮', `${formatNumber(totalSl)} SL`],
-        ],
+        plan,
       });
       const day = new Date().toISOString().slice(0, 10).replaceAll('-', '');
       download(blob, `科技树-${country}-${activeTree.vehicle_type_name}-${day}.jpg`);
@@ -233,66 +297,102 @@ export default function App() {
 
   const filteredTree = useMemo(() => {
     if (!activeTree) return null;
-    const search = query.trim().toLocaleLowerCase();
+    const matches = searchMatcher(query);
     return {
       ...activeTree,
       vehicles: activeTree.vehicles.filter(
         (vehicle) =>
           (rank === 'all' || vehicle.rank === rank) &&
-          (special || vehicle.tree_section === 'researchable') &&
-          (!search ||
-            `${vehicle.vehicle} ${names?.vehicles[vehicle.unit_id] || ''} ${vehicle.unit_id}`
-              .toLocaleLowerCase()
-              .includes(search)),
+          matches(vehicle.vehicle, names?.vehicles[vehicle.unit_id], vehicle.unit_id),
       ),
     };
-  }, [activeTree, names, query, rank, special]);
+  }, [activeTree, names, query, rank]);
+  useLayoutEffect(() => {
+    if (query.trim() && filteredTree?.vehicles.length && !loading) revealMatch(viewport.current);
+  }, [filteredTree, loading, query]);
+  /** A vehicle of another tree, chosen among the matches: its tree opens first. */
+  const [goal, setGoal] = useState<FoundVehicle | null>(null);
+  const openFound = (found: FoundVehicle) => {
+    setGoal(found);
+    setQuery('');
+    setRank('all');
+    setCountryCode(found.country);
+    setType(found.type);
+    setMode((previous) => normalizeMode(previous, found.type));
+  };
+  useEffect(() => {
+    if (!goal || activeTree?.country_code !== goal.country || activeTree.vehicle_type !== goal.type) return;
+    const vehicle = activeTree.vehicles.find((item) => item.unit_id === goal.vehicle.unit_id);
+    setGoal(null);
+    if (!vehicle) return;
+    setDetail(vehicle);
+    // Behind the open card the tree stands at the vehicle, or at the folder it is in.
+    const places = [vehicle, ...activeTree.vehicles.filter((item) => item.group_id && item.group_id === vehicle.group_id)];
+    requestAnimationFrame(() => {
+      const card = places.map((item) => viewport.current?.querySelector(`[data-vehicle-id="${CSS.escape(item.unit_id)}"]`)).find(Boolean);
+      if (card) revealMatch(viewport.current, card);
+    });
+  }, [activeTree, goal]);
   const ranks = [...new Set(activeTree?.vehicles.map((vehicle) => vehicle.rank) ?? [])];
   const researchTargets =
-    activeTree?.vehicles.filter((vehicle) => vehicle.tree_section === 'researchable') ?? [];
+    activeTree?.vehicles.filter(canResearch) ?? [];
   // Targets already on the list leave the menu, so the next pick is always one that can be added.
+  const matchesTarget = searchMatcher(targetQuery);
   const matchingTargets = researchTargets.filter(
     (vehicle) =>
       !targetIds.includes(vehicle.unit_id) &&
-      `${vehicle.vehicle} ${names?.vehicles[vehicle.unit_id] || ''} ${vehicle.unit_id}`
-        .toLocaleLowerCase()
-        .includes(targetQuery.trim().toLocaleLowerCase()),
+      matchesTarget(vehicle.vehicle, names?.vehicles[vehicle.unit_id], vehicle.unit_id),
   );
+  // Nothing is chosen until the user picks a target, chose its card, or a search leaves only one.
   const quickTarget =
-    matchingTargets.find((vehicle) => vehicle.unit_id === targetId) ?? matchingTargets[0];
+    matchingTargets.find((vehicle) => vehicle.unit_id === targetId) ??
+    (targetQuery.trim() && matchingTargets.length === 1 ? matchingTargets[0] : undefined);
   const listedTargets = targetIds.flatMap((id) => researchTargets.filter((vehicle) => vehicle.unit_id === id));
   // With targets on the list the route covers all of them; otherwise the one picked in the menu.
   const routeTargets = listedTargets.length ? listedTargets : quickTarget ? [quickTarget] : [];
   const clear = () => {
-    setSelected(new Set());
-    setRouteInfo('');
+    setCleared({ tree: planKey, plan, at: Date.now() });
+    updatePlan((previous) => ({ ...previous, selected: new Set(), route: null }));
+    setTargetId('');
+  };
+  const undoClear = () => {
+    // The second half of a double click on the bin is not an answer.
+    if (!cleared || Date.now() - cleared.at < 400) return;
+    updatePlan((previous) => ({ ...cleared.plan, goals: previous.goals }));
+    setCleared(null);
   };
   function toggleSelection(vehicle: Vehicle) {
-    if (vehicle.tree_section === 'researchable') setTargetId(vehicle.unit_id);
-    setSelected((previous) => {
-      const next = new Set(previous);
-      if (next.has(vehicle.unit_id)) next.delete(vehicle.unit_id);
-      else next.add(vehicle.unit_id);
-      return next;
+    if (!selected.has(vehicle.unit_id)) {
+      if (canResearch(vehicle)) setTargetId(vehicle.unit_id);
+    } else if (targetId === vehicle.unit_id) setTargetId('');
+    updatePlan((previous) => {
+      const next = new Set(previous.selected);
+      if (!next.delete(vehicle.unit_id)) next.add(vehicle.unit_id);
+      return { ...previous, selected: next, route: null };
     });
-    setRouteInfo('');
   }
   function selectRoute(target: Vehicle | Vehicle[]) {
     const targets = Array.isArray(target) ? target : [target];
     if (!activeTree || !targets.length) return;
     // Vehicles the user already chose stay chosen; the route only adds what is missing.
-    const route = planResearch(activeTree, targets, selected);
-    setSelected(new Set(route.vehicles.map((item) => item.unit_id)));
+    updatePlan((previous) => {
+      const route = planResearch(activeTree, targets, previous.selected);
+      return {
+        ...previous,
+        selected: new Set(route.vehicles.map((item) => item.unit_id)),
+        route: {
+          targets: targets.map((item) => item.unit_id),
+          added: route.addedCount,
+          extra: route.extraCount,
+        },
+      };
+    });
     setExpanded(new Set());
     setQuery('');
     setRank('all');
-    setSpecial(true);
     setDetail(null);
     setQuickPlanOpen(false);
     setTargetId(targets[targets.length - 1].unit_id);
-    setRouteInfo(
-      `目标：${targets.map((vehicle) => vehicleName(vehicle, names, chinese)).join('、')} · 新增 ${route.addedCount} 辆（其中 ${route.extraCount} 辆用于满足等级解锁），已选载具保留`,
-    );
   }
   useEffect(() => {
     if (!activeTree) return;
@@ -301,18 +401,32 @@ export default function App() {
     });
   }, [activeTree, names, chinese]);
 
+  const [expandedView, setExpandedView] = useState(false);
+  useEffect(() => {
+    if (expandedView) return watchExpandedTree(() => setExpandedView(false));
+  }, [expandedView]);
+
   return (
-    <div className="app-shell">
+    <div className="app-shell" data-expanded={expandedView}>
       <SiteHeader current="/tree/" />
       <main className="main">
         <header className="page-header">
           <div>
             <h1>
-              {uiText(country?.name ?? '科技树')}
-              <span>{uiText(types.find((item) => item.code === type)?.label)}{uiText("科技树")}</span>
-              <small>{uiText(country?.name_en?.toUpperCase() ?? 'TECH TREE')}</small>
+              {uiText(country?.name ?? '')}
+              <span>{uiText(types.find((item) => item.code === type)?.label)}{/^(?:zh|ja)/.test(siteLanguage) ? '' : ' '}{uiText("科技树")}</span>
             </h1>
           </div>
+          <MobileTreeControls countries={index?.countries ?? []} country={country}
+            flagFor={code => replayCountries[code]?.flag} type={type}
+            branches={types.map(item => ({code:item.code, label:item.label, disabled:!hasTree(country,item.code)}))}
+            icon={types.map(item => item.code === type ? <item.icon key={item.code} size={17} /> : null)}
+            onCountry={item => {
+              setCountryCode(item.code);
+              if (!hasTree(item,type)) { setType('ground'); setMode(previous => normalizeMode(previous,'ground')); }
+            }}
+            onType={next => { setType(next); setMode(previous => normalizeMode(previous,next)); }}
+            searching={!!query} filtered={rank !== 'all' || mode !== 'rb'} />
           <div className="header-controls">
             <div className="mode-control">
               <span>{uiText("战斗模式")}</span>
@@ -329,10 +443,6 @@ export default function App() {
                 ))}
               </div>
             </div>
-            <button className="language-button" onClick={toggleVehicleNames}>
-              <Languages size={16} />
-              {uiText(chinese ? '中文名称' : 'English names')}
-            </button>
           </div>
         </header>
         <section className="workspace" aria-label={uiText("科技树工作区")}>
@@ -344,7 +454,7 @@ export default function App() {
                     key={item.code}
                     className="flag-button"
                     aria-pressed={countryCode === item.code}
-                    aria-label={chineseSite ? `${uiText(item.name)} ${item.name_en}` : uiText(item.name)}
+                    aria-label={uiText(item.name)}
                     title={uiText(item.name)}
                     onClick={() => {
                       setCountryCode(item.code);
@@ -400,6 +510,7 @@ export default function App() {
                     viewport.current?.scrollTo(0, 0);
                   }}
                 />
+                {query.trim() && <output>{filteredTree?.vehicles.length ?? '…'}</output>}
                 {uiText(query && (
                   <button aria-label={uiText("清空搜索")} onClick={() => setQuery('')}>
                     <X size={14} />
@@ -420,12 +531,6 @@ export default function App() {
                   </option>
                 ))}
               </select>
-              <label className="special-filter">
-                <input
-                  type="checkbox"
-                  checked={special}
-                  onChange={(event) => setSpecial(event.target.checked)}
-                />{uiText("特殊载具")}</label>
             </div>
           </div>
           <div className="tree-viewport" ref={viewport} aria-busy={loading}>
@@ -442,18 +547,28 @@ export default function App() {
                 <p>{uiText("正在加载科技树…")}</p>
               </div>
             ) : !filteredTree?.vehicles.length ? (
-              <div className="empty-state">
-                <Search size={32} />
-                <h2>{uiText("没有找到匹配载具")}</h2>
-                <p>{uiText("尝试其他名称，或调整等级和特殊载具筛选。")}</p>
-                <button
-                  onClick={() => {
-                    setQuery('');
-                    setRank('all');
-                    setSpecial(true);
-                  }}
-                >{uiText("重置筛选")}</button>
-              </div>
+              <FoundElsewhere
+                query={query}
+                countries={index.countries}
+                country={countryCode}
+                type={type}
+                mode={mode}
+                names={names}
+                chinese={chinese}
+                onOpen={openFound}
+              >
+                <div className="empty-state">
+                  <Search size={32} />
+                  <h2>{uiText("没有找到匹配载具")}</h2>
+                  <p>{uiText("尝试其他名称，或调整等级筛选。")}</p>
+                  <button
+                    onClick={() => {
+                      setQuery('');
+                      setRank('all');
+                    }}
+                  >{uiText("重置筛选")}</button>
+                </div>
+              </FoundElsewhere>
             ) : (
               <TechTree
                 tree={filteredTree}
@@ -479,17 +594,6 @@ export default function App() {
             {planOverlap > 0 && <div className="plan-panel-room" style={{ height: planOverlap }} aria-hidden="true" />}
           </div>
           <div className="tree-bottom">
-            <div className="legend">
-              <span>
-                <i />{uiText("常规")}</span>
-              <span>
-                <i className="gold" />{uiText("金币")}</span>
-              <span>
-                <i className="green" />{uiText("联队")}</span>
-              <span>
-                <i className="purple" />{uiText("活动")}</span>
-              <em>{uiText("点击选择 · 右键 / ⓘ 查看详情")}</em>
-            </div>
             <div className="zoom-controls">
               <button
                 aria-label={uiText("缩小科技树")}
@@ -509,16 +613,24 @@ export default function App() {
               <button aria-label={uiText("重置缩放")} onClick={() => setZoom(1)}>
                 <RotateCcw size={13} />
               </button>
+              <button className="tree-expand" type="button" aria-pressed={expandedView}
+                onClick={() => setExpandedView(value => !value)}>
+                {reviewLabel(expandedView ? 1 : 0)}
+              </button>
             </div>
           </div>
         </section>
-        <section className="plan-bar" aria-label={uiText("研发计划")}>
+        <section ref={planBar} className="plan-bar" aria-label={uiText("研发计划")}>
+          <span className="wt-plan-announcement" role="status" aria-live="polite" aria-atomic="true">
+            {uiText("已选择")} {selectedVehicles.length}{countText(type, uiText(" 辆"))}, {formatNumber(totalRp)} RP, {formatNumber(totalSl)} SL
+            {squadronRp > 0 && `, ${uiText("联队")} ${formatNumber(squadronRp)} RP`}
+          </span>
           <div className="plan-label">
             <span className="plan-symbol">↗</span>
             <div>
               <b>{uiText("研发计划")}</b>
               <small>
-                {uiText(routeInfo ? '按研发点估算 · 从零进度开始' : '选择载具，计算你的研发投入')}
+                {uiText(routeInfo || selectedVehicles.length ? '按研发点估算 · 从零进度开始' : '选择载具，计算你的研发投入')}
               </small>
             </div>
           </div>
@@ -526,24 +638,33 @@ export default function App() {
             <span>{uiText("已选择")}</span>
             <strong>
               {selectedVehicles.length}
-              <small>{uiText(" 辆")}</small>
+              <small>{countText(type, uiText(" 辆"))}</small>
             </strong>
           </div>
           <div className="plan-stat">
             <span>{uiText("研发点")}</span>
             <strong className="rp-total">
               {uiText(formatNumber(totalRp))}
-              <small> RP</small>
+              <small role="img" data-currency="rp" aria-label={uiText("研发点")} title={uiText("研发点")} />
             </strong>
           </div>
           <div className="plan-stat">
             <span>{uiText("购买银狮")}</span>
-            <strong>
-              {uiText(formatNumber(totalSl))}
-              <small> SL</small>
+            <strong className={totalSl < fullSl ? 'wt-sale' : undefined}>
+              {totalSl < fullSl && <Was>{uiText(formatNumber(fullSl))}</Was>}{uiText(formatNumber(totalSl))}
+              <small role="img" data-currency="sl" aria-label={uiText("购买银狮")} title={uiText("购买银狮")} />
             </strong>
           </div>
-          <div className="plan-actions">
+          {squadronRp > 0 && (
+            <div className="plan-stat wt-squad-stat">
+              <span>{uiText("联队")}</span>
+              <strong>
+                {formatNumber(squadronRp)}
+                <small role="img" data-currency="rp" aria-label={uiText("研发点")} title={uiText("研发点")} />
+              </strong>
+            </div>
+          )}
+          <div className={undoable ? 'plan-actions undoing' : 'plan-actions'}>
             <button
               className="quick-plan-button"
               disabled={!researchTargets.length}
@@ -565,13 +686,21 @@ export default function App() {
               <Download size={16} />
               <span>{uiText(exporting ? '生成中…' : '导出图片')}</span>
             </button>
+            {/* One button, so keyboard focus stays on it. */}
             <button
-              aria-label={uiText("清空选择")}
-              title={uiText("清空选择")}
-              disabled={!selectedVehicles.length}
-              onClick={clear}
+              aria-label={uiText(undoable ? '撤销清空' : '清空选择')}
+              title={uiText(undoable ? '撤销清空' : '清空选择')}
+              disabled={!undoable && !selectedVehicles.length}
+              onClick={undoable ? undoClear : clear}
             >
-              <Trash2 size={16} />
+              {undoable ? (
+                <>
+                  <Undo2 size={16} />
+                  <span>{uiText('撤销清空')}</span>
+                </>
+              ) : (
+                <Trash2 size={16} />
+              )}
             </button>
           </div>
         </section>
@@ -615,7 +744,9 @@ export default function App() {
                   disabled={!matchingTargets.length}
                   onChange={(event) => setTargetId(event.target.value)}
                 >
-                  {!matchingTargets.length && <option value="">{uiText("没有匹配的可研发载具")}</option>}
+                  <option value="" disabled hidden={!!matchingTargets.length}>
+                    {uiText(matchingTargets.length ? '请选择' : '没有匹配的可研发载具')}
+                  </option>
                   {matchingTargets.map((vehicle) => (
                     <option key={vehicle.unit_id} value={vehicle.unit_id}>
                       {uiText(vehicleName(vehicle, names, chinese))}{uiText(" · 等级 ")}{uiText(vehicle.rank)}

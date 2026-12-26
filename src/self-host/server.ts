@@ -1,10 +1,12 @@
 import { createServer } from 'node:http';
+import { createSiteOrigins } from './site-origins';
 import worker from '../replays/worker';
 import { mysqlBlacklistDatabase } from './mysql-blacklist';
 import { ReplaySession } from './replay-session';
 import { mysqlBattleHistory } from './mysql-battle-history';
 import { historySyncConfig } from './history-sync';
 import { createTreeImageHandler } from './tree-image';
+import { createReplayTableFiles } from './game-tables';
 import { createVehicleInfoHandler } from './vehicle-info';
 import { createApiKeyGate, type ApiKeyMode } from './api-keys';
 import { createSquadronNames } from './squadrons';
@@ -37,6 +39,11 @@ const replaySession = new ReplaySession(
 );
 const stopMaintenance = replaySession.startMaintenance();
 const stopHistorySync = replaySession.startHistorySync(historySyncConfig(process.env));
+// The game tables of the replay code follow the live release: a vehicle added by a game patch has its nation, class
+// and name without a new build of this server.
+const refreshReplayTables = createReplayTableFiles(process.env.TREE_DATA_DIR || '/var/www/war-thunder-tech-tree/current');
+refreshReplayTables();
+setInterval(refreshReplayTables, 300000).unref();
 // Room battle ratings each ground map is played at, sampled from the official replay archive.
 const mapRatings = createMapRatings({
   history: mysqlMapRatingHistory(pool),
@@ -83,12 +90,13 @@ async function marketSync(request: Request) {
 const marketIcons = createMarketIcons({ pool, dir: process.env.MARKET_ICON_DIR || '/var/lib/wt-site/market-icons' });
 const stopNationWinrates = nationWinrates.start();
 const stopAirWinrates = airWinrates.start();
-const origin = process.env.PUBLIC_ORIGIN || 'https://wtwiki.pw';
+const siteOrigins = createSiteOrigins(process.env.PUBLIC_ORIGIN, process.env.PUBLIC_ORIGIN_ALIASES);
 // Tech tree pictures for bots, drawn from the live release's data.
 const treeImage = createTreeImageHandler({
   dataDir: process.env.TREE_DATA_DIR || '/var/www/war-thunder-tech-tree/current',
   fontDirs: [process.env.TREE_FONT_DIR || '/opt/wt-accounts/fonts'],
   pictureDir: process.env.TREE_PICTURE_DIR || '/var/lib/wt-site/tree-slots',
+  salesFile: process.env.SALES_FILE || '/var/lib/wt-sales/sales.json',
 });
 // Vehicle and weapon lookups for bots, from the same release.
 const squadronNames = createSquadronNames(process.env.SQUADRONS_FILE || '/var/lib/wt-site/squadrons.json');
@@ -96,7 +104,7 @@ const squadronNames = createSquadronNames(process.env.SQUADRONS_FILE || '/var/li
 const apiKeys = createApiKeyGate({
   file: process.env.API_KEYS_FILE || '/var/lib/wt-site/api-keys.json',
   mode: (['off', 'warn', 'enforce'].includes(process.env.API_KEY_MODE ?? '') ? process.env.API_KEY_MODE : 'warn') as ApiKeyMode,
-  origins: ['https://wtwiki.pw', 'https://www.wtwiki.pw'],
+  origins: siteOrigins.origins,
 });
 const vehicleInfo = createVehicleInfoHandler({
   dataDir: process.env.TREE_DATA_DIR || '/var/www/war-thunder-tech-tree/current',
@@ -109,7 +117,7 @@ const localAccounts: typeof fetch = async (input, init) => {
   return fetch(url, init);
 };
 const env = {
-  ACCOUNT_API_URL: origin,
+  ACCOUNT_API_URL: siteOrigins.primary,
   ACCOUNT_API_KEY: process.env.ACCOUNT_API_KEY,
   ACCOUNT_FETCH: localAccounts,
   WARTHUNDER_LOGIN_COOKIE: process.env.WARTHUNDER_LOGIN_COOKIE,
@@ -122,7 +130,12 @@ const env = {
 };
 const server = createServer(async (req, res) => {
   try {
-    const path = new URL(req.url || '/', origin);
+    const path = siteOrigins.requestUrl(req.headers.host, req.url || '/', req.headers.origin);
+    if (!path) {
+      res.writeHead(403, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+      res.end(JSON.stringify({ error: '请从本站提交。' }));
+      return;
+    }
     if (!path.pathname.startsWith('/api/')) {
       res.writeHead(404);
       res.end();

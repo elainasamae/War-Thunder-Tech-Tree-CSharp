@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { createMapRatings, locationOf, mysqlMapRatingHistory, prune, summarize, type MapSample } from '../src/self-host/map-ratings';
-import { BATTLE_RATINGS, mapRating, type GroundMap, type MapRatings } from '../src/maps/model';
+import { BATTLE_RATINGS, battleRatings, mapRating, type GroundMap, type MapRatings } from '../src/maps/model';
 
 const now = Date.UTC(2026, 9, 21) / 1000;
 const sample = (l: string, b: number, t = now, m: MapSample['m'] = 'realistic'): MapSample => ({ l, m, b, t });
@@ -138,7 +138,9 @@ test('the maps page reads a sampled range by the English map name', () => {
   assert.equal(stat?.min, 12.3);
   assert.equal(mapRating(ratings, map, 'arcade'), undefined);
   assert.deepEqual(BATTLE_RATINGS.slice(0, 4), [1, 1.3, 1.7, 2]);
-  assert.equal(BATTLE_RATINGS.at(-1), 14);
+  assert.equal(BATTLE_RATINGS.at(-1), 15.3);
+  assert.equal(battleRatings(14).length, 40);
+  assert.deepEqual(battleRatings(2.7), [1, 1.3, 1.7, 2, 2.3, 2.7]);
 });
 
 test('the game ranges name real maps and win over samples in their mode', async () => {

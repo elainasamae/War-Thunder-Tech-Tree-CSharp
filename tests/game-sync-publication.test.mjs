@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { gunzipSync, brotliDecompressSync } from 'node:zlib';
-import { POLICY, needsUpdate, refreshCompressed, pruneReleases, assertProvenance } from '../tools/game-sync-publication.mjs';
+import { POLICY, needsUpdate, refreshCompressed, pruneReleases, assertProvenance, writeSyncManifest } from '../tools/game-sync-publication.mjs';
 
 test('same-version hotfixes, mixed snapshots and policy changes trigger refresh', () => {
   const index = { commit: 'old', version: '2.61.0.15' }, manifest = { policy_revision: POLICY };
@@ -20,6 +20,24 @@ test('final validation catches stale embedded game sources while allowing offici
   assert.throws(()=>assertProvenance({game_source:{commit:old}},sha),/Mixed game provenance/);
   assert.throws(()=>assertProvenance({battle_zone_damage:{source_revision:old}},sha),/Mixed game provenance/);
   assert.throws(()=>assertProvenance({game_data_commit:old},sha),/Mixed game provenance/);
+});
+test('files that a skipped step left as they were may be older, all others may not', async () => {
+  const sha = 'a'.repeat(40), old = 'b'.repeat(40), release = await fs.mkdtemp(join(tmpdir(), 'wt-kept-'));
+  try {
+    await fs.mkdir(join(release, 'shot/geometry'), { recursive: true });
+    await fs.writeFile(join(release, 'vehicle-specifications.json'), JSON.stringify({ vehicles: { a: { source: 'game' } } }));
+    await fs.writeFile(join(release, 'shot/targets.json'), JSON.stringify({ datamine: sha }));
+    await fs.writeFile(join(release, 'shot/geometry/index.json'), JSON.stringify({ datamine: old }));
+    const run = { commit: sha, version: '2.63.0.45', files: ['shot/targets.json', 'shot/geometry/index.json'], steps: [] };
+    await assert.rejects(writeSyncManifest(release, run), /Mixed game provenance: shot\/geometry\/index.json/);
+    const manifest = await writeSyncManifest(release, { ...run, kept: ['shot/geometry/index.json'] });
+    assert.deepEqual(manifest.kept, ['shot/geometry/index.json']);
+    assert.deepEqual(Object.keys(manifest.outputs), ['shot/geometry/index.json', 'shot/targets.json']);
+    await fs.writeFile(join(release, 'shot/targets.json'), JSON.stringify({ datamine: old }));
+    await assert.rejects(writeSyncManifest(release, { ...run, kept: ['shot/geometry/index.json'] }), /shot\/targets.json/);
+  } finally {
+    await fs.rm(release, { recursive: true, force: true });
+  }
 });
 test('updated data replaces stale gzip and Brotli sidecars', async () => {
   const root = await fs.mkdtemp(join(tmpdir(), 'wt-sync-compression-'));

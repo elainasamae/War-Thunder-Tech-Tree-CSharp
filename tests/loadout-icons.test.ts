@@ -42,5 +42,5 @@ test('the kind of a weapon picks the game icon, bombs by weight', () => {
   assert.equal(kindIcon('16 × S-5M rockets'), 'nar_ap_large');
   assert.equal(kindIcon('2 × RB 55B Heli TOW missiles'), 'atgm_type2_x2');
   assert.equal(kindIcon('2 × 7.62 mm Browning machine gun'), 'machine_gun');
-  assert.equal(kindIcon('1 × 50 kg Type 61C'), null);
+  assert.equal(kindIcon('1 × 50 kg Type 61C'), 'bombs_small');
 });

@@ -81,6 +81,40 @@
   font-size: 14px;
   margin: 0;
 }
+/* The rule under a field turns red with it; the text for the repeated password stands beside its name and moves nothing. */
+.account-form input[aria-invalid] {
+  border-color: var(--danger);
+}
+.account-form input[aria-invalid] ~ small {
+  color: var(--danger);
+}
+.account-field-name {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 12px;
+}
+.account-field-name em {
+  color: var(--danger);
+  font-style: normal;
+}
+/* While the sign-in is checked the form keeps its place, unseen, so that nothing moves afterwards. */
+.account-login[data-checking] {
+  position: relative;
+}
+.account-login[data-checking] > :not(.account-checking) {
+  visibility: hidden;
+}
+.account-checking {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  margin: 0;
+  padding: 20px;
+  text-align: center;
+  color: var(--text-secondary);
+}
 .account-profile {
   display: flex;
   align-items: center;

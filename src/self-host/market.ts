@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { accountIdentity, type AccountEnv } from '../accounts/server';
+import { createMarketNames, MARKET_LANGUAGES } from './market-names';
 
 // War Thunder items on the Gaijin Market followed like stock quotes (/market/). Every 15 minutes the
 // server pages through the market's War Thunder listings with the market token the site admin pasted
@@ -210,6 +211,7 @@ export function createMarket(options: {
   tokenFile: string;
   /** Each item's kind from the last run, so the list can be filtered before the next one. */
   kindsFile?: string;
+  namesFile?: string;
   fetcher?: Fetcher;
   intervalMs?: number;
   /** Pause between result pages. */
@@ -243,7 +245,9 @@ export function createMarket(options: {
   let index: number | null = null;
   let running = false;
   let version = 0;
-  let listCache: { version: number; at: number; body: string } | null = null;
+  type ListCache = { version: number; at: number; body: string; gainers: object[] };
+  let listCache: ListCache | null = null;
+  let listPending: Promise<ListCache> | null = null;
   let timer: ReturnType<typeof setTimeout> | undefined;
 
   async function call(action: string, params: Record<string, string | number>, signal: AbortSignal, using = token!.token) {
@@ -293,6 +297,42 @@ export function createMarket(options: {
     status.lastRun = latest ? Number(latest.ts) : null;
   }
 
+  /** Every War Thunder listing of the market, named in one of its languages. */
+  async function listing(language: string, signal: AbortSignal) {
+    const assets = new Map<string, Asset>();
+    for (let page = 0; page < MAX_PAGES; page++) {
+      const result = await call(
+        'cln_market_search',
+        {
+          skip: page * PAGE_SIZE,
+          count: PAGE_SIZE,
+          text: '',
+          language,
+          options: 'any_sell_orders;include_marketpairs',
+          appid_filter: game.appid,
+        },
+        signal,
+      );
+      const listed = (Array.isArray(result) ? result : result?.assets) ?? [];
+      for (const raw of listed) {
+        const asset = parseAsset(raw);
+        if (asset && asset.appid === game.appid) assets.set(keyOf(asset.appid, asset.hash), asset);
+      }
+      if (listed.length < PAGE_SIZE) break;
+      await new Promise((resolve) => setTimeout(resolve, pageDelayMs));
+    }
+    return assets;
+  }
+
+  const itemNames = createMarketNames({
+    file: options.namesFile ?? `${dirname(tokenFile)}/market-names.json`,
+    log,
+    fetchNames: async (language) => {
+      const listed = await listing(language, AbortSignal.timeout(5 * 60000));
+      return new Map([...listed].map(([key, asset]) => [key, asset.name]));
+    },
+  });
+
   /** One run: every War Thunder listing, compared with the last quotes, stored in one go. */
   async function collect() {
     if (!token) {
@@ -308,28 +348,7 @@ export function createMarket(options: {
     const games = Object.values((info?.games ?? {}) as Record<string, Record<string, unknown>>);
     const named = games.find((g) => /war\s*thunder/i.test(String(g.name ?? '')));
     if (named && int(named.appid)) game = { appid: int(named.appid)!, name: String(named.name) };
-    const assets = new Map<string, Asset>();
-    for (let page = 0; page < MAX_PAGES; page++) {
-      const result = await call(
-        'cln_market_search',
-        {
-          skip: page * PAGE_SIZE,
-          count: PAGE_SIZE,
-          text: '',
-          language: 'zh_CN',
-          options: 'any_sell_orders;include_marketpairs',
-          appid_filter: game.appid,
-        },
-        signal,
-      );
-      const listed = (Array.isArray(result) ? result : result?.assets) ?? [];
-      for (const raw of listed) {
-        const asset = parseAsset(raw);
-        if (asset && asset.appid === game.appid) assets.set(keyOf(asset.appid, asset.hash), asset);
-      }
-      if (listed.length < PAGE_SIZE) break;
-      await new Promise((resolve) => setTimeout(resolve, pageDelayMs));
-    }
+    const assets = await listing('zh_CN', signal);
     if (!assets.size) throw new MarketError('EMPTY_MARKET');
     const run = compareRun(last!, assets);
     // Items first (ids for the new ones), then the changed quotes and the run.
@@ -368,6 +387,7 @@ export function createMarket(options: {
     }
     index = next;
     version++;
+    void prepareItems();
     Object.assign(status, { state: 'ok', lastRun: ts, lastError: null, items: assets.size });
     log(`market: ${assets.size} items, ${ticks.length} changed, index ${next.toFixed(2)}`);
   }
@@ -383,6 +403,8 @@ export function createMarket(options: {
     running = true;
     try {
       await collect();
+      // The quotes are in; a failure here only leaves older names.
+      if (token) await itemNames.update([...ids.keys()]).catch((error: Error) => log(`market: names not updated (${error.message})`));
     } catch (error) {
       const code = error instanceof MarketError ? error.code : (error as Error).message;
       Object.assign(status, { state: error instanceof MarketError && error.auth ? 'expired' : 'error', lastError: code.slice(0, 120) });
@@ -393,9 +415,30 @@ export function createMarket(options: {
     }
   }
 
-  /** Every item with its current quote and recent change, computed once per run. */
+  /**
+   * Every item with its current quote and recent change, computed once per run. Requests that find no
+   * current list share one computation: it reads over half a million ticks and goes on when its client
+   * has left, so several at once filled the server's memory (2026-12-23).
+   */
   async function items() {
-    if (listCache && listCache.version === version && Date.now() - listCache.at < 15 * 60000) return listCache.body;
+    const age = listCache ? Date.now() - listCache.at : Infinity;
+    if (listCache && listCache.version === version && age < 15 * 60000) return listCache;
+    const reading = (listPending ??= readItems().finally(() => {
+      listPending = null;
+    }));
+    // The reading takes some seconds: until it is done, the list of the run before answers.
+    if (!listCache || age > 60 * 60000) return reading;
+    reading.catch(() => {});
+    return listCache;
+  }
+  /** After a run: reads its list now, not when the first visitor asks; a reading under way ends first. */
+  async function prepareItems() {
+    await listPending?.catch(() => {});
+    await items().catch(() => {});
+  }
+  async function readItems() {
+    // The run this list belongs to: one that ends meanwhile makes the next request read again.
+    const reading = version;
     const now = Math.floor(Date.now() / 1000);
     const since = now - 7 * DAY;
     const [rows] = await pool.execute('SELECT id, appid, hash_name, name, color, icon, first_seen FROM market_items WHERE appid = ?', [game.appid]);
@@ -405,15 +448,22 @@ export function createMarket(options: {
        JOIN (SELECT item_id, MAX(ts) AS ts FROM market_ticks WHERE ts < ? GROUP BY item_id) l ON l.item_id = t.item_id AND l.ts = t.ts`,
       [since],
     );
-    const [recent] = await pool.execute(
-      'SELECT item_id, ts, price, buy_price, depth, buy_depth FROM market_ticks WHERE ts >= ? ORDER BY ts',
-      [since],
-    );
     const series = new Map<number, Tick[]>();
-    for (const r of [...(before as TickRow[]), ...(recent as TickRow[])]) {
-      const list = series.get(Number(r.item_id)) ?? [];
-      list.push(tickOf(r));
-      series.set(Number(r.item_id), list);
+    const add = (ticks: TickRow[]) => {
+      for (const r of ticks) {
+        const list = series.get(Number(r.item_id)) ?? [];
+        list.push(tickOf(r));
+        series.set(Number(r.item_id), list);
+      }
+    };
+    add(before as TickRow[]);
+    // One day at a time, so the rows of all seven are never in memory together.
+    for (let from = since; from <= now; from += DAY) {
+      const [day] = await pool.execute(
+        'SELECT item_id, ts, price, buy_price, depth, buy_depth FROM market_ticks WHERE ts >= ? AND ts < ? ORDER BY ts',
+        [from, from + DAY],
+      );
+      add(day as TickRow[]);
     }
     const [runs] = await pool.execute('SELECT MIN(ts) AS first FROM market_runs', []);
     const list = (rows as ItemRow[]).flatMap((r) => {
@@ -423,8 +473,8 @@ export function createMarket(options: {
       return [{ id: Number(r.id), name: r.name, hash: r.hash_name, color: r.color, icon: r.icon, firstSeen: Number(r.first_seen), type: kind?.type ?? null, country: kind?.country ?? null, vehicleType: kind?.vehicleType ?? null, ...quoteLine(ticks, now) }];
     });
     const body = JSON.stringify({ generated: now, firstRun: Number((runs as { first: number | null }[])[0]?.first) || null, items: list });
-    listCache = { version, at: Date.now(), body };
-    return body;
+    const gainers = list.filter((item) => (item.change24 ?? 0) > 0).sort((a, b) => b.change24! - a.change24!).slice(0, 20);
+    return (listCache = { version: reading, at: Date.now(), body, gainers });
   }
 
   /** Keeps a new token (0600 file) and starts a run when the quotes were stopped. */
@@ -458,7 +508,7 @@ export function createMarket(options: {
       schedule(5000);
       return () => clearTimeout(timer);
     },
-    /** GET /api/market/overview, /api/market/items, /api/market/item?id=&bucket= */
+    /** GET /api/market/overview[?days=], /api/market/items[?top=], /api/market/item?id=&bucket=, /api/market/names?lang= */
     async handler(request: Request): Promise<Response> {
       const url = new URL(request.url);
       if (request.method !== 'GET') return reply({ error: '不支持此操作。' }, 405);
@@ -467,7 +517,7 @@ export function createMarket(options: {
         if (url.pathname === '/api/market/overview') {
           const [runs] = await pool.execute(
             'SELECT ts, idx, items, up, down, flat FROM market_runs WHERE ts >= ? ORDER BY ts',
-            [Math.floor(Date.now() / 1000) - 180 * DAY],
+            [Math.floor(Date.now() / 1000) - Math.min(180, Math.max(2, Number(url.searchParams.get('days')) || 180)) * DAY],
           );
           return reply(
             {
@@ -479,8 +529,18 @@ export function createMarket(options: {
             'public, max-age=60',
           );
         }
+        if (url.pathname === '/api/market/names') {
+          const lang = url.searchParams.get('lang') ?? '';
+          if (!Object.hasOwn(MARKET_LANGUAGES, lang)) return reply({ error: '不支持这种语言。' }, 400);
+          const [rows] = await pool.execute('SELECT id, appid, hash_name, name FROM market_items WHERE appid = ?', [game.appid]);
+          const list = (rows as { id: number; appid: number; hash_name: string; name: string }[]).map((r) => ({ id: Number(r.id), key: keyOf(Number(r.appid), r.hash_name), name: r.name }));
+          return reply({ names: itemNames.byId(lang, list) }, 200, 'public, max-age=600');
+        }
+        // The home page: only the items that rose most in 24 hours.
+        const top = Math.min(20, Math.floor(Number(url.searchParams.get('top'))) || 0);
+        if (url.pathname === '/api/market/items' && top > 0) return reply({ items: (await items()).gainers.slice(0, top) }, 200, 'public, max-age=60');
         if (url.pathname === '/api/market/items')
-          return new Response(await items(), {
+          return new Response((await items()).body, {
             headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=60', 'X-Content-Type-Options': 'nosniff' },
           });
         if (url.pathname === '/api/market/item') {

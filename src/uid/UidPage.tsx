@@ -1,3 +1,4 @@
+import { officialNickname } from '../shared/desktop-review';
 import { uiText } from '../shared/site-language';
 import { SiteHeader } from '../shared/SiteHeader';
 import { sendAnonymousForm } from '../shared/form-mail';
@@ -88,7 +89,7 @@ export default function UidPage() {
       } catch {
         if (!alive) return;
         try {
-          const response = await fetch('/uid-blacklist.json', { signal: controller.signal });
+          const response = await fetch('/uid-blacklist.json', { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(8000)]) });
           if (!response.ok) throw new Error();
           const snapshot = await response.json();
           const list = parsePublicList(snapshot.data);
@@ -291,14 +292,15 @@ export default function UidPage() {
                 {uiText(siteError)}
               </p>
             ))}
-            {error ? (
+            {error && (
               <div className="uid-empty" role="alert">
                 <p>{uiText(error)}</p>
                 <button onClick={() => setRetry((value) => value + 1)}>{uiText("重新加载")}</button>
               </div>
-            ) : loading && !source ? (
+            )}
+            {loading && !source ? (
               <div className="uid-empty" role="status">{uiText("正在读取黑名单…")}</div>
-            ) : (
+            ) : (!error || allPlayers.length > 0) && (
               <>
                 <div className="uid-results-meta">
                   <span>
@@ -328,7 +330,7 @@ export default function UidPage() {
                         </div>
                         <a
                           className="uid-official"
-                          href={`https://warthunder.com/zh/community/searchplayers/?name=${encodeURIComponent(player.uid)}`}
+                          href={`https://warthunder.com/zh/community/searchplayers/?name=${encodeURIComponent(officialNickname(player.aliases[0] || ""))}`}
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={uiText(`官方查询 ${player.aliases[0]}`)}
@@ -473,7 +475,7 @@ export default function UidPage() {
             <p className="uid-form-note">{uiText("无需你的邮箱。申请信息通过")}{' '}
               <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer">
                 FormSubmit
-              </a>{' '}{uiText("转发给维护者，审核通过后才会加入黑名单。")}</p>
+              </a>{' '}{document.documentElement.lang === "en" ? "to the maintainers. Entries are added only after review." : uiText("转发给维护者，审核通过后才会加入黑名单。")}</p>
           </aside>
         </div>
         <footer className="uid-footer">{uiText("非官方社区项目，与 Gaijin Entertainment 无隶属关系。")}<span>War Thunder UID Guard</span>

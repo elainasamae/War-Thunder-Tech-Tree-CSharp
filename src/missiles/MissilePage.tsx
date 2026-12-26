@@ -1,10 +1,13 @@
+import { compactDisclosure, labelRows } from '../shared/tablet';
+import { axis } from './axis';
 import { uiText } from '../shared/site-language';
+import { MISSILE_LIMIT, flightColor, flightSlots } from './comparison';
+import { sortByName } from '../shared/search-key';
 import { SiteHeader } from '../shared/SiteHeader';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Crosshair, Search, Play, Pause, RotateCcw, X } from 'lucide-react';
 import { BallisticViews } from '../shared/BallisticViews';
 import {
-  COLORS,
   guidance,
   matchesMissile,
   simulate,
@@ -14,13 +17,12 @@ import {
   type Flight,
 } from './physics';
 import { MissileTelemetryCard, TELEMETRY_ID } from './MissileTelemetryCard';
-import { sampleAtTime } from './telemetry';
+import { hitWithin, sampleAtTime } from './telemetry';
 import { useMissileNames } from './useMissileNames';
 import {
   CATALOGS,
-  catalogUrl,
+  loadCatalog,
   missileModes,
-  modeQuery,
   queryMode,
   type MissileMode,
 } from './catalog';
@@ -34,21 +36,37 @@ const fields: [keyof Conditions, string, number, number, number, string][] = [
   ['targetCourse', '目标航向', 0, 360, 5, '°'],
 ];
 const num = (v: number, d = 0) => v.toLocaleString('zh-CN', { maximumFractionDigits: d });
+// A number keeps its unit, and the state its word, where a narrow column wraps the text.
+const unbroken = (text: string) => text.replace(/(\d) (?=(?:m|km|м|км)\b|м|км)/g, '$1\u00a0').replace(/(?=锁定$|鎖定$)/, '\u200b');
+/** The same for "0–2500 km/h". */
+const unbrokenRange = (text: string) => unbroken(text).replace(/(\d)–(?=\d)/g, '$1\u2060–\u2060').replace(/(km|км)\/(?=[hч])/g, '$1\u2060/\u2060');
+/** A designation (AIM-120A) goes to the next line whole: no break after its hyphens unless it is longer than a line. */
+const wholeName = (name: string) => name.replace(/-(?=[\p{L}\p{N}])/gu, '-\u2060');
+/** What keeps a launch condition from being used, or '' when it can be. */
+const problemOf = ([key, label, min, max, , unit]: (typeof fields)[number], conditions: Conditions) => {
+  const value = Number(conditions[key]);
+  if (!Number.isFinite(value)) return `请填写${label}（${min}–${max} ${unit}）`;
+  return value < min || value > max ? `${label}应在 ${min}–${max} ${unit} 内` : '';
+};
 const nearest = (f: Flight, t: number) => sampleAtTime(f, t)!;
 // When the missile detonated on the target; the last sample is the detonation point.
 const hitTime = (f: Flight) => (f.outcome === 'hit' ? f.samples.at(-1)!.t : undefined);
-const plotColors = COLORS.map((color, index) => `var(--flight-${index}, ${color})`);
 type View = 'side' | 'top' | '3d' | 'speed';
 function Plot({
   flights,
   time,
   view,
   rotation,
+  slots,
+  focus,
 }: {
   flights: Flight[];
   time: number;
   view: View;
   rotation: number;
+  slots: Record<string, number>;
+  /** The missile pointed at in the lists beside the plot. */
+  focus: string | null;
 }) {
   const { missileName } = useMissileNames();
   const [hovered, setHovered] = useState<{ id: string; anchor: SVGGElement } | null>(null);
@@ -98,12 +116,9 @@ function Plot({
     maxX = Math.max(1, ...pts.map((p) => p[0])),
     minY = Math.min(0, ...pts.map((p) => p[1])),
     maxY = Math.max(1, ...pts.map((p) => p[1]));
-  const marginX = (maxX - minX) * 0.04,
-    marginY = (maxY - minY) * 0.08;
-  minX -= marginX;
-  maxX += marginX;
-  minY -= marginY;
-  maxY += marginY;
+  const across = axis(minX, maxX), upwards = axis(minY, maxY);
+  ({ min: minX, max: maxX } = across);
+  ({ min: minY, max: maxY } = upwards);
   const xy = (p: [number, number]) => [
     pad + ((p[0] - minX) / (maxX - minX)) * (width - pad - 22),
     height - pad - ((p[1] - minY) / (maxY - minY)) * (height - pad - 22),
@@ -125,6 +140,8 @@ function Plot({
           ? '横向距离 (km)'
           : '投影高度 (km)';
   const activeFlight = flights.find((f) => f.missile.id === hovered?.id);
+  // Pointing at one missile fades the others; ten curves lie close together.
+  const lit = [hovered?.id, focus].find((id) => flights.some((f) => f.missile.id === id));
   const markerAt = (svg: SVGSVGElement, clientX: number, clientY: number, radius: number) => {
     const matrix = svg.getScreenCTM();
     let hit: { id: string; anchor: SVGGElement } | null = null;
@@ -186,24 +203,26 @@ function Plot({
         }}
       >
         <title>{uiText("导弹与目标的近似模拟弹道")}</title>
-        {Array.from({ length: 6 }, (_, i) => {
-          const fx = pad + (i * (width - pad - 22)) / 5,
-            fy = height - pad - (i * (height - pad - 22)) / 5;
+        {across.ticks.map((value) => {
+          const [fx] = xy([value, minY]);
           return (
-            <g key={i}>
+            <g key={`x${value}`}>
               <line x1={fx} x2={fx} y1={22} y2={height - pad} className="grid" />
+              <text x={fx} y={height - pad + 25} textAnchor="middle">{uiText(num(value, across.digits))}</text>
+            </g>
+          );
+        })}
+        {upwards.ticks.map((value) => {
+          const [, fy] = xy([minX, value]);
+          return (
+            <g key={`y${value}`}>
               <line x1={pad} x2={width - 22} y1={fy} y2={fy} className="grid" />
-              <text x={fx} y={height - pad + 25} textAnchor="middle">
-                {uiText(num(minX + ((maxX - minX) * i) / 5, 1))}
-              </text>
-              <text x={pad - 10} y={fy + 4} textAnchor="end">
-                {uiText(num(minY + ((maxY - minY) * i) / 5, view === 'speed' ? 0 : 1))}
-              </text>
+              <text x={pad - 10} y={fy + 4} textAnchor="end">{uiText(num(value, upwards.digits))}</text>
             </g>
           );
         })}
         <text x={width / 2} y={height - 10} textAnchor="middle">
-          {uiText(view === 'speed' ? '飞行时间 (s)' : view === '3d' ? '水平投影 (km)' : '纵向距离 (km)')}
+          {document.documentElement.lang === 'en' && (view === 'side' || view === 'top') ? 'Downrange (km)' : uiText(view === 'speed' ? '飞行时间 (s)' : view === '3d' ? '水平投影 (km)' : '纵向距离 (km)')}
         </text>
         <text transform={`translate(15 ${height / 2}) rotate(-90)`} textAnchor="middle">
           {uiText(ylabel)}
@@ -211,11 +230,13 @@ function Plot({
         {flights.map((f, i) => {
           const s = nearest(f, time);
           if (!s) return null;
+          const color = flightColor(slots[f.missile.id]);
+          const style = { opacity: lit && lit !== f.missile.id ? 0.15 : undefined };
           const p = xy(project(s.x, s.y, s.z, s.t, s.speed));
           const target = xy(project(s.tx, s.ty, s.tz, s.t, 0));
           return (
             <g key={f.missile.id}>
-              <polyline points={line(f)} stroke={plotColors[i]} strokeWidth="3" fill="none" />
+              <polyline className="flight-line" points={line(f)} stroke={color} strokeWidth="3" fill="none" style={style} />
               {view !== 'speed' && i === 0 && (
                 <>
                   <polyline
@@ -232,6 +253,7 @@ function Plot({
               )}
               <g
                 className="missile-marker"
+                style={style}
                 role="button"
                 tabIndex={0}
                 data-missile-id={f.missile.id}
@@ -259,11 +281,11 @@ function Plot({
                   cx={p[0]}
                   cy={p[1]}
                   r="14"
-                  fill={plotColors[i]}
+                  fill={color}
                   fillOpacity="0"
                   pointerEvents="none"
                 />
-                <circle cx={p[0]} cy={p[1]} r="5" fill={plotColors[i]} />
+                <circle cx={p[0]} cy={p[1]} r="5" fill={color} />
               </g>
             </g>
           );
@@ -275,14 +297,14 @@ function Plot({
           sample={nearest(activeFlight, time)}
           time={time}
           anchor={hovered.anchor}
-          color={plotColors[flights.indexOf(activeFlight)]}
+          color={flightColor(slots[activeFlight.missile.id])}
         />
       )}
     </>
   );
 }
 export default function MissilePage() {
-  const { missileName, chinese, toggleChinese } = useMissileNames();
+  const { missileName } = useMissileNames();
   const [mode, setMode] = useState<MissileMode>(queryMode);
   const catalog = CATALOGS[mode];
   const defaults = catalog.defaults;
@@ -305,7 +327,9 @@ export default function MissilePage() {
     [selected, setSelected] = useState<string[]>(catalog.selected);
   const [conditions, setConditions] = useState<Conditions>(defaults),
     [applied, setApplied] = useState<Conditions>(defaults),
-    [inputError, setInputError] = useState('');
+    // Refused at the last try: each stays marked until its own value is right.
+    [refused, setRefused] = useState<readonly string[]>([]);
+  const inputs = useRef<HTMLDivElement>(null);
   const [view, setView] = useState<View>('side'),
     [rotation, setRotation] = useState(0.45),
     [time, setTime] = useState(0),
@@ -316,16 +340,9 @@ export default function MissilePage() {
     const controller = new AbortController();
     setError('');
     setData(null);
-    fetch(catalogUrl(mode), {
-      signal: controller.signal,
-    })
-      .then((r) => {
-        if (!r.ok) throw Error();
-        return r.json();
-      })
-      .then((j: Dataset) => {
+    loadCatalog(mode, controller.signal)
+      .then((j) => {
         if (controller.signal.aborted) return;
-        if (!j.missiles?.length) throw Error();
         setData(j);
         setSelected((old) => {
           const ok = old.filter((id) => j.missiles.some((m) => m.id === id));
@@ -337,14 +354,23 @@ export default function MissilePage() {
       });
     return () => controller.abort();
   }, [retry, mode]);
-  const flights = useMemo(
-    () =>
-      data?.missiles
-        .filter((m) => selected.includes(m.id))
-        .sort((a, b) => selected.indexOf(a.id) - selected.indexOf(b.id))
-        .map((m) => simulate(m, applied)) ?? [],
-    [data, selected, applied],
-  );
+  // Flights already computed for these conditions stay: adding the tenth missile costs one flight, not ten.
+  const computed = useRef<{ data: Dataset | null; applied: Conditions; flights: Map<string, Flight> }>(null);
+  const flights = useMemo(() => {
+    if (computed.current?.data !== data || computed.current.applied !== applied)
+      computed.current = { data, applied, flights: new Map() };
+    const known = computed.current.flights;
+    return selected.flatMap((id) => {
+      const missile = data?.missiles.find((m) => m.id === id);
+      if (!missile) return [];
+      if (!known.has(id)) known.set(id, simulate(missile, applied));
+      return [known.get(id)!];
+    });
+  }, [data, selected, applied]);
+  const slotMemory = useRef<Record<string, number>>({});
+  const slots = (slotMemory.current = flightSlots(slotMemory.current, selected));
+  const [focus, setFocus] = useState<string | null>(null);
+  const pointing = (id: string) => ({ onMouseEnter: () => setFocus(id), onMouseLeave: () => setFocus(null) });
   const duration = Math.max(1, ...flights.map((f) => f.samples.at(-1)?.t ?? 0));
   useEffect(() => {
     setPlaying(false);
@@ -367,31 +393,29 @@ export default function MissilePage() {
     }, 40);
     return () => clearInterval(timer);
   }, [playing, rate, duration]);
-  const filtered =
-    data?.missiles.filter(
-      (m) => (kind === '全部' || guidance(m) === kind) && matchesMissile(m, query),
-    ) ?? [];
+  const sorted = useMemo(() => sortByName(data?.missiles ?? [], (m) => uiText(missileName(m))), [data]);
+  const filtered = sorted.filter(
+    (m) => (kind === '全部' || guidance(m) === kind) && matchesMissile(m, query),
+  );
   const dirty = JSON.stringify(conditions) !== JSON.stringify(applied);
   function addMissile(id: string) {
-    setSelected((s) => (s.includes(id) || s.length >= 4 ? s : [...s, id]));
+    setSelected((s) => (s.includes(id) || s.length >= MISSILE_LIMIT ? s : [...s, id]));
   }
   function removeMissile(id: string) {
     setSelected((s) => s.filter((x) => x !== id));
   }
   function calculate() {
-    const bad = currentFields.find(
-      ([key, , min, max]) =>
-        !Number.isFinite(Number(conditions[key])) ||
-        Number(conditions[key]) < min ||
-        Number(conditions[key]) > max,
-    );
-    if (bad) {
-      setInputError(`${bad[1]}应在 ${bad[2]}–${bad[3]} ${bad[5]} 内`);
-      return;
-    }
-    setInputError('');
-    setApplied({ ...conditions });
+    const bad = currentFields.filter((field) => problemOf(field, conditions));
+    setRefused(bad.map(([key]) => key));
+    if (bad.length) inputs.current?.querySelectorAll('input')[currentFields.indexOf(bad[0])]?.focus();
+    else setApplied({ ...conditions });
   }
+  const problems = new Map(
+    currentFields.flatMap((field) => {
+      const text = refused.includes(field[0]) && problemOf(field, conditions);
+      return text ? [[field[0], text] as const] : [];
+    }),
+  );
   return (
     <div className="missile-app">
       <SiteHeader current="/missiles/" />
@@ -399,15 +423,12 @@ export default function MissilePage() {
         <div className="page-heading">
           <div>
             <span className="eyebrow">{uiText(catalog.category.toUpperCase())}</span>
-            <h1>{uiText(catalog.label)}{uiText("弹道")}</h1>
+            <h1>{uiText(catalog.label)} {uiText("弹道")}</h1>
           </div>
           <span className="model-label">{uiText("近似模拟 · 非游戏原始弹道")}</span>
         </div>
         <BallisticViews current="2d" type={mode} />
         <div className="category-tabs view-tabs" role="group" aria-label={uiText("导弹类型")}>
-          <button onClick={toggleChinese} aria-label={uiText("切换导弹名称语言")}>
-            {uiText(chinese ? '中文名称' : 'English names')}
-          </button>
           {missileModes.map((value) => (
             <button
               key={value}
@@ -421,8 +442,11 @@ export default function MissilePage() {
                 const next = CATALOGS[value].defaults;
                 setConditions(next);
                 setApplied(next);
-                setInputError('');
-                history.replaceState(null, '', location.pathname + modeQuery(value));
+                setRefused([]);
+                const url = new URL(location.href);
+                if (value === 'aam') url.searchParams.delete('type');
+                else url.searchParams.set('type', value);
+                history.replaceState(history.state, '', url);
               }}
             >
               {uiText(CATALOGS[value].label)}
@@ -446,17 +470,17 @@ export default function MissilePage() {
               <section className="selected-missiles" aria-label={uiText("已选导弹")}>
                 <div className="selected-heading">
                   <h3>{uiText("已选导弹")}</h3>
-                  <span>{selected.length}{uiText(" / 4 · 同条件比较")}</span>
+                  <span>{selected.length}{uiText(" / 4 · 同条件比较").replace('4', String(MISSILE_LIMIT))}</span>
                 </div>
                 <div className="selected-list">
-                  {selected.map((id, i) => {
+                  {selected.map((id) => {
                     const m = data.missiles.find((item) => item.id === id);
                     if (!m) return null;
                     return (
-                      <div key={id} className="selected-missile">
-                        <i style={{ background: plotColors[i] }} />
+                      <div key={id} className="selected-missile" {...pointing(id)}>
+                        <i style={{ background: flightColor(slots[id]) }} />
                         <div>
-                          <strong>{uiText(missileName(m))}</strong>
+                          <strong>{wholeName(uiText(missileName(m)))}</strong>
                           <small>{uiText(guidance(m))}</small>
                         </div>
                         <button
@@ -474,6 +498,8 @@ export default function MissilePage() {
                   )}
                 </div>
               </section>
+              <details className="missile-catalog" ref={compactDisclosure}>
+                <summary>{uiText("全部导弹")}</summary>
               <label className="search">
                 <Search size={17} />
                 <input
@@ -483,24 +509,27 @@ export default function MissilePage() {
                   onChange={(e) => setQuery(e.target.value)}
                 />
               </label>
-              <select aria-label={uiText("制导类型")} value={kind} onChange={(e) => setKind(e.target.value)}>
-                {['全部', ...new Set(data.missiles.map(guidance))].map((k) => (
-                  <option key={k}>{uiText(k)}</option>
-                ))}
-              </select>
+              <label className="wt-guidance">
+                {uiText("制导类型")}
+                <select value={kind} onChange={(e) => setKind(e.target.value)}>
+                  {['全部', ...new Set(data.missiles.map(guidance))].map((k) => (
+                    <option key={k}>{uiText(k)}</option>
+                  ))}
+                </select>
+              </label>
               <p className="selection-hint">{uiText("全部导弹 · 点击添加")}</p>
               <div className="missile-list" aria-label={uiText("全部导弹")}>
                 {filtered.map((m) => (
                   <button
                     key={m.id}
                     className={`missile-option ${selected.includes(m.id) ? 'selected' : ''}`}
-                    disabled={selected.includes(m.id) || selected.length >= 4}
+                    disabled={selected.includes(m.id) || selected.length >= MISSILE_LIMIT}
                     onClick={() => addMissile(m.id)}
                     aria-pressed={selected.includes(m.id)}
                   >
                     <span className="checkmark">{uiText(selected.includes(m.id) ? '✓' : '+')}</span>
                     <span>
-                      <strong>{uiText(missileName(m))}</strong>
+                      <strong>{wholeName(uiText(missileName(m)))}</strong>
                       <small>
                         {uiText(guidance(m))} · {uiText(num(m.rocket.mass, 1))} kg
                       </small>
@@ -509,6 +538,7 @@ export default function MissilePage() {
                 ))}
                 {!filtered.length && <p className="empty">{uiText("没有匹配的导弹")}</p>}
               </div>
+            </details>
             </aside>
             <section className="results">
               <div className="glass conditions">
@@ -519,12 +549,12 @@ export default function MissilePage() {
                     onClick={() => {
                       setConditions(defaults);
                       setApplied(defaults);
-                      setInputError('');
+                      setRefused([]);
                     }}
                   >
                     <RotateCcw size={14} />{uiText("重置")}</button>
                 </div>
-                <div className="conditions-grid">
+                <div className="conditions-grid" ref={inputs}>
                   {currentFields.map(([key, label, min, max, step, unit]) => (
                     <label key={key}>
                       <span>
@@ -534,6 +564,8 @@ export default function MissilePage() {
                       <input
                         type="number"
                         aria-label={uiText(label)}
+                        aria-invalid={problems.has(key) || undefined}
+                        aria-describedby={problems.has(key) ? `missile-error-${key}` : undefined}
                         min={min}
                         max={max}
                         step={step}
@@ -550,15 +582,17 @@ export default function MissilePage() {
                 </div>
                 <div className="conditions-footer">
                   <span className="loft-note">{uiText("有高抛参数的导弹按游戏数据自动高抛")}</span>
-                  <button className="primary" onClick={calculate} disabled={!selected.length}>{uiText("计算弹道")}{uiText(dirty ? ' · 条件已修改' : '')}
+                  <button className="primary" onClick={calculate} disabled={!selected.length}>{document.documentElement.lang === "en" ? "Calculate trajectory" : uiText("计算弹道")}{uiText(dirty ? ' · 条件已修改' : '')}
                   </button>
                 </div>
                 <p className="course-note">{uiText(catalog.note)}</p>
-                {uiText(inputError && (
-                  <p role="alert" className="input-error">
-                    {uiText(inputError)}
-                  </p>
-                ))}
+                {problems.size > 0 && (
+                  <div role="alert" className="input-error">
+                    {[...problems].map(([key, text]) => (
+                      <span key={key} id={`missile-error-${key}`}>{unbrokenRange(uiText(text))}</span>
+                    ))}
+                  </div>
+                )}
               </div>
               <div className="glass plot-panel">
                 <div className="plot-toolbar">
@@ -575,7 +609,7 @@ export default function MissilePage() {
                 </div>
                 {flights.length ? (
                   <>
-                    <Plot flights={flights} time={time} view={view} rotation={rotation} />
+                    <Plot flights={flights} time={time} view={view} rotation={rotation} slots={slots} focus={focus} />
                     {view === '3d' && (
                       <label className="rotation">{uiText("投影角度")}<input
                           type="range"
@@ -589,14 +623,15 @@ export default function MissilePage() {
                       </label>
                     )}
                     <div className="legend">
-                      {flights.map((f, i) => (
+                      {flights.map((f) => (
                         <button
                           key={f.missile.id}
+                          {...pointing(f.missile.id)}
                           onClick={() => removeMissile(f.missile.id)}
                           aria-label={uiText(`移除图中 ${missileName(f.missile)}`)}
                         >
-                          <i style={{ background: plotColors[i] }} />
-                          {uiText(missileName(f.missile))}
+                          <i style={{ background: flightColor(slots[f.missile.id]) }} />
+                          {wholeName(uiText(missileName(f.missile)))}
                           <X size={12} />
                         </button>
                       ))}
@@ -634,7 +669,7 @@ export default function MissilePage() {
                       >
                         {[0.5, 1, 2, 4, 8].map((n) => (
                           <option key={n} value={n}>
-                            {n}×
+                            {uiText(`${n}×`)}
                           </option>
                         ))}
                       </select>
@@ -654,7 +689,7 @@ export default function MissilePage() {
                     <span>{uiText("游标 ")}{uiText(num(time, 1))}{uiText(" s · 超出存活时间时显示末帧")}</span>
                   </div>
                   <div className="table-scroll">
-                    <table>
+                    <table ref={labelRows}>
                       <thead>
                         <tr>
                           <th>{uiText("导弹")}</th>
@@ -670,23 +705,24 @@ export default function MissilePage() {
                       <tbody>
                         {/* First hit first; misses keep their order below the hits. */}
                         {flights
-                          .map((f, i) => ({ f, i, hit: hitTime(f) ?? Infinity }))
+                          .map((f) => ({ f, hit: hitTime(f) ?? Infinity }))
                           .sort((a, b) => (a.hit === b.hit ? 0 : a.hit - b.hit))
-                          .map(({ f, i, hit }) => {
+                          .map(({ f, hit }) => {
                             const s = nearest(f, time);
+                            const within = hitWithin(f);
                             return (
-                              <tr key={f.missile.id}>
+                              <tr key={f.missile.id} {...pointing(f.missile.id)}>
                                 <th>
-                                  <i style={{ background: plotColors[i] }} />
-                                  {uiText(missileName(f.missile))}
+                                  <i style={{ background: flightColor(slots[f.missile.id]) }} />
+                                  {wholeName(uiText(missileName(f.missile)))}
                                 </th>
                                 <td>{uiText(num(s.speed))} km/h</td>
                                 <td>{uiText(num(s.y))} m</td>
                                 <td>{uiText(num(s.thrust))} N</td>
-                                <td>{uiText(lockAt(f, time))}</td>
+                                <td>{unbroken(uiText(lockAt(f, time)))}</td>
                                 <td>{uiText(Number.isFinite(hit) ? `${hit.toFixed(2)} s` : '—')}</td>
-                                <td>{uiText(num(f.closest, 1))} m</td>
-                                <td>{uiText(f.reason)}</td>
+                                <td>{within === undefined ? uiText(num(f.closest, 1)) : <>≤ {uiText(num(within, 3))}</>} m</td>
+                                <td>{unbroken(uiText(f.reason))}</td>
                               </tr>
                             );
                           })}

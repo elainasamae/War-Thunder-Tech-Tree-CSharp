@@ -3,11 +3,11 @@ import type { Vehicle } from './types';
 const icons = [
   'fighter', 'assault', 'bomber', 'light_tank', 'medium_tank', 'heavy_tank',
   'tank_destroyer', 'spaa', 'gun_boat', 'heavy_gun_boat', 'naval_ferry_barge',
-  'destroyer', 'light_cruiser', 'cruiser', 'battlecruiser', 'battleship',
+  'destroyer', 'light_cruiser', 'cruiser', 'battlecruiser', 'battleship', 'submarine',
 ] as const;
 export type VehicleClassIconName = (typeof icons)[number];
 
-/** Only reference the bundled official icons; unsupported data keeps its text label. */
+/** Only reference supported glyphs. Unknown roles keep their text label. */
 export function vehicleClassIcon(vehicle: Vehicle): VehicleClassIconName | null {
   const icon = vehicle.classification?.icon;
   return icons.includes(icon as VehicleClassIconName) ? icon as VehicleClassIconName : null;

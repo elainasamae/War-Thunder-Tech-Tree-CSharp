@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { aircraftSpecificationsFromGame, fillSharedAircraftEngines, flapLimitAt, internalFuelMass } from '../tools/update-missing-specifications.mjs';
+import { aircraftSpecificationsFromGame, fillSharedAircraftEngines, flapLimitAt, internalFuelMass, writeJson } from '../tools/update-missing-specifications.mjs';
 import { TREE_FILES } from '../tools/update-tech-trees.mjs';
 
 test('a missing engine follows the exact shared flight model until the sources disagree or the variant changes', () => {
@@ -76,23 +76,31 @@ test('legacy flight models expose their own wingspan and structural limits', () 
   assert.deepEqual(aircraftSpecificationsFromGame({ Crew: 1, Length: 9.83, Wingspan: 11.28, Vne: 855, VneMach: 0.81 }), {
     aircraft: true, crew: 1, length: '9.8 m', wingspan: '11.3 m', speed_limit: '855 km/h', mach_limit: '0.81 M',
   });
-  // A wing sweep position must not silently become a universal limit.
-  assert.deepEqual(aircraftSpecificationsFromGame({ Aerodynamics: { WingPlaneSweep0: { Strength: { VNE: 1000 } }, WingPlaneSweep1: { Strength: { VNE: 1500 } } } }), { aircraft: true });
+  // 12.65 is 12.6 on the official cards (single precision).
+  assert.equal(aircraftSpecificationsFromGame({ Length: 12.65 }).length, '12.6 m');
+  // Swing wings (F-111A): the range over the sweep positions, never one position as a universal limit.
+  const sweep = (Span, VNE, MNE) => ({ Span, Strength: { VNE, MNE } });
+  assert.deepEqual(aircraftSpecificationsFromGame({ Aerodynamics: { WingPlaneSweep0: sweep(19.2, 808, 0.9), WingPlaneSweep1: sweep(14, 1347, 1.5), WingPlaneSweep2: sweep(9.7, 1617, 2.45) } }),
+    { aircraft: true, wingspan: '9.7 — 19.2 m', speed_limit: '808 — 1,617 km/h', mach_limit: '0.9 — 2.45 M' });
+  assert.deepEqual(aircraftSpecificationsFromGame({ Aerodynamics: { WingPlaneSweep0: { Strength: { VNE: 1000 } }, WingPlaneSweep1: {} } }), { aircraft: true });
 });
 
-test('flap limits support pair knots and packed legacy curves, with no extrapolation', () => {
+test('flap limits support pair knots and packed legacy curves, and keep the end values beyond them', () => {
   assert.equal(flapLimitAt({ FlapsDestructionIndSpeedP0: [0.2, 644], FlapsDestructionIndSpeedP1: [0.4, 442] }, 0.33), 512.7);
   assert.equal(Math.round(flapLimitAt({ FlapsDestructionIndSpeedP: [0.1, 550.4, 1, 450.4] }, 0.33)), 525);
-  assert.equal(flapLimitAt({ FlapsDestructionIndSpeedP0: [0.2, 644] }, 0.1), null);
-  assert.equal(flapLimitAt({ FlapsDestructionIndSpeedP0: [0.2, 644] }, 1), null);
+  assert.equal(flapLimitAt({ FlapsDestructionIndSpeedP0: [0.2, 644] }, 0.1), 644);
+  assert.equal(flapLimitAt({ FlapsDestructionIndSpeedP0: [0.2, 644] }, 1), 644);
+  assert.equal(flapLimitAt({}, 1), null);
+  // Su-25: P1 is missing, so the game never gets to P2 (official card: 900 / 900 km/h).
+  assert.equal(flapLimitAt({ FlapsDestructionIndSpeedP0: [0.25, 900], FlapsDestructionIndSpeedP2: [1, 420] }, 1), 900);
   assert.equal(flapLimitAt({ FlapsDestructionIndSpeedP0: [0.2, -1] }, 0.2), null);
   assert.equal(flapLimitAt({ FlapsDestructionIndSpeedP: [0.2, 644, 0.4] }, 0.2), null);
   assert.equal(flapLimitAt({ FlapsDestructionIndSpeedP0: [0.2, 644], FlapsDestructionIndSpeedP1: [0.2, 500] }, 0.2), null);
   const fm = structuredClone(f15ex);
   fm.Mass = { FlapsDestructionIndSpeedP0: [1, 481] };
   const spec = aircraftSpecificationsFromGame(fm);
-  assert.equal(spec.flap_speed_limit, '481 km/h');
-  assert.deepEqual(spec.flap_speed_positions, ['L']);
+  assert.equal(spec.flap_speed_limit, '481 / 481 km/h');
+  assert.deepEqual(spec.flap_speed_positions, ['L', 'T']);
 });
 
 test('internal fuel requires an unambiguous tank layout and excludes external and conformal tanks', () => {
@@ -103,7 +111,15 @@ test('internal fuel requires an unambiguous tank layout and excludes external an
   assert.equal(internalFuelMass({ Parts: { tank1_capacity: -5, tank1_external: false } }), null);
   assert.equal(internalFuelMass({ Parts: { tank1_capacity: Infinity, tank1_external: false } }), null);
   assert.equal(internalFuelMass({ Parts: { tank1_capacity: 500, tank1_external: true } }), null);
-  assert.equal(internalFuelMass({ SeparateFuelTanks: false, MaxFuelMass0: 1100, MaxFuelMass1: 100 }), 1200);
+  // Me 262 C-1a: the second system is the rocket engine's (official card: 0.83 t).
+  assert.equal(internalFuelMass({ SeparateFuelTanks: false, MaxFuelMass0: 1100, MaxFuelMass1: 100 }), 1100);
+  assert.equal(internalFuelMass({ SeparateFuelTanks: true, Parts: { tank1_capacity: 900, tank1_system: 1, tank1_external: false, tank2_capacity: 833, tank2_system: 0, tank2_external: false } }), 833);
+  // F3D-1: tanks that are not separate only place the total, they do not add up to it (official card: 3.68 t).
+  assert.equal(internalFuelMass({ SeparateFuelTanks: false, MaxFuelMass0: 3674, Parts: { tank1_capacity: 1026, tank1_external: false } }), 3674);
+  assert.equal(internalFuelMass({ SeparateFuelTanks: false, MaxFuelMass0: 5440, MaxFuelMassExternal0: 1020 }), 4420);
+  // Seafire: tanks without the external flag. Il-2M: a tank given twice.
+  assert.equal(internalFuelMass({ SeparateFuelTanks: true, Parts: { tank1_capacity: 158, tank2_capacity: 166 } }), 324);
+  assert.equal(internalFuelMass({ SeparateFuelTanks: true, Parts: { tank1_capacity: [235.25, 135.25], tank1_external: [false, false] } }), 235.25);
   assert.equal(internalFuelMass({ SeparateFuelTanks: false, MaxFuelMass0: 1100, Parts: { tank1_external: true } }), null);
 });
 
@@ -118,6 +134,7 @@ test('disabled controls and helicopters do not inherit fictitious flap or gear c
   fm.PropellerType1 = { Controls: { HasCyclicPitchControl: false }, Mass: { Diameter: 2.4 } };
   const helicopter = aircraftSpecificationsFromGame(fm, { helicopter: true });
   assert.equal(helicopter.rotor_diameter, '14.6 m');
+  assert.equal(aircraftSpecificationsFromGame({ Propeller0: { Mass: { Diameter: 14 } }, Propeller1: { Mass: { Diameter: 3 } } }, { helicopter: true }).rotor_diameter, '14 m');
   for (const key of ['flaps', 'speed_limit', 'mach_limit', 'flap_speed_limit', 'gear_speed_limit']) assert.equal(helicopter[key], undefined, key);
   const limits = aircraftSpecificationsFromGame({ ...fm, Vne: 450, VneControl: 320, VneMach: 0.79 }, { helicopter: true });
   assert.equal(limits.speed_limit, '450 km/h');
@@ -179,4 +196,14 @@ test('the updater fills absent/datamine aircraft and leaves existing Wiki specif
   } finally {
     await rm(root, { recursive: true, force: true });
   }
+});
+
+test('writing record by record gives the text of JSON.stringify', async () => {
+  const root = await mkdtemp(path.join(tmpdir(), 'wt-write-json-'));
+  try {
+    for (const data of [{}, { a: 1, skip: undefined, none: {}, list: [1, { b: '中\n"' }], vehicles: { x: { y: [], z: { q: null } }, gone: undefined, w: 'text' }, last: null }]) {
+      await writeJson(path.join(root, 'out.json'), data);
+      assert.equal(await readFile(path.join(root, 'out.json'), 'utf8'), JSON.stringify(data, null, 2) + '\n');
+    }
+  } finally { await rm(root, { recursive: true, force: true }); }
 });

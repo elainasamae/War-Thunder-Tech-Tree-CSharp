@@ -6,9 +6,37 @@ interface Sprite { rect: number[]; edge: number[][] }
 export interface ProjectileAppearance { model: string; sprite: Sprite; width: number }
 const rounds: Record<string, string> = catalogue.rounds;
 const sprites: Record<string, Sprite> = catalogue.sprites;
+const legacyKeys = new Map([
+  ['S-5KP', '57mm_s_5kp@480'],
+  ['Granata da 100 Mod.914', '100mm_gr_mod914@244'],
+]);
+
+export function projectileKey(ammunition?: Pick<ReplayAmmunition, 'bullet' | 'name'>) {
+  return ammunition?.bullet || (ammunition && legacyKeys.get(ammunition.name));
+}
+
+export function mappedModel(key?: string) {
+  return key && Object.hasOwn(rounds, key) ? rounds[key] : undefined;
+}
+
+export function projectilePreview(ammunition: ReplayAmmunition, url: string) {
+  const { sprite, model } = projectileArt(ammunition);
+  const [x, y, width, height] = sprite.rect;
+  const [sw, sh] = catalogue.size;
+  const scale = Math.min(92 / width, 24 / height);
+  return {
+    'aria-hidden': true, 'data-projectile': model,
+    style: {
+      display: 'inline-block', width: width * scale, height: height * scale,
+      backgroundImage: 'url("' + url + '")', backgroundRepeat: 'no-repeat',
+      backgroundSize: sw * scale + 'px ' + sh * scale + 'px',
+      backgroundPosition: -x * scale + 'px ' + -y * scale + 'px',
+    },
+  };
+}
 
 export function projectileArt(ammunition?: ReplayAmmunition): ProjectileAppearance {
-  const model = (ammunition?.bullet && rounds[ammunition.bullet])
+  const model = mappedModel(projectileKey(ammunition))
     || catalogue.families[ammunition?.family ?? 'ap'];
   const width = model.startsWith('ac_') ? 25 : model.startsWith('tank_shell_apdsfs') ? 52
     : model.startsWith('tank_shell_') ? 36 : 48;

@@ -32,6 +32,13 @@ export const formatLocalTime = (value: Timestamp, fallback = '时间未提供') 
 export const formatLocalDateTime = (value: Timestamp, fallback = '时间未提供') =>
   format(value, { ...dateOptions, ...timeOptions }, fallback);
 
+/** HTML date values must survive a calendar round trip (February 30 otherwise rolls into March). */
+export function validDay(day: string | null): string {
+  if (!day || !/^\d{4}-\d{2}-\d{2}$/.test(day) || day.startsWith('0000')) return '';
+  const date = new Date(day + 'T00:00:00Z');
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === day ? day : '';
+}
+
 // MySQL account dates are stored in UTC but can arrive without their suffix.
 export function accountTimestamp(value: string): string {
   return /^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2}(?:\.\d+)?$/.test(value)

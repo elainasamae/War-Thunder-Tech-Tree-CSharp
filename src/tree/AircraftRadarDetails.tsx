@@ -1,9 +1,11 @@
 import { uiText } from '../shared/site-language';
 import { radarArrayType } from './radarArrayType';
+import SensorSections from './OpticalTracker';
 import { useEffect, useState } from 'react';
 import { readJson } from './data';
 import { readVehicleDetail } from './detailData';
 import './aircraftRadarDetails.css';
+import { scanPatternLabel } from './displayNames';
 import { radarModeLabel, isVisibleRadarMode, angularExtent, radarScanExtent, radarModelLabel } from './radarModeLabel';
 
 type Limits = [number, number] | null;
@@ -50,7 +52,7 @@ function Mode({ mode }: { mode: RadarMode }) {
       ]} />
       <p className="radar-explainer">{uiText("距离档位是显示范围，不等于实际探测距离；参考探测距离对应给定雷达反射面积（RCS），实战距离受目标与环境影响。")}</p>
       {mode.scanPatterns.length ? mode.scanPatterns.map((pattern, index) => <div className="radar-scan" key={`${pattern.id}-${index}`}>
-        <h5>{uiText(mode.kind === 'track' ? '跟踪 / 锁定' : '扫描')}{uiText("图样 ")}{index + 1}<small>{uiText(pattern.id)} · {uiText(pattern.type)}</small></h5>
+        <h5>{uiText(mode.kind === 'track' ? '跟踪 / 锁定' : '扫描')}{uiText("图样 ")}{index + 1}<small>{uiText(scanPatternLabel(pattern.id, pattern.type))}</small></h5>
         <Rows rows={[
           ['扫描范围（水平 × 垂直）', radarScanExtent(pattern)],
           ['扫描可转动范围（水平 × 垂直）', angularExtent(pattern.azimuthLimitsDeg ? pattern.azimuthLimitsDeg[1] - pattern.azimuthLimitsDeg[0] : null, pattern.elevationLimitsDeg ? pattern.elevationLimitsDeg[1] - pattern.elevationLimitsDeg[0] : null)],
@@ -100,9 +102,9 @@ export default function AircraftRadarDetails({ unitId }: { unitId: string }) {
   if (state.unitId !== unitId || state.loading) return <p className="radar-load-state" role="status">{uiText("正在读取雷达资料…")}</p>;
   if (state.error) return <div className="radar-load-state" role="alert">{uiText("雷达资料暂时无法读取。")}<button onClick={() => setRetry((value) => value + 1)}>{uiText("重试雷达资料")}</button></div>;
   if (!state.data?.radars.length) return null;
-  return <section className="aircraft-radar-details" aria-label={uiText("机载雷达")}>
+  return <SensorSections sensors={state.data.radars} renderRadars={radars => <section className="aircraft-radar-details" aria-label={uiText("机载雷达")}>
     <h3>{uiText("机载雷达")}</h3>
     <p className="radar-explainer">{uiText("红外搜索跟踪（IRST）不计入雷达模式。展开模式查看扫描角度、距离和目标能力。")}</p>
-    {state.data.radars.map((radar, index) => <Radar key={`${radar.sensorPath}-${index}`} radar={radar} />)}
-  </section>;
+    {radars.map((radar, index) => <Radar key={`${radar.sensorPath}-${index}`} radar={radar} />)}
+  </section>} />;
 }

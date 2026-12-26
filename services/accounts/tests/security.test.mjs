@@ -47,6 +47,14 @@ test('only administrators may grant privileges and the final admin cannot be rem
     { status: 400 },
   );
 });
+test('new passwords require a digit plus an uppercase letter, lowercase letter or symbol', () => {
+  const validate = (password) => credentials({ username: 'example', password }, true);
+  for (const password of ['123456A', '123456a', '123456!', '1______', 'a'.repeat(127) + '1'])
+    assert.equal(validate(password).password, password);
+  for (const password of ['12345a', '1234567', 'abcdefg', 'abc!ABC', '123456 ', '1' + 'a'.repeat(128)])
+    assert.throws(() => validate(password), { status: 400 });
+  assert.equal(credentials({ username: 'example', password: 'legacy' }).password, 'legacy');
+});
 test('the external API rejects callers without its private service key before reading the database', async () => {
   const api = createAccountApi(
     {

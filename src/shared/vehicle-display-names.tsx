@@ -2,7 +2,10 @@ import { uiText } from './site-language';
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { loadNames } from '../tree/data';
 import type { NameIndex } from '../tree/types';
-import { chineseVehicleNames, vehicleNameLanguageKey } from './site-language';
+import { chineseVehicleNames } from './site-language';
+
+/** For a tooltip of the browser, which has no font for the game's marks: "◍T-80U-E1" → "T-80U-E1". */
+export const withoutMark = (name: string) => name.replace(/^[\u22c4-\u22f1\u2409-\u2422\u2509-\u25ee\u2622\uf059]+/u, '');
 
 export function vehicleDisplayNames(index: NameIndex | null, chinese: boolean) {
   function lookup(table: Record<string, string> | undefined, id: string) {
@@ -34,30 +37,20 @@ export const useVehicleNames = () => useContext(VehicleNames);
 
 export function VehicleNamesProvider({ children }: { children: ReactNode }) {
   const [index, setIndex] = useState<NameIndex | null>(null);
-  const [chinese, setChinese] = useState(chineseVehicleNames);
   useEffect(() => {
     let mounted = true;
     const refresh = () => {
-      setChinese(chineseVehicleNames());
       void loadNames().then(data => { if (mounted) setIndex(data); }).catch(() => {});
     };
-    const settingsChanged = (event: StorageEvent) => {
-      if (event.key === vehicleNameLanguageKey || event.key === null) setChinese(chineseVehicleNames());
-    };
-    const languageChanged = (event: Event) => setChinese((event as CustomEvent<boolean>).detail);
     refresh();
     window.addEventListener('pageshow', refresh);
     window.addEventListener('online', refresh);
-    window.addEventListener('storage', settingsChanged);
-    window.addEventListener('wt-name-language', languageChanged);
     return () => {
       mounted = false;
       window.removeEventListener('pageshow', refresh);
       window.removeEventListener('online', refresh);
-      window.removeEventListener('storage', settingsChanged);
-      window.removeEventListener('wt-name-language', languageChanged);
     };
   }, []);
-  const names = useMemo(() => vehicleDisplayNames(index, chinese), [index, chinese]);
+  const names = useMemo(() => vehicleDisplayNames(index, chineseVehicleNames()), [index]);
   return <VehicleNames.Provider value={names}>{uiText(children)}</VehicleNames.Provider>;
 }

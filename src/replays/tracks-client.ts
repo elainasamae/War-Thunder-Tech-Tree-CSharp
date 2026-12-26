@@ -1,8 +1,8 @@
 // Browser side of GET /api/replays/track (NDJSON progress, then the result or an error).
 import type { ReplayTracks } from './replay-tracks';
 
-export async function fetchReplayTracks(input: string, onProgress: (parts: number) => void, airReplay = false): Promise<ReplayTracks> {
-  const response = await fetch(`/api/replays/track?replay=${encodeURIComponent(input.trim())}${airReplay ? '&view=air' : ''}`);
+export async function fetchReplayTracks(input: string, onProgress: (parts: number) => void, airReplay = false, signal?: AbortSignal): Promise<ReplayTracks> {
+  const response = await fetch(`/api/replays/track?replay=${encodeURIComponent(input.trim())}${airReplay ? '&view=air' : ''}`, { signal });
   if (!response.headers.get('Content-Type')?.includes('ndjson') || !response.body) {
     const body = await response.json().catch(() => ({}));
     throw Error(body.error || '回放读取失败，请稍后重试。');

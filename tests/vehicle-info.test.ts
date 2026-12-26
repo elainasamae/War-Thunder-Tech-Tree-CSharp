@@ -51,7 +51,7 @@ test('weapons come from the datamine with man-in-the-loop flags', async () => {
   const byFile = (name: string) => found.body.results.find((w: { file: string }) => w.file.endsWith(`/${name}.blkx`));
   assert.equal(byFile('us_agm_62a_2_erdl').manInTheLoop, true);
   assert.equal(byFile('us_agm_62a').manInTheLoop, false);
-  assert.match(byFile('us_agm_62a').page, /^https:\/\/wtwiki\.pw\/gamedata\/\?id=/);
+  assert.match(byFile('us_agm_62a').page, /^https:\/\/wtwikiapp\.com\/gamedata\/\?id=/);
 });
 
 test('bad queries, unknown vehicles and too many requests are answered as JSON errors', async () => {

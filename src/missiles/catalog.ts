@@ -1,4 +1,4 @@
-import { DEFAULTS, GROUND_DEFAULTS, SURFACE_DEFAULTS, type MissileCategory } from './physics';
+import { DEFAULTS, GROUND_DEFAULTS, SURFACE_DEFAULTS, type Dataset, type MissileCategory } from './physics';
 
 export type MissileMode = 'aam' | 'agm' | 'sam';
 export const CATALOGS = {
@@ -29,6 +29,18 @@ export const CATALOGS = {
 };
 export const missileModes: MissileMode[] = ['aam', 'agm', 'sam'];
 export const catalogUrl = (mode: MissileMode) => `/${CATALOGS[mode].category}-ballistics.json`;
+/** Validate the fields used immediately by the picker and simulation before publishing a catalogue. */
+export async function loadCatalog(mode: MissileMode, signal: AbortSignal): Promise<Dataset> {
+  const response = await fetch(catalogUrl(mode), { signal: AbortSignal.any([signal, AbortSignal.timeout(30000)]) });
+  if (!response.ok) throw Error();
+  const data: Dataset = await response.json();
+  if (!Array.isArray(data?.missiles) || !data.missiles.length || data.missiles.some(m =>
+    typeof m?.id !== 'string' || !m.id || typeof m.name !== 'string' || typeof m.file !== 'string' ||
+    !Number.isFinite(m.rocket?.mass) || !Number.isFinite(m.rocket.caliber) || !Number.isFinite(m.rocket.timeLife)
+  )) throw Error();
+  return data;
+}
+
 export const modeQuery = (mode: MissileMode) => (mode === 'aam' ? '' : `?type=${mode}`);
 export function queryMode(): MissileMode {
   const value = new URLSearchParams(location.search).get('type');

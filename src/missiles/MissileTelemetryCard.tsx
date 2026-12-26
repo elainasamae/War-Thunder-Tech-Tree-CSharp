@@ -2,6 +2,7 @@ import { uiText } from '../shared/site-language';
 import { useLayoutEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { conditionalPropulsions, guidance, lockAt, type Flight, type Sample } from './physics';
+import { hitWithin } from './telemetry';
 import { useMissileNames } from './useMissileNames';
 import './telemetry.css';
 
@@ -68,11 +69,12 @@ export function MissileTelemetryCard({
   }, [anchor]);
 
   const ended = time >= flight.samples[flight.samples.length - 1].t;
+  const within = ended ? hitWithin(flight) : undefined;
   const metrics = [
     ['速度', `${format(sample.speed)} km/h`],
     ['马赫数', `Mach ${format(sample.mach, 2)}`],
     ['高度', `${format(sample.y)} m`],
-    ['距目标', `${format(sample.distance)} m`],
+    ['距目标', within === undefined ? `${format(sample.distance)} m` : `≤ ${format(within, 3)} m`],
     ['弹道倾角', `${format(sample.flightPathAngle, 1)}°`],
     ['攻角', `${format(sample.angleOfAttack, 1)}°`],
     ['弹体俯仰', `${format(sample.bodyPitch, 1)}°`],

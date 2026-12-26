@@ -40,7 +40,7 @@ for (const viewport of [
       await expect(progress).toHaveAttribute('aria-valuemax', '550000');
       await expect(progress).toHaveAttribute('aria-valuenow', '275000');
       await expect(progress).toHaveAttribute('aria-valuetext', '275,000 / 550,000 研发点');
-      await expect(card.locator('.squadron-progress-labels span')).toHaveText(['0', '550,000']);
+      await expect(card.locator('.squadron-progress-labels span')).toHaveText(['275,000', '550,000']);
       await expect(card.locator('input[type="range"]')).toHaveCount(0);
       expect(
         await progress.evaluate((el) => (el as HTMLElement).style.getPropertyValue('--progress')),

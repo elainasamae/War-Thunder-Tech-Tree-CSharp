@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { setTheme } from './theme-helper';
 
 test.use({ launchOptions: { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] } });
 const routes = ['/', '/tree/', '/blacklist/', '/missiles/', '/missiles/3d/', '/replays/'];
@@ -6,28 +7,38 @@ async function offline(page: Page) {
   await page.route(/^https:\/\//, (route) => route.abort());
 }
 
-test('the theme icon is inside the native select hit area and its focus ring', async ({ page }) => {
+const themeButton = (page: Page) => page.locator('.site-header .theme-control');
+
+test('the theme switch is one button: a click flips the theme, the icon and label follow, keyboard focus shows', async ({ page }) => {
   await offline(page);
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
-    const control = page.locator('.site-header .theme-control');
-    const select = control.getByRole('combobox');
-    await select.focus();
-    await expect(control).toHaveCSS('outline-style', 'solid');
-    await expect(select).toHaveCSS('outline-style', 'none');
-    const hitsSelect = await control.locator('svg').evaluate(icon => {
+    const button = themeButton(page);
+    await expect(button).toHaveJSProperty('tagName', 'BUTTON');
+    await expect(page.locator('.site-header .theme-control select')).toHaveCount(0);
+    await setTheme(page, 'dark');
+    await expect(button).toHaveAttribute('aria-label', '页面主题：夜间模式');
+    await button.click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await expect(button).toHaveAttribute('aria-label', '页面主题：浅色模式');
+    await page.keyboard.press('Enter');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await button.focus();
+    await expect(button).toHaveCSS('outline-style', 'solid');
+    const hitsButton = await button.locator('svg').evaluate((icon) => {
       const rect = icon.getBoundingClientRect();
-      return document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2) === icon.parentElement?.querySelector('select');
+      const hit = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2);
+      return !!hit && icon.closest('button')!.contains(hit);
     });
-    expect(hitsSelect).toBe(true);
+    expect(hitsButton).toBe(true);
   }
 });
 async function fits(page: Page) {
   await expect
     .poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth))
     .toBeLessThanOrEqual(1);
-  const theme = page.getByRole('combobox', { name: '页面主题' });
+  const theme = themeButton(page);
   await expect(theme).toBeVisible();
   const box = await theme.boundingBox();
   expect(box!.x).toBeGreaterThanOrEqual(0);
@@ -41,16 +52,16 @@ test('theme switch sits at the same spot in the shared header on every page', as
     let reference: { x: number; y: number; width: number; height: number } | null = null;
     for (const path of routes) {
       await page.goto(path);
-      const control = page.locator('.site-header .theme-control');
+      const control = themeButton(page);
       await expect(control).toBeVisible();
-      for (const preference of ['system', 'dark', 'light']) {
-        await page.getByRole('combobox', { name: '页面主题' }).selectOption(preference);
+      for (const theme of ['dark', 'light'] as const) {
+        await setTheme(page, theme);
         const rect = (await control.boundingBox())!;
         if (!reference) reference = rect;
         for (const key of ['x', 'y', 'width', 'height'] as const)
           expect(Math.abs(rect[key] - reference[key])).toBeLessThanOrEqual(1);
         const overlaps = await page
-          .locator('header a, header button, .nation-list button')
+          .locator('header a, header button:not(.theme-control), .nation-list button')
           .evaluateAll(
             (nodes, corner) =>
               nodes
@@ -79,33 +90,39 @@ test('theme switch sits at the same spot in the shared header on every page', as
   }
 });
 
-test('system theme follows changes; manual preference persists across every page and reload', async ({
+test('the chosen theme persists across every page and reload; a stored system preference follows the system', async ({
   page,
 }) => {
   await offline(page);
-  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  // A first visit opens in the dark tactical theme; following the system is an explicit choice.
-  await expect(page.getByRole('combobox', { name: '页面主题' })).toHaveValue('dark');
-  await page.getByRole('combobox', { name: '页面主题' }).selectOption('system');
-  await page.emulateMedia({ colorScheme: 'light' });
+  // A first visit opens in the light theme.
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await page.getByRole('combobox', { name: '页面主题' }).selectOption('dark');
-  await page.emulateMedia({ colorScheme: 'light' });
+  await themeButton(page).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await themeButton(page).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   for (const path of routes) {
     await page.goto(path);
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-    await expect(page.getByRole('combobox', { name: '页面主题' })).toHaveValue('dark');
-    expect(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme)).toBe(
-      'dark',
-    );
-    expect(await page.locator('meta[name="theme-color"]').getAttribute('content')).toBe('#0f1318');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await expect(themeButton(page)).toHaveAttribute('aria-label', '页面主题：浅色模式');
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme)).toBe('light');
+    expect(await page.locator('meta[name="theme-color"]').getAttribute('content')).toBe('#e9ebe4');
   }
+  await themeButton(page).click();
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await page.getByRole('combobox', { name: '页面主题' }).selectOption('system');
+  // Visitors who chose "follow the system" earlier keep it until they click.
+  await page.evaluate(() => localStorage.setItem('wt-theme', 'system'));
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.emulateMedia({ colorScheme: 'light' });
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(themeButton(page)).toHaveAttribute('aria-label', '页面主题：浅色模式');
+  await themeButton(page).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  expect(await page.evaluate(() => localStorage.getItem('wt-theme'))).toBe('dark');
 });
 
 test('theme synchronizes between tabs and survives unavailable local storage', async ({
@@ -117,9 +134,11 @@ test('theme synchronizes between tabs and survives unavailable local storage', a
   const other = await context.newPage();
   await offline(other);
   await other.goto('/blacklist/');
-  await page.getByRole('combobox', { name: '页面主题' }).selectOption('dark');
+  await setTheme(page, 'light');
+  await expect(other.locator('html')).toHaveAttribute('data-theme', 'light');
+  await setTheme(page, 'dark');
   await expect(other.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await expect(other.getByRole('combobox', { name: '页面主题' })).toHaveValue('dark');
+  await expect(themeButton(other)).toHaveAttribute('aria-label', '页面主题：夜间模式');
   await other.close();
   await page.addInitScript(() =>
     Object.defineProperty(window, 'localStorage', {
@@ -130,8 +149,8 @@ test('theme synchronizes between tabs and survives unavailable local storage', a
   );
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.reload();
-  await expect(page.getByRole('combobox', { name: '页面主题' })).toHaveValue('system');
-  await page.getByRole('combobox', { name: '页面主题' }).selectOption('light');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await themeButton(page).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 });
 
@@ -159,9 +178,9 @@ for (const width of [320, 390, 768]) {
           nodes.every((node) => parseFloat(getComputedStyle(node).fontSize) >= 16),
         ),
       ).toBe(true);
-      await page.getByRole('combobox', { name: '页面主题' }).selectOption('light');
+      await setTheme(page, 'light');
       await fits(page);
-      await page.getByRole('combobox', { name: '页面主题' }).selectOption('dark');
+      await setTheme(page, 'dark');
       await fits(page);
       if (width === 390)
         await page.screenshot({
@@ -187,7 +206,9 @@ test('phone tree details, modification selection and long press work without shi
   const page = await context.newPage();
   await offline(page);
   await page.goto('/tree/');
+  await page.locator('.mt-search').tap();
   await page.getByRole('textbox', { name: '搜索载具', exact: true }).fill('us_m2a4');
+  // One tap is enough although the search panel closes with it.
   const info = page.getByRole('button', { name: '查看 M2A4 详情', exact: true });
   await info.tap();
   await expect(page.getByRole('dialog')).toBeVisible();
@@ -231,11 +252,11 @@ test('3D theme changes without resetting coordinates or playback', async ({ page
   await timeline.focus();
   await timeline.press('ArrowRight');
   const time = await timeline.inputValue();
-  await page.getByRole('combobox', { name: '页面主题' }).selectOption('dark');
+  await setTheme(page, 'dark');
   await expect(x).toHaveValue('1234');
   await expect(timeline).toHaveValue(time);
   await page.screenshot({ path: 'artifacts/theme-3d-desktop.png' });
-  await page.getByRole('combobox', { name: '页面主题' }).selectOption('light');
+  await setTheme(page, 'light');
   await expect(x).toHaveValue('1234');
   await expect(timeline).toHaveValue(time);
 });

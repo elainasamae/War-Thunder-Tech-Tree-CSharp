@@ -9,6 +9,9 @@ import type {
   VehicleType,
 } from './types';
 import { readVehicleDetail } from './detailData';
+import { nameRounds } from './displayNames';
+import { loadSales } from './sales';
+import { addSiteMessages, siteLanguage } from '../shared/site-language';
 
 const cache = new Map<string, Promise<unknown>>();
 export function readJson<T>(file: string): Promise<T> {
@@ -28,9 +31,14 @@ export function readJson<T>(file: string): Promise<T> {
 }
 export const loadCountries = () => readJson<CountriesIndex>('countries.json');
 export const loadNames = () => readJson<NameIndex>('vehicle-names-zh.json');
-export const loadModNames = () => readJson<ModNames>('mod-names-zh.json');
+/** Modification names in the page's language (tools/build-mod-names.mjs), with the weapons and rounds they mention. */
+export const loadModNames = () => readJson<ModNames>(`mod-names-${siteLanguage}.json`).then((names) => {
+  // Here these words name belts; the site also has 穿甲 for penetration.
+  addSiteMessages(names.terms, ['穿甲', '通用', '曳光']);
+  return names;
+});
 export async function loadTree(country: string, type: VehicleType): Promise<TreeData> {
-  const treeRequest = readJson<TreeData>(`${country}-${type}.json`);
+  const treeRequest = Promise.all([readJson<TreeData>(`${country}-${type}.json`), loadSales()]).then(([tree]) => tree);
   if (type !== 'aviation') return treeRequest;
   const [tree, ratings] = await Promise.all([
     treeRequest,
@@ -63,7 +71,7 @@ export async function loadDetail(
   const detailRequest = tab === 'modifications'
     ? readJson<{ vehicles: Record<string, JsonObject> }>(file).then((index) =>
         index.vehicles[vehicle.unit_id] ?? (vehicle.group_id ? index.vehicles[vehicle.group_id] : null) ?? null)
-    : readVehicleDetail(readJson, tab, vehicle.unit_id, file);
+    : readVehicleDetail(readJson, tab, vehicle.unit_id, file).then((detail) => (tab === 'ammunition' ? nameRounds(detail) : detail));
   const dependenciesRequest =
     tab === 'modifications'
       ? readJson<{ vehicles: Record<string, Record<string, string[]>> }>(

@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync, writeFileSync, utimesSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { createRankedTankCatalog, type RankedTank } from '../src/self-host/winrate-vehicles';
+import { createPremiumCatalog, createRankedTankCatalog, type RankedTank } from '../src/self-host/winrate-vehicles';
 import { battleTotals, dateOf, summarize } from '../src/self-host/nation-winrates';
 
 const nations = ['usa', 'germany', 'ussr', 'britain', 'japan', 'china', 'italy', 'france', 'sweden', 'israel'];
@@ -110,4 +110,52 @@ test('a sampled legacy row without observed rank never borrows the current catal
     assert.equal(result.tanks.vehicles[0].br, null);
     assert.equal(result.tanks.vehicles[0].winRate, 0.5);
   }
+});
+
+test('premium vehicles are those for Golden Eagles or in packs, of every class, from 11.7', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'winrate-premium-'));
+  try {
+    const names = join(dir, 'vehicle-names-zh.json');
+    writeFileSync(names, JSON.stringify({ vehicles: { rdf: 'RDF/LT', al_khalid: '阿尔-哈利德-I' } }));
+    for (const nation of nations) writeFileSync(join(dir, nation + '-ground.json'), JSON.stringify({ country_code: nation, vehicles: [] }));
+    const row = (unit_id: string, battle_rating_rb: string, premium_kind: string | null = 'premium') =>
+      ({ unit_id, vehicle: unit_id, battle_rating_rb, premium_kind, tree_section: premium_kind ? 'premium' : 'researchable' });
+    writeFileSync(join(dir, 'usa-ground.json'), JSON.stringify({ country_code: 'usa', vehicles: [
+      row('rdf', '12.7'), row('low', '11.3'), row('event', '12.7', 'special'), row('squad', '12.0', 'squadron'), row('m1', '12.0', null)] }));
+    writeFileSync(join(dir, 'china-ground.json'), JSON.stringify({ country_code: 'china', vehicles: [row('al_khalid', '11.7')] }));
+    const read = createPremiumCatalog(dir);
+    assert.deepEqual([...read().values()].map((v) => [v.id, v.name, v.nation, v.br]), [['rdf', 'RDF/LT', 'usa', 12.7], ['al_khalid', '阿尔-哈利德-I', 'china', 11.7]]);
+    writeFileSync(join(dir, 'china-ground.json'), '{broken');
+    utimesSync(join(dir, 'china-ground.json'), new Date(), new Date(Date.now() + 5000));
+    assert.equal(read().size, 2, 'an incomplete refresh keeps the last list');
+    assert.equal(createPremiumCatalog(undefined)().size, 0);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('premium vehicles count from 11.7, and never twice beside the tank ranking', () => {
+  const teams = {
+    gameMode: 'realistic', statisticGroup: 'tank', roomBattleRating: 12.7, startTime: Date.UTC(2026, 11, 5) / 1000,
+    outcome: { 1: 'victory', 2: 'defeat' },
+    players: [
+      { userId: '1', team: 1, nation: 'ussr', ranks: { t80: 34, khalid: 32, t72: 31, free: 32 } },
+      { userId: '2', team: 2, nation: 'usa', ranks: { rdf: 35, khalid: 32 } },
+    ],
+    sorties: { 1: ['t80', 'khalid', 't72', 'free'], 2: ['rdf', 'khalid'] },
+  } as unknown as Parameters<typeof battleTotals>[0];
+  const premium = new Map(['t80', 'khalid', 'rdf', 't72'].map((id) => [id, tank(id, 12)]));
+  const { totals } = battleTotals(teams, (id) => ['t80', 'khalid', 't72', 'free'].includes(id), 'ground', (id) => premium.has(id))!;
+  const of = (kind: string) => totals.filter((t) => t.kind === kind).map((t) => [t.item, t.wins, t.games]);
+  assert.deepEqual(of('tank'), [['t80', 1, 1]]);
+  // Below 11.7 a premium vehicle does not count, and a tank of 11.7 that is not premium neither.
+  assert.deepEqual(of('premium'), [['khalid', 1, 2], ['rdf', 0, 1]]);
+  assert.deepEqual(of('tank_battles'), [['', 0, 1]]);
+  const summary = summarize(totals, '2026-12', [], Date.UTC(2026, 11, 6), [], 'ground', premium);
+  assert.deepEqual(summary.premiums.vehicles.map((v) => [v.id, v.wins, v.games, v.br]), [['t80', 1, 1, 12.3], ['khalid', 1, 2, 11.7], ['rdf', 0, 1, 12.7]]);
+  assert.deepEqual(summary.tanks.vehicles.map((v) => v.id), ['t80'], 'the tank ranking is as before');
+  // A battle with premium vehicles only is none of the tank ranking.
+  const none = battleTotals(teams, undefined, 'ground', (id) => id === 'rdf')!.totals;
+  assert.equal(none.some((t) => t.kind === 'tank_battles'), false);
+  assert.deepEqual(summarize([], '2026-12', []).premiums.vehicles, []);
 });

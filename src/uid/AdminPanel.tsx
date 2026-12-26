@@ -91,7 +91,7 @@ export default function AdminPanel({
     void fetch('/api/uid/admin', {
       credentials: 'same-origin',
       cache: 'no-store',
-      signal: controller.signal,
+      signal: AbortSignal.any([controller.signal, AbortSignal.timeout(8000)]),
     })
       .then(async (response) => {
         if (!response.ok) throw new Error();
@@ -100,7 +100,7 @@ export default function AdminPanel({
       .then((data) => {
         if (typeof data.signedIn !== 'boolean' || typeof data.canManage !== 'boolean')
           throw new Error();
-        setIdentity({ ...data, canEdit: data.canEdit === true });
+        if (!controller.signal.aborted) setIdentity({ ...data, canEdit: data.canEdit === true });
       })
       .catch(() => {
         if (!controller.signal.aborted) setError('无法确认管理员权限，请重试。');
@@ -139,6 +139,7 @@ export default function AdminPanel({
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || '保存失败，请稍后重试。');
       const [player] = parsePublicList({ Players: [data.player] });
+      if (player.uid !== form.uid.trim()) throw new Error('保存结果尚未确认，内容已保留。可刷新名单确认后再试。');
       onAdded(player);
       reset();
       setSuccess(`UID ${player.uid} 已保存，公开名单已更新。`);

@@ -1,13 +1,13 @@
 {
   "/": {
     "heading": "War Thunder 도구",
-    "title": "War Thunder 도구, 테크 트리 및 전투 데이터",
+    "title": "War Thunder 도구, 연구 트리 및 전투 데이터",
     "description": "WTWIKI의 War Thunder 도구로 차량 연구를 계획하고, 전투 지도와 리플레이를 살펴보고, 승률을 확인하고, 미사일 비행을 시뮬레이션하고, 게임 데이터를 탐색하세요."
   },
   "/tree/": {
-    "heading": "War Thunder 테크 트리 및 연구 계획",
-    "title": "War Thunder 테크 트리 및 연구 포인트 계산기",
-    "description": "국가와 차량 유형별로 War Thunder 테크 트리를 둘러보세요. 연구 경로를 계획하고 차량과 개조에 필요한 연구 포인트와 실버 라이온을 계산합니다."
+    "heading": "War Thunder 연구 트리 및 연구 계획",
+    "title": "War Thunder 연구 트리 및 연구 포인트 계산기",
+    "description": "국가와 차량 유형별로 War Thunder 연구 트리를 둘러보세요. 연구 경로를 계획하고 차량과 개조에 필요한 연구 포인트와 실버 라이온을 계산합니다."
   },
   "/replays/": {
     "heading": "War Thunder 전투 리플레이 검색",

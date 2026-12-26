@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { buildLayout, CARD_HEIGHT, CARD_WIDTH } from '../src/tree/layout';
-import { planResearch, unlockRequirement } from '../src/tree/planner';
+import { canResearch, planResearch, unlockRequirement } from '../src/tree/planner';
 import { availableModes, normalizeMode, performanceMode } from '../src/tree/modes';
 import { planModifications, type PlanMod, type TierRequirements } from '../src/tree/modPlanner';
 import type { CountriesIndex, TreeData } from '../src/tree/types';
@@ -60,9 +60,18 @@ test('tree slots never overlap and retain all folder members at narrow and wide 
   }
 });
 
+test('a folder on the way is passed by a vehicle that can still be researched', () => {
+  const vehicle = (unit_id: string, rank_number: number, rest: object) => ({ unit_id, vehicle: unit_id, rank_number, tree_order: 1, tree_section: 'researchable', research_rp: 100, purchase_sl: 5, ...rest });
+  const tree = { country_code: 'x', vehicle_type: 'helicopter', unlock_requirements: { 1: 1 }, vehicles: [
+    vehicle('hidden', 1, { group_id: 'folder', research_rp: 0, purchase_sl: null }), vehicle('open', 1, { group_id: 'folder', research_rp: 900 }),
+    vehicle('goal', 2, { requirement_id: 'folder' })] } as unknown as Parameters<typeof planResearch>[0];
+  assert.deepEqual(planResearch(tree, tree.vehicles[2]).vehicles.map((v) => v.unit_id), ['open', 'goal']);
+  assert.deepEqual(planResearch(tree, tree.vehicles[2], ['hidden']).vehicles.map((v) => v.unit_id), ['hidden', 'goal'], 'an owner keeps it');
+});
+
 test('every researchable target produces a closed route with valid tier unlocks and totals', () => {
   for (const tree of trees) {
-    for (const target of tree.vehicles.filter((v) => v.tree_section === 'researchable')) {
+    for (const target of tree.vehicles.filter(canResearch)) {
       const route = planResearch(tree, target);
       const ids = new Set(route.vehicles.map((v) => v.unit_id));
       assert.ok(ids.has(target.unit_id));
@@ -79,11 +88,11 @@ test('every researchable target produces a closed route with valid tier unlocks 
         (rank) => rank < target.rank_number,
       )) {
         const available = tree.vehicles.filter(
-          (v) => v.rank_number === rank && v.tree_section === 'researchable',
+          (v) => v.rank_number === rank && canResearch(v),
         ).length;
         assert.ok(
-          route.vehicles.filter((v) => v.rank_number === rank && v.tree_section === 'researchable')
-            .length >= Math.min(available, unlockRequirement(tree.vehicle_type, rank)),
+          route.vehicles.filter((v) => v.rank_number === rank && canResearch(v))
+            .length >= Math.min(available, unlockRequirement(tree.vehicle_type, rank, tree.unlock_requirements)),
           `${target.unit_id}: rank ${rank}`,
         );
       }
@@ -313,7 +322,7 @@ test('naval trees lay out without overlaps, plan with the game rank rules and of
   assert.equal(route.vehicles.at(-1)?.unit_id, iowa.unit_id);
   for (const rank of [1, 2, 3, 4, 5, 6])
     assert.ok(
-      route.vehicles.filter((v) => v.rank_number === rank && v.tree_section === 'researchable')
+      route.vehicles.filter((v) => v.rank_number === rank && canResearch(v))
         .length >= usa.unlock_requirements![rank],
       `rank ${rank}`,
     );

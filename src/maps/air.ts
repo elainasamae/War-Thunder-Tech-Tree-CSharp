@@ -49,7 +49,8 @@ export interface AirSimMap {
  * module gets back per repair step.
  */
 export interface AirfieldHp { minBr: number; maxBr: number | null; runway: number; module: number; restore: number | null }
-export interface AirSimData { source: { commit: string; version?: string }; airfieldHp?: AirfieldHp[]; maps: AirSimMap[] }
+/** `maxBr`: the highest battle rating of the game. */
+export interface AirSimData { source: { commit: string; version?: string }; maxBr?: number; airfieldHp?: AirfieldHp[]; maps: AirSimMap[] }
 
 export const CCRP_LABELS = ['跑道', '油库', '机库', '居民区'];
 /** What losing each module does (the airfield template's damage logic). */
@@ -59,7 +60,7 @@ export const CCRP_EFFECTS = [
   '受损越重，维修越慢（最多 10 倍）',
   '受损越重，整个机场回血越慢（最多 10 倍）',
 ];
-export const ROW_LABELS: Record<number, string> = { 1: '底线', 2: '中段', 3: '前沿' };
+export const ROW_LABELS: Record<number, string> = { 1: '底线', 2: '中线', 3: '前沿' };
 export const ROW_KEYS: AirRow[] = ['far', 'mid', 'near'];
 
 export const tierLabel = (tier: AirTier) =>

@@ -20,7 +20,8 @@ export const unit = (v: Vector): Vector => {
 // lift slope, static margin and controller gains below are model assumptions,
 // not a reconstruction of Gaijin's closed-source flight equations.
 export const ATTITUDE_MODEL = {
-  effectiveWingFraction: 0.15,
+  // 0.087: the lift ceiling official replays show (about 0.58 of the earlier 0.15), 2026-12-17.
+  effectiveWingFraction: 0.087,
   controlWingFraction: 0.05,
   aspectRatio: 2,
   efficiency: 0.75,
@@ -64,6 +65,24 @@ export function attitudeAngles(velocity: Vector, body: Vector) {
     bodyPitch: Math.atan2(forward[1], Math.hypot(forward[0], forward[2])) / DEG,
   };
 }
+// Zero-lift drag as measured in official replays (2026-12-17): CxK x this curve on the caliber area. Fitted to
+// 1,200+ missile tracks; supersonic it matches the earlier curve, below Mach 1.4 the game has more drag.
+const GAME_DRAG: [number, number][] = [
+  [0, 0.34], [0.9, 0.34], [1, 0.42], [1.1, 0.6], [1.25, 0.62], [1.4, 0.59], [1.6, 0.52], [1.875, 0.47],
+  [2.125, 0.426], [2.375, 0.389], [2.625, 0.376], [2.875, 0.36], [3.125, 0.355], [3.375, 0.345], [3.625, 0.34],
+  [3.875, 0.325], [5, 0.32],
+];
+export function gameDragCoefficient(mach: number) {
+  for (let i = 1; i < GAME_DRAG.length; i++)
+    if (mach <= GAME_DRAG[i][0]) {
+      const [a, fa] = GAME_DRAG[i - 1], [b, fb] = GAME_DRAG[i];
+      return fa + ((fb - fa) * (mach - a)) / (b - a);
+    }
+  return GAME_DRAG[GAME_DRAG.length - 1][1];
+}
+// Induced drag in the same replays: 0.0439 L^2 / (q S wingAreaMult sqrt(finsAoaHor)), S the caliber area. It
+// already holds all incidence-dependent drag, so there is no separate crossflow term.
+const INDUCED_DRAG = 0.0439;
 function liftSlope(mach: number) {
   // Smooth, bounded compressibility approximation through the transonic region.
   return (2 * Math.PI) / Math.sqrt(Math.max(0.5, Math.abs(1 - mach * mach)));
@@ -88,17 +107,14 @@ export function aerodynamicForces(
   // at large incidence; broadside drag remains when the body faces across the flow.
   const lift = scale(normal, q * shape.liftArea * slope * Math.max(0, axial));
   const liftMagnitude = Math.hypot(...lift);
-  const cd0 =
-    (mach < 0.8 ? 0.2 : mach < 1.2 ? 0.2 + (mach - 0.8) : 0.3 + 0.3 * Math.exp(-(mach - 1.2))) *
-    (r.CxK ?? 1);
-  const baseDrag = ((q * Math.PI * shape.diameter ** 2) / 4) * cd0;
+  const reference = (Math.PI * shape.diameter ** 2) / 4;
+  const baseDrag = q * reference * gameDragCoefficient(mach) * (r.CxK ?? 1);
   const inducedDrag =
     q > 1e-9
-      ? liftMagnitude ** 2 /
-        (q * shape.liftArea * Math.PI * ATTITUDE_MODEL.aspectRatio * ATTITUDE_MODEL.efficiency)
+      ? (INDUCED_DRAG * liftMagnitude ** 2) /
+        (q * reference * Math.max(r.wingAreaMult ?? 1, 0.1) * Math.sqrt(Math.max(r.finsAoaHor ?? 0.2, 0.01)))
       : 0;
-  const crossflowDrag = q * shape.sideArea * (1 - axial * axial) * 0.1;
-  const drag = baseDrag + inducedDrag + crossflowDrag;
+  const drag = baseDrag + inducedDrag;
   return {
     lift,
     liftMagnitude,
@@ -128,8 +144,10 @@ export function trimDirection(
   const demand = Math.hypot(...normal) * mass;
   if (demand < 1e-8) return flow;
   const aero = aerodynamicForces(r, velocity, flow, density, sound);
+  // Missiles the game limits by angle of attack (limitAoa / aoaMax, the thrust-vectoring dogfight missiles) trim up to it.
+  const autopilot = r.guidance?.selfHomingAutopilot;
   let low = 0,
-    high = ATTITUDE_MODEL.maxTrimAngle;
+    high = autopilot?.limitAoa && autopilot.aoaMax ? (autopilot.aoaMax * Math.PI) / 180 : ATTITUDE_MODEL.maxTrimAngle;
   for (let i = 0; i < 24; i++) {
     const angle = (low + high) / 2;
     const available =

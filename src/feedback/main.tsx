@@ -12,6 +12,8 @@ function FeedbackPage() {
   const [error, setError] = useState('');
   const inFlight = useRef(false);
   const field = useRef<HTMLTextAreaElement>(null);
+  // Spaces and empty lines alone are no message.
+  const empty = !message.trim();
 
   async function submit(event: FormEvent) {
     event.preventDefault();
@@ -53,7 +55,7 @@ function FeedbackPage() {
       {state === 'sent' ? <section className="feedback-panel">
         <p role="status"><CheckCircle2 size={20} aria-hidden="true" />{uiText(" 邮件服务已接收你的反馈。")}</p>
         <button type="button" onClick={() => { setState('editing'); requestAnimationFrame(() => field.current?.focus()); }}>{uiText("再写一条")}</button>
-      </section> : <form className="feedback-panel" onSubmit={submit}>
+      </section> : <form className="feedback-panel" onSubmit={submit} aria-busy={state === 'sending'}>
         <label htmlFor="feedback-content">{uiText("反馈内容")}</label>
         <p id="feedback-note">{uiText("无需登录或填写邮箱。内容将通过 FormSubmit 匿名转发给网站维护者。")}</p>
         <textarea id="feedback-content" ref={field} aria-describedby="feedback-note" required maxLength={4000}
@@ -62,7 +64,7 @@ function FeedbackPage() {
         {uiText(error && <p role="alert">{uiText(error)}</p>)}
         <div className="feedback-actions">
           <span>{uiText(message.length.toLocaleString())} / 4,000</span>
-          <button className="primary-button" type="submit" disabled={state === 'sending'}>
+          <button className="primary-button" type="submit" disabled={empty || state === 'sending'}>
             <Send size={16} aria-hidden="true" />{uiText(state === 'sending' ? '正在发送…' : '匿名发送')}
           </button>
         </div>

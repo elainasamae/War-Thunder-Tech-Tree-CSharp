@@ -14,12 +14,11 @@ export function credentials(input, registering = false) {
   const password = input?.password;
   if (!/^[a-z0-9_]{3,32}$/.test(username))
     throw new ApiError(400, '用户名须为 3–32 位字母、数字或下划线。');
-  if (
-    typeof password !== 'string' ||
-    password.length < (registering ? 10 : 1) ||
-    password.length > 128
-  )
-    throw new ApiError(400, registering ? '密码须为 10–128 个字符。' : '请输入有效密码。');
+  // Registration and password changes use the new policy. Existing passwords still work.
+  if (typeof password !== 'string' || password.length < 1 || password.length > 128)
+    throw new ApiError(400, '请输入有效密码。');
+  if (registering && !/^(?=.*[0-9])(?=.*[\p{Lu}\p{Ll}\p{P}\p{S}]).{7,128}$/u.test(password))
+    throw new ApiError(400, '7–128 位，须含数字，并含大写字母、小写字母或特殊符号中的至少一种。');
   return { username, password };
 }
 export async function hashPassword(password) {

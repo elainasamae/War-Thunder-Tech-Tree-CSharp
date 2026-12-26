@@ -23,3 +23,8 @@ Desktop.ini
 /.vscode/
 __pycache__/
 *.py[cod]
+
+# Local scratch / extracted-resource workdirs
+/tmp/
+/.res-work/
+/.res-camo/

@@ -53,7 +53,9 @@ function ProfileRequest({ nickname }: { nickname: string }) {
   const profile = state.profile;
   const avatar = officialUrl(profile?.avatarUrl, 'avatar');
   const source = officialUrl(profile?.sourceUrl, 'source', nickname) ?? `https://warthunder.com/zh/community/userinfo/?nick=${encodeURIComponent(nickname)}`;
-  const squadron = profile?.squadron;
+  const group = profile?.squadron;
+  const squadron = group && typeof group.tag === 'string' && (group.name == null || typeof group.name === 'string')
+    ? group : null;
   const squadronUrl = officialUrl(squadron?.url, 'squadron');
   const synced = profile && Number.isFinite(Date.parse(profile.fetchedAt)) ? new Date(profile.fetchedAt) : null;
   return (

@@ -1,4 +1,5 @@
 import { chineseSite, dataLanguage, localizedName, uiText } from '../shared/site-language';
+import { closeUp, searchKey } from '../shared/search-key';
 import { StrictMode, useEffect, useMemo, useRef, useState } from 'react';
 import { renderSite } from '../shared/render-site';
 import { VehicleNamesProvider, useVehicleNames } from '../shared/vehicle-display-names';
@@ -6,7 +7,7 @@ import { Film, Maximize2, Search, X } from 'lucide-react';
 import { SiteHeader } from '../shared/SiteHeader';
 import { AirBattleMaps } from './AirBattleMaps';
 import { AirMaps } from './AirMaps';
-import { MapListItem } from './MapListItem';
+import { MapListItem, TextGroups } from './MapListItem';
 import type { AirRatings } from './airReplayMap';
 import type { AirSimData } from './air';
 import { MapView, type Layers, type TrackLine } from './MapView';
@@ -24,6 +25,8 @@ const LAYER_LABELS: [keyof Layers, string][] = [['image', '底图'], ['grid', '�
 function MapsPage() {
   const [data, setData] = useState<GroundData | null>(null);
   const [error, setError] = useState('');
+  const [groundAttempt, setGroundAttempt] = useState(0);
+  const [airAttempt, setAirAttempt] = useState(0);
   const [mapId, setMapId] = useState('');
   const [missionId, setMissionId] = useState('');
   const [difficulty, setDifficulty] = useState<Difficulty>('arcade');
@@ -61,6 +64,8 @@ function MapsPage() {
   });
   const [airBattle, setAirBattle] = useState(false);
   const [airMapId, setAirMapId] = useState(() => initialParams.get('type') === 'air-replay' ? initialParams.get('map') ?? '' : '');
+  // The mission chosen on the air map, or asked for in the address; empty: the map's first with objects.
+  const [airMissionId, setAirMissionId] = useState(() => initialParams.get('type') === 'air-replay' ? (initialParams.get('mission') ?? '').toLowerCase() : '');
   const [air, setAir] = useState<AirSimData | null>(null);
   const [airError, setAirError] = useState('');
   const [airRatings, setAirRatings] = useState<AirRatings | null>();
@@ -83,16 +88,30 @@ function MapsPage() {
   }, [inAirMode]);
 
   useEffect(() => {
-    fetch('/maps/ground.json')
+    const controller = new AbortController();
+    setError('');
+    fetch('/maps/ground.json', { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(30000)]) })
       .then((r) => { if (!r.ok) throw Error('地图数据加载失败'); return r.json(); })
       .then((d: GroundData) => {
-        const selection = resolveSelection(d, new URLSearchParams(location.search));
+        if (controller.signal.aborted) return;
+        if (!d?.source || !Array.isArray(d.maps) || !d.maps.length || d.maps.some(m =>
+          !m?.name || !Array.isArray(m.tankMap) || !Array.isArray(m.missions) || !m.missions.length ||
+          m.missions.some(task => !task?.mode || !DIFFICULTIES.some(key => task.variants?.[key]) ||
+            DIFFICULTIES.some(key => {
+              const v = task.variants[key];
+              return v && (!v.area || !Array.isArray(v.spawns) || !Array.isArray(v.captures));
+            })))) throw Error();
+        const selection = resolveSelection(d, initialParams);
         setData(d);
         setMapId(selection.map?.id ?? '');
         setMissionId(selection.mission?.id ?? '');
         setDifficulty(selection.difficulty);
       })
-      .catch((e) => setError(e.message));
+      .catch(() => { if (!controller.signal.aborted) setError('地图数据加载失败'); });
+    return () => controller.abort();
+  }, [groundAttempt, initialParams]);
+
+  useEffect(() => {
     fetch('/api/maps/battle-ratings')
       .then((r) => (r.ok ? r.json() : null))
       .then((r: MapRatings | null) => setRatings(r?.maps ? r : null))
@@ -103,21 +122,43 @@ function MapsPage() {
       .catch(() => setGameRatings(null));
   }, []);
 
+  const pendingTracks = useRef<AbortController | null>(null);
+  useEffect(() => () => pendingTracks.current?.abort(), []);
+  function cancelTracks() {
+    pendingTracks.current?.abort();
+    pendingTracks.current = null;
+    setTrackState({});
+  }
+  function switchKind(next: typeof kind) {
+    if (next === kind) return;
+    cancelTracks();
+    sharedReplayStarted.current = true;
+    setKind(next);
+  }
   async function loadTracks(input: string, wantedPlayer?: string, wantedAirMap?: string) {
     if (!input.trim()) return;
+    pendingTracks.current?.abort();
+    const controller = new AbortController();
+    const { signal } = controller;
+    pendingTracks.current = controller;
     setTrackState({ loading: true });
     try {
-      const progress = (parts: number) => setTrackState({ loading: true, parts });
-      let result = await fetchReplayTracks(input, progress, kind === 'air-replay');
+      const progress = (parts: number) => { if (!signal.aborted) setTrackState({ loading: true, parts }); };
+      let result = await fetchReplayTracks(input, progress, kind === 'air-replay', signal);
+      if (signal.aborted) return;
       const target = data && findReplayMission(data, result);
       const airborne = result.battleKind === 'air' || (!result.battleKind &&
         target?.mission.id !== result.mission && result.players.some(p => p.lives.some(l => l.kind)) &&
         result.players.every(p => p.lives.every(l => l.kind)));
-      if (airborne && kind !== 'air-replay' && (!result.missileDetailsVersion || !result.groundUnits)) result = await fetchReplayTracks(input, progress, true);
+      if (airborne && kind !== 'air-replay' && (!result.missileDetailsVersion || !result.groundUnits)) result = await fetchReplayTracks(input, progress, true, signal);
+      if (signal.aborted) return;
       if (!result.players.length) throw Error('这场回放中没有读到载具的走线。');
       if (!airborne && !target) throw Error('暂未收录这场回放的战场地图。');
       setAirBattle(airborne);
-      if (airborne) setAirMapId(wantedAirMap ?? '');
+      if (airborne) {
+        setAirMapId(wantedAirMap ?? '');
+        if (!wantedAirMap) setAirMissionId('');
+      }
       setKind(airborne ? 'air-replay' : 'ground');
       setTracks(result);
       setTimeMs(result.durationMs);
@@ -132,7 +173,9 @@ function MapsPage() {
       setPlayerSlot((result.players.find((p) => p.name.toLowerCase() === wanted) ?? result.players[0]).slot);
       setTrackState({});
     } catch (e) {
-      setTrackState({ error: (e as Error).message });
+      if (!signal.aborted) setTrackState({ error: (e as Error).message });
+    } finally {
+      if (pendingTracks.current === controller) pendingTracks.current = null;
     }
   }
   const sharedReplayStarted = useRef(false);
@@ -153,12 +196,19 @@ function MapsPage() {
   const labels = useMemo(() => (map ? missionLabels(map.missions, dataLanguage) : []), [map]);
 
   useEffect(() => {
-    if (kind === 'ground' || air) return;
-    fetch('/maps/air-sim.json')
+    if (!inAirMode || air) return;
+    const controller = new AbortController();
+    setAirError('');
+    fetch('/maps/air-sim.json', { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(30000)]) })
       .then((r) => { if (!r.ok) throw Error('全真空战地图数据加载失败'); return r.json(); })
-      .then((d: AirSimData) => setAir(d))
-      .catch((e) => setAirError(e.message));
-  }, [kind, air]);
+      .then((d: AirSimData) => {
+        if (typeof d?.source?.commit !== 'string' || !Array.isArray(d.maps) || !d.maps.length || d.maps.some(m => !m?.name || !m.grid ||
+          !Array.isArray(m.map) || !Array.isArray(m.tiers) || !Array.isArray(m.airfields) || !Array.isArray(m.carriers))) throw Error();
+        if (!controller.signal.aborted) setAir(d);
+      })
+      .catch(() => { if (!controller.signal.aborted) setAirError('全真空战地图数据加载失败'); });
+    return () => controller.abort();
+  }, [inAirMode, air, airAttempt]);
 
   useEffect(() => {
     if (!map || !mission || kind === 'air') return;
@@ -172,6 +222,7 @@ function MapsPage() {
       url.searchParams.set('type', 'air-replay');
       for (const key of ['map','mission','d','br']) url.searchParams.delete(key);
       if (airMapId) url.searchParams.set('map', airMapId);
+      if (airMissionId) url.searchParams.set('mission', airMissionId);
     }
     const player = (kind === 'air-replay') === airBattle ? tracks?.players.find((p) => p.slot === playerSlot) : undefined;
     if (tracks && player) {
@@ -182,7 +233,7 @@ function MapsPage() {
       url.searchParams.delete('player');
     }
     history.replaceState(null, '', url);
-  }, [map, mission, difficulty, tracks, playerSlot, kind, airMapId]);
+  }, [map, mission, difficulty, tracks, playerSlot, kind, airMapId, airMissionId]);
 
   function selectMap(next: GroundMap) {
     setMapId(next.id);
@@ -192,14 +243,14 @@ function MapsPage() {
     if (!same.variants[difficulty]) setDifficulty(DIFFICULTIES.find((d) => same.variants[d]) ?? 'arcade');
   }
 
-  const term = query.trim().toLowerCase();
+  const term = searchKey(query);
   const ranges = useMemo(() => new Map(data?.maps.map((m) => {
     const range = mapRange(gameRatings ?? null, ratings ?? null, m, difficulty);
     if (!range) return [m.id, undefined] as const;
     const source = range.source === 'game' ? '游戏内地图偏好' : `近 ${ratings!.window_days} 天 · ${range.n} 场回放`;
     return [m.id, { label: formatRange(range), source, title: `${DIFFICULTY_LABELS[difficulty]}对局权重 · ${source}` }] as const;
   })), [data, gameRatings, ratings, difficulty]);
-  const visible = data?.maps.filter((m) => !term || m.name.zh.toLowerCase().includes(term) || m.name.en.toLowerCase().includes(term) || m.id.includes(term)) ?? [];
+  const visible = data?.maps.filter((m) => !term || [m.name.zh, m.name.en, m.id].some((name) => searchKey(name).includes(term))) ?? [];
   const selectedRange = ranges.get(mapId);
   const observations = map && mapRating(ratings ?? null, map, difficulty);
   const rangeDetail = selectedRange?.source ?? (ratings === undefined || gameRatings === undefined ? '正在加载权重数据…'
@@ -297,6 +348,7 @@ function MapsPage() {
     [player, kills],
   );
 
+  const groundError = <div role="alert" className="maps-empty">{uiText(error)}<button onClick={() => setGroundAttempt(n => n + 1)}>{uiText('重试')}</button></div>;
   const replayForm = <>
     <form
       className="maps-replay"
@@ -311,7 +363,7 @@ function MapsPage() {
         aria-label={uiText("回放链接")}
         placeholder={uiText("粘贴回放链接（warthunder.com/…/replay/…）或输入回放编号")}
         value={replayInput}
-        onChange={(e) => setReplayInput(e.target.value)}
+        onChange={(e) => { cancelTracks(); setReplayInput(e.target.value); }}
       />
       <button type="submit" className="maps-primary" disabled={trackState.loading || !data || !replayInput.trim()}>
         {uiText(trackState.loading ? '解析中…' : '查看走线')}
@@ -327,7 +379,7 @@ function MapsPage() {
             <input type="checkbox" checked={shown.allies} onChange={(e) => setShown((s) => ({ ...s, allies: e.target.checked }))} />{uiText("队友")}</label>
           <label className="maps-replay-toggle" title={uiText("显示对方队伍的玩家走线")}>
             <input type="checkbox" checked={shown.enemies} onChange={(e) => setShown((s) => ({ ...s, enemies: e.target.checked }))} />{uiText("敌方")}</label>
-          <button type="button" aria-label={uiText("清除走线")} title={uiText("清除走线")} onClick={() => { setTracks(null); setPlayerSlot(null); setReplayInput(''); }}>
+          <button type="button" aria-label={uiText("清除走线")} title={uiText("清除走线")} onClick={() => { cancelTracks(); setTracks(null); setPlayerSlot(null); setReplayInput(''); }}>
             <X size={15} />
           </button>
         </>
@@ -345,9 +397,9 @@ function MapsPage() {
           <span className="maps-eyebrow">BATTLE MAPS // {uiText(kind === 'air' ? 'AIR SIMULATOR' : kind === 'air-replay' ? 'AIR REPLAY' : 'GROUND')}</span>
           <h1>{uiText("战场地图")}</h1>
           <div className="maps-segment maps-kind" role="group" aria-label={uiText("战斗类型")}>
-            <button type="button" aria-pressed={kind === 'ground'} onClick={() => setKind('ground')}>{uiText("陆战")}</button>
-            <button type="button" aria-pressed={kind === 'air-replay'} onClick={() => setKind('air-replay')}>{uiText("空战回放")}</button>
-            <button type="button" aria-pressed={kind === 'air'} onClick={() => setKind('air')}>{uiText("全真空战")}</button>
+            <button type="button" aria-pressed={kind === 'ground'} onClick={() => switchKind('ground')}>{uiText("陆战")}</button>
+            <button type="button" aria-pressed={kind === 'air-replay'} onClick={() => switchKind('air-replay')}>{uiText("空战回放")}</button>
+            <button type="button" aria-pressed={kind === 'air'} onClick={() => switchKind('air')}>{uiText("全真空战")}</button>
           </div>
           <p>
             {uiText(kind === 'air'
@@ -356,12 +408,12 @@ function MapsPage() {
           </p>
         </div>
         {kind === 'air-replay' ? (
-          <AirBattleMaps ratings={airRatings} mapId={airMapId} onSelect={setAirMapId} form={<>{replayForm}{uiText(error && <p role="alert">{uiText(error)}</p>)}</>}
+          <AirBattleMaps ratings={airRatings} mapId={airMapId} onSelect={(id) => { setAirMapId(id); setAirMissionId(''); }} mission={airMissionId} onMission={setAirMissionId} form={<>{replayForm}{error && groundError}</>}
             replay={airHere && tracks && player ? { tracks, slot: player.slot, timeMs, onTime: setTimeMs, air, ground: data, lines: [...others, ...lines], marks } : null} />
         ) : kind === 'air' ? (
-          airError ? <div role="alert" className="maps-empty">{uiText(airError)}</div> : air ? <AirMaps data={air} ratings={airRatings} /> : <div role="status" className="maps-empty">{uiText("正在加载全真空战地图…")}</div>
-        ) : error ? <div role="alert" className="maps-empty">{uiText(error)}</div> : !data || !map || !mission || !variant || !level ? <div role="status" className="maps-empty">{uiText("正在加载地图数据…")}</div> : (
-          <div className="maps-layout">
+          airError ? <div role="alert" className="maps-empty">{uiText(airError)}<button onClick={() => setAirAttempt(n => n + 1)}>{uiText("重试")}</button></div> : air ? <AirMaps data={air} ratings={airRatings} /> : <div role="status" className="maps-empty">{uiText("正在加载全真空战地图…")}</div>
+        ) : error ? groundError : !data || !map || !mission || !variant || !level ? <div role="status" className="maps-empty">{uiText("正在加载地图数据…")}</div> : (
+          <div className="maps-layout maps-ground-layout">
             <aside className="maps-list" aria-label={uiText("地图列表")}>
               <label className="maps-search">
                 <Search size={15} aria-hidden="true" />
@@ -372,7 +424,7 @@ function MapsPage() {
               </select>
               <nav className="maps-items">
                 {visible.map((m) => (
-                  <MapListItem key={m.id} name={m.name} image={m.image} selected={m.id === map.id}
+                  <MapListItem key={m.id} name={m.name} selected={m.id === map.id}
                     rating={ranges.get(m.id)} onSelect={() => selectMap(m)} />
                 ))}
                 {!visible.length && <p className="maps-muted">{uiText("没有匹配的地图")}</p>}
@@ -430,13 +482,13 @@ function MapsPage() {
 
             <section className="maps-panel" aria-label={uiText("地图信息")}>
               <h2>{localizedName(map.name)}</h2>
-              <p className="maps-sub">{chineseSite && <>{map.name.en} · </>}{uiText(labels[map.missions.indexOf(mission)])} · {uiText(DIFFICULTY_LABELS[difficulty])}</p>
+              <p className="maps-sub"><TextGroups text={`${uiText(labels[map.missions.indexOf(mission)])} · ${uiText(DIFFICULTY_LABELS[difficulty])}`} /></p>
               <dl className="maps-facts">
-                <div><dt>{uiText(`${DIFFICULTY_LABELS[difficulty]}对局权重`)}</dt><dd>{uiText(selectedRange?.label)}{uiText(selectedRange && ' · ')}{uiText(rangeDetail)}</dd></div>
-                <div><dt>{uiText("战场范围")}</dt><dd>{Math.round(variant.area.w)} × {Math.round(variant.area.h)}{uiText(" 米")}</dd></div>
+                <div><dt>{uiText(`${DIFFICULTY_LABELS[difficulty]}对局权重`)}</dt><dd><TextGroups text={(selectedRange ? uiText(selectedRange.label) + ' · ' : '') + uiText(rangeDetail)} /></dd></div>
+                <div><dt>{uiText("战场范围")}</dt><dd><TextGroups text={`${Math.round(variant.area.w)} × ${Math.round(variant.area.h)}${uiText(" 米")}`} /></dd></div>
                 <div><dt>{uiText("网格边长")}</dt><dd>{Math.round(variant.area.w / 10)}{uiText(" 米")}</dd></div>
-                {spawnGap !== undefined && <div><dt>{uiText("双方出生点最近")}</dt><dd>{uiText((spawnGap / 1000).toFixed(2))}{uiText(" 公里")}</dd></div>}
-                <div><dt>{uiText("底图")}</dt><dd>{uiText(level.image ? '游戏战术地图' : '暂无，仅显示网格')}</dd></div>
+                {spawnGap !== undefined && <div><dt>{uiText("双方出生点最近")}</dt><dd><TextGroups text={uiText((spawnGap / 1000).toFixed(2)) + uiText(" 公里")} /></dd></div>}
+                <div><dt>{uiText("底图")}</dt><dd><TextGroups text={uiText(level.image ? '游戏战术地图' : '暂无，仅显示网格')} /></dd></div>
               </dl>
               {tracksHere && player && (
                 <>
@@ -536,7 +588,7 @@ function MapsPage() {
                 <li><i className="lg-team-2" />{uiText("队伍 2")}</li>
                 <li><i className="lg-outside" />{uiText("战场外")}</li>
               </ul>
-              <p className="maps-note">{uiText("战场范围、据点与出生点取自游戏任务文件（")}{uiText(data.source.version ? `版本 ${data.source.version}` : '拆包数据')}{uiText("），与游戏内简报地图一致；匹配时实际出现哪些模式由服务器决定。 底图为游戏内战术地图，版权归 Gaijin Entertainment 所有。")}</p>
+              <p className="maps-note">{uiText("战场范围、据点与出生点取自游戏任务文件（")}{uiText(data.source.version ? `版本 ${data.source.version}` : '拆包数据')}{closeUp(uiText("），与游戏内简报地图一致；匹配时实际出现哪些模式由服务器决定。 底图为游戏内战术地图，版权归 Gaijin Entertainment 所有。"))}</p>
             </section>
           </div>
         )}

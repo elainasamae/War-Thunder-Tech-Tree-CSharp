@@ -7,7 +7,8 @@ import { customLoadoutBattleZone } from './customLoadoutBattleZone';
 import { customLoadoutBase } from './customLoadoutBase';
 import { customLoadoutDetail } from './customLoadoutDetails';
 import { labels } from './detailNames';
-import { formatLoadoutParameter } from './loadoutParameterDisplay';
+import { chineseWeapon } from './displayNames';
+import { formatLoadoutParameter, visibleLoadoutParameters } from './loadoutParameterDisplay';
 import { releaseMachBySlot, releaseSpeedDetails } from './releaseLimits';
 import { loadoutName } from './loadoutNames';
 import { useTouchDetails } from '../shared/touchDetails';
@@ -16,7 +17,7 @@ import type { CustomLoadoutData, CustomLoadoutOption, CustomLoadoutReference, Cu
 import './customLoadout.css';
 
 const kg = (value: number | null | undefined) => value == null ? '—' : `${value.toLocaleString('zh-CN', { maximumFractionDigits: 1 })} kg`;
-const optionName = (option: CustomLoadoutOption | undefined, chinese: boolean) => option ? (chinese && option.name_zh || option.name) : '不挂载';
+const optionName = (option: CustomLoadoutOption | undefined, chinese: boolean) => option ? (chinese ? chineseWeapon(option.name_zh || option.name) : option.name) : '不挂载';
 const damageNumber = (value: number) => value.toLocaleString('zh-CN', { maximumFractionDigits: 2 });
 const baseStatusText = { sufficient: '预计可摧毁', insufficient: '伤害不足', unknown: '待确认' } as const;
 type Proposal = ReturnType<typeof previewCustomLoadoutSelection>;
@@ -47,8 +48,8 @@ function LoadoutDetails({ active, detail, chinese, fixed, onClose }: {
     };
   }, [active.anchor]);
   const option = active.option;
-  const parameters = Array.isArray(detail?.parameters) ? detail.parameters.filter((entry): entry is JsonObject =>
-    entry !== null && typeof entry === 'object' && !Array.isArray(entry)) : [];
+  const parameters = visibleLoadoutParameters(Array.isArray(detail?.parameters) ? detail.parameters.filter((entry): entry is JsonObject =>
+    entry !== null && typeof entry === 'object' && !Array.isArray(entry)) : []);
   const source = detail?.game_parameter_source;
   const projectile = source && typeof source === 'object' && !Array.isArray(source) ? source : null;
   const rows: [string, string][] = [

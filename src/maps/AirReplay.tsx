@@ -54,12 +54,12 @@ function pathTo(points: number[], end = points.length) {
   return path;
 }
 
-export function AirReplay({ tracks, slot, timeMs, onTime, air, ground, lines, marks, gameMap, layers, fields, showGround, targetKinds, ratingPanel }: {
+export function AirReplay({ tracks, slot, timeMs, onTime, air, ground, lines, marks, gameMap, layers, fields, showGround, targetKinds, ratingPanel, blueTeam }: {
   tracks: ReplayTracks; slot: number; timeMs: number; onTime: (time: number) => void;
   air: AirSimData | null; ground: GroundData | null; lines: TrackLine[]; marks: TimelineMark[];
   gameMap?: AirBattleMap; layers: Layers;
   fields: AirMarker[]; showGround: boolean; targetKinds?: Record<string,string>;
-  ratingPanel: ReactNode;
+  ratingPanel: ReactNode; blueTeam: 1 | 2;
 }) {
   const [scope, setScope] = useState<MissileFilter>('all');
   // Missile IDs are numeric. Airfield and ground-marker keys are strings.
@@ -132,9 +132,9 @@ export function AirReplay({ tracks, slot, timeMs, onTime, air, ground, lines, ma
         <span className="maps-muted" aria-live="polite">{uiText("已选 ")}{filtered.length}{uiText(" 枚 · 飞行中 ")}{filtered.filter(m => m.start <= tick && tick < m.end).length}{uiText(" 枚")}</span>
       </div>
       <MapView variant={frame.variant} level={frame.level} fit={frame.fit} title={uiText(`${frame.name} 空战回放俯视图`)}
-        tracks={lines} layers={layers} maxZoom={64} foreground={draw} corner={details}
+        airReplay tracks={lines} layers={layers} maxZoom={64} foreground={draw} corner={details}
         onBackgroundClick={()=>setSelection(null)}
-        extra={(_,pixel,zoom)=><AirMapObjects pixel={pixel} zoom={zoom} markers={[...fields,...groundMarkers]}
+        extra={(_,pixel,zoom)=><AirMapObjects blueTeam={blueTeam} pixel={pixel} zoom={zoom} markers={[...fields,...groundMarkers]}
           selected={typeof selection==='string' ? selection : null} onSelect={setSelection}/>}>
         <TrackTimeline durationMs={tracks.durationMs} timeMs={timeMs} onTime={onTime} marks={marks} />
       </MapView>
@@ -143,7 +143,7 @@ export function AirReplay({ tracks, slot, timeMs, onTime, air, ground, lines, ma
     <aside className="maps-panel">
       <h2>{uiText(frame.name)}</h2>
       <p className="maps-sub">{tracks.players.length}{uiText(" 名玩家 · ")}{uiText(formatClock(tracks.durationMs))}{uiText(!frame.level.image && ' · 坐标网格底图')}</p>
-      {showGround && <p className="maps-muted" aria-live="off">{uiText(tracks.groundUnits ? `${bombingBaseSummary(groundMarkers)}当前地面目标 ${groundMarkers.length} 个 · 本场共记录 ${tracks.groundUnits.length} 个` : '这份回放未提供地面单位记录。')}</p>}
+      {showGround && <p className="maps-muted" aria-live="off">{uiText(tracks.groundUnits ? `${bombingBaseSummary(groundMarkers,blueTeam)}当前地面目标 ${groundMarkers.length} 个 · 本场共记录 ${tracks.groundUnits.length} 个` : '这份回放未提供地面单位记录。')}</p>}
       <h3>{uiText("导弹图例")}</h3>
       <ul className="maps-missile-legend">{(Object.keys(LEGEND) as Relation[]).filter(s => s !== 'unknown' || filtered.some(m => m.side === s)).map(s => <li key={s}><i className={`maps-missile is-${s}`}/>{uiText(LEGEND[s])}</li>)}</ul>
       <h3>{uiText("发射记录")}</h3>

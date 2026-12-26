@@ -1,9 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { createTreeImageHandler, inlineSvgStyles, parseTreeImageQuery } from '../src/self-host/tree-image';
+import { cardPrice, createTreeImageHandler, inlineSvgStyles, parseTreeImageQuery } from '../src/self-host/tree-image';
+import { activeSales, setSales, type Sales } from '../src/tree/sales';
+import storePacks from '../src/tree/storePacks.json';
+import type { Vehicle } from '../src/tree/types';
 
 const countries = ['usa', 'germany'];
 // 1 × 1 PNG standing in for the encyclopedia pictures.
@@ -73,4 +76,49 @@ test('missing data is reported, not thrown', async () => {
   const response = await handler(new Request('https://wtwiki.pw/api/tree/image'));
   assert.equal(response.status, 503);
   assert.equal((await response.json()).code, 'DATA_UNAVAILABLE');
+});
+
+const seconds = Math.floor(Date.now() / 1000);
+const sales = (change: Partial<Sales>): Sales => ({ checked: seconds, packs: {}, units: {}, all: null, ...change });
+const half = { percent: 50, start: seconds - 60, end: seconds + 3600, sl: true, ge: true, squadron: false, except: [] };
+
+test('cards of the image ask the same prices as the page, also during a sale', () => {
+  const car = (change: object) => ({ unit_id: 'x', tree_section: 'researchable', premium_kind: null, purchase_sl: 1_100_000, ...change }) as unknown as Vehicle;
+  const premium = car({ tree_section: 'premium', premium_kind: 'premium', purchase_sl: null, purchase_ge: 9270 });
+  const pack = car({ unit_id: storePacks.units['12205'][0], tree_section: 'premium', premium_kind: 'premium', purchase_sl: null });
+  setSales(null);
+  assert.deepEqual([cardPrice(car({}))?.value, cardPrice(premium)?.value, cardPrice(pack)?.value], ['1,100,000', '9,270', '$' + storePacks.prices['12205'].toFixed(2)]);
+  assert.equal(cardPrice(car({ tree_section: 'premium', premium_kind: 'special', purchase_sl: null })), null);
+  setSales(sales({ all: half, packs: { 12205: [50, seconds + 60] } }));
+  assert.deepEqual(cardPrice(car({})), { icon: 'sl', value: '550,000', was: '1,100,000', numbers: { now: 550_000, full: 1_100_000 } });
+  assert.deepEqual([cardPrice(premium)?.was, cardPrice(premium)?.value, cardPrice(premium)?.icon], ['9,270', '4,635', 'ge']);
+  assert.equal(cardPrice(pack)?.was, '$' + storePacks.prices['12205'].toFixed(2));
+  assert.equal(cardPrice(car({ premium_kind: 'squadron' }))?.was, undefined);
+  setSales(null);
+});
+
+test('only offers that run now count', () => {
+  const file = sales({ packs: { 1: [50, seconds + 9], 2: [50, seconds - 9], 3: [50, 0] }, units: { a: [30, seconds - 9, seconds + 9, 7, 10], b: [30, seconds + 5, seconds + 9, 7, 10] }, all: { ...half, end: seconds - 1 } });
+  const now = activeSales(file, seconds);
+  assert.deepEqual([Object.keys(now.packs), Object.keys(now.units), now.all], [['1', '3'], ['a'], null]);
+});
+
+test('a new sale draws a new picture; a new check of the same sale does not', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'wt-tree-image-'));
+  try {
+    const salesFile = join(dir, 'sales.json');
+    const handler = createTreeImageHandler({ dataDir: 'Data', fontDirs: ['artifacts/fonts'], pictureDir: dir, salesFile, fetcher: (async () => new Response(png)) as typeof fetch });
+    const get = async () => (await handler(new Request('https://wtwiki.pw/api/tree/image?country=usa&type=helicopter&scale=1'))).headers.get('X-Cache');
+    // Without the file, or with a broken one, the regular prices are drawn.
+    assert.deepEqual([await get(), await get()], ['MISS', 'HIT']);
+    writeFileSync(salesFile, '{');
+    assert.equal(await get(), 'HIT');
+    writeFileSync(salesFile, JSON.stringify(sales({ all: half })));
+    assert.deepEqual([await get(), await get()], ['MISS', 'HIT']);
+    writeFileSync(salesFile, JSON.stringify(sales({ all: half, checked: seconds + 1800 })));
+    assert.equal(await get(), 'HIT');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+    setSales(null);
+  }
 });

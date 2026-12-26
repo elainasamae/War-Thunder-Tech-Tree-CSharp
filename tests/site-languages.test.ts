@@ -5,10 +5,12 @@ import publicPages from '../src/shared/public-pages.json';
 import siteTitles from '../src/shared/site-titles.json';
 import { matchSiteLanguage, prefixedLocales, splitLanguagePath } from '../src/shared/site-locales';
 import { resolveSiteLanguage } from '../src/shared/site-language';
+import { labels, penetrationTitles } from '../src/tree/detailNames';
 
 const messages = (code: string) =>
   JSON.parse(readFileSync(new URL(`../src/shared/site-messages.${code}.json`, import.meta.url), 'utf8')) as Record<string, string>;
-const placeholders = (text: string) => (text.match(/\{\d+\}/g) ?? []).sort().join();
+// Each slot once: a language may repeat one, as in "{0} {0:battle|battles}".
+const placeholders = (text: string) => [...new Set([...text.matchAll(/\{(\d+)[:}]/g)].map((match) => match[1]))].sort().join();
 
 test('browser languages pick the closest supported site language', () => {
   assert.equal(matchSiteLanguage('zh-CN'), 'zh');
@@ -47,6 +49,14 @@ test('every language translates every interface string and keeps its placeholder
       assert.equal(placeholders(text), placeholders(source), `${code}: placeholders in ${source}`);
       if (code !== 'zh-TW' && code !== 'ja') assert.doesNotMatch(text, /\p{Script=Han}/u, `${code}: Chinese left in ${source}`);
     }
+  }
+});
+
+test('penetration headings are whole phrases with a translation in every language', () => {
+  for (const [mechanism, title] of Object.entries(penetrationTitles)) {
+    assert.ok(labels[mechanism], mechanism);
+    assert.equal(title.match(/穿深/gu)?.length, 1, title);
+    for (const { code } of prefixedLocales) assert.ok(messages(code)[title], `${code}: ${title}`);
   }
 });
 

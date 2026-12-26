@@ -4,149 +4,176 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
-.home-page {
-  min-height: 100dvh;
-  color: var(--text);
-  /* Transparent so the shared map grid shows; a faint amber glow marks the top corner. */
-  background: radial-gradient(ellipse at 0 0, var(--accent-soft), transparent 55%);
+.home-page { min-height: 100dvh; color: var(--text); --home-up: #c92f27; --home-down: #16834f; }
+.home-page.green-up { --home-up: #16834f; --home-down: #c92f27; }
+:root[data-theme='dark'] .home-page { --home-up: #ff7a70; --home-down: #4cc98a; }
+:root[data-theme='dark'] .home-page.green-up { --home-up: #4cc98a; --home-down: #ff7a70; }
+.home-page .up { color: var(--home-up); }
+.home-page .down { color: var(--home-down); }
+.home-main { max-width: 1480px; margin: 0 auto; padding: 24px 30px 90px; }
+/* Figures of one width in the lists, not in names: they widen the hyphen in "T-80U-E1". */
+.home-tile > :not(h2) { font-variant-numeric: tabular-nums; }
+.home-tile li span { font-variant-numeric: normal; }
+.home-main ul, .home-main ol { margin: 0; padding: 0; list-style: none; }
+.home-main a { color: inherit; text-decoration: none; }
+.home-main a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 10px; }
+.home-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-bottom: 18px; }
+.home-heading h1 { margin: 0; font-size: 32px; line-height: 1.25; }
+.home-main .home-source { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 16px; border-radius: 10px; background: var(--tile); font-size: 14px; font-weight: 600; }
+.home-main .home-source:hover { background: var(--surface-hover); }
+
+.home-board { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
+.home-tile { display: flex; flex-direction: column; min-width: 0; padding: 14px 18px 16px; border-radius: 18px; background: var(--tile); }
+.home-tile h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin: 0; font-size: 16px; font-weight: 650; line-height: 1.5; }
+.home-tile h2 a { display: inline-flex; align-items: center; gap: 8px; }
+.home-tile h2 a:hover { color: var(--accent); }
+.home-tile h2 svg { flex: none; color: var(--text-secondary); }
+.home-tile h2 small { color: var(--text-secondary); font-size: 12.5px; font-weight: 500; }
+.home-tile-text { margin: 8px 0 0; color: var(--text-secondary); font-size: 14px; line-height: 1.6; }
+.home-market { grid-column: span 7; min-height: 280px; }
+.home-gainers { grid-column: span 5; }
+.home-tree, .home-winrates, .home-vehicles { grid-column: span 4; min-height: 318px; }
+
+.home-index { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; }
+.home-index strong { font-size: 42px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
+.home-index > span { font-size: 14px; font-weight: 600; }
+.home-index p { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 0 0 0 auto; color: var(--text-secondary); font-size: 14px; font-weight: 600; }
+.home-index-chart { flex: 1; min-height: 130px; margin-top: 6px; color: var(--accent); overflow: hidden; }
+.home-index-chart svg { display: block; }
+.home-index-chart line { stroke: var(--line); }
+.home-index-chart text { fill: var(--muted); font-size: 11.5px; }
+
+/* The widest change sets the last column of every row. */
+.home-gainers ul { display: grid; grid-template-columns: 42px minmax(0, 1fr) 62px minmax(82px, max-content); grid-auto-rows: minmax(42px, 1fr); flex: 1; column-gap: 11px; margin-top: 4px; }
+.home-gainers li, .home-gainers li a { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; }
+.home-gainers li + li { border-top: 1px solid var(--line); }
+.home-gainers li a { align-items: center; }
+.home-gainers li a:hover span, .home-vehicles li a:hover span { color: var(--accent); }
+.home-gainers img { width: 42px; height: 27px; border-radius: 6px; object-fit: cover; background: #8a8a92; }
+.home-gainers span { overflow: hidden; font-size: 13.5px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.home-spark { display: block; width: 62px; height: 20px; }
+.home-gainers b { font-size: 13.5px; font-weight: 650; text-align: right; }
+
+.home-nations { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: 1fr; flex: 1; gap: 8px; }
+.home-main .home-nations { margin-top: 10px; }
+.home-nations a, .home-branches a { display: grid; place-items: center; place-content: center; gap: 6px; height: 100%; min-height: 48px; padding: 6px 2px; border-radius: 12px; background: var(--raise); }
+.home-nations a:hover, .home-branches a:hover { box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--accent); }
+/* The nation that the branches below lead to; the first one for the fleets that this nation has not. */
+.home-nations a[aria-current], .home-nations:has(+ .home-branches [data-other]:is(:hover, :focus-visible)) li:first-child a { background: var(--accent-soft); box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--accent); }
+.home-nations:has(+ .home-branches [data-other]:is(:hover, :focus-visible)) a[aria-current] { background: var(--raise); box-shadow: none; color: inherit; }
+.home-nations img { width: 34px; height: 23px; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12)); }
+.home-nations span { max-width: 100%; font-size: 12px; font-weight: 500; line-height: 1.25; text-align: center; overflow-wrap: anywhere; hyphens: auto; }
+.home-branches { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.home-main .home-branches { margin-top: 8px; }
+.home-branches a { color: var(--text-secondary); }
+
+.home-winrates ol { display: grid; grid-template-columns: fit-content(130px) minmax(0, 1fr) max-content; grid-auto-rows: minmax(24px, 1fr); flex: 1; column-gap: 12px; margin-top: 8px; }
+.home-winrates li { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: center; font-size: 13px; }
+.home-winrates li > i { height: 9px; }
+.home-winrates li > i > i { display: block; height: 100%; border-radius: 5px; background: light-dark(#bdbdc4, #55565f); }
+.home-winrates .first > i > i { background: var(--accent); }
+.home-winrates b { font-weight: 600; text-align: right; }
+.home-winrates .first b { color: var(--accent); }
+
+/* Vehicles by win rate, as many rows as the nations beside them: picture, name, battle rating, win rate. */
+.home-vehicles ol { display: grid; grid-template-columns: 50px minmax(0, 1fr) max-content max-content; grid-auto-rows: minmax(24px, 1fr); flex: 1; column-gap: 11px; margin-top: 8px; }
+.home-vehicles li, .home-vehicles li a { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: center; min-height: 0; }
+.home-vehicles li a { height: 100%; font-size: 13px; }
+.home-vehicles img { width: 50px; height: 24px; object-fit: contain; }
+/* The marks before some names are glyphs of the game's own font (/fonts/vehicle-names.css), as in the tree. */
+.home-vehicles span { overflow: hidden; font-family: var(--vehicle-name-font); font-weight: 600; line-height: 20px; text-overflow: ellipsis; white-space: nowrap; }
+.home-vehicles small { color: var(--text-secondary); font-size: 12px; text-align: right; }
+.home-vehicles b { min-width: 44px; font-weight: 600; text-align: right; }
+.home-vehicles .first b { color: var(--accent); }
+
+/* Seven tools: one row where they fit, else four and three that fill their rows. */
+.home-tools { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.home-tools a { grid-column: span 3; }
+.home-tools a:nth-child(n + 5) { grid-column: span 4; }
+.home-tools a { min-width: 0; padding: 16px; border-radius: 16px; background: var(--tile); }
+.home-tools a:hover { background: var(--surface-hover); }
+.home-tools svg { display: block; color: var(--accent); }
+.home-tools b { display: block; margin: 8px 0 1px; font-size: 15px; font-weight: 650; overflow-wrap: anywhere; hyphens: auto; }
+.home-tools span { display: block; color: var(--text-secondary); font-size: 12.5px; line-height: 1.5; text-wrap: pretty; overflow-wrap: anywhere; }
+
+@media (min-width: 1700px) {
+  .home-tools { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .home-tools a:nth-child(n) { grid-column: auto; }
 }
-.home-main {
-  max-width: 1160px;
-  margin: 0 auto;
-  padding: 56px 32px 64px;
+/* Short texts fit earlier. */
+@media (min-width: 1280px) {
+  .home-tools:is(:lang(zh), :lang(ja), :lang(ko), :lang(en)) { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .home-tools:is(:lang(zh), :lang(ja), :lang(ko), :lang(en)) a:nth-child(n) { grid-column: auto; }
 }
-.home-eyebrow { display: block; margin-bottom: 10px; font-size: 12px; }
-.home-main h1 {
-  margin: 0 0 12px;
-  font-size: 30px;
-  font-weight: 650;
-  line-height: 1.4;
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .home-tools:is(:lang(zh), :lang(ja), :lang(ko), :lang(en)) { gap: 10px; }
+  .home-tools:is(:lang(zh), :lang(ja), :lang(ko), :lang(en)) a { padding: 14px 13px; }
 }
-.home-intro {
-  margin: 0 0 16px;
-  color: var(--text-secondary);
-  font-size: 15px;
-  line-height: 1.7;
+/* Eight tools with the paint workshop, on the Simplified Chinese page only: two rows of four, one row on wide screens. */
+@media (min-width: 761px) {
+  .home-tools:lang(zh-CN) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .home-tools:lang(zh-CN) a:nth-child(n) { grid-column: auto; }
 }
-.home-source {
-  display: inline-flex;
-  align-items: center;
-  min-height: 40px;
-  margin: 0 0 24px;
-  padding: 8px 14px;
-  border: 1px solid var(--accent-line);
-  border-radius: var(--radius-lg);
-  background: var(--accent-soft);
-  color: var(--accent-hover);
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
+@media (min-width: 1280px) {
+  .home-tools:lang(zh-CN) { grid-template-columns: repeat(8, minmax(0, 1fr)); }
 }
-.home-source:hover {
-  background: var(--surface-floating);
-  color: var(--text);
+/* No round assistant button in the corner beside the sidebar. */
+@media (min-width: 1280px) {
+  .home-main { padding-bottom: 40px; }
 }
-.home-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+@media (max-width: 1439px) {
+  .home-main { padding-inline: 22px; }
 }
-.home-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 30px;
-  min-height: 210px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  backdrop-filter: blur(14px);
-  color: var(--text);
-  text-decoration: none;
-  box-shadow: 0 8px 24px light-dark(rgba(54, 83, 135, .04), rgba(0, 0, 0, .08));
-  transition: border-color .16s, background .16s, box-shadow .16s;
+/* Wide windows: the page fills them (user, 2026-12-24). The board takes the height that is left, and on large
+   screens with room for it everything is drawn a little larger. */
+@media (min-width: 1280px) {
+  .home-page { --home-zoom: 1; }
+  .home-main { zoom: var(--home-zoom); display: flex; flex-direction: column; min-height: calc(100dvh / var(--home-zoom)); max-width: 2600px; padding-bottom: 30px; }
+  .home-board { flex: 1 0 auto; grid-template-rows: minmax(auto, 1fr) minmax(auto, 1.13fr); max-height: calc(max(626px, 50vw) / var(--home-zoom)); }
+  .home-index-chart { position: relative; }
+  .home-index-chart svg { position: absolute; inset: 0; }
 }
-.home-card { position: relative; overflow: hidden; }
-/* Corner tick and bottom rule give the cards a plotted, instrument-panel look. */
-.home-card::before {
-  content: '';
-  position: absolute;
-  top: -1px;
-  left: -1px;
-  width: 18px;
-  height: 18px;
-  border-top: 2px solid var(--accent);
-  border-left: 2px solid var(--accent);
+@media (min-width: 1700px) {
+  .home-nations img { width: 42px; height: 28px; }
+  .home-nations span { font-size: 13px; }
+  .home-winrates li, .home-vehicles li a { font-size: 14px; }
+  .home-vehicles small { font-size: 13px; }
 }
-.home-card::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform .2s ease;
+@media (min-width: 1900px) and (min-height: 930px) { .home-page { --home-zoom: 1.08; } }
+@media (min-width: 2300px) and (min-height: 1050px) { .home-page { --home-zoom: 1.2; } }
+@media (min-width: 3000px) and (min-height: 1310px) { .home-page { --home-zoom: 1.5; } }
+@media (min-width: 3600px) and (min-height: 1570px) { .home-page { --home-zoom: 1.8; } }
+/* end of wide windows */
+@media (max-width: 1100px) {
+  .home-market, .home-gainers { grid-column: span 12; }
+  .home-tree { grid-column: span 12; min-height: 250px; }
+  .home-winrates, .home-vehicles { grid-column: span 6; }
 }
-.home-card:hover::after { transform: scaleX(1); }
-.home-card-index {
-  position: absolute;
-  top: 18px;
-  right: 20px;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  letter-spacing: .12em;
-  color: var(--muted);
-}
-.home-card:hover .home-card-index { color: var(--accent); }
-.home-card:hover {
-  background: var(--surface-floating);
-  border-color: var(--accent-line);
-  box-shadow: 0 10px 28px light-dark(rgba(54, 83, 135, .09), rgba(0, 0, 0, .18));
-}
-.home-card-icon {
-  width: 52px;
-  height: 52px;
-  display: grid;
-  place-items: center;
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-line);
-  border-radius: var(--radius-lg);
-  color: var(--accent-hover);
-}
-.home-card h2 { margin: 24px 0 8px; font-size: 21px; line-height: 1.4; font-weight: 600; }
-.home-card p { margin: 0; color: var(--text-secondary); font-size: 15px; line-height: 1.6; }
-.home-page a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-/* Fill the last row: with the wide first card, a last card that would sit beside an empty
-   slot widens instead. */
-@media (min-width: 951px) {
-  .home-card:first-child { grid-column: span 2; }
-  .home-card:last-child:nth-child(3n + 1) { grid-column: span 2; }
-}
-@media (max-width: 950px) {
-  .home-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (min-width: 601px) and (max-width: 950px) {
-  .home-card:last-child:nth-child(odd) { grid-column: span 2; }
-}
-@media (max-width: 600px) {
-  .home-main { padding: 28px 16px 32px; }
-  .home-main h1 { font-size: 26px; margin-bottom: 20px; }
-  .home-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .home-card {
-    display: grid;
-    grid-template-columns: 48px minmax(0, 1fr);
-    column-gap: 16px;
-    min-height: 108px;
-    padding: 20px;
-    align-content: center;
-  }
-  .home-card-icon { grid-row: 1 / 3; width: 48px; height: 48px; align-self: center; }
-  .home-card h2 { margin: 0 0 4px; font-size: 19px; }
-  .home-card p { font-size: 14px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .home-card { transition: none; }
+/* Phones: one column, the tools as one list with a line for each. */
+@media (max-width: 760px) {
+  .home-main { padding: 18px 14px 96px; }
+  .home-heading { margin-bottom: 14px; }
+  .home-heading h1 { font-size: 28px; }
+  .home-board { display: flex; flex-direction: column; gap: 12px; }
+  .home-tile { padding: 13px 15px 14px; border-radius: 16px; }
+  .home-tree { order: -1; min-height: 0; }
+  .home-market { min-height: 236px; }
+  .home-winrates, .home-vehicles { min-height: 0; }
+  .home-index strong { font-size: 34px; }
+  .home-index p { flex: 0 0 100%; margin: 2px 0 0; font-size: 13px; }
+  .home-gainers ul { grid-template-columns: 42px minmax(0, 1fr) minmax(80px, max-content); grid-auto-rows: minmax(48px, 1fr); }
+  .home-gainers i { display: none; }
+  .home-gainers li:nth-child(n + 4) { display: none; }
+  .home-nations a { min-height: 60px; }
+  .home-branches a { min-height: 46px; }
+  .home-vehicles ol { grid-auto-rows: 40px; }
+  .home-winrates ol { grid-auto-rows: 28px; }
+  .home-tools { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 12px; border-radius: 16px; background: var(--tile); overflow: hidden; }
+  .home-tools a { display: grid; grid-template-columns: 36px minmax(0, 1fr) 18px; column-gap: 13px; align-items: center; padding: 11px 14px; border-radius: 0; background: none; }
+  .home-tools a:nth-child(n) { grid-column: auto; }
+  .home-tools a + a { border-top: 1px solid var(--line); }
+  .home-tools svg { grid-row: 1 / 3; box-sizing: border-box; width: 36px; height: 36px; padding: 8px; border-radius: 10px; background: var(--raise); }
+  .home-tools b { margin: 0; font-size: 15.5px; }
+  .home-tools span { grid-column: 2; }
+  .home-tools a::after { content: ''; grid-area: 1 / 3 / 3 / 4; width: 8px; height: 8px; border: solid var(--muted); border-width: 1.8px 1.8px 0 0; transform: rotate(45deg); }
 }

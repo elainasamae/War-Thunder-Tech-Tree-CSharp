@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { setTheme } from './theme-helper';
 
 test.use({ launchOptions: { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] } });
 
@@ -11,7 +12,11 @@ test('home is a light entry page; every tool link opens its own page and return 
   page.on('request', (request) => requests.push(new URL(request.url()).pathname));
   await page.goto('/');
   await expect(page.getByRole('heading', { name: '战雷中文工具站', exact: true })).toBeVisible();
-  await expect(page.locator('.home-card')).toHaveCount(10);
+  // Five tiles with live figures and eight plain tools; the market has two tiles.
+  await expect(page.locator('.home-tile')).toHaveCount(5);
+  await expect(page.locator('.home-tools a')).toHaveCount(8);
+  // The paint workshop is built on its own (tools/build-paint-preview.mjs), so only its address is checked.
+  await expect(page.getByRole('link', { name: '3D 涂装绘画', exact: true })).toHaveAttribute('href', '/paint/');
   expect(requests.some((path) => /countries\.json|vehicle_names|trees\//.test(path))).toBe(false);
   const links = [
     ['科技树', '/tree/', '搜索载具'],
@@ -26,9 +31,7 @@ test('home is a light entry page; every tool link opens its own page and return 
     ['账户', '/account/', '登录 / 注册'],
   ];
   for (const [name, path, label] of links) {
-    const link = page
-      .getByRole('navigation', { name: '功能入口' })
-      .getByRole('link', { name, exact: true });
+    const link = page.locator('.home-main').getByRole('link', { name, exact: true });
     await expect(link).toHaveAttribute('href', path);
     await link.click();
     // Tools may record their state in the query string (the shot simulator does).
@@ -53,17 +56,17 @@ test('home fits phone and desktop layouts, preserves the night theme, and suppor
   page,
 }) => {
   await page.goto('/');
-  await page.getByRole('combobox', { name: '页面主题' }).selectOption('dark');
+  await setTheme(page, 'dark');
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await expect
       .poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth))
       .toBeLessThanOrEqual(1);
-    await expect(page.locator('.home-card')).toHaveCount(10);
+    await expect(page.locator('.home-tile')).toHaveCount(5);
     const columns = await page
-      .locator('.home-grid')
+      .locator('.home-tools')
       .evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length);
-    expect(columns).toBe(width <= 600 ? 1 : width <= 950 ? 2 : 3);
+    expect(columns).toBe(width <= 760 ? 1 : width < 1280 ? 4 : 8);
   }
   await page.reload();
   // Start tabbing once the page has mounted: before that the plain fallback list (hidden while
@@ -78,6 +81,6 @@ test('home fits phone and desktop layouts, preserves the night theme, and suppor
     page.locator('.site-header-nav').getByRole('link', { name: '科技树', exact: true }),
   ).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/\/tree\/$/);
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page).toHaveURL(/\/tree\/(\?|$)/);
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 });

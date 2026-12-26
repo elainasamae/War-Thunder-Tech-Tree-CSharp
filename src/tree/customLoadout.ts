@@ -1,3 +1,5 @@
+import { chineseWeapon } from './displayNames';
+import { chineseSite } from '../shared/site-language';
 import type {
   CustomLoadoutData, CustomLoadoutIssue, CustomLoadoutIssueCode, CustomLoadoutOption,
   CustomLoadoutReference, CustomLoadoutSelection, CustomLoadoutSlot, CustomLoadoutValidation,
@@ -6,7 +8,7 @@ import type {
 type Choice = { slot: CustomLoadoutSlot; option: CustomLoadoutOption };
 const refOf = ({ slot, option }: Choice): CustomLoadoutReference => ({ slot: slot.id, option: option.id });
 const same = (a: CustomLoadoutReference, b: CustomLoadoutReference) => a.slot === b.slot && a.option === b.option;
-const nameOf = (option: CustomLoadoutOption) => option.name_zh || option.name;
+const nameOf = (option: CustomLoadoutOption) => (chineseSite ? chineseWeapon(option.name_zh || option.name) : option.name);
 const slotName = (slot: CustomLoadoutSlot) => `挂点 ${slot.tier + 1}`;
 const kg = (mass: number) => `${Number(mass.toFixed(2))} kg`;
 const lookup = (data: CustomLoadoutData, ref: CustomLoadoutReference): Choice | null => {

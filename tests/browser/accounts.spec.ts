@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { setTheme } from './theme-helper';
 test.beforeEach(async ({ page }) => {
   await page.route('**/api/market/admin', (route) =>
     route.fulfill({
@@ -60,7 +61,7 @@ test('mobile registration opens an ordinary account and persists across reload w
   expect(
     await page.evaluate(() => JSON.stringify({ ...localStorage, ...sessionStorage })),
   ).not.toContain('test_password');
-  await page.getByRole('combobox', { name: '页面主题' }).selectOption('dark');
+  await setTheme(page, 'dark');
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
   ).toBeLessThanOrEqual(1);
@@ -185,9 +186,7 @@ test('account service errors remain clear of the form and a successful retry cle
       ),
     );
     await page.goto('/account/');
-    await page
-      .getByRole('combobox', { name: '页面主题' })
-      .selectOption(width === 390 ? 'dark' : 'light');
+    await setTheme(page, width === 390 ? 'dark' : 'light');
     const alert = page.getByRole('alert');
     await expect(alert).toContainText('账号服务暂时不可用');
     const retry = page.getByRole('button', { name: '重新检查登录状态' });

@@ -1,22 +1,55 @@
 import { uiText } from '../shared/site-language';
-import { ChevronDown, ChevronRight, Folder, Info } from 'lucide-react';
+import { PremiumCost, Was } from './storePrices';
+import { saleNote, shortNumber, tooWide, vehicleSale, type Sale } from './sales';
+import { Check, ChevronDown, ChevronRight, Folder, Info } from 'lucide-react';
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { buildLayout, CARD_HEIGHT, CARD_WIDTH, type CardLayout } from './layout';
+import { buildLayout, pageCards, type CardLayout } from './layout';
 import GroupPopover from './GroupPopover';
+import { countText } from './count-text';
 import { formatNumber, vehicleName } from './data';
 import { battleRatingLabel } from './battleRatings';
 import { unlockRequirement } from './planner';
 import { vehicleClassIcon, vehicleClassName } from './vehicleClass';
 import VehicleClassIcon from './VehicleClassIcon';
+import { withoutMark } from '../shared/vehicle-display-names';
 import SquadronProgress from './SquadronProgress';
 import type { Mode, NameIndex, TreeData, Vehicle } from './types';
+
+function CardCosts({ vehicle }: { vehicle: Vehicle }) {
+  if (vehicle.tree_section === 'premium' && vehicle.premium_kind !== 'squadron') {
+    return <PremiumCost vehicle={vehicle} />;
+  }
+  const rp = vehicle.premium_kind === 'squadron' ? null : vehicle.research_rp;
+  const sl = vehicle.purchase_sl;
+  if (sl == null && !rp) return null;
+  const silver = vehicleSale(vehicle, 'sl');
+  const lang = document.documentElement.lang || 'zh-CN';
+  const short = silver && tooWide(rp, silver.full, silver.now);
+  const amount = (kind: 'rp' | 'sl', value: number, text: string, sale?: Sale | null) => {
+    const unit = kind.toUpperCase();
+    const was = sale && formatNumber(sale.full);
+    const title = uiText(`${text} ${unit}`);
+    return (
+      <span className={`wt-card-${kind}${sale ? ' wt-sale' : ''}`}
+        title={sale ? `${was} → ${title} · ${saleNote(sale, lang)}` : title}>
+        {sale && <Was>{short ? shortNumber(sale.full, lang) : formatNumber(sale.full)}</Was>}{short && value ? shortNumber(value, lang) : text}<i role="img" aria-label={uiText(`1 ${unit}`).replace(/^1\s/, '')} />
+      </span>
+    );
+  };
+  return (
+    <div className={'card-cost' + (silver ? ' wt-cost-sale' : '') + (rp != null && (silver ? silver.now : sl ?? 0) >= 1e6 ? ' wt-cost-wide' : '')}>
+      {rp != null && amount('rp', rp, rp === 0 ? uiText('免费') : formatNumber(rp))}
+      {sl != null && amount('sl', silver ? silver.now : sl, formatNumber(silver ? silver.now : sl), silver)}
+    </div>
+  );
+}
 
 interface Props {
   tree: TreeData;
   names: NameIndex | null;
   chinese: boolean;
   mode: Mode;
-  selected: Set<string>;
+  selected: ReadonlySet<string>;
   expanded: Set<string>;
   zoom: number;
   maxRank: number;
@@ -50,7 +83,7 @@ export default function TechTree({
     return () => observer.disconnect();
   }, []);
   const layout = useMemo(
-    () => buildLayout(tree, viewportWidth / zoom),
+    () => buildLayout(tree, viewportWidth / zoom, pageCards()),
     [tree, viewportWidth, zoom],
   );
   const openGroup = layout.cards.find((card) => card.groupId && expanded.has(card.groupId));
@@ -76,13 +109,13 @@ export default function TechTree({
         style={
           floating
             ? {
-                width: CARD_WIDTH,
-                height: CARD_HEIGHT,
+                width: layout.metrics.width,
+                height: layout.metrics.height,
                 position: 'relative',
                 transform: `scale(${zoom})`,
                 transformOrigin: 'top left',
               }
-            : { left: card.x, top: card.y, width: CARD_WIDTH, height: CARD_HEIGHT }
+            : { left: card.x, top: card.y, width: layout.metrics.width, height: layout.metrics.height }
         }
       >
         <button
@@ -118,30 +151,10 @@ export default function TechTree({
               />
             ))}
           </div>
-          <strong className="vehicle-name" title={uiText(name)}>
+          <strong className="vehicle-name" title={withoutMark(uiText(name))}>
             {uiText(name)}
           </strong>
-          <div className="card-cost">
-            {kind === 'squadron' ? <span /> : <span>
-              {vehicle.research_rp == null ? (
-                <>
-                  — <small>RP</small>
-                </>
-              ) : vehicle.research_rp === 0 ? (
-                uiText('免费')
-              ) : (
-                <>
-                  {formatNumber(vehicle.research_rp)} <small>RP</small>
-                </>
-              )}
-            </span>}
-            <span>
-              {uiText(vehicle.purchase_sl == null
-                ? vehicle.purchase_display || '—'
-                : formatNumber(vehicle.purchase_sl))}{' '}
-              <small>SL</small>
-            </span>
-          </div>
+          <CardCosts vehicle={vehicle} />
         </button>
         {kind === 'squadron' && (vehicle.squadron_research_rp ?? 0) > 0 && (
           <SquadronProgress unitId={vehicle.unit_id} name={name} total={vehicle.squadron_research_rp!} />
@@ -157,17 +170,22 @@ export default function TechTree({
         {!floating && card.groupCount > 1 && card.groupLead && (
           <button
             className="group-toggle"
+            data-right={card.tagRight || undefined}
             ref={(element) => {
               if (element) anchors.current.set(card.groupId!, element);
               else anchors.current.delete(card.groupId!);
             }}
             aria-expanded={expanded.has(card.groupId!)}
             aria-label={uiText(`${expanded.has(card.groupId!) ? '折叠' : '展开'} ${name} 载具组`)}
+            title={groupedSelected > 0 ? `${uiText('已选择')} ${groupedSelected}/${card.groupCount}` : undefined}
             onClick={() => onGroup(card.groupId!)}
           >
-            <Folder size={12} />
+            {/* Two figures say how many of the group are chosen: no word for that fits below the narrowest card. */}
+            {groupedSelected > 0 ? <Check size={12} className="group-chosen" /> : <Folder size={12} />}
             <span>
-              {card.groupCount}{uiText(" 辆")}{uiText(groupedSelected > 0 ? ` · 已选 ${groupedSelected}` : '')}
+              {groupedSelected > 0
+                ? `${groupedSelected}/${card.groupCount}`
+                : `${card.groupCount}${countText(tree.vehicle_type, uiText(" 辆"))}`}
             </span>
             {expanded.has(card.groupId!) ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
           </button>
@@ -191,7 +209,7 @@ export default function TechTree({
             style={{ left: layout.dividerX, height: layout.height - 32 }}
           />
         )}
-        {layout.ranks.map((rank) => (
+        {layout.ranks.map((rank, index) => (
           <div
             className="rank-band"
             key={rank.number}
@@ -202,10 +220,19 @@ export default function TechTree({
               <strong>{uiText(rank.rank)}</strong>
             </div>
             <div className="rank-rule">
-              {uiText(rank.number === maxRank
-                ? '当前最高等级'
-                : `解锁下一级需 ${unlockRequirement(tree.vehicle_type, rank.number, tree.unlock_requirements)} 辆`)}
+              {rank.number === maxRank
+                ? uiText('当前最高等级')
+                : countText(tree.vehicle_type, uiText(`解锁下一级需 ${unlockRequirement(tree.vehicle_type, rank.number, tree.unlock_requirements)} 辆`))}
             </div>
+            {index === 0 && (
+              <div className="legend">
+                <span><i />{uiText("常规")}</span>
+                <span><i className="gold" />{uiText("金币")}</span>
+                <span><i className="green" />{uiText("联队")}</span>
+                <span><i className="purple" />{uiText("活动")}</span>
+                <em>{uiText("点击选择 · 右键 / ⓘ 查看详情")}</em>
+              </div>
+            )}
           </div>
         ))}
         <svg className="tree-lines" width={layout.width} height={layout.height} aria-hidden="true">
@@ -237,15 +264,16 @@ export default function TechTree({
         <GroupPopover
           anchor={anchors.current.get(openGroup.groupId!) ?? null}
           label={uiText(`${vehicleName(openGroup.vehicle, names, chinese)} 载具组`)}
-          count={openGroup.groupCount}
           zoom={zoom}
+          cardWidth={layout.metrics.width}
           onClose={() => onGroup(openGroup.groupId!)}
         >
-          {openGroup.members.slice(1).map((vehicle) => (
+          {/* The first one too, though its card is in view: the tag counts it. */}
+          {openGroup.members.map((vehicle) => (
             <div
               key={vehicle.unit_id}
               className="floating-card-slot"
-              style={{ width: CARD_WIDTH * zoom, height: CARD_HEIGHT * zoom }}
+              style={{ width: layout.metrics.width * zoom, height: layout.metrics.height * zoom }}
             >
               {renderCard({ ...openGroup, vehicle }, true)}
             </div>

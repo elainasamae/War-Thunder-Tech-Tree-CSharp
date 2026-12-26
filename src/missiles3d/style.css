@@ -1,5 +1,5 @@
 :root {
-  font-family: 'Noto Sans SC', system-ui, sans-serif;
+  font-family: Inter, 'Segoe UI', 'Microsoft YaHei', sans-serif;
   color: var(--text);
   background: var(--surface);
   font-synthesis: none;

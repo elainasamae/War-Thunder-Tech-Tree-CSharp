@@ -95,6 +95,14 @@ export function airRatingFor(ratings:AirRatings, layouts:Record<string,MissionLa
   return { scope, ...bounds(source) };
 }
 
+/** The mission a map opens with: a realistic battle with airfields, which the map list's battle ratings speak of. */
+export function defaultAirMission(missions: string[], layouts?: Record<string,MissionLayout> | null): string | undefined {
+  const fields = missions.filter(id => layouts?.[id]?.markers?.some(m => m[0] === 'field'));
+  const realistic = fields.filter(id => layouts![id].mode === 'historical');
+  return realistic.find(id => layouts![id].replayTitle?.startsWith('[Operation]')) ?? realistic[0] ?? fields[0]
+    ?? missions.find(id => layouts?.[id]?.markers?.length) ?? missions[0];
+}
+
 export function findAirBattleMap(maps: AirBattleMap[], tracks: Pick<ReplayTracks, 'level' | 'mission'>) {
   if (tracks.level) return maps.find(m => m.level === tracks.level!.toLowerCase());
   return maps.find(m => tracks.mission && m.missions.includes(tracks.mission.toLowerCase()));

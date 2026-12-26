@@ -64,7 +64,6 @@ test('selection, groups, search, details and route planning work in the static p
     'aria-pressed',
     'true',
   );
-  await page.getByRole('button', { name: '中文名称' }).click();
   await page.getByRole('textbox', { name: '搜索载具', exact: true }).fill('us_m1a2_sep3_abrams');
   await expect(page.locator('.vehicle-card')).toHaveCount(1);
   await page.getByRole('button', { name: /查看 .* 详情/ }).click();
@@ -229,7 +228,7 @@ test('fixed helicopter loadouts show local weapon icons and numbered launch posi
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test('loadout language follows the name switch and Chinese/model searches find AIM-120', async ({
+test('Chinese and model searches of the loadouts find AIM-120', async ({
   page,
 }) => {
   await page.goto('/tree/');
@@ -245,14 +244,6 @@ test('loadout language follows the name switch and Chinese/model searches find A
   await page.keyboard.press('Escape');
   await page.getByRole('textbox', { name: '搜索挂载武器' }).fill('空对空');
   await expect(weapon).toBeVisible();
-  await page.keyboard.press('Escape');
-  await page.getByRole('button', { name: '中文名称', exact: true }).click();
-  await page.getByRole('button', { name: /查看 .* 详情/ }).click();
-  await page.getByRole('tab', { name: '挂载数据' }).click();
-  await page.getByRole('textbox', { name: '搜索挂载武器' }).fill('空对空');
-  await expect(
-    page.getByRole('button', { name: 'AIM-120A AMRAAM air-to-air missiles', exact: true }),
-  ).toBeVisible();
 });
 
 test('failed data requests expose a retry and recover', async ({ page }) => {

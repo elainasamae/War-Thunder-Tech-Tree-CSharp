@@ -9,6 +9,7 @@ import MarketTokenPanel from './MarketTokenPanel';
 import PlayerProfileTokenPanel from './PlayerProfileTokenPanel';
 import GameBindingPanel from './GameBindingPanel';
 
+const newPasswordPattern = '(?=.*[0-9])(?=.*[\\p{Lu}\\p{Ll}\\p{P}\\p{S}]).{7,128}';
 const roles = { member: '普通用户', editor: '黑名单维护者', admin: '管理员' };
 async function request(path: string, method = 'GET', body?: unknown) {
   const response = await fetch(`/api/accounts/${path}`, {
@@ -38,6 +39,23 @@ function returnPath() {
     !/[\u0000-\u001f]/.test(value)
     ? value
     : '';
+}
+/** Whether this browser was signed in last time, so that the page can stand in its final layout while it asks again. */
+const SIGNED_IN = 'wt-signed-in';
+function signedInBefore() {
+  try {
+    return localStorage.getItem(SIGNED_IN) === '1';
+  } catch {
+    return false;
+  }
+}
+function rememberSignedIn(signedIn: boolean) {
+  try {
+    if (signedIn) localStorage.setItem(SIGNED_IN, '1');
+    else localStorage.removeItem(SIGNED_IN);
+  } catch {
+    // Private browsing can disable storage.
+  }
 }
 function Users({ changed, currentUserId }: { changed: () => void; currentUserId: string }) {
   const [users, setUsers] = useState<AccountUser[]>([]),
@@ -69,7 +87,12 @@ function Users({ changed, currentUserId }: { changed: () => void; currentUserId:
         }
       })
       .catch((error) => {
-        if (alive) setError(failureText(error));
+        if (!alive) return;
+        // Never leave the previous search's accounts available for actions.
+        setUsers([]);
+        setTotal(0);
+        setDrafts({});
+        setError(failureText(error));
       })
       .finally(() => {
         if (alive) setLoading(false);
@@ -127,6 +150,8 @@ function Users({ changed, currentUserId }: { changed: () => void; currentUserId:
         className="account-search"
         onSubmit={(e) => {
           e.preventDefault();
+          if (busy || loading) return;
+          if (page === 1 && search === query) setRevision((n) => n + 1);
           setPage(1);
           setQuery(search);
         }}
@@ -138,7 +163,7 @@ function Users({ changed, currentUserId }: { changed: () => void; currentUserId:
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
-        <button className="uid-apply-jump" disabled={loading}>{uiText("查询")}</button>
+        <button className="uid-apply-jump" disabled={loading || !!busy}>{uiText("查询")}</button>
       </form>
       {uiText(error && (
         <p className="uid-form-error" role="alert">
@@ -205,7 +230,7 @@ function Users({ changed, currentUserId }: { changed: () => void; currentUserId:
             );
           })}
         </div>
-      ) : (
+      ) : !error && (
         <p>{uiText("没有找到匹配账号。")}</p>
       )}
       <div className="account-pagination">
@@ -262,13 +287,38 @@ function Users({ changed, currentUserId }: { changed: () => void; currentUserId:
 export default function AccountPage() {
   const [user, setUser] = useState<AccountUser | null>(null),
     [loading, setLoading] = useState(true),
+    [expected, setExpected] = useState(signedInBefore),
     [revision, setRevision] = useState(0);
+  function showUser(next: AccountUser | null) {
+    setUser(next);
+    rememberSignedIn(!!next);
+  }
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const [username, setUsername] = useState(''),
     [password, setPassword] = useState(''),
     [confirm, setConfirm] = useState('');
   const [oldPassword, setOldPassword] = useState(''),
     [newPassword, setNewPassword] = useState('');
+  // Fields left with something against their rule: checked on leaving, taken back as soon as the text is right or empty.
+  const [wrong, setWrong] = useState<Record<string, boolean>>({});
+  const mark = (name: string, bad: boolean) => setWrong((marks) => (!!marks[name] === bad ? marks : { ...marks, [name]: bad }));
+  const ruled = (name: string, set: (value: string) => void, follow?: (value: string, left?: boolean) => void) => ({
+    'aria-invalid': wrong[name] || undefined,
+    onChange: ({ target }: React.ChangeEvent<HTMLInputElement>) => {
+      set(target.value);
+      if (!target.value || target.validity.valid) mark(name, false);
+      follow?.(target.value);
+    },
+    onBlur: ({ target }: React.FocusEvent<HTMLInputElement>) => {
+      mark(name, !!target.value && !target.validity.valid);
+      follow?.(target.value, true);
+    },
+    onInvalid: ({ currentTarget }: React.FormEvent<HTMLInputElement>) => mark(name, !!currentTarget.value),
+  });
+  const compare = (first: string, second: string, left?: boolean) => {
+    const differ = !!second && first !== second;
+    if (left || !differ) mark('confirm', differ);
+  };
   const [error, setError] = useState(''),
     [message, setMessage] = useState(''),
     [busy, setBusy] = useState(false);
@@ -277,13 +327,15 @@ export default function AccountPage() {
     setLoading(true);
     void request('session')
       .then((data) => {
-        if (alive) setUser(data.user);
+        if (alive) showUser(data.user);
       })
       .catch((error) => {
         if (alive) setError(failureText(error));
       })
       .finally(() => {
-        if (alive) setLoading(false);
+        if (!alive) return;
+        setLoading(false);
+        setExpected(false);
       });
     return () => {
       alive = false;
@@ -291,17 +343,18 @@ export default function AccountPage() {
   }, [revision]);
   async function authenticate(e: React.FormEvent) {
     e.preventDefault();
-    if (busy) return;
+    if (busy || loading) return;
     setError('');
     setMessage('');
     if (mode === 'register' && password !== confirm) {
-      setError('两次输入的密码不一致。');
+      mark('confirm', true);
+      document.getElementById('account-confirm')?.focus();
       return;
     }
     setBusy(true);
     try {
       const data = await request(mode, 'POST', { username, password });
-      setUser(data.user);
+      showUser(data.user);
       setPassword('');
       setConfirm('');
       const target = returnPath();
@@ -318,7 +371,7 @@ export default function AccountPage() {
     setMessage('');
     try {
       await request('logout', 'POST', {});
-      setUser(null);
+      showUser(null);
       setPassword('');
       setOldPassword('');
       setNewPassword('');
@@ -335,7 +388,7 @@ export default function AccountPage() {
     setMessage('');
     try {
       await request('password', 'POST', { currentPassword: oldPassword, password: newPassword });
-      setUser(null);
+      showUser(null);
       setOldPassword('');
       setNewPassword('');
       setMessage('密码已修改，请重新登录。');
@@ -345,13 +398,18 @@ export default function AccountPage() {
       setBusy(false);
     }
   }
+  const signedIn = !!user || (loading && expected);
   return (
     <div className="uid-page account-page">
       <SiteHeader current="/account/" />
-      <main className="uid-main account-main">
+      <main
+        className="uid-main account-main"
+        data-account={signedIn ? 'user' : 'guest'}
+        data-checking={loading || undefined}
+      >
         <div className="uid-heading">
           <div>
-            <h1>{uiText(user ? '我的账户' : '登录 / 注册')}</h1>
+            <h1>{uiText(signedIn ? '我的账户' : '登录 / 注册')}</h1>
           </div>
         </div>
         {uiText(error && (
@@ -364,10 +422,13 @@ export default function AccountPage() {
             {uiText(message)}
           </p>
         ))}
-        {loading ? (
-          <p role="status">{uiText("正在确认登录状态…")}</p>
+        {signedIn && !user ? (
+          <section className="uid-admin-panel account-profile">
+            <p role="status">{uiText("正在确认登录状态…")}</p>
+          </section>
         ) : !user ? (
-          <section className="uid-admin-panel account-login">
+          <section className="uid-admin-panel account-login" data-checking={loading || undefined}>
+            {loading && <p className="account-checking" role="status">{uiText("正在确认登录状态…")}</p>}
             {uiText(error && (
               <button
                 className="uid-apply-jump"
@@ -379,19 +440,23 @@ export default function AccountPage() {
             ))}
             <div className="account-tabs">
               <button
+                disabled={busy}
                 aria-pressed={mode === 'login'}
                 onClick={() => {
                   setMode('login');
                   setError('');
+                  setWrong({});
                 }}
               >{uiText("登录")}</button>
               <button
+                disabled={busy}
                 aria-pressed={mode === 'register'}
                 onClick={() => {
                   setMode('register');
                   setError('');
+                  setWrong({});
                 }}
-              >{uiText("注册账户")}</button>
+              >{document.documentElement.lang === "ru" ? "Регистрация" : uiText("注册账户")}</button>
             </div>
             <form className="account-form" onSubmit={authenticate} aria-busy={busy}>
               <label htmlFor="account-username">{uiText("用户名")}<input
@@ -403,9 +468,10 @@ export default function AccountPage() {
                   minLength={3}
                   maxLength={32}
                   value={username}
-                  onChange={(e) => setUsername(e.target.value)}
+                  aria-describedby="account-username-rule"
+                  {...ruled('username', setUsername)}
                 />
-                <small>{uiText("3–32 位字母、数字或下划线，不区分大小写。")}</small>
+                <small id="account-username-rule">{uiText("3–32 位字母、数字或下划线，不区分大小写。")}</small>
               </label>
               <label htmlFor="account-password">{uiText("密码")}<input
                   id="account-password"
@@ -413,15 +479,23 @@ export default function AccountPage() {
                   type="password"
                   autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
                   required
-                  minLength={mode === 'register' ? 10 : 1}
+                  minLength={mode === 'register' ? 7 : 1}
+                  pattern={mode === 'register' ? newPasswordPattern : undefined}
+                  title={mode === 'register' ? uiText("7–128 位，须含数字，并含大写字母、小写字母或特殊符号中的至少一种。") : undefined}
                   maxLength={128}
                   value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+                  aria-describedby={mode === 'register' ? 'account-password-rule' : undefined}
+                  {...ruled('password', setPassword, (value, left) => compare(value, confirm, left))}
                 />
-                {mode === 'register' && <small>{uiText("至少 10 个字符。")}</small>}
+                {mode === 'register' && <small id="account-password-rule">{uiText("7–128 位，须含数字，并含大写字母、小写字母或特殊符号中的至少一种。")}</small>}
               </label>
               {mode === 'register' && (
-                <label htmlFor="account-confirm">{uiText("确认密码")}<input
+                <label htmlFor="account-confirm">
+                  <span className="account-field-name">
+                    {uiText("确认密码")}
+                    {wrong.confirm && <em id="account-confirm-rule" role="alert">{uiText("两次输入的密码不一致。")}</em>}
+                  </span>
+                  <input
                     id="account-confirm"
                     aria-label={uiText("确认密码")}
                     type="password"
@@ -429,11 +503,17 @@ export default function AccountPage() {
                     required
                     maxLength={128}
                     value={confirm}
-                    onChange={(e) => setConfirm(e.target.value)}
+                    aria-describedby={wrong.confirm ? 'account-confirm-rule' : undefined}
+                    aria-invalid={wrong.confirm || undefined}
+                    onChange={(e) => {
+                      setConfirm(e.target.value);
+                      compare(password, e.target.value);
+                    }}
+                    onBlur={() => compare(password, confirm, true)}
                   />
                 </label>
               )}
-              <button type="submit" className="uid-primary" disabled={busy}>
+              <button type="submit" className="uid-primary" disabled={busy || loading}>
                 {uiText(busy ? '正在提交…' : mode === 'register' ? '创建账户' : '登录账户')}
               </button>
               {mode === 'register' && <p>{uiText("新账号为普通用户。直接添加黑名单需由管理员授权。")}</p>}
@@ -452,7 +532,7 @@ export default function AccountPage() {
                 {user.role !== 'member' && (
                   <a className="uid-primary" href="/blacklist/?manage=1#manage">{uiText("添加黑名单")}</a>
                 )}
-                <button className="uid-apply-jump" disabled={busy} onClick={() => void logout()}>
+                <button className="uid-apply-jump" disabled={busy || loading} onClick={() => void logout()}>
                   <LogOut size={16} />{uiText(" 退出登录")}</button>
               </div>
             </section>
@@ -468,9 +548,7 @@ export default function AccountPage() {
               <Users
                 currentUserId={user.id}
                 changed={() => {
-                  void request('session')
-                    .then((data) => setUser(data.user))
-                    .catch((error) => setError(failureText(error)));
+                  setRevision((n) => n + 1);
                 }}
               />
             )}
@@ -492,14 +570,17 @@ export default function AccountPage() {
                     type="password"
                     autoComplete="new-password"
                     required
-                    minLength={10}
+                    minLength={7}
+                    pattern={newPasswordPattern}
+                    title={uiText("7–128 位，须含数字，并含大写字母、小写字母或特殊符号中的至少一种。")}
                     maxLength={128}
                     value={newPassword}
-                    onChange={(e) => setNewPassword(e.target.value)}
+                    aria-describedby="new-password-rule"
+                    {...ruled('newPassword', setNewPassword)}
                   />
-                  <small>{uiText("至少 10 个字符。修改后需要重新登录。")}</small>
+                  <small id="new-password-rule">{uiText("7–128 位，须含数字，并含大写字母、小写字母或特殊符号中的至少一种。修改后需要重新登录。")}</small>
                 </label>
-                <button className="uid-primary" disabled={busy}>{uiText("保存新密码")}</button>
+                <button className="uid-primary" disabled={busy || loading}>{uiText("保存新密码")}</button>
               </form>
             </section>
           </>

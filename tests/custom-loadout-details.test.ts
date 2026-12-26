@@ -28,7 +28,7 @@ test('exact physical slot and preset select the current immutable detail without
   const expected = row(); const before = structuredClone({ data, expected });
   const actual = customLoadoutDetail(data, slot, option, { loadout_commit: commit, weapons: [expected] });
   assert.strictEqual(actual, expected);
-  assert.equal(releaseSpeedDetails(actual!, slot.tier + 1), 'Mach 1.01');
+  assert.equal(releaseSpeedDetails(actual!, slot.tier + 1), '1.01 马赫');
   assert.equal(releaseSpeedDetails(actual!, slot.id), '—');
   assert.deepEqual({ data, expected }, before);
   assert.equal(option.battle_zone_damage, 14784);

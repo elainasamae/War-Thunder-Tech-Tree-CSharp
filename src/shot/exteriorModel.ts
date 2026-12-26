@@ -2,16 +2,19 @@ import * as THREE from 'three';
 import { GLTFLoader, type GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
-// The default camouflage repeats across the vehicle in model space. The colour
+// The game lays the camouflage over the whole vehicle like a cloth, through the second texture coordinates: at its usual
+// scale twice each way, about their middle. Fittings without these coordinates take it from their place in space. The colour
 // map's alpha is the native paint mask; its RGB retains shading, fittings and decals.
 async function applyExteriorPaint(asset: GLTF, textures: Set<THREE.Texture>) {
   const paint = asset.scene.userData.exteriorPaint;
   if (!paint) return;
-  const materials = new Set<THREE.MeshStandardMaterial>();
+  const materials = new Set<THREE.MeshStandardMaterial>(), loose = new Set<THREE.Material>();
   asset.scene.traverse(node => {
     if (!(node instanceof THREE.Mesh)) return;
     for (const mat of Array.isArray(node.material) ? node.material : [node.material]) {
-      if (mat instanceof THREE.MeshStandardMaterial && mat.userData.exteriorPaintMask) materials.add(mat);
+      if (!(mat instanceof THREE.MeshStandardMaterial && mat.userData.exteriorPaintMask)) continue;
+      materials.add(mat);
+      if (!node.geometry.attributes.uv1) loose.add(mat);
     }
   });
   const neutral = new THREE.Color(paint.neutral);
@@ -28,7 +31,8 @@ async function applyExteriorPaint(asset: GLTF, textures: Set<THREE.Texture>) {
       tiles.set(index, texture);
     }
     const tile = tiles.get(index);
-    mat.customProgramCacheKey = () => 'exterior-camouflage-v1';
+    const cloth = !loose.has(mat) && mat.map;
+    mat.customProgramCacheKey = () => 'exterior-camouflage-v2' + !!cloth;
     mat.onBeforeCompile = shader => {
       shader.uniforms.exteriorTile = { value: tile };
       shader.uniforms.exteriorNeutral = { value: neutral };
@@ -37,6 +41,14 @@ async function applyExteriorPaint(asset: GLTF, textures: Set<THREE.Texture>) {
       shader.vertexShader = varyings + shader.vertexShader.replace('#include <worldpos_vertex>', `#include <worldpos_vertex>
         vExteriorPosition = (modelMatrix * vec4(transformed, 1.0)).xyz;
         vExteriorNormal = inverseTransformDirection(transformedNormal, viewMatrix);`);
+      if (cloth) {
+        // gltfpack gives both sets of coordinates one transform.
+        cloth.updateMatrix();
+        shader.uniforms.exteriorCloth = { value: cloth.matrix };
+        shader.vertexShader = '#ifndef USE_UV1\nattribute vec2 uv1;\n#endif\nuniform mat3 exteriorCloth;\nvarying vec2 vExteriorCloth;\n' +
+          shader.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\nvExteriorCloth = (exteriorCloth * vec3(uv1, 1.0)).xy;');
+        shader.fragmentShader = 'varying vec2 vExteriorCloth;\n' + shader.fragmentShader;
+      }
       shader.fragmentShader = varyings + 'uniform sampler2D exteriorTile;\nuniform vec3 exteriorNeutral;\nuniform float exteriorTiling;\n' +
         shader.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
           vec3 w = pow(abs(normalize(vExteriorNormal)), vec3(6.0));
@@ -45,6 +57,7 @@ async function applyExteriorPaint(asset: GLTF, textures: Set<THREE.Texture>) {
           vec3 colour = texture2D(exteriorTile, p.zy).rgb * w.x
                       + texture2D(exteriorTile, p.xz).rgb * w.y
                       + texture2D(exteriorTile, p.xy).rgb * w.z;
+          ${cloth ? 'colour = texture2D(exteriorTile, vExteriorCloth * 2.0 - 0.5).rgb;' : ''}
           float coverage = clamp((diffuseColor.a * 255.0 - 128.0) / 127.0, 0.0, 1.0);
           diffuseColor.rgb *= mix(vec3(1.0), colour / exteriorNeutral, coverage);
           diffuseColor.a = 1.0;`);

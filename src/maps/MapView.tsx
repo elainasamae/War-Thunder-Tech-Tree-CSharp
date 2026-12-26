@@ -1,6 +1,8 @@
 import { uiText } from '../shared/site-language';
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { Minus, Plus, RotateCcw } from 'lucide-react';
+import { GroundMapTints, SpawnIcon, ZoneIcon } from './GroundMapSymbols';
+import { FlightIcon } from './AirMapSymbols';
 import { GRID_CELLS, distance, gridCell, rowLabel, viewBoxFor, type Airfield, type Helipad, type LevelInfo, type Variant } from './model';
 
 export interface Layers { grid: boolean; captures: boolean; spawns: boolean; image: boolean }
@@ -26,12 +28,13 @@ export const PLANE = 'M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.
 const km = (m: number) => `${(m / 1000).toFixed(1)} 公里`;
 
 /** Tactical map of one mission variant: base image (or blank ground), battle area, grid, zones, spawns. */
-export function MapView({ variant, level, layers, title, tracks = [], children, corner, kills = [], full, cells = [GRID_CELLS, GRID_CELLS], maxZoom, extra, foreground, fit, onBackgroundClick }: {
+export function MapView({ variant, level, layers, title, tracks = [], children, corner, kills = [], full, cells = [GRID_CELLS, GRID_CELLS], maxZoom, extra, foreground, fit, onBackgroundClick, airReplay }: {
   variant: Variant;
   level: LevelInfo;
   layers: Layers;
   title: string;
   tracks?: TrackLine[];
+  airReplay?: boolean;
   /** Controls laid over the bottom of the map (the replay timeline); the view keeps the area above them. */
   children?: ReactNode;
   /** Small controls in the top-left corner (layer toggles), over the side terrain on wide screens. */
@@ -142,8 +145,9 @@ export function MapView({ variant, level, layers, title, tracks = [], children, 
     return { ...v, x: Math.min(b.x + b.w - v.w * 0.2, Math.max(b.x - v.w * 0.8, v.x)), y: Math.min(b.y + b.h - v.h * 0.2, Math.max(b.y - v.h * 0.8, v.y)) };
   }
   function toSvg(clientX: number, clientY: number) {
-    const rect = svg.current!.getBoundingClientRect();
-    return { x: view.x + ((clientX - rect.left) / rect.width) * view.w, y: view.y + ((clientY - rect.top) / rect.height) * view.h };
+    // xMidYMid meet leaves margins around a square map in a wide viewport.
+    // Use the actual SVG transform to keep the marker under the pointer.
+    return new DOMPoint(clientX, clientY).matrixTransform(svg.current!.getScreenCTM()!.inverse());
   }
   useEffect(() => {
     const element = svg.current;
@@ -170,7 +174,8 @@ export function MapView({ variant, level, layers, title, tracks = [], children, 
     didPan.current = true;
     if (!svg.current!.hasPointerCapture(event.pointerId)) svg.current!.setPointerCapture(event.pointerId);
     const rect = svg.current!.getBoundingClientRect();
-    const dx = ((event.clientX - start.x) / rect.width) * start.view.w, dy = ((event.clientY - start.y) / rect.height) * start.view.h;
+    const unitsPerPixel = Math.max(start.view.w / rect.width, start.view.h / rect.height);
+    const dx = (event.clientX - start.x) * unitsPerPixel, dy = (event.clientY - start.y) * unitsPerPixel;
     setView(clamp({ ...start.view, x: start.view.x - dx, y: start.view.y - dy }));
   }
   const up = (event: ReactPointerEvent<SVGSVGElement>) => {
@@ -265,27 +270,22 @@ export function MapView({ variant, level, layers, title, tracks = [], children, 
             {h.rear && <text y={3.4} fontSize={1.6} textAnchor="middle">{uiText("后方")}</text>}
           </g>
         ))}
+        {!full && (captures.length > 0 || spawns.length > 0) && <GroundMapTints />}
         {!full && layers.captures && captures.map((c, i) => (
           <g key={i} className={`maps-capture team-${c.team}`}>
             <title>{uiText(`${c.label ? `据点 ${c.label}` : `队伍 ${c.team} 据点`} · ${gridCell(area, c.x, c.z) ?? '战场外'} · ${c.shape === 'box' ? `${Math.round(c.w!)} × ${Math.round(c.h!)} 米` : c.shape === 'ellipse' ? `半轴 ${Math.round(c.rx!)} × ${Math.round(c.rz!)} 米` : `半径 ${Math.round(c.r)} 米`}`)}</title>
             {c.shape === 'box'
-              ? <rect transform={`translate(${c.x} ${-c.z}) rotate(${-c.angle!})`} x={-c.w! / 2} y={-c.h! / 2} width={c.w} height={c.h} strokeWidth={unit * 0.3} />
+              ? <rect transform={`translate(${c.x} ${-c.z}) rotate(${-c.angle!})`} x={-c.w! / 2} y={-c.h! / 2} width={c.w} height={c.h} />
               : c.shape === 'ellipse'
-                ? <ellipse transform={`translate(${c.x} ${-c.z}) rotate(${-c.angle!})`} rx={c.rx} ry={c.rz} strokeWidth={unit * 0.3} />
-                : <circle cx={c.x} cy={-c.z} r={Math.max(c.r, unit * 1.6)} strokeWidth={unit * 0.3} />}
-            <text x={c.x} y={-c.z} fontSize={unit * 2.6} textAnchor="middle" dominantBaseline="central">{uiText(c.label || (c.team === 1 ? '①' : '②'))}</text>
+                ? <ellipse transform={`translate(${c.x} ${-c.z}) rotate(${-c.angle!})`} rx={c.rx} ry={c.rz} />
+                : <circle cx={c.x} cy={-c.z} r={c.r} />}
+            <ZoneIcon point={c} pixel={pixel} />
           </g>
         ))}
         {!full && layers.spawns && spawns.map((s, i) => (
-          // The spawn area's orientation in the mission files is not where tanks face, so the
-          // marker carries no direction: a team-coloured badge with a tank.
-          <g key={i} className={`maps-spawn team-${s.team}`} transform={`translate(${s.x} ${-s.z}) scale(${unit})`}>
+          <g key={i} className={`maps-spawn team-${s.team}`} transform={`translate(${s.x} ${-s.z}) scale(${pixel})`}>
             <title>{uiText(`队伍 ${s.team} 出生点 · ${gridCell(area, s.x, s.z) ?? '战场外'}`)}</title>
-            <rect x={-2.2} y={-2.2} width={4.4} height={4.4} rx={0.9} strokeWidth={0.3} />
-            <g className="maps-spawn-tank" transform="scale(0.15) translate(-12 -13)" strokeWidth={2.2}>
-              <rect x="2" y="14" width="20" height="6" rx="3" />
-              <path d="M5 14l1.5-3.5h11L19 14M8.5 10.5V8.2a1 1 0 0 1 1-1.2h4.5l1.5 3.5M14.5 8.5H22" />
-            </g>
+            <SpawnIcon team={s.team} />
           </g>
         ))}
         {uiText(extra?.(unit,pixel,zoom))}
@@ -296,7 +296,11 @@ export function MapView({ variant, level, layers, title, tracks = [], children, 
           // Flying units: a badge that points along the last leg of the path.
           const prev = t.points.at(-2) ?? first;
           const heading = (Math.atan2(-(last.z - prev.z), last.x - prev.x) * 180) / Math.PI;
-          const flyer = t.kind && t.active && (
+          const flyer = t.kind && t.active && (airReplay ? (
+            <g transform={`translate(${last.x} ${-last.z}) scale(${pixel})`} className="maps-track-flyer air-contact">
+              <FlightIcon team={t.team} heading={heading} kind={t.kind}/>
+            </g>
+          ) : (
             <g transform={`translate(${last.x} ${-last.z}) scale(${unit * (t.team ? 0.75 : 1)})`} className="maps-track-flyer">
               <circle r={1.9} className="maps-track-head" fill={t.team ? undefined : t.color} strokeWidth={0.3} />
               {t.kind === 'aircraft' ? (
@@ -309,7 +313,7 @@ export function MapView({ variant, level, layers, title, tracks = [], children, 
                 </g>
               )}
             </g>
-          );
+          ));
           if (t.team)
             return (
               <g key={t.key} className={`maps-track is-minor team-${t.team}`} tabIndex={0} data-replay-tip aria-label={uiText(t.label)}>

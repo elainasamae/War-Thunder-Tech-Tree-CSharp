@@ -10,6 +10,7 @@ body { margin: 0; font-family: Inter, 'Segoe UI', 'Microsoft YaHei', sans-serif;
 .feedback-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; gap: 12px; }
 .feedback-actions span { font-size: 13px; color: var(--muted); }
 .feedback-panel button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface-soft); color: var(--text); font: inherit; cursor: pointer; }
-.feedback-panel button:disabled { opacity: .7; cursor: wait; }
+.feedback-panel button:disabled { opacity: .45; cursor: default; }
+.feedback-panel[aria-busy="true"] button:disabled { opacity: .7; cursor: wait; }
 .feedback-panel [role="alert"] { color: var(--danger); margin-bottom: 0; }
 .feedback-panel [role="status"] { display: flex; align-items: center; gap: 8px; color: var(--olive); font-size: 16px; }

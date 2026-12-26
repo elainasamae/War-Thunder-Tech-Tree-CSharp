@@ -40,7 +40,7 @@ for (const [label, stored, expected] of [
     assert.match(html, /aria-valuemin="0"/);
     assert.match(html, /aria-valuemax="550000"/);
     assert.ok(html.includes(`aria-valuenow="${expected}"`));
-    assert.match(html, /<span>0<\/span><span>550,000<\/span>/);
+    assert.ok(html.includes(`<span>${expected.toLocaleString('en')}</span><span>550,000</span>`));
     assert.doesNotMatch(html, /<input|tabindex=|拖动|onchange|onkeydown/i);
   });
 }

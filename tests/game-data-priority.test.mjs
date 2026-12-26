@@ -31,3 +31,28 @@ test('removed game equipment overrides stale Wiki features but retains unrelated
   assert.deepEqual(result.value.protection.support,['ESS']);
   assert.deepEqual(mergeGameRecord(result.value,{protection:{features:null,support:['ESS']}},result.overrides),result);
 });
+test('gaps are filled only while nothing else gives the field', () => {
+  const gaps = [{ path: ['protection', 'hull'], value: '105 / 80 / 50' }, { path: ['reload'], value: { basic: 6, aces: 6, unit: 's' } }, { path: ['protection', 'turret'], value: null }];
+  const game = { source: 'datamine', protection: { crew: 3 } };
+  const first = mergeGameRecord({}, game, [], gaps);
+  assert.equal(first.value.protection.hull, '105 / 80 / 50');
+  assert.deepEqual(first.value.reload, { basic: 6, aces: 6, unit: 's' });
+  assert.equal('turret' in first.value.protection, false);
+  // The same input again gives the same record, and a value that is gone leaves with it.
+  assert.deepEqual(mergeGameRecord(first.value, game, first.overrides, gaps), first);
+  assert.equal(mergeGameRecord(first.value, game, first.overrides).value.reload, undefined);
+  // Once the Wiki has the page its values stand, also over an empty field of the older record.
+  const wiki = mergeGameRecord({ protection: { hull: '100 / 80 / 50' }, reload: null }, game, first.overrides, gaps);
+  assert.equal(wiki.value.protection.hull, '100 / 80 / 50');
+  assert.deepEqual(wiki.value.reload, { basic: 6, aces: 6, unit: 's' });
+  assert.equal(mergeGameRecord(wiki.value, game, wiki.overrides).value.reload, null);
+});
+test('a field the game says is absent hides the Wiki value and gives it back when that changes', () => {
+  const wiki = { reload: { basic: 13, aces: 10, unit: 's' }, main_gun: { first_order: 30 } };
+  const first = mergeGameRecord(wiki, { crew: 4 }, [], [], [['reload'], ['main_gun', 'first_order'], ['turret_vertical']]);
+  assert.equal(first.value.reload, null);
+  assert.equal(first.value.main_gun.first_order, null);
+  assert.equal('turret_vertical' in first.value, false);
+  assert.deepEqual(mergeGameRecord(first.value, { crew: 4 }, first.overrides, [], [['reload'], ['main_gun', 'first_order'], ['turret_vertical']]), first);
+  assert.deepEqual(mergeGameRecord(first.value, { crew: 4 }, first.overrides).value.reload, wiki.reload);
+});

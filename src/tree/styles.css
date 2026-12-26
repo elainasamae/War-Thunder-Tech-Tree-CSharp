@@ -163,6 +163,15 @@ h1 {
   letter-spacing: 1px;
   margin-top: 10px;
 }
+/* Long one-word titles (German "Bodenstreitkräfteforschungsbaum") must wrap on phones instead of
+   widening the page. */
+.page-header > div:first-child {
+  min-width: 0;
+}
+.page-header h1 {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
 h1 > span {
   color: var(--text-secondary);
   font-size: 26px;
@@ -293,19 +302,6 @@ h1 small {
 .filters select {
   font-size: 11px;
   padding: 7px 8px;
-}
-.special-filter {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  color: var(--text-secondary);
-  font-size: 11px;
-  white-space: nowrap;
-}
-.special-filter input {
-  accent-color: var(--accent);
-  width: 13px;
-  height: 13px;
 }
 .tree-viewport {
   flex: 1;
@@ -506,10 +502,10 @@ h1 small {
   color: var(--class-color, currentColor);
   fill: currentColor;
 }
-/* The game's class colours are pale tints made for dark panels; on light cards they get a
-   darker shade of the same hue so white or near-white icons stay visible. */
+/* The game's class colours are pale tints made for dark panels; on light cards a fine dark outline
+   keeps them visible. */
 :root[data-theme='light'] .vehicle-class-icon {
-  color: color-mix(in oklab, var(--class-color, currentColor) 45%, #1d2630);
+  filter: drop-shadow(0 0 0.6px rgb(20 28 36 / 0.8));
 }
 .premium .card-top span {
   color: light-dark(#6f531a, hsl(41 49% 72%));
@@ -1938,9 +1934,8 @@ body {
   h1 small {
     display: none;
   }
-  .language-button {
-    font-size: 10px;
-    padding: 7px;
+  .app-shell .page-header .header-controls > .language-button {
+    display: none;
   }
   .header-controls {
     width: 100%;
@@ -1985,8 +1980,9 @@ body {
     width: 100%;
     min-width: 0;
   }
-  .special-filter {
-    font-size: 10px;
+  .app-shell .tree-toolbar .filters > .search-field {
+    flex: 1 1 0;
+    min-width: 0;
   }
   .tree-bottom {
     padding: 7px 10px;

@@ -1,5 +1,7 @@
 import { defineConfig, type Plugin, type ProxyOptions } from 'vite';
 import react from '@vitejs/plugin-react';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { copyFile, mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { localizedPages } from './tools/localized-pages';
@@ -15,6 +17,7 @@ const pages = [
   'missiles',
   'missiles/3d',
   'models',
+  'paint',
   'map',
   'gamedata',
   'blacklist',
@@ -39,12 +42,12 @@ const forwardingPage = (to: string) => `<!doctype html>
   <head>
     <meta charset="UTF-8" />
     <title>页面已移动 | WTWIKI</title>
-    <link rel="canonical" href="https://wtwiki.pw${to}" />
+    <link rel="canonical" href="https://wtwikiapp.com${to}" />
     <script>location.replace('${to}' + location.search + location.hash);</script>
     <noscript><meta http-equiv="refresh" content="0; url=${to}" /></noscript>
   </head>
   <body>
-    <p>页面已移动到 <a href="${to}">wtwiki.pw${to}</a>。</p>
+    <p>页面已移动到 <a href="${to}">wtwikiapp.com${to}</a>。</p>
   </body>
 </html>
 `;
@@ -121,11 +124,38 @@ function onlineApi(): ProxyOptions {
   };
 }
 
+/** Inline the tiny legacy-domain redirect script and version vehicle-names.css for immutable caching. */
+function pageSpeedPlugin(): Plugin {
+  const inlineRedirect = readFileSync(resolve('Data/legacy-redirect.js'), 'utf8')
+    .replace(/^\s*\/\/.*$/gm, '')
+    .trim();
+  const fontCssHash = createHash('sha256')
+    .update(readFileSync(resolve('Data/fonts/vehicle-names.css')))
+    .digest('hex')
+    .slice(0, 8);
+  return {
+    name: 'wtwiki-page-speed',
+    apply: 'build',
+    transformIndexHtml(html) {
+      return html
+        .replace(
+          /<script src="\/legacy-redirect\.js"><\/script>/g,
+          () => `<script>${inlineRedirect}</script>`,
+        )
+        .replace(
+          /(href="\/fonts\/vehicle-names\.css)(")/g,
+          `$1?v=${fontCssHash}$2`,
+        );
+    },
+  };
+}
+
 export default defineConfig({
   // The pages are the root; their modules (/src/…), the data (Data/) and the output sit beside it.
   root: resolve('pages'),
   plugins: [
     react(),
+    pageSpeedPlugin(),
     movedPagesPlugin(),
     localizedPages(),
     {
@@ -152,6 +182,13 @@ export default defineConfig({
       input: Object.fromEntries(
         pages.map((page) => [page.replace('/', '-') || 'home', resolve('pages', page, 'index.html')]),
       ),
+      output: {
+        manualChunks(id) {
+          if (id.replaceAll('\\', '/').includes('/node_modules/three/')) {
+            return 'three-vendor';
+          }
+        },
+      },
     },
   },
   // Reuse the native project's single source of data. Vite copies these files

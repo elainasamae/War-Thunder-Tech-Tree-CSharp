@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import { setTheme } from './theme-helper';
 
 test.beforeEach(async ({ page }) => {
   await page.route(/https:\/\/(?:static\.encyclopedia\.warthunder\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//,
@@ -6,6 +7,8 @@ test.beforeEach(async ({ page }) => {
 });
 
 async function findCard(page: Page, id: string) {
+  // On phones the search field opens with its button.
+  if (page.viewportSize()!.width < 760) await page.locator('.mt-search[aria-expanded=false]').click();
   await page.getByRole('textbox', { name: '搜索载具', exact: true }).fill(id);
   const card = page.locator(`[data-vehicle-id="${id}"]`);
   // A folder member can be hidden behind its lead card even when its ID matches.
@@ -26,13 +29,11 @@ async function classColors(page: Page, file: string) {
 
 const rgb = (hex: string) => `rgb(${[1, 3, 5].map((at) => Number.parseInt(hex.slice(at, at + 2), 16)).join(', ')})`;
 
-// The game's class color as the icon shows it: as is on dark panels; on the light theme the pale
-// tints are darkened toward the page text so they stay visible on light cards.
+// The game's class color as the icon shows it: as is, in both themes.
 async function shownClassColor(page: Page, hex: string) {
   return page.evaluate((hex) => {
-    const light = document.documentElement.dataset.theme === 'light';
     const probe = document.createElement('span');
-    probe.style.color = light ? `color-mix(in oklab, ${hex} 45%, #1d2630)` : hex;
+    probe.style.color = hex;
     document.body.append(probe);
     const computed = getComputedStyle(probe).color;
     probe.remove();
@@ -81,16 +82,13 @@ test('ordinary vehicles use distinct loaded game icons with localized accessible
   const light = await findCard(page, 'us_m2a4');
   await expectClassIcon(page, light.locator('.card-classification'), '轻型坦克', 'light_tank', colors.get('us_m2a4'));
   const lightHref = await light.locator('.vehicle-class-icon use').getAttribute('href');
-  expect(await light.evaluate((element) => (element as HTMLElement).offsetHeight)).toBe(98);
+  expect(await light.evaluate((element) => (element as HTMLElement).offsetHeight)).toBe(76);
   await expectDetailClass(page, light, '轻型坦克', 'light_tank', colors.get('us_m2a4'));
 
   const medium = await findCard(page, 'us_m4_sherman');
   await expectClassIcon(page, medium.locator('.card-classification'), '中型坦克', 'medium_tank', colors.get('us_m4_sherman'));
   expect(await medium.locator('.vehicle-class-icon use').getAttribute('href')).not.toBe(lightHref);
   await expectDetailClass(page, medium, '中型坦克', 'medium_tank', colors.get('us_m4_sherman'));
-  await page.getByRole('button', { name: '中文名称', exact: true }).click();
-  await expectClassIcon(page, medium.locator('.card-classification'), 'Medium Tank', 'medium_tank', colors.get('us_m4_sherman'));
-  await expectDetailClass(page, medium, 'Medium Tank', 'medium_tank', colors.get('us_m4_sherman'));
 });
 
 test('premium, squadron and event cards show only the game icon, with category in the tooltip', async ({ page }) => {
@@ -105,12 +103,12 @@ test('premium, squadron and event cards show only the game icon, with category i
     const label = card.locator('.card-classification');
     await expectClassIcon(page, label, name, icon, colors.get(id));
     await expect(label).toHaveAttribute('title', `${identity} · ${name}`);
-    expect(await card.evaluate((element) => (element as HTMLElement).offsetHeight)).toBe(98);
+    expect(await card.evaluate((element) => (element as HTMLElement).offsetHeight)).toBe(76);
   }
   const premium = await findCard(page, 'us_m2a4_1st_armor_div');
   const label = premium.locator('.card-classification');
-  for (const theme of ['light', 'dark']) {
-    await page.getByRole('combobox', { name: '页面主题' }).selectOption(theme);
+  for (const theme of ['light', 'dark'] as const) {
+    await setTheme(page, theme);
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
     await expect(label.locator('svg')).toHaveCSS('color', await shownClassColor(page, colors.get('us_m2a4_1st_armor_div')!));
     // Removing the visible category leaves both the game icon color and the
@@ -153,16 +151,15 @@ test('phone game icons stay clear of BR and detail classification text fits the 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/tree/');
   const colors = await classColors(page, 'usa-ground.json');
-  await page.getByRole('button', { name: '中文名称', exact: true }).click();
   const card = await findCard(page, 'us_m2a4_1st_armor_div');
   const label = card.locator('.card-classification');
-  await expectClassIcon(page, label, 'Light Tank', 'light_tank', colors.get('us_m2a4_1st_armor_div'));
+  await expectClassIcon(page, label, '轻型坦克', 'light_tank', colors.get('us_m2a4_1st_armor_div'));
   const labelBounds = await label.boundingBox();
   const brBounds = await card.locator('.card-top b').boundingBox();
   expect(labelBounds!.x + labelBounds!.width).toBeLessThanOrEqual(brBounds!.x);
   await card.getByRole('button', { name: /查看 .* 详情/ }).click();
   const badge = page.locator('.detail-heading .vehicle-class-badge');
-  await expectClassIcon(page, badge, 'Light Tank', 'light_tank', colors.get('us_m2a4_1st_armor_div'), 'Light Tank');
+  await expectClassIcon(page, badge, '轻型坦克', 'light_tank', colors.get('us_m2a4_1st_armor_div'), '轻型坦克');
   const bounds = await badge.boundingBox();
   const title = await page.locator('#vehicle-dialog-title').boundingBox();
   expect(bounds!.x).toBeGreaterThanOrEqual(0);

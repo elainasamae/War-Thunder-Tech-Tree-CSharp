@@ -1,0 +1,478 @@
+/* Use the same currency symbols in the tree and the research plan. */
+:root {
+  --wt-cost-rp: url('./cost-rp.svg?inline');
+  --wt-cost-sl: url('./cost-sl.svg?inline');
+}
+:root .vehicle-card .vehicle-select {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+:root .vehicle-card .vehicle-art {
+  place-items: center;
+  justify-self: center;
+  min-width: 0;
+  height: 100%;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+:root .vehicle-card .vehicle-name {
+  align-self: center;
+  min-width: 0;
+  margin: 0;
+}
+:root .vehicle-card .card-info {
+  z-index: 2;
+}
+:root .vehicle-card .squadron-progress {
+  height: 12px;
+  display: flex;
+  align-items: center;
+}
+:root .squadron-progress .squadron-progress-labels {
+  min-width: 0;
+  flex: none;
+}
+:root .squadron-progress .squadron-progress-track {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+}
+/* A compact price row within the original 144×98 footprint. */
+:root .vehicle-card .vehicle-select {
+  padding: 4px 7px 5px;
+  gap: 0;
+  grid-template-rows: 20px minmax(0, 1fr) 17px;
+}
+:root .vehicle-card .vehicle-select:has(.card-cost) {
+  grid-template-rows: 20px minmax(0, 1fr) 17px 14px;
+}
+:root .vehicle-card .vehicle-art {
+  padding: 0;
+  overflow: visible;
+}
+:root .vehicle-card .vehicle-art img {
+  place-self: center;
+  width: 100px;
+  max-width: 100%;
+  height: 46px;
+  max-height: calc(100% + 7px);
+  object-fit: contain;
+  position: absolute;
+  left: 50%;
+  top: calc(50% - 3.5px);
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 3px 2px var(--line));
+}
+:root .vehicle-card .vehicle-name {
+  width: 100%;
+  max-width: calc(100% - 19px);
+  line-height: 17px;
+}
+:root .vehicle-card .card-info {
+  display: grid;
+  place-items: center;
+  top: auto;
+  right: 0;
+  bottom: 2px;
+  height: 25px;
+  width: 25px;
+  opacity: 0.6;
+  color: var(--text);
+  border: 0;
+  background: transparent;
+}
+:root .vehicle-card:has(.card-cost) .card-info {
+  bottom: 15px;
+}
+:root .vehicle-card .card-info svg {
+  width: 13px;
+  height: 13px;
+}
+:root .vehicle-card .card-info:is(:hover, :focus-visible) {
+  opacity: 1;
+  color: var(--accent);
+}
+:root .vehicle-card .card-cost {
+  align-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  gap: 2px;
+  line-height: 13px;
+  height: 14px;
+  font-family: Arial, 'Microsoft YaHei', sans-serif;
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+}
+:root .vehicle-card .card-cost span {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+}
+:root .card-cost .wt-card-sl {
+  margin-inline-start: auto;
+}
+:root .vehicle-card .card-cost i {
+  flex: none;
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  background: var(--wt-cost-rp) center/contain no-repeat;
+}
+:root .vehicle-card .wt-card-sl i {
+  background-image: var(--wt-cost-sl);
+}
+:root .vehicle-card:has(.squadron-progress) .vehicle-select {
+  padding-bottom: 5px;
+}
+:root .vehicle-card .squadron-progress {
+  width: 67px;
+  bottom: 6px;
+  gap: 3px;
+}
+:root .vehicle-card .squadron-progress-labels {
+  font-size: 8px;
+  gap: 2px;
+}
+@media (pointer: coarse) {
+  :root .vehicle-card .card-info {
+    width: 32px;
+    height: 31px;
+    bottom: 0;
+  }
+  :root .vehicle-card:has(.card-cost) .card-info {
+    bottom: 12px;
+  }
+  :root .vehicle-card .vehicle-name {
+    max-width: calc(100% - 25px);
+  }
+}
+
+/* Keep the plan in view while leaving the tree and zoom controls in their own scroll area. */
+:root .app-shell .main > .plan-bar {
+  position: sticky;
+  bottom: env(safe-area-inset-bottom, 0px);
+  z-index: 5;
+  flex: none;
+}
+:root .app-shell .plan-actions,
+:root .app-shell .plan-stat {
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+}
+:root .app-shell .plan-actions > button {
+  max-width: 100%;
+  white-space: normal;
+}
+:root .wt-plan-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  margin: -1px;
+  clip-path: inset(50%);
+  border: 0;
+}
+:root .app-shell .plan-stat.wt-squad-stat strong {
+  color: light-dark(#107541, #6ce6a9);
+}
+:root .app-shell .plan-stat small {
+  color: var(--text);
+  font:
+    600 14px/1.25 Arial,
+    'Microsoft YaHei',
+    sans-serif;
+  letter-spacing: normal;
+  white-space: nowrap;
+  margin-left: 4px;
+}
+:root .app-shell .plan-stat > span {
+  font-size: 12px;
+}
+:root .app-shell .plan-stat strong {
+  font-size: 20px;
+  letter-spacing: normal;
+  font-variant-numeric: tabular-nums;
+}
+/* Keep each amount and its pictogram one unbreakable unit. Entire
+   statistics may move to the next row, not the icon or part of a number. */
+:root .app-shell .plan-bar > .plan-stat {
+  min-width: min-content;
+  flex: 0 1 auto;
+}
+:root .app-shell .plan-bar > .plan-stat strong {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+:root .app-shell .plan-stat strong small[data-currency] {
+  display: inline-flex;
+  align-items: center;
+  width: 18px;
+  height: 18px;
+  margin-inline-start: 5px;
+  flex: 0 0 18px;
+  line-height: 1;
+}
+:root .app-shell .plan-stat strong small[data-currency]::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  content: '';
+  background: var(--wt-cost-rp) no-repeat center/contain;
+}
+:root .app-shell .plan-stat strong small[data-currency='sl']::before {
+  background-image: var(--wt-cost-sl);
+}
+@media (max-width: 800px) {
+  :root .app-shell .plan-bar > .plan-stat {
+    flex: 1 1 92px;
+  }
+  :root .app-shell .plan-bar > .plan-stat strong {
+    font-size: 18px;
+  }
+}
+:root .app-shell .main > .plan-bar {
+  margin: 8px calc(clamp(10px, (100vw - 1238px) / 2, 24px) + 1px - var(--tree-gutter)) 0;
+  padding: 10px 14px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px clamp(12px, 1.7vw, 32px);
+  min-width: 0;
+}
+:root .app-shell .plan-bar .plan-label {
+  min-width: 0;
+  max-width: 100%;
+}
+:root .app-shell .plan-bar .plan-label small {
+  display: block;
+  line-height: 1.28;
+}
+:root .app-shell .plan-bar .plan-label .plan-symbol {
+  flex: none;
+}
+:root .app-shell .plan-bar .plan-actions {
+  margin-inline-start: auto;
+}
+:root .app-shell .plan-bar .plan-actions button {
+  min-height: 36px;
+}
+:root .app-shell .plan-bar .plan-actions button:last-child {
+  border: 0;
+  background: none;
+  color: var(--text-secondary);
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-width: 36px;
+}
+:root .app-shell .plan-bar .plan-actions button:last-child:disabled {
+  opacity: 0.5;
+}
+:root .app-shell .plan-panel.quick-research-panel {
+  position: fixed;
+  bottom: calc(var(--wt-dock-h, 135px) + 24px + env(safe-area-inset-bottom, 0px));
+  left: var(--tree-gutter, 16px);
+  right: var(--tree-gutter, 16px);
+  z-index: 30;
+  max-height: min(55dvh, calc(100dvh - var(--wt-dock-h, 135px) - 96px));
+}
+:root .app-shell .tree-canvas .vehicle-card {
+  scroll-margin-bottom: calc(var(--wt-dock-h, 135px) + 14px);
+}
+@media (max-width: 1000px) {
+  :root .app-shell .main > .plan-bar {
+    margin-top: 5px;
+    padding: 7px 10px;
+    gap: 5px 14px;
+  }
+  :root .app-shell .plan-bar .plan-actions {
+    gap: 7px;
+  }
+  :root .app-shell .plan-bar .plan-actions button {
+    padding: 6px 9px;
+  }
+  :root .app-shell .plan-bar .plan-label {
+    flex: 1 0 135px;
+    gap: 6px;
+  }
+  :root .app-shell .plan-bar .plan-symbol {
+    width: 26px;
+    height: 26px;
+    font-size: 19px;
+  }
+  :root .app-shell .plan-bar .plan-stat {
+    flex: 0 1 auto;
+  }
+  :root .app-shell .plan-bar .plan-stat strong {
+    font-size: 18px;
+  }
+  :root .app-shell .plan-bar .plan-stat > span {
+    font-size: 11px;
+    line-height: 1.18;
+    margin-bottom: 2px;
+  }
+}
+@media (max-width: 800px) {
+  :root .app-shell .main > .plan-bar {
+    gap: 5px 12px;
+    padding: 6px 9px;
+  }
+  :root .app-shell .plan-bar .plan-actions {
+    flex-basis: auto;
+    border: none;
+    padding: 0;
+  }
+  :root .app-shell .plan-bar .plan-actions button {
+    min-height: 40px;
+  }
+}
+@media (max-width: 620px) {
+  :root .app-shell .plan-bar .plan-label {
+    flex: 1 0 100%;
+  }
+  :root .app-shell .plan-bar .plan-label > div {
+    display: flex;
+    align-items: center;
+    gap: 5px 9px;
+    flex-wrap: wrap;
+  }
+  :root .app-shell .plan-bar .plan-label small {
+    margin: 0;
+    flex: 1;
+    min-width: 128px;
+    font-size: 10px;
+  }
+  :root .app-shell .plan-bar .plan-symbol {
+    display: none;
+  }
+  :root .app-shell .plan-bar .plan-stat {
+    flex: 1 1 min-content;
+  }
+  :root .app-shell .plan-bar .plan-actions {
+    flex-basis: 100%;
+    gap: 6px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 40px;
+    width: 100%;
+  }
+  :root .app-shell .plan-bar .plan-actions button {
+    padding: 5px 3px;
+    justify-content: center;
+    gap: 5px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 430px) {
+  :root .app-shell .main > .plan-bar {
+    gap: 4px 8px;
+    padding: 6px;
+  }
+  :root .app-shell .plan-bar .plan-stat strong {
+    font-size: 17px;
+  }
+  :root .app-shell .plan-bar .plan-stat strong small {
+    font-size: 12px;
+  }
+  :root .app-shell .plan-bar .plan-stat strong small[data-currency] {
+    width: 15px;
+    height: 15px;
+    flex-basis: 15px;
+    margin-inline-start: 3px;
+  }
+}
+@media (max-height: 520px) {
+  :root .app-shell .main > .plan-bar {
+    margin-top: 0;
+    padding: 5px 9px;
+    gap: 4px 10px;
+  }
+  :root .app-shell .plan-bar .plan-symbol {
+    display: none;
+  }
+  :root .app-shell .plan-bar .plan-label small {
+    display: none;
+  }
+  :root .app-shell .plan-bar .plan-actions {
+    gap: 4px;
+  }
+  :root .app-shell .plan-bar .plan-actions button {
+    padding: 5px 7px;
+    min-height: 34px;
+  }
+  :root .app-shell .plan-bar .plan-label {
+    flex: none;
+  }
+  :root .app-shell .plan-panel.quick-research-panel {
+    bottom: 6px;
+    max-height: calc(100dvh - 70px);
+  }
+}
+@media (max-height: 350px) and (max-width: 620px) {
+  :root .app-shell .main > .plan-bar {
+    position: relative;
+    bottom: auto;
+  }
+}
+
+@media (max-width: 620px) {
+  :root .app-shell .plan-bar .plan-actions button.export-plan-button span {
+    display: inline;
+    white-space: normal;
+    line-height: 1.1;
+  }
+  :root .app-shell .plan-bar .plan-actions button {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.1;
+  }
+  :root .app-shell .plan-bar .plan-actions button > svg {
+    flex: none;
+  }
+}
+
+/* Keep the title on the left. Group all totals immediately before the actual
+   actions on wide screens. Preserve the dedicated narrow-screen rows. */
+@media (min-width: 801px) {
+  :root .app-shell .main > .plan-bar {
+    justify-content: flex-end;
+    column-gap: 12px;
+  }
+  :root .app-shell .plan-bar .plan-label {
+    margin-inline-end: auto;
+  }
+  :root .app-shell .plan-bar .plan-actions {
+    margin-inline-start: 0;
+  }
+}
+
+/* Golden Eagles */
+:root .wt-card-ge {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+  margin-inline-start: auto;
+}
+:root .vehicle-card .wt-card-ge i,
+:root .detail-rows .wt-card-ge i {
+  display: inline-block;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  background: url('./cost-ge.svg?inline') center / contain no-repeat;
+}
+:root .detail-rows .wt-card-ge i {
+  width: 1.25em;
+  height: 1.25em;
+}

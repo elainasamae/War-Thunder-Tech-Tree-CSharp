@@ -22,7 +22,7 @@ test('each day after the history gets its notes by section and the datamine vers
     [
       '# WTWIKI 更新日志',
       '',
-      '战争雷霆中文工具站 · https://wtwiki.pw',
+      '战争雷霆中文工具站 · https://wtwikiapp.com',
       '',
       '## 10 月 20 日',
       '',

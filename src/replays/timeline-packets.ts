@@ -222,10 +222,12 @@ export class TimelinePackets {
     const rounds = ammo ?? aim.ammo;
     aim.ammo = rounds;
     const n = aim.samples.length;
-    // Every turn of the gun over 0.2° and every shot, else one sample per half second.
+    // Every shot, turns of the gun over 0.2° at most every 150 ms (states come every ~40 ms), else
+    // one sample per half second.
     if (n) {
       const turn = Math.abs(Math.atan2(Math.sin(gun - aim.samples[n - 2]), Math.cos(gun - aim.samples[n - 2])));
-      if (rounds === aim.samples[n - 1] && turn < 0.0035 && timeMs - aim.samples[n - 5] < 500) return;
+      const since = timeMs - aim.samples[n - 5];
+      if (rounds === aim.samples[n - 1] && (turn < 0.0035 || since < 150) && since < 500) return;
     }
     if (++this.aimSamples > 2_000_000) throw Error('TIMELINE_TOO_LARGE');
     aim.samples.push(timeMs, Math.round(x * 10) / 10, Math.round(z * 10) / 10, Math.round(gun * 10000) / 10000, rounds);
@@ -447,7 +449,7 @@ export class TimelinePackets {
     const v = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
     if (v.getUint32(0, true) !== 0x1000ace5 || v.getBigUint64(732, true).toString() !== sessionId)
       throw Error('INVALID_TIMELINE');
-    if (![0x18c0b, 0x18c1c, 0x18c2d].includes(v.getUint32(4, true))) throw Error('UNSUPPORTED_TIMELINE');
+    if (![0x18c0b, 0x18c1c, 0x18c2d, 0x18c37].includes(v.getUint32(4, true))) throw Error('UNSUPPORTED_TIMELINE');
     const start = 1234 + v.getUint16(748, true),
       end = v.getUint32(684, true) || bytes.length;
     if (start >= end || end > bytes.length) throw Error('INVALID_TIMELINE');

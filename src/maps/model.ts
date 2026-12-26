@@ -5,7 +5,7 @@
 export type Difficulty = 'arcade' | 'realistic' | 'simulator';
 export interface Label { en: string; zh: string }
 export interface Area { x: number; z: number; w: number; h: number; angle: number }
-export interface Capture { x: number; z: number; r: number; team: number; label: string; shape?: 'box' | 'ellipse'; w?: number; h?: number; rx?: number; rz?: number; angle?: number }
+export interface Capture { x: number; z: number; r: number; team: number; label: string; index?: number; shape?: 'box' | 'ellipse'; w?: number; h?: number; rx?: number; rz?: number; angle?: number }
 export interface Spawn { x: number; z: number; team: number; angle: number }
 export interface Variant { area: Area; captures: Capture[]; spawns: Spawn[] }
 export interface LevelInfo {
@@ -97,7 +97,7 @@ export function resolveSelection(data: GroundData, params: URLSearchParams) {
   const map = data.maps.find((m) => m.id === params.get('map')) ?? data.maps[0];
   const mission = map?.missions.find((m) => m.id === params.get('mission')) ?? map?.missions[0];
   const wanted = params.get('d') as Difficulty | null;
-  const difficulty = mission && wanted && mission.variants[wanted] ? wanted : DIFFICULTIES.find((d) => mission?.variants[d]) ?? 'arcade';
+  const difficulty = mission && wanted && DIFFICULTIES.includes(wanted) && mission.variants[wanted] ? wanted : DIFFICULTIES.find((d) => mission?.variants[d]) ?? 'arcade';
   return { map, mission, difficulty };
 }
 
@@ -114,8 +114,9 @@ export interface MapRatings {
 }
 /** Fewer battles than this give no reliable range; the map then counts as unknown. */
 export const MIN_RATING_SAMPLES = 5;
-/** Battle ratings the game uses: 1.0, 1.3, 1.7 … 14.0. */
-export const BATTLE_RATINGS = Array.from({ length: 40 }, (_, i) => Math.round((Math.floor(i / 3) + 1 + [0, 0.3, 0.7][i % 3]) * 10) / 10);
+/** Battle ratings up to the game's highest one (air-sim.json has it from wpcost.blkx): 1.0, 1.3, 1.7 … 15.3. */
+export const battleRatings = (max = 15.3) => Array.from({ length: Math.round((max - 1) * 3) + 1 }, (_, rank) => Math.round((rank / 3 + 1) * 10) / 10);
+export const BATTLE_RATINGS = battleRatings();
 
 export function mapRating(ratings: MapRatings | null, map: GroundMap, difficulty: Difficulty): RatingStat | undefined {
   if (!ratings) return undefined;

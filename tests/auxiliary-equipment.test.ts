@@ -2,10 +2,31 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
 // @ts-expect-error The update tools are plain JavaScript modules.
-import { aircraftEquipment, countermeasureFiles, infraredEquipment, infraredType, coverage, direction, groundEquipment, radarBands, sensorFiles, sensorSpecs, withSharedModifications } from '../tools/update-auxiliary-equipment.mjs';
+import { aircraftEquipment, countermeasureFiles, infraredEquipment, infraredType, coverage, direction, groundEquipment, groundRadars, radarBands, sensorFiles, sensorSpecs, withSharedModifications } from '../tools/update-auxiliary-equipment.mjs';
 
 type Item = { id: string; label: string; present: boolean; quantity?: unknown };
 const present = (e: { equipment: Item[] }) => Object.fromEntries(e.equipment.filter((q) => q.present).map((q) => [q.id, q.quantity ?? q.label]));
+
+test('DAS follows MLWS world markers and separates marker distance from range finding', () => {
+  const model = { modifications: { MAW: { blk: 'gameData/sensors/example.blk' } } };
+  const card = (fields: object) => aircraftEquipment(model,
+    () => ({ type: 'mlws', name: 'MLWS', ...fields }), 'aviation')
+    .equipment.find((e: Item) => e.id === 'distributed-aperture-system');
+  assert.equal(card({}), undefined);
+  assert.equal(card({ showWorldMarkers: false }), undefined);
+  const flags = (fields: object) => Object.fromEntries(card(fields).specs[0].rows.slice(0, 4));
+  const limits = (fields: object) => Object.fromEntries(card({ showWorldMarkers: true, ...fields }).specs[0].rows.slice(4));
+  assert.deepEqual(limits({ range: 30000, displayDistance: 10000, targetsMax: 32 }),
+    { '探测距离': '30 公里', '标记显示距离': '10 公里', '最大同时跟踪目标数': '32 个' });
+  assert.deepEqual(limits({ range: 9200, displayDistance: 10000, targetRange: [100, 10000] }),
+    { '探测距离': '9.2 公里', '标记显示距离': '10 公里', '最大同时跟踪目标数': '未标明' });
+  assert.deepEqual(flags({ showWorldMarkers: true, displayDistance: 10000, aircraftAsTarget: true, friendFoeId: true }),
+    { '导弹识别': '支持', '飞机识别': '支持', '敌我识别': '支持', '目标距离显示': '不支持' });
+  assert.deepEqual(flags({ showWorldMarkers: [true, true], targetRangeFinder: true }),
+    { '导弹识别': '支持', '飞机识别': '不支持', '敌我识别': '不支持', '目标距离显示': '支持' });
+  assert.deepEqual(flags({ showWorldMarkers: true, aircraftAsTarget: false }),
+    { '导弹识别': '支持', '飞机识别': '不支持', '敌我识别': '不支持', '目标距离显示': '不支持' });
+});
 
 test('Yak-9UT cockpit instruments and explicit sight configuration reach its equipment cards', () => {
   const root = 'Data';
@@ -85,8 +106,8 @@ test('a flight model gives its equipment, with the game names of its warning rec
     nightVision: { gunnerIr: { resolution: [800, 600] }, sightThermal: { resolution: [1200, 800] }, sightTPodThermal: { resolution: [1920, 1080] } },
     sensors: { sensor: [{ blk: 'gameData/sensors/us_an_apg_78.blk' }, { blk: 'gameData/sensors/ir_tracker.blk' }] },
     commonWeapons: { Weapon: [1, 2, 3, 4, 5].map(() => ({ blk: 'gameData/Weapons/rocketGuns/countermeasure_split_launcher_jet.blk', bullets: 30 })) },
-    // A warning receiver and an IR jammer that come with a modification.
-    modifications: { heli_counterMeasures: { effects: { sensors: { sensor: [{ blk: 'gameData/sensors/us_an_apr_39.blk' }, { blk: 'gameData/sensors/us_an_aar_57.blk' }] }, counterMeasures: { counterMeasure: { blk: 'gameData/counterMeasures/us_alq_144.blk' } } } } },
+    // A warning receiver and an IR jammer that come with a modification, which repeats the stock sensors it keeps.
+    modifications: { heli_counterMeasures: { effects: { sensors: { sensor: [{ blk: 'gameData/sensors/us_an_apg_78.blk' }, { blk: 'gameData/sensors/ir_tracker.blk' }, { blk: 'gameData/sensors/us_an_apr_39.blk' }, { blk: 'gameData/sensors/us_an_aar_57.blk' }] }, counterMeasures: { counterMeasure: { blk: 'gameData/counterMeasures/us_alq_144.blk' } } } } },
   };
   assert.equal(sensorFiles(model).length, 4);
   const heli = aircraftEquipment(model, sensor, 'helicopter', () => ({ type: 'ircm', visibilityBand3: 2000, deceptionBand3: 1 }));
@@ -118,6 +139,42 @@ test('a flight model gives its equipment, with the game names of its warning rec
   // A thermal targeting pod alone on an aircraft is listed as a thermal imager.
   const pod = aircraftEquipment({ nightVision: { sightTPodThermal: { resolution: [500, 300] } } }, sensor, 'aviation');
   assert.deepEqual([present(pod), pod.thermal_imaging], [{ 'thermal-imager': '热成像仪' }, []]);
+});
+
+test('only the fully upgraded state is shown: replaced stock items are left out', () => {
+  // AH-64E of Britain: the modification's sensor list replaces the stock receiver.
+  const files: Record<string, unknown> = { 'old.blk': { type: 'rwr', name: 'Sky Guardian 200-D' }, 'new.blk': { type: 'rwr', name: 'AN/APR-39A(V)4' },
+    // The A129's laser warning sensor file has no name.
+    'lws.blk': { type: 'lws', rangeTargetToSpot: 15000 } };
+  const sensor = (blk: string) => files[blk.split('/').pop()!] ?? null;
+  const at = (name: string) => ({ blk: `gameData/sensors/${name}.blk` });
+  const chaff = { blk: 'gameData/Weapons/rocketGuns/countermeasure_chaff_only.blk', bullets: 30 };
+  const heli = present(aircraftEquipment({ sensors: { sensor: at('old') }, commonWeapons: { Weapon: chaff },
+    modifications: { MAW: { effects: { sensors: { sensor: [at('new'), at('lws')] } } } } }, sensor, 'helicopter'));
+  assert.equal(heli['radar-warning-receiver'], '雷达告警接收机（AN/APR-39A(V)4）');
+  assert.equal(heli['laser-warning-system'], '激光告警系统（LWS）');
+  assert.equal(heli.countermeasures, '箔条');
+  // M1A2 SEP V2: 4/30 replaces the stock 4/12. Stormer AD: two equal launchers are two.
+  const smoke = (salvo: number, bullets: number) => ({ triggerGroup: 'smoke', blk: 'smoke.blk', salvo, bullets });
+  const tank = (stock: unknown[], upgraded: unknown[]) => present(groundEquipment({ commonWeapons: { Weapon: stock },
+    modifications: { mod: { effects: { commonWeapons: { Weapon: upgraded } } } } }));
+  assert.deepEqual(tank([smoke(4, 12)], [smoke(4, 30)]), { 'smoke-grenades': { perSalvo: 4, total: 30 } });
+  assert.deepEqual(tank([], [smoke(2, 8), smoke(2, 8)]), { 'smoke-grenades': { perSalvo: 2, total: 8 }, 'smoke-grenades-2': { perSalvo: 2, total: 8 } });
+  // A modification without launchers does not take the stock ones away.
+  assert.deepEqual(tank([smoke(4, 16)], [{ blk: 'gun.blk' }]), { 'smoke-grenades': { perSalvo: 4, total: 16 } });
+});
+
+test('rangefinders by the modification effect, and the radars of air defence vehicles', () => {
+  const mod = (effects: object) => ({ modifications: { modern_tank_stereo_rangefinder: { effects } } });
+  assert.deepEqual(present(groundEquipment(mod({ rangefinderMounted: true, isLaser: true }))), { 'laser-rangefinder': '激光测距仪' });
+  assert.deepEqual(present(groundEquipment(mod({ rangefinderMounted: true }))), { 'optical-rangefinder': '光学测距仪' });
+  const radar = (name: string, range: number, signature: string | undefined, azimuthLimits: unknown, elevationLimits: number[]) =>
+    ({ type: 'radar', name, transivers: { t: { range, targetSignatureType: signature } }, scanPatterns: { track: { azimuthLimits, elevationLimits } } });
+  assert.deepEqual(groundRadars([radar('Gepard TA', 16000, undefined, [[-180, 180], [-180, 180]], [8.5, 8.5]), radar('Gepard TT', 15000, undefined, [-100, 100], [-15, 85]),
+    radar('Gepard TT', 9000, undefined, [-100, 100], [-15, 85]), radar('Auto tracker', 10000, 'infraRed', [-180, 180], [-90, 90])]), [
+    { name: 'Gepard TA', rows: [['最大探测距离', '16 公里'], ['覆盖范围', '水平 360°']] },
+    { name: 'Gepard TT', rows: [['最大探测距离', '15 公里'], ['覆盖范围', '水平 200°，俯仰 -15° ～ +85°']] },
+  ]);
 });
 
 test('warning receivers show their bands, ranges, angles and what they tell, from the sensor files', () => {

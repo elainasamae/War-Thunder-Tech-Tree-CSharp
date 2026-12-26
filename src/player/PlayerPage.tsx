@@ -1,3 +1,5 @@
+import { validDay } from '../shared/local-time';
+import { reviewLabel } from '../shared/desktop-review';
 import { uiText } from '../shared/site-language';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDown, ArrowUp, Helicopter, Plane, RefreshCw, Search, Ship, UserRound } from 'lucide-react';
@@ -48,13 +50,16 @@ const RANGES = [
   ['custom', '自定义'],
 ] as const;
 type Range = (typeof RANGES)[number][0];
-const DATE = /^\d{4}-\d{2}-\d{2}$/;
 /** Start and end (Unix seconds, end exclusive) of a range; custom dates are local days. */
 function rangeWindow(range: Range, from: string, to: string): [number, number] {
   if (range === 'all') return [-Infinity, Infinity];
   if (range !== 'custom') return [Date.now() / 1000 - Number(range) * 86400, Infinity];
-  const local = (date: string) => new Date(`${date}T00:00:00`).getTime() / 1000;
-  return [DATE.test(from) ? local(from) : -Infinity, DATE.test(to) ? local(to) + 86400 : Infinity];
+  // The next local midnight can be 23 or 25 hours away at a DST transition.
+  const start = from ? new Date(from + 'T00:00:00').getTime() / 1000 : -Infinity;
+  if (!to) return [start, Infinity];
+  const end = new Date(to + 'T00:00:00');
+  end.setDate(end.getDate() + 1);
+  return [start, end.getTime() / 1000];
 }
 const KIND_ICON: Record<VehicleKind, typeof Plane> = { ground: Tank, air: Plane, helicopter: Helicopter, naval: Ship, other: Plane };
 // Tech tree files per nation and branch, for vehicle ranks.
@@ -89,6 +94,8 @@ export default function PlayerPage() {
   const [error, setError] = useState('');
   const [sync, setSync] = useState('');
   const [syncing, setSyncing] = useState(false);
+  // The nickname the official replay list had no battle for: reading the whole two weeks would find none either.
+  const [unlisted, setUnlisted] = useState('');
   const [kind, setKind] = useState<VehicleKind | 'all'>('all');
   const [country, setCountry] = useState('');
   const [filter, setFilter] = useState('');
@@ -97,8 +104,8 @@ export default function PlayerPage() {
     if (address.has('from') || address.has('to')) return 'custom';
     return RANGES.some(([key]) => key === days) ? (days as Range) : 'all';
   });
-  const [from, setFrom] = useState(() => (DATE.test(address.get('from') ?? '') ? address.get('from')! : ''));
-  const [to, setTo] = useState(() => (DATE.test(address.get('to') ?? '') ? address.get('to')! : ''));
+  const [from, setFrom] = useState(() => validDay(address.get('from')));
+  const [to, setTo] = useState(() => validDay(address.get('to')));
   const [sort, setSort] = useState<{ key: SortKey; desc: boolean }>({ key: 'battles', desc: true });
   const active = useRef<AbortController | null>(null);
   useEffect(() => () => active.current?.abort(), []);
@@ -115,9 +122,12 @@ export default function PlayerPage() {
     const params = new URLSearchParams({ nickname: name, limit: String(limit), mode: 'all', details: '1', stream: '1', performance: 'all' });
     const response = await fetch(`/api/replays?${params}`, { credentials: 'omit', cache: 'no-store', signal });
     const result: ReplayResult = await readReplayStream(response, (update) => {
+      if (signal.aborted) return;
       const read = (update.value.battlePerformances ?? []).filter((p) => p?.status === 'available').length;
       setSync(`正在同步最近 ${update.value.items.length} 局：已读取 ${read} 局战绩…`);
     });
+    signal.throwIfAborted();
+    setUnlisted(result.items.length ? '' : name);
     const items = new Map(result.items.map((i) => [i.id, i]));
     return (result.battlePerformances ?? [])
       .filter((p): p is Available => p?.status === 'available')
@@ -130,12 +140,15 @@ export default function PlayerPage() {
 
   /** Keeps the nickname and time range in the address, so the view can be shared. */
   function writeAddress(name: string, next = { range, from, to }) {
-    const params = new URLSearchParams({ nickname: name });
+    const url = new URL(location.href);
+    const params = url.searchParams;
+    for (const key of ['from', 'to', 'days']) params.delete(key);
+    params.set('nickname', name);
     if (next.range === 'custom') {
       if (next.from) params.set('from', next.from);
       if (next.to) params.set('to', next.to);
     } else if (next.range !== 'all') params.set('days', next.range);
-    history.replaceState(null, '', `?${params}`);
+    history.replaceState(history.state, '', url);
   }
   function chooseRange(next: { range: Range; from: string; to: string }) {
     setRange(next.range);
@@ -153,12 +166,19 @@ export default function PlayerPage() {
     setLoading(true);
     setError('');
     setSync('');
-    if (trimmed !== player) setBattles([]);
+    setUnlisted('');
+    if (trimmed !== player) {
+      setBattles([]);
+      setKind('all');
+      setCountry('');
+      setFilter('');
+    }
     setPlayer(trimmed);
     setRecent(rememberNickname(trimmed));
     writeAddress(trimmed);
     try {
       const stored = await readHistory(trimmed, controller.signal);
+      if (controller.signal.aborted) return;
       setBattles(stored);
       setLoading(false);
       // Then bring in the newest battles, which also stores them for next time.
@@ -166,10 +186,12 @@ export default function PlayerPage() {
       setSync(`正在同步最近 ${limit} 局…`);
       const fresh = await syncRecent(trimmed, limit, controller.signal);
       const again = await readHistory(trimmed, controller.signal).catch(() => stored);
+      if (controller.signal.aborted) return;
       setBattles(merge(again, fresh));
-      setSync(`已同步最近 ${limit} 局。`);
+      setSync(fresh.length ? `已同步最近 ${fresh.length} 局。` : "");
     } catch (e) {
       if (controller.signal.aborted) return;
+      setSync('');
       setError((e as Error).message || '查询失败，请稍后重试。');
     } finally {
       if (!controller.signal.aborted) {
@@ -185,6 +207,7 @@ export default function PlayerPage() {
 
   // No replay parsing here: vehicles come from what each stored battle already records.
   const all = useMemo(() => playerProfile(battles), [battles]);
+  const nothingToSync = !!player && unlisted === player && all.battles === 0;
   const profile = useMemo(() => {
     if (range === 'all') return all;
     const [start, end] = rangeWindow(range, from, to);
@@ -273,7 +296,7 @@ export default function PlayerPage() {
             <button className="uid-primary" type="submit" disabled={loading}>
               <Search size={18} />{uiText("查询")}</button>
             {uiText(player && (
-              <button className="uid-secondary" type="button" disabled={loading || syncing} title={uiText("读取官网仍保留的全部回放（约两周），较慢")} onClick={() => void load(player, 1000)}>
+              <button className="uid-secondary" type="button" disabled={loading || syncing || nothingToSync} title={nothingToSync ? reviewLabel(2) : uiText("读取官网仍保留的全部回放（约两周），较慢")} onClick={() => void load(player, 1000)}>
                 <RefreshCw size={16} />{uiText("同步近两周全部对局")}</button>
             ))}
           </div>
@@ -299,11 +322,11 @@ export default function PlayerPage() {
           <section className="player-data" aria-label={uiText("玩家数据")}>
             <h2>
               {uiText(player)}
-              <small>{uiText("本站保存 ")}{all.battles}{uiText(" 局 · ")}{uiText(day(all.since))}{uiText(" 至 ")}{uiText(day(all.until))}
-              </small>
+              {all.battles > 0 && <small>{uiText("本站保存 ")}{all.battles}{uiText(" 局 · ")}{uiText(day(all.since))}{uiText(" 至 ")}{uiText(day(all.until))}
+              </small>}
             </h2>
             {all.battles === 0 ? (
-              <p className="player-note">{uiText(syncing ? '正在从官网同步…' : '本站还没有这名玩家的对局。官网只保留约两周的回放；请确认昵称完整。')}</p>
+              !error && !syncing && <p role="status" className="player-note">{reviewLabel(2)}</p>
             ) : (
               <>
                 <div className="player-range">

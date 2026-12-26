@@ -147,7 +147,7 @@ function fakeDatabase() {
       else if (sql.includes('FROM market_items WHERE appid = ?')) return [items.filter((i) => i.appid === v[0]), []];
       else if (sql.includes('FROM market_items WHERE id = ?')) return [items.filter((i) => i.id === v[0]), []];
       else if (sql.includes('WHERE ts < ? GROUP BY item_id')) return [latest(v[0]), []];
-      else if (sql.includes('FROM market_ticks WHERE ts >= ?')) return [ticks.filter((t) => t.ts >= v[0]).sort((a, b) => a.ts - b.ts), []];
+      else if (sql.includes('FROM market_ticks WHERE ts >= ?')) return [ticks.filter((t) => t.ts >= v[0] && t.ts < v[1]).sort((a, b) => a.ts - b.ts), []];
       else if (sql.includes('FROM market_ticks WHERE item_id = ?')) return [ticks.filter((t) => t.item_id === v[0]).sort((a, b) => a.ts - b.ts), []];
       else if (sql.startsWith('SELECT MIN(ts) AS first')) return [[{ first: runs[0]?.ts ?? null }], []];
       else if (sql.startsWith('SELECT ts, idx, items, up, down, flat FROM market_runs')) return [runs.filter((r) => r.ts >= v[0]), []];
@@ -229,6 +229,11 @@ test('the admin sets the token; runs page through the War Thunder listings and t
     const skin = items.items.find((i: { hash: string }) => i.hash === 'skin_b');
     assert.deepEqual([skin.type, skin.country, skin.vehicleType], ['skin', 'ussr', 'tank']);
     assert.equal(JSON.parse(readFileSync(join(dir, 'market-kinds.json'), 'utf8'))['1067	skin_b'].type, 'skin');
+    // The home page asks for the top gainers only.
+    const top = await (await market.handler(new Request('https://site.test/api/market/items?top=5'))).json();
+    assert.deepEqual(top.items.map((i: { hash: string; change24: number }) => [i.hash, i.change24]), [['decal_a', 100]]);
+    const recent = await (await market.handler(new Request('https://site.test/api/market/overview?days=18'))).json();
+    assert.equal(recent.index.length, 2);
     const overview = await (await market.handler(new Request('https://site.test/api/market/overview'))).json();
     assert.deepEqual(overview.game, { appid: 1067, name: 'War Thunder' });
     assert.equal(overview.index.length, 2);
@@ -240,6 +245,117 @@ test('the admin sets the token; runs page through the War Thunder listings and t
     assert.equal((await market.handler(new Request('https://site.test/api/market/item?id=x'))).status, 400);
     assert.equal((await market.handler(new Request('https://site.test/api/market/item?id=99'))).status, 404);
     stop();
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('requests that find no current list share one reading of the ticks, a day at a time', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'market-'));
+  try {
+    const db = fakeDatabase();
+    const now = Math.floor(Date.now() / 1000);
+    const day = 86400;
+    // Prices before the window, exactly at its start, on day boundaries and just now.
+    const ages = [9 * day, 7 * day, 5 * day, 5 * day - 1, 2 * day + 1, day, 5000, 1];
+    db.items.push({ id: 1, appid: 1067, hash_name: 'decal_a', name: 'decal_a', color: null, icon: null, first_seen: now - 9 * day, last_seen: now });
+    db.ticks.push(...ages.map((age, i) => ({ item_id: 1, ts: now - age, price: (i + 1) * coeff, buy_price: null, depth: i, buy_depth: 0 })));
+    const windows: number[][] = [];
+    let release = () => {};
+    let held: Promise<void> | null = null;
+    let fail = false;
+    const pool = {
+      async execute(sql: string, values: unknown[]): Promise<[unknown, unknown]> {
+        if (sql.includes('FROM market_ticks WHERE ts >= ?')) {
+          windows.push(values as number[]);
+          if (fail) throw new Error('database gone');
+          await held;
+        }
+        return db.pool.execute(sql, values);
+      },
+    };
+    const token = jwt(now + day);
+    const fetcher = (async (_url: unknown, init?: RequestInit) =>
+      new URLSearchParams(String(init?.body)).get('action') === 'cln_market_info'
+        ? Response.json({ result: { games: { 1: { appid: 1067, name: 'War Thunder' } } } })
+        : Response.json({ result: { assets: [{ appid: 1067, hash_name: 'decal_a', name: 'decal_a', price: 20 * coeff, depth: 1, buy_depth: 0 }] } })) as typeof fetch;
+    const market = createMarket({ pool, tokenFile: join(dir, 't.json'), fetcher, pageDelayMs: 0, intervalMs: 3600000, log: () => {} });
+    const get = async (query = '') => (await market.handler(new Request(`https://site.test/api/market/items${query}`))).json();
+    const hold = () => (held = new Promise((resolve) => (release = resolve)));
+    const until = async (done: () => boolean) => {
+      for (let i = 0; i < 200 && !done(); i++) await new Promise((r) => setTimeout(r, 10));
+      assert.ok(done());
+    };
+
+    // A failed reading is not kept: the next request tries again.
+    fail = true;
+    assert.equal((await market.handler(new Request('https://site.test/api/market/items'))).status, 503);
+    fail = false;
+    windows.length = 0;
+
+    hold();
+    const waiting = [get(), get(), get('?top=5'), get('?top=5')];
+    await until(() => windows.length > 0);
+    waiting.push(get());
+    release();
+    const [first, second, top] = await Promise.all(waiting);
+    assert.deepEqual(second, first);
+    assert.deepEqual(top.items.map((i: { id: number }) => i.id), [1]);
+    // One pass over the seven days: windows of a day, one after another, up to now.
+    assert.equal(windows.length, 8);
+    windows.forEach(([from, to], i) => assert.deepEqual([from - windows[0][0], to - from], [i * day, day]));
+    assert.ok(windows[0][0] <= first.generated - 7 * day && windows[7][1] > first.generated);
+    // The same line as from all ticks at once: none lost or counted twice.
+    const all = db.ticks.map((t) => ({ ts: t.ts, price: t.price, buy: t.buy_price, depth: t.depth, buyDepth: t.buy_depth }));
+    const { price, change24, change7d, spark, spark7 } = first.items[0];
+    const line = quoteLine(all, first.generated);
+    assert.deepEqual({ price, change24, change7d, spark, spark7 }, { price: line.price, change24: line.change24, change7d: line.change7d, spark: line.spark, spark7: line.spark7 });
+    await get();
+    assert.equal(windows.length, 8, 'the list is kept until the next run');
+
+    // An older list answers at once while its successor is read.
+    const wall = Date.now;
+    Date.now = () => wall() + 16 * 60000;
+    try {
+      hold();
+      assert.equal((await get()).generated, first.generated);
+      await until(() => windows.length > 8);
+      release();
+      await until(() => windows.length === 16);
+    } finally {
+      Date.now = wall;
+    }
+
+    // A run that ends while the list is being read: the list is not taken for the new run's.
+    const later = Date.now() + 40 * 60000;
+    const clock = Date.now;
+    Date.now = () => later;
+    try {
+      hold();
+      windows.length = 0;
+      const old = get();
+      await until(() => windows.length > 0);
+      const posted = await market.sync(new Request('https://site.test/api/market/sync', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token }) }));
+      assert.equal(posted.status, 200);
+      await until(() => db.runs.length === 1);
+      await new Promise((r) => setTimeout(r, 20));
+      release();
+      const before = await old;
+      assert.notEqual(before.items[0].price, 20);
+      // The run's own list is read without anybody asking; until it is there the old one answers at once.
+      await until(() => windows.length >= 16);
+      let now20 = await get();
+      for (let i = 0; i < 100 && now20.items[0].price !== 20; i++) {
+        await new Promise((r) => setTimeout(r, 5));
+        now20 = await get();
+      }
+      assert.equal(now20.items[0].price, 20);
+      const read = windows.length;
+      await get();
+      assert.equal(windows.length, read, 'the new list is kept');
+    } finally {
+      Date.now = clock;
+    }
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
