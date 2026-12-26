@@ -267,7 +267,7 @@
       "mod_count": 15,
       "total_research_rp": 303000,
       "total_purchase_sl": 444000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "hkp2": {
       "vehicle": "HKP2",
@@ -365,7 +365,7 @@
       "mod_count": 6,
       "total_research_rp": 268000,
       "total_purchase_sl": 418000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "hkp3c": {
       "vehicle": "HKP3C",
@@ -476,7 +476,7 @@
       "mod_count": 7,
       "total_research_rp": 113000,
       "total_purchase_sl": 208000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "hkp9a_cb2": {
       "vehicle": "HKP9A",
@@ -699,7 +699,7 @@
       "mod_count": 9,
       "total_research_rp": 277000,
       "total_purchase_sl": 428000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "hkp9a_cb3_fc": {
       "vehicle": "HKP9A (FC)",
@@ -935,7 +935,7 @@
       "mod_count": 10,
       "total_research_rp": 288000,
       "total_purchase_sl": 431000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "mi_28a_sweden": {
       "vehicle": "Mi-28A",
@@ -1210,21 +1210,21 @@
                   "weapon": "23 毫米 GSh-23L 机炮",
                   "belts": [
                     {
+                      "name": "穿甲",
+                      "rounds": [
+                        "23 毫米 高爆破片燃烧曳光弹",
+                        "23 毫米 穿甲燃烧弹",
+                        "23 毫米 穿甲燃烧弹",
+                        "23 毫米 穿甲燃烧弹"
+                      ]
+                    },
+                    {
                       "name": "对空",
                       "rounds": [
                         "23 毫米 高爆破片燃烧曳光弹",
                         "23 毫米 高爆破片燃烧弹",
                         "23 毫米 高爆破片燃烧曳光弹",
                         "23 毫米 高爆破片燃烧弹",
-                        "23 毫米 穿甲燃烧弹"
-                      ]
-                    },
-                    {
-                      "name": "穿甲",
-                      "rounds": [
-                        "23 毫米 高爆破片燃烧曳光弹",
-                        "23 毫米 穿甲燃烧弹",
-                        "23 毫米 穿甲燃烧弹",
                         "23 毫米 穿甲燃烧弹"
                       ]
                     },
@@ -1264,7 +1264,7 @@
       "mod_count": 14,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     }
   }
 }

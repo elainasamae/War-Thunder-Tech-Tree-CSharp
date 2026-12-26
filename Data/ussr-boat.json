@@ -8,9 +8,9 @@
   "vehicle_type_name": "近海舰队",
   "scope": "Researchable and premium/special vehicles",
   "summary": {
-    "vehicle_count": 47,
+    "vehicle_count": 48,
     "researchable_vehicle_count": 32,
-    "premium_vehicle_count": 15,
+    "premium_vehicle_count": 16,
     "group_count": 0,
     "total_research_rp": 3105900,
     "total_purchase_sl": 9584400,
@@ -19,7 +19,7 @@
   "unlock_requirements": {
     "1": 5,
     "2": 6,
-    "3": 4,
+    "3": 5,
     "4": 6
   },
   "groups": {},
@@ -267,7 +267,8 @@
         "name_zh": "鱼雷艇",
         "icon": "gun_boat",
         "color": "#00d5e2"
-      }
+      },
+      "purchase_ge": 250
     },
     {
       "rank": "I",
@@ -302,7 +303,8 @@
         "name_zh": "炮艇",
         "icon": "gun_boat",
         "color": "#00d5e2"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "I",
@@ -337,7 +339,8 @@
         "name_zh": "炮艇",
         "icon": "gun_boat",
         "color": "#00d5e2"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "II",
@@ -582,7 +585,8 @@
         "name_zh": "鱼雷艇",
         "icon": "gun_boat",
         "color": "#00d5e2"
-      }
+      },
+      "purchase_ge": 1000
     },
     {
       "rank": "II",
@@ -617,7 +621,8 @@
         "name_zh": "装甲炮艇",
         "icon": "heavy_gun_boat",
         "color": "#a3b1ff"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "II",
@@ -652,7 +657,44 @@
         "name_zh": "装甲炮艇",
         "icon": "heavy_gun_boat",
         "color": "#a3b1ff"
-      }
+      },
+      "purchase_ge": 1150
+    },
+    {
+      "rank": "II",
+      "rank_number": 2,
+      "tree_section": "premium",
+      "tree_row": 3,
+      "tree_column": 1,
+      "group_id": null,
+      "group_name": null,
+      "group_image_url": null,
+      "group_position": null,
+      "unit_id": "ussr_tk_1003",
+      "vehicle": "TK-1003",
+      "requirement_id": null,
+      "requirement_name": null,
+      "image_url": "https://static.encyclopedia.warthunder.com/slots/ussr_tk_1003.png",
+      "url": "https://wiki.warthunder.com/unit/ussr_tk_1003",
+      "premium_kind": "premium",
+      "research_rp": 0,
+      "research_display": "0",
+      "purchase_sl": null,
+      "purchase_display": null,
+      "battle_rating_ab": "2.3",
+      "battle_rating_rb": "2.3",
+      "battle_rating_sb": null,
+      "fetch_status": "Non-researchable vehicle; stored as 0",
+      "tree_order": 19,
+      "added_from_game": "2.63.0.9",
+      "classification": {
+        "code": "type_torpedo_boat",
+        "name": "Motor Torpedo Boat",
+        "name_zh": "鱼雷艇",
+        "icon": "gun_boat",
+        "color": "#00d5e2"
+      },
+      "purchase_ge": 1150
     },
     {
       "rank": "II",
@@ -672,7 +714,7 @@
       "role": "Heavy boat",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ussr_mpk_122bis.png",
       "url": "https://wiki.warthunder.com/unit/ussr_mpk_122bis",
-      "tree_order": 19,
+      "tree_order": 20,
       "research_display": "0",
       "research_rp": 0,
       "purchase_display": null,
@@ -687,7 +729,8 @@
         "name_zh": "猎潜艇",
         "icon": "heavy_gun_boat",
         "color": "#a3b1ff"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "III",
@@ -707,7 +750,7 @@
       "role": "Heavy boat",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ussr_pr_1204_late.png",
       "url": "https://wiki.warthunder.com/unit/ussr_pr_1204_late",
-      "tree_order": 20,
+      "tree_order": 21,
       "research_display": "36,000",
       "research_rp": 36000,
       "purchase_display": "115,000",
@@ -742,7 +785,7 @@
       "role": "Heavy boat",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ussr_1124_ack.png",
       "url": "https://wiki.warthunder.com/unit/ussr_1124_ack",
-      "tree_order": 21,
+      "tree_order": 22,
       "research_display": "18,000",
       "research_rp": 18000,
       "purchase_display": "47,000",
@@ -777,7 +820,7 @@
       "role": "Heavy boat",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ussr_pr_191.png",
       "url": "https://wiki.warthunder.com/unit/ussr_pr_191",
-      "tree_order": 22,
+      "tree_order": 23,
       "research_display": "26,000",
       "research_rp": 26000,
       "purchase_display": "76,000",
@@ -812,7 +855,7 @@
       "role": "Heavy boat",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ussr_fugas_t1_strela.png",
       "url": "https://wiki.warthunder.com/unit/ussr_fugas_t1_strela",
-      "tree_order": 23,
+      "tree_order": 24,
       "research_display": "26,000",
       "research_rp": 26000,
       "purchase_display": "76,000",
@@ -847,7 +890,7 @@
       "role": "Heavy boat",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ussr_pr_191m.png",
       "url": "https://wiki.warthunder.com/unit/ussr_pr_191m",
-      "tree_order": 24,
+      "tree_order": 25,
       "research_display": "48,000",
       "research_rp": 48000,
       "purchase_display": "180,000",
@@ -882,7 +925,7 @@
       "role": "Boat",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ussr_pr_183_egypt_bm_21.png",
       "url": "https://wiki.warthunder.com/unit/ussr_pr_183_egypt_bm_21",
-      "tree_order": 25,
+      "tree_order": 26,
       "research_display": "0",
       "research_rp": 0,
       "purchase_display": null,
@@ -897,7 +940,8 @@
         "name_zh": "炮艇",
         "icon": "gun_boat",
         "color": "#00d5e2"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "III",
@@ -917,7 +961,7 @@
       "role": "Heavy boat",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ussr_mbk_161_1943.png",
       "url": "https://wiki.warthunder.com/unit/ussr_mbk_161_1943",
-      "tree_order": 26,
+      "tree_order": 27,
       "research_display": "0",
       "research_rp": 0,
       "purchase_display": null,
@@ -932,7 +976,8 @@
         "name_zh": "装甲炮艇",
         "icon": "heavy_gun_boat",
         "color": "#a3b1ff"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "IV",
@@ -952,7 +997,7 @@
       "role": "Heavy boat",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ussr_bmo.png",
       "url": "https://wiki.warthunder.com/unit/ussr_bmo",
-      "tree_order": 27,
+      "tree_order": 28,
       "research_display": "61,000",
       "research_rp": 61000,
       "purchase_display": "230,000",
@@ -987,7 +1032,7 @@
       "role": "Frigate",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ussr_skr_groza_1943.png",
       "url": "https://wiki.warthunder.com/unit/ussr_skr_groza_1943",
-      "tree_order": 28,
+      "tree_order": 29,
       "research_display": "75,000",
       "research_rp": 75000,
       "purchase_display": "250,000",
@@ -1022,7 +1067,7 @@
       "role": "Heavy boat",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ussr_mkl_186.png",
       "url": "https://wiki.warthunder.com/unit/ussr_mkl_186",
-      "tree_order": 29,
+      "tree_order": 30,
       "research_display": "75,000",
       "research_rp": 75000,
       "purchase_display": "250,000",
@@ -1057,7 +1102,7 @@
       "role": "Boat",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ussr_pr_183.png",
       "url": "https://wiki.warthunder.com/unit/ussr_pr_183",
-      "tree_order": 30,
+      "tree_order": 31,
       "research_display": "120,000",
       "research_rp": 120000,
       "purchase_display": "360,000",
@@ -1092,7 +1137,7 @@
       "role": "Heavy boat",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ussr_mpk_201m.png",
       "url": "https://wiki.warthunder.com/unit/ussr_mpk_201m",
-      "tree_order": 31,
+      "tree_order": 32,
       "research_display": "89,000",
       "research_rp": 89000,
       "purchase_display": "300,000",
@@ -1127,7 +1172,7 @@
       "role": "Heavy boat",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ussr_mbk_161_1944.png",
       "url": "https://wiki.warthunder.com/unit/ussr_mbk_161_1944",
-      "tree_order": 32,
+      "tree_order": 33,
       "research_display": "120,000",
       "research_rp": 120000,
       "purchase_display": "360,000",
@@ -1162,7 +1207,7 @@
       "role": "Heavy boat",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ussr_mpk_204.png",
       "url": "https://wiki.warthunder.com/unit/ussr_mpk_204",
-      "tree_order": 33,
+      "tree_order": 34,
       "research_display": "120,000",
       "research_rp": 120000,
       "purchase_display": "360,000",
@@ -1197,7 +1242,7 @@
       "role": "Heavy boat",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ussr_mkl_186_mk85.png",
       "url": "https://wiki.warthunder.com/unit/ussr_mkl_186_mk85",
-      "tree_order": 34,
+      "tree_order": 35,
       "research_display": "0",
       "research_rp": 0,
       "purchase_display": null,
@@ -1212,7 +1257,8 @@
         "name_zh": "装甲炮艇",
         "icon": "heavy_gun_boat",
         "color": "#a3b1ff"
-      }
+      },
+      "purchase_ge": 3850
     },
     {
       "rank": "IV",
@@ -1232,7 +1278,7 @@
       "role": "Heavy boat",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ussr_mpk_201k.png",
       "url": "https://wiki.warthunder.com/unit/ussr_mpk_201k",
-      "tree_order": 35,
+      "tree_order": 36,
       "research_display": "0",
       "research_rp": 0,
       "purchase_display": null,
@@ -1267,7 +1313,7 @@
       "role": "Frigate",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ussr_skr_pr50plo_rosomacha.png",
       "url": "https://wiki.warthunder.com/unit/ussr_skr_pr50plo_rosomacha",
-      "tree_order": 36,
+      "tree_order": 37,
       "research_display": "0",
       "research_rp": 0,
       "purchase_display": null,
@@ -1282,7 +1328,8 @@
         "name_zh": "护卫舰",
         "icon": "destroyer",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 6090
     },
     {
       "rank": "IV",
@@ -1302,7 +1349,7 @@
       "role": "Heavy boat",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ussr_mpk_pr12412p.png",
       "url": "https://wiki.warthunder.com/unit/ussr_mpk_pr12412p",
-      "tree_order": 37,
+      "tree_order": 38,
       "research_display": "0",
       "research_rp": 0,
       "purchase_display": null,
@@ -1317,7 +1364,8 @@
         "name_zh": "鱼雷炮艇",
         "icon": "heavy_gun_boat",
         "color": "#a3b1ff"
-      }
+      },
+      "purchase_ge": 6090
     },
     {
       "rank": "V",
@@ -1337,7 +1385,7 @@
       "role": "Heavy boat",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ussr_pr_206.png",
       "url": "https://wiki.warthunder.com/unit/ussr_pr_206",
-      "tree_order": 38,
+      "tree_order": 39,
       "research_display": "250,000",
       "research_rp": 250000,
       "purchase_display": "700,000",
@@ -1372,7 +1420,7 @@
       "role": "Frigate",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ussr_skr_pr50_jenot.png",
       "url": "https://wiki.warthunder.com/unit/ussr_skr_pr50_jenot",
-      "tree_order": 39,
+      "tree_order": 40,
       "research_display": "220,000",
       "research_rp": 220000,
       "purchase_display": "640,000",
@@ -1407,7 +1455,7 @@
       "role": "Heavy boat",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ussr_mpk_pr12412.png",
       "url": "https://wiki.warthunder.com/unit/ussr_mpk_pr12412",
-      "tree_order": 40,
+      "tree_order": 41,
       "research_display": "250,000",
       "research_rp": 250000,
       "purchase_display": "700,000",
@@ -1442,7 +1490,7 @@
       "role": "Heavy boat",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ussr_pr_206m.png",
       "url": "https://wiki.warthunder.com/unit/ussr_pr_206m",
-      "tree_order": 41,
+      "tree_order": 42,
       "research_display": "280,000",
       "research_rp": 280000,
       "purchase_display": "780,000",
@@ -1477,7 +1525,7 @@
       "role": "Frigate",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ussr_mpk_pr1331m.png",
       "url": "https://wiki.warthunder.com/unit/ussr_mpk_pr1331m",
-      "tree_order": 42,
+      "tree_order": 43,
       "research_display": "280,000",
       "research_rp": 280000,
       "purchase_display": "780,000",
@@ -1512,7 +1560,7 @@
       "role": "Heavy boat",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ussr_mpk_pr11451.png",
       "url": "https://wiki.warthunder.com/unit/ussr_mpk_pr11451",
-      "tree_order": 43,
+      "tree_order": 44,
       "research_display": "280,000",
       "research_rp": 280000,
       "purchase_display": "780,000",
@@ -1547,7 +1595,7 @@
       "role": "Frigate",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ussr_skr_pr159.png",
       "url": "https://wiki.warthunder.com/unit/ussr_skr_pr159",
-      "tree_order": 44,
+      "tree_order": 45,
       "research_display": "320,000",
       "research_rp": 320000,
       "purchase_display": "860,000",
@@ -1582,7 +1630,7 @@
       "role": "Frigate",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ussr_mpk_pr_1124.png",
       "url": "https://wiki.warthunder.com/unit/ussr_mpk_pr_1124",
-      "tree_order": 45,
+      "tree_order": 46,
       "research_display": "320,000",
       "research_rp": 320000,
       "purchase_display": "860,000",
@@ -1617,7 +1665,7 @@
       "role": "Frigate",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ussr_skr_pr35.png",
       "url": "https://wiki.warthunder.com/unit/ussr_skr_pr35",
-      "tree_order": 46,
+      "tree_order": 47,
       "research_display": "0",
       "research_rp": 0,
       "purchase_display": "700,000",
@@ -1653,7 +1701,7 @@
       "role": "Heavy boat",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ussr_pr_205pe_k225.png",
       "url": "https://wiki.warthunder.com/unit/ussr_pr_205pe_k225",
-      "tree_order": 47,
+      "tree_order": 48,
       "research_display": "0",
       "research_rp": 0,
       "purchase_display": null,
@@ -1671,7 +1719,8 @@
       }
     }
   ],
-  "game_data_version": "2.60.0.29",
+  "game_data_version": "2.63.0.9",
   "game_data_source": "War Thunder shop.blkx / wpcost.blkx",
-  "game_data_synced_at": "2026-11-04T12:08:03.072Z"
+  "game_data_synced_at": "2026-12-16T11:49:58.671Z",
+  "game_data_commit": "e8095d192105e324aa3a89bfed62359e76f01316"
 }

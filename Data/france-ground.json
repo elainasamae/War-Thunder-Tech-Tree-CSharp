@@ -8,12 +8,12 @@
   "vehicle_type_name": "陆军",
   "scope": "Researchable and premium/special vehicles",
   "summary": {
-    "vehicle_count": 108,
+    "vehicle_count": 109,
     "researchable_vehicle_count": 84,
-    "premium_vehicle_count": 24,
+    "premium_vehicle_count": 25,
     "group_count": 14,
-    "total_research_rp": 9061300,
-    "total_purchase_sl": 28338030,
+    "total_research_rp": 9474200,
+    "total_purchase_sl": 29383700,
     "missing_research_count": 0
   },
   "groups": {
@@ -195,9 +195,9 @@
       "image_url": "https://static.encyclopedia.warthunder.com/slots/fr_saint_chamond.png",
       "url": "https://wiki.warthunder.com/unit/fr_saint_chamond",
       "tree_order": 4,
-      "research_display": "0",
-      "research_rp": 0,
-      "fetch_status": "Research field not found; stored as 0",
+      "research_display": "2,900",
+      "research_rp": 2900,
+      "fetch_status": "OK",
       "battle_rating_ab": "1.0",
       "battle_rating_rb": "1.0",
       "battle_rating_sb": "1.0",
@@ -207,7 +207,9 @@
         "name_zh": "中型坦克",
         "icon": "medium_tank",
         "color": "#ffaaaa"
-      }
+      },
+      "purchase_sl": 700,
+      "purchase_display": "700"
     },
     {
       "rank": "I",
@@ -572,8 +574,8 @@
       "battle_rating_rb": "1.0",
       "battle_rating_sb": "1.0",
       "tree_order": 15,
-      "purchase_display": "250",
-      "purchase_sl": 250,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_light_tank",
@@ -581,7 +583,8 @@
         "name_zh": "轻型坦克",
         "icon": "light_tank",
         "color": "#ffeeee"
-      }
+      },
+      "purchase_ge": 250
     },
     {
       "rank": "I",
@@ -615,7 +618,8 @@
         "name_zh": "轻型坦克",
         "icon": "light_tank",
         "color": "#ffeeee"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "I",
@@ -640,8 +644,8 @@
       "battle_rating_rb": "1.7",
       "battle_rating_sb": "1.7",
       "tree_order": 17,
-      "purchase_display": "2,100",
-      "purchase_sl": 2100,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_heavy_tank",
@@ -649,7 +653,8 @@
         "name_zh": "重型坦克",
         "icon": "heavy_tank",
         "color": "#ff6666"
-      }
+      },
+      "purchase_ge": 2100
     },
     {
       "rank": "II",
@@ -1014,8 +1019,8 @@
       "battle_rating_rb": "2.7",
       "battle_rating_sb": "2.7",
       "tree_order": 28,
-      "purchase_display": "1,300",
-      "purchase_sl": 1300,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_heavy_tank",
@@ -1023,7 +1028,8 @@
         "name_zh": "重型坦克",
         "icon": "heavy_tank",
         "color": "#ff6666"
-      }
+      },
+      "purchase_ge": 1300
     },
     {
       "rank": "II",
@@ -1057,7 +1063,8 @@
         "name_zh": "轻型坦克",
         "icon": "light_tank",
         "color": "#ffeeee"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "II",
@@ -1082,8 +1089,8 @@
       "battle_rating_rb": "4.0",
       "battle_rating_sb": "4.0",
       "tree_order": 30,
-      "purchase_display": "1,150",
-      "purchase_sl": 1150,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_light_tank",
@@ -1091,7 +1098,8 @@
         "name_zh": "轻型坦克",
         "icon": "light_tank",
         "color": "#ffeeee"
-      }
+      },
+      "purchase_ge": 1150
     },
     {
       "rank": "III",
@@ -1524,8 +1532,8 @@
       "battle_rating_rb": "5.0",
       "battle_rating_sb": "5.0",
       "tree_order": 43,
-      "purchase_display": "2,980",
-      "purchase_sl": 2980,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_medium_tank",
@@ -1533,7 +1541,8 @@
         "name_zh": "中型坦克",
         "icon": "medium_tank",
         "color": "#ffaaaa"
-      }
+      },
+      "purchase_ge": 2980
     },
     {
       "rank": "III",
@@ -1567,7 +1576,8 @@
         "name_zh": "坦克歼击车",
         "icon": "tank_destroyer",
         "color": "#bde9b5"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "IV",
@@ -1830,8 +1840,8 @@
       "battle_rating_rb": "6.0",
       "battle_rating_sb": "6.0",
       "tree_order": 52,
-      "purchase_display": "6,090",
-      "purchase_sl": 6090,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_medium_tank",
@@ -1839,7 +1849,8 @@
         "name_zh": "中型坦克",
         "icon": "medium_tank",
         "color": "#ffaaaa"
-      }
+      },
+      "purchase_ge": 6090
     },
     {
       "rank": "IV",
@@ -1873,7 +1884,8 @@
         "name_zh": "轻型坦克",
         "icon": "light_tank",
         "color": "#ffeeee"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "IV",
@@ -1898,8 +1910,8 @@
       "battle_rating_rb": "7.0",
       "battle_rating_sb": "7.0",
       "tree_order": 54,
-      "purchase_display": "7,480",
-      "purchase_sl": 7480,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_light_tank",
@@ -1907,7 +1919,8 @@
         "name_zh": "轻型坦克",
         "icon": "light_tank",
         "color": "#ffeeee"
-      }
+      },
+      "purchase_ge": 7480
     },
     {
       "rank": "IV",
@@ -1941,7 +1954,8 @@
         "name_zh": "轻型坦克",
         "icon": "light_tank",
         "color": "#ffeeee"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "IV",
@@ -1975,7 +1989,8 @@
         "name_zh": "中型坦克",
         "icon": "medium_tank",
         "color": "#ffaaaa"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "V",
@@ -2349,7 +2364,8 @@
         "name_zh": "重型坦克",
         "icon": "heavy_tank",
         "color": "#ff6666"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "V",
@@ -2383,7 +2399,8 @@
         "name_zh": "轻型坦克",
         "icon": "light_tank",
         "color": "#ffeeee"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "V",
@@ -2408,8 +2425,8 @@
       "battle_rating_rb": "8.0",
       "battle_rating_sb": "8.0",
       "tree_order": 69,
-      "purchase_display": "8,380",
-      "purchase_sl": 8380,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_light_tank",
@@ -2417,7 +2434,8 @@
         "name_zh": "轻型坦克",
         "icon": "light_tank",
         "color": "#ffeeee"
-      }
+      },
+      "purchase_ge": 8380
     },
     {
       "rank": "V",
@@ -2476,8 +2494,8 @@
       "battle_rating_rb": "8.0",
       "battle_rating_sb": "8.0",
       "tree_order": 71,
-      "purchase_display": "7,480",
-      "purchase_sl": 7480,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_medium_tank",
@@ -2485,7 +2503,8 @@
         "name_zh": "中型坦克",
         "icon": "medium_tank",
         "color": "#ffaaaa"
-      }
+      },
+      "purchase_ge": 7480
     },
     {
       "rank": "V",
@@ -2519,7 +2538,44 @@
         "name_zh": "中型坦克",
         "icon": "medium_tank",
         "color": "#ffaaaa"
-      }
+      },
+      "purchase_ge": null
+    },
+    {
+      "rank": "VII",
+      "rank_number": 7,
+      "tree_section": "premium",
+      "tree_row": 1,
+      "tree_column": 2,
+      "group_id": null,
+      "group_name": null,
+      "group_image_url": null,
+      "group_position": null,
+      "unit_id": "fr_vbci_philoctetes",
+      "vehicle": "VBCI/T40",
+      "requirement_id": null,
+      "requirement_name": null,
+      "image_url": "https://static.encyclopedia.warthunder.com/slots/fr_vbci_philoctetes.png",
+      "url": "https://wiki.warthunder.com/unit/fr_vbci_philoctetes",
+      "premium_kind": "premium",
+      "research_rp": 0,
+      "research_display": "0",
+      "purchase_sl": null,
+      "purchase_display": null,
+      "battle_rating_ab": "11.3",
+      "battle_rating_rb": "11.3",
+      "battle_rating_sb": "11.3",
+      "fetch_status": "Non-researchable vehicle; stored as 0",
+      "tree_order": 73,
+      "added_from_game": "2.63.0.9",
+      "classification": {
+        "code": "type_light_tank",
+        "name": "Light Tank",
+        "name_zh": "轻型坦克",
+        "icon": "light_tank",
+        "color": "#ffeeee"
+      },
+      "purchase_ge": null
     },
     {
       "rank": "VI",
@@ -2538,7 +2594,7 @@
       "requirement_name": "DF105",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/fr_mars_15.png",
       "url": "https://wiki.warthunder.com/unit/fr_mars_15",
-      "tree_order": 73,
+      "tree_order": 74,
       "research_display": "135,000",
       "research_rp": 135000,
       "purchase_display": "380,000",
@@ -2572,7 +2628,7 @@
       "requirement_name": "MARS 15",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/fr_amx_13_hot.png",
       "url": "https://wiki.warthunder.com/unit/fr_amx_13_hot",
-      "tree_order": 74,
+      "tree_order": 75,
       "research_display": "81,000",
       "research_rp": 81000,
       "purchase_display": "450,000",
@@ -2606,7 +2662,7 @@
       "requirement_name": "AMX-30 (1972)",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/fr_amx_30_b2.png",
       "url": "https://wiki.warthunder.com/unit/fr_amx_30_b2",
-      "tree_order": 75,
+      "tree_order": 76,
       "research_display": "160,000",
       "research_rp": 160000,
       "purchase_display": "450,000",
@@ -2640,7 +2696,7 @@
       "requirement_name": "AMX-30B2",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/fr_amx_30_b2_brenus.png",
       "url": "https://wiki.warthunder.com/unit/fr_amx_30_b2_brenus",
-      "tree_order": 76,
+      "tree_order": 77,
       "research_display": "94,000",
       "research_rp": 94000,
       "purchase_display": "520,000",
@@ -2674,7 +2730,7 @@
       "requirement_name": "AMX-50 Surbaissé",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/fr_amx_32_105.png",
       "url": "https://wiki.warthunder.com/unit/fr_amx_32_105",
-      "tree_order": 77,
+      "tree_order": 78,
       "research_display": "190,000",
       "research_rp": 190000,
       "purchase_display": "520,000",
@@ -2708,7 +2764,7 @@
       "requirement_name": "AMX-32 (105)",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/fr_amx_32.png",
       "url": "https://wiki.warthunder.com/unit/fr_amx_32",
-      "tree_order": 78,
+      "tree_order": 79,
       "research_display": "110,000",
       "research_rp": 110000,
       "purchase_display": "620,000",
@@ -2742,7 +2798,7 @@
       "requirement_name": "AMX-10P",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/fr_amx_30_dca.png",
       "url": "https://wiki.warthunder.com/unit/fr_amx_30_dca",
-      "tree_order": 79,
+      "tree_order": 80,
       "research_display": "160,000",
       "research_rp": 160000,
       "purchase_display": "450,000",
@@ -2784,9 +2840,8 @@
       "battle_rating_rb": "8.7",
       "battle_rating_sb": "8.7",
       "fetch_status": "OK",
-      "tree_order": 80,
+      "tree_order": 81,
       "added_from_game": "2.60.0.21",
-      "in_development": true,
       "classification": {
         "code": "type_spaa",
         "name": "SPAA",
@@ -2812,7 +2867,7 @@
       "requirement_name": "Foch/AMX-10M",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/fr_amx_30_acra.png",
       "url": "https://wiki.warthunder.com/unit/fr_amx_30_acra",
-      "tree_order": 81,
+      "tree_order": 82,
       "research_display": "135,000",
       "research_rp": 135000,
       "purchase_display": "380,000",
@@ -2846,7 +2901,7 @@
       "requirement_name": "MARS/AMX",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/fr_amx_10rc.png",
       "url": "https://wiki.warthunder.com/unit/fr_amx_10rc",
-      "tree_order": 82,
+      "tree_order": 83,
       "research_display": "160,000",
       "research_rp": 160000,
       "purchase_display": "450,000",
@@ -2880,7 +2935,7 @@
       "requirement_name": "AMX-10RC",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/fr_sk105_a2.png",
       "url": "https://wiki.warthunder.com/unit/fr_sk105_a2",
-      "tree_order": 83,
+      "tree_order": 84,
       "research_display": "94,000",
       "research_rp": 94000,
       "purchase_display": "520,000",
@@ -2914,7 +2969,7 @@
       "requirement_name": "AMX-30 B2/BRENUS",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/fr_leopard_1a5be.png",
       "url": "https://wiki.warthunder.com/unit/fr_leopard_1a5be",
-      "tree_order": 84,
+      "tree_order": 85,
       "research_display": "190,000",
       "research_rp": 190000,
       "purchase_display": "520,000",
@@ -2948,7 +3003,7 @@
       "requirement_name": "AMX-30 S DCA",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/fr_vab_santal.png",
       "url": "https://wiki.warthunder.com/unit/fr_vab_santal",
-      "tree_order": 85,
+      "tree_order": 86,
       "research_display": "220,000",
       "research_rp": 220000,
       "purchase_display": "620,000",
@@ -2982,7 +3037,7 @@
       "requirement_name": "AMX-30 ACRA",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/fr_vcac_mephisto.png",
       "url": "https://wiki.warthunder.com/unit/fr_vcac_mephisto",
-      "tree_order": 86,
+      "tree_order": 87,
       "research_display": "160,000",
       "research_rp": 160000,
       "purchase_display": "450,000",
@@ -3016,7 +3071,7 @@
       "requirement_name": "AMX/SK",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/fr_vbci.png",
       "url": "https://wiki.warthunder.com/unit/fr_vbci",
-      "tree_order": 87,
+      "tree_order": 88,
       "research_display": "190,000",
       "research_rp": 190000,
       "purchase_display": "520,000",
@@ -3055,9 +3110,9 @@
       "battle_rating_ab": "9.3",
       "battle_rating_rb": "9.3",
       "battle_rating_sb": "9.3",
-      "tree_order": 88,
-      "purchase_display": "8,910",
-      "purchase_sl": 8910,
+      "tree_order": 89,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_medium_tank",
@@ -3065,7 +3120,8 @@
         "name_zh": "中型坦克",
         "icon": "medium_tank",
         "color": "#ffaaaa"
-      }
+      },
+      "purchase_ge": 8910
     },
     {
       "rank": "VI",
@@ -3089,9 +3145,9 @@
       "battle_rating_ab": "10.0",
       "battle_rating_rb": "10.0",
       "battle_rating_sb": "10.0",
-      "tree_order": 89,
-      "purchase_display": "8,910",
-      "purchase_sl": 8910,
+      "tree_order": 90,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_light_tank",
@@ -3099,7 +3155,8 @@
         "name_zh": "轻型坦克",
         "icon": "light_tank",
         "color": "#ffeeee"
-      }
+      },
+      "purchase_ge": 8910
     },
     {
       "rank": "VII",
@@ -3118,7 +3175,7 @@
       "requirement_name": "VBCI",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/fr_vextra_105.png",
       "url": "https://wiki.warthunder.com/unit/fr_vextra_105",
-      "tree_order": 90,
+      "tree_order": 91,
       "research_display": "260,000",
       "research_rp": 260000,
       "purchase_display": "710,000",
@@ -3152,7 +3209,7 @@
       "requirement_name": "Leopard 1A5BE",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/fr_msc.png",
       "url": "https://wiki.warthunder.com/unit/fr_msc",
-      "tree_order": 91,
+      "tree_order": 92,
       "research_display": "260,000",
       "research_rp": 260000,
       "purchase_display": "710,000",
@@ -3186,7 +3243,7 @@
       "requirement_name": "AMX-32 105/120",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/fr_amx_40.png",
       "url": "https://wiki.warthunder.com/unit/fr_amx_40",
-      "tree_order": 92,
+      "tree_order": 93,
       "research_display": "260,000",
       "research_rp": 260000,
       "purchase_display": "710,000",
@@ -3220,7 +3277,7 @@
       "requirement_name": "SANTAL",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/fr_amx_30_roland.png",
       "url": "https://wiki.warthunder.com/unit/fr_amx_30_roland",
-      "tree_order": 93,
+      "tree_order": 94,
       "research_display": "260,000",
       "research_rp": 260000,
       "purchase_display": "710,000",
@@ -3254,7 +3311,7 @@
       "requirement_name": "MEPHISTO",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/fr_jaguar_ebrc.png",
       "url": "https://wiki.warthunder.com/unit/fr_jaguar_ebrc",
-      "tree_order": 94,
+      "tree_order": 95,
       "research_display": "260,000",
       "research_rp": 260000,
       "purchase_display": "710,000",
@@ -3288,7 +3345,7 @@
       "requirement_name": "AMX-40",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/fr_leopard_2a4nl.png",
       "url": "https://wiki.warthunder.com/unit/fr_leopard_2a4nl",
-      "tree_order": 95,
+      "tree_order": 96,
       "research_display": "300,000",
       "research_rp": 300000,
       "purchase_display": "830,000",
@@ -3327,7 +3384,7 @@
       "battle_rating_ab": "10.0",
       "battle_rating_rb": "10.0",
       "battle_rating_sb": "10.0",
-      "tree_order": 96,
+      "tree_order": 97,
       "purchase_display": "870,000",
       "purchase_sl": 870000,
       "fetch_status": "Non-researchable vehicle; stored as 0",
@@ -3362,7 +3419,7 @@
       "battle_rating_ab": "11.0",
       "battle_rating_rb": "11.0",
       "battle_rating_sb": "11.0",
-      "tree_order": 97,
+      "tree_order": 98,
       "purchase_display": null,
       "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
@@ -3372,7 +3429,8 @@
         "name_zh": "中型坦克",
         "icon": "medium_tank",
         "color": "#ffaaaa"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "VIII",
@@ -3391,7 +3449,7 @@
       "requirement_name": "MSC",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/fr_leclerc_s1.png",
       "url": "https://wiki.warthunder.com/unit/fr_leclerc_s1",
-      "tree_order": 98,
+      "tree_order": 99,
       "research_display": "400,000",
       "research_rp": 400000,
       "purchase_display": "1,080,000",
@@ -3425,7 +3483,7 @@
       "requirement_name": "Leclerc",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/fr_leclerc_s2.png",
       "url": "https://wiki.warthunder.com/unit/fr_leclerc_s2",
-      "tree_order": 99,
+      "tree_order": 100,
       "research_display": "200,000",
       "research_rp": 200000,
       "purchase_display": "1,100,000",
@@ -3459,7 +3517,7 @@
       "requirement_name": "Leopard 2A4NL",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/fr_leopard_2a5nl.png",
       "url": "https://wiki.warthunder.com/unit/fr_leopard_2a5nl",
-      "tree_order": 100,
+      "tree_order": 101,
       "research_display": "400,000",
       "research_rp": 400000,
       "purchase_display": "1,080,000",
@@ -3493,7 +3551,7 @@
       "requirement_name": "Roland 1",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/fr_crotale_ng.png",
       "url": "https://wiki.warthunder.com/unit/fr_crotale_ng",
-      "tree_order": 101,
+      "tree_order": 102,
       "research_display": "400,000",
       "research_rp": 400000,
       "purchase_display": "1,080,000",
@@ -3527,7 +3585,7 @@
       "requirement_name": "Leclerc S1/S2",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/fr_leclerc_sxxi.png",
       "url": "https://wiki.warthunder.com/unit/fr_leclerc_sxxi",
-      "tree_order": 102,
+      "tree_order": 103,
       "research_display": "410,000",
       "research_rp": 410000,
       "purchase_display": "1,100,000",
@@ -3561,7 +3619,7 @@
       "requirement_name": "Leopard 2A5NL",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/fr_leopard_2a6nl.png",
       "url": "https://wiki.warthunder.com/unit/fr_leopard_2a6nl",
-      "tree_order": 103,
+      "tree_order": 104,
       "research_display": "410,000",
       "research_rp": 410000,
       "purchase_display": "1,100,000",
@@ -3595,7 +3653,7 @@
       "requirement_name": "▄ItO 90M",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/fr_samp_t_fcs.png",
       "url": "https://wiki.warthunder.com/unit/fr_samp_t_fcs",
-      "tree_order": 104,
+      "tree_order": 105,
       "research_display": "410,000",
       "research_rp": 410000,
       "purchase_display": "1,100,000",
@@ -3629,10 +3687,10 @@
       "requirement_name": null,
       "image_url": "https://static.encyclopedia.warthunder.com/slots/fr_samp_t_launcher.png",
       "url": "https://wiki.warthunder.com/unit/fr_samp_t_launcher",
-      "tree_order": 105,
-      "research_display": "0",
-      "research_rp": 0,
-      "fetch_status": "Research field not found; stored as 0",
+      "tree_order": 106,
+      "research_display": "410,000",
+      "research_rp": 410000,
+      "fetch_status": "OK",
       "battle_rating_ab": "13.3",
       "battle_rating_rb": "13.3",
       "battle_rating_sb": "13.3",
@@ -3642,7 +3700,9 @@
         "name_zh": "自行防空炮",
         "icon": "spaa",
         "color": "#c6a0ff"
-      }
+      },
+      "purchase_sl": 1100000,
+      "purchase_display": "1,100,000"
     },
     {
       "rank": "VIII",
@@ -3661,7 +3721,7 @@
       "requirement_name": "Leclerc SXXI",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/fr_leclerc_azur.png",
       "url": "https://wiki.warthunder.com/unit/fr_leclerc_azur",
-      "tree_order": 106,
+      "tree_order": 107,
       "research_display": "420,000",
       "research_rp": 420000,
       "purchase_display": "1,120,000",
@@ -3702,8 +3762,8 @@
       "battle_rating_ab": "13.3",
       "battle_rating_rb": "13.3",
       "battle_rating_sb": "13.3",
-      "fetch_status": "Game data; official Wiki tree not yet updated",
-      "tree_order": 107,
+      "fetch_status": "OK",
+      "tree_order": 108,
       "classification": {
         "code": "type_medium_tank",
         "name": "Medium Tank",
@@ -3737,17 +3797,28 @@
       "battle_rating_rb": "5.3",
       "battle_rating_sb": "5.3",
       "fetch_status": "Game data; official Wiki tree not yet updated",
-      "tree_order": 108,
+      "tree_order": 109,
       "classification": {
         "code": "type_heavy_tank",
         "name": "Heavy Tank",
         "name_zh": "重型坦克",
         "icon": "heavy_tank",
         "color": "#ff6666"
-      }
+      },
+      "purchase_ge": 1600
     }
   ],
-  "game_data_version": "2.60.0.29",
+  "game_data_version": "2.63.0.9",
   "game_data_source": "War Thunder shop.blkx / wpcost.blkx",
-  "game_data_synced_at": "2026-11-04T12:08:03.072Z"
+  "game_data_synced_at": "2026-12-16T11:49:58.671Z",
+  "unlock_requirements": {
+    "1": 6,
+    "2": 6,
+    "3": 6,
+    "4": 6,
+    "5": 5,
+    "6": 5,
+    "7": 5
+  },
+  "game_data_commit": "e8095d192105e324aa3a89bfed62359e76f01316"
 }

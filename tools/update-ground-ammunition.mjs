@@ -8,10 +8,14 @@
 //   rounds with an armour-power table that table; shaped charges and HESH their fixed power;
 //   angles            the plate T with T · slopeEffect(angle, calibre / T) = power (shaped charges: cos).
 // The files give no formula for sub-calibre cores (APCR, APDS): those keep the official wiki's table
-// for the same round (bullet name, mass and velocity), or show none. These are the formulas of the
+// for the same round (bullet name, mass and velocity), or show none. A belt shows its best round, so one
+// with such a core takes the official table of the same belt: from this vehicle's entry, from another
+// vehicle whose belt has the same rounds, else from the official pages (official-ammunition-tables.mjs);
+// without one it shows none, never the lower value of its other rounds. These are the formulas of the
 // shot simulator (src/shot/game.ts), checked against the stat cards; tests compare the two.
-// Replaces the ground entries of Data/vehicle-ammunition.json. Ships and boats keep their wiki entries
-// (every armament with its shells); the ones the wiki has no page for get theirs here the same way.
+// Replaces the ground entries of Data/vehicle-ammunition.json. Ships and boats are built the same way (their
+// wiki entries are kept only without GAME_FIRST=1), with the torpedoes, depth charges, mines, mortars and
+// rocket launchers of their ready-made presets as special weapons: the unit file itself does not name those.
 // Runs in the nightly datamine update after update-new-vehicles-wiki.mjs (SITE_DATA):
 //   node tools/update-ground-ammunition.mjs [unit_id ...]
 import fs from 'node:fs/promises';
@@ -20,11 +24,77 @@ import { weaponLocales } from './missile-catalog.mjs';
 import { TREE_FILES } from './update-tech-trees.mjs';
 import { groundSeekerRanges } from './loadout-seeker-ranges.mjs';
 import { seekerIrccm } from './update-ground-missile-irccm.mjs';
+import { page } from './update-ground-specs-wiki.mjs';
+import { beltTable, complete, decides, kinds, officialTables, pagesFor, plausible, signature } from './official-ammunition-tables.mjs';
 
 const REPO = 'gszabi99/War-Thunder-Datamine';
 export const DISTANCES = [10, 100, 500, 1000, 1500, 2000];
 export const ANGLES = [0, 30, 60];
 const list = (value) => (value == null ? [] : Array.isArray(value) ? value : [value]);
+// A repeated scalar is an array in the BLK JSON; the game reads the first.
+const first = (value) => (Array.isArray(value) ? value[0] : value);
+const weaponFile = (blk) => `aces.vromfs.bin_u/${blk.toLowerCase().replace(/\.blk$/, '.blkx')}`;
+/** Whether a weapon file (or one of its ammunition blocks) holds a projectile. */
+const armed = (block) => !!(block?.bullet || block?.rocket || block?.torpedo || block?.bomb);
+/** The weapons of a unit file's list, each once with its mounts and rounds; placeholders and smoke launchers left out. */
+export function mountedWeapons(list_) {
+  const weapons = [];
+  for (const w of list(list_)) {
+    if (!w?.blk || w.dummy || /dummy_weapon/i.test(w.blk) || w.triggerGroup === 'smoke') continue;
+    const file = weaponFile(w.blk), bullets = first(w.bullets) ?? 0;
+    const same = weapons.find((x) => x.file === file && x.triggerGroup === w.triggerGroup);
+    if (same) {
+      same.count++;
+      same.bullets += bullets;
+    } else weapons.push({ file, triggerGroup: w.triggerGroup, count: 1, bullets });
+  }
+  return weapons;
+}
+/**
+ * The weapons with every modification researched: a modification may bring its own weapon list (BMP-1P: 9M113
+ * for 9M14; LAV-AD: Hydra 70). The game lets it be switched off again, so the weapon it replaces stays: after the
+ * better one, before an armament the player chooses (`optional`: a boat's Bofors for its 152 mm gun).
+ * `upgrades`: [{ optional, weapons: mountedWeapons(…) }]. The second of such a pair names the first in `beside`.
+ */
+export function researchedWeapons(stock, upgrades) {
+  const same = (a) => (b) => a.file === b.file && a.triggerGroup === b.triggerGroup;
+  const result = stock.map((weapon) => ({ ...weapon }));
+  for (const { optional, weapons } of upgrades)
+    for (const weapon of weapons) {
+      const known = result.find(same(weapon));
+      if (known) {
+        known.bullets = Math.max(known.bullets, weapon.bullets);
+        continue;
+      }
+      const replaced = result.findIndex((old) => old.triggerGroup === weapon.triggerGroup && !weapons.some(same(old)));
+      const added = { ...weapon };
+      if (replaced < 0) { result.push(added); continue; }
+      if (optional) added.beside = result[replaced].file;
+      else result[replaced].beside = added.file;
+      result.splice(replaced + (optional ? 1 : 0), 0, added);
+    }
+  return result;
+}
+/**
+ * The stores of a ship's ready-made presets (torpedoes, depth charges, mines, mortars, rocket launchers), each
+ * once with its mounts and rounds in the preset that carries most of it. `presets`: the presets' weapon lists.
+ */
+export function presetWeapons(presets, fixed = []) {
+  const known = new Set(fixed), found = new Map();
+  for (const weapons of presets) {
+    const own = new Map();
+    for (const w of list(weapons)) {
+      if (!w?.blk || w.dummy || /dummy_weapon|srboc/i.test(w.blk) || w.triggerGroup === 'smoke') continue;
+      const file = weaponFile(w.blk);
+      if (known.has(file)) continue;
+      const entry = own.get(file) ?? own.set(file, { file, triggerGroup: w.triggerGroup, count: 0, bullets: 0 }).get(file);
+      entry.count++;
+      entry.bullets += first(w.bullets) ?? 0;
+    }
+    for (const [file, entry] of own) if (!(found.get(file)?.bullets >= entry.bullets)) found.set(file, entry);
+  }
+  return [...found.values()];
+}
 
 // ---- The game's tables and the stat-card formulas ----
 /** Tables come as { p0: [x, y], … }, { mod1: [x, y], mod3: [[x, y], [x, y]] } or { pt: [[x, y], …] }. */
@@ -198,16 +268,19 @@ export function guidanceText(r) {
   return [seeker, inertial && 'IOG', inertial?.gnss && 'GNSS', (inertial?.datalink || g.datalink) && 'DL'].filter(Boolean).join('+');
 }
 
-export async function main(only = new Set()) {
+/** `readPage` gives the HTML of a unit's official page (null without one); at most `pageLimit` pages are read. */
+export async function main(only = new Set(), { readPage = page, pageLimit = 120 } = {}) {
   const read = async (file) => JSON.parse(await fs.readFile(file, 'utf8'));
   const vehiclesIndex = await read('Data/datamine/vehicles/index.json');
   const ammoIndex = await read('Data/datamine/ammunition/index.json');
   const commit = process.env.DATAMINE_COMMIT || vehiclesIndex.commit;
   if (vehiclesIndex.commit !== commit || ammoIndex.commit !== commit) throw Error(`snapshot mismatch: vehicles ${vehiclesIndex.commit}, ammunition ${ammoIndex.commit}, wanted ${commit}`);
   const cache = `artifacts/ground-ammunition/${commit}`;
-  await fs.mkdir(cache, { recursive: true });
-  async function raw(path, text = false) {
-    const file = `${cache}/${path.replace(/[\\/]/g, '__')}`;
+  // Ship presets go where build-weapon-usage.mjs looks for them, so each is downloaded once.
+  const presetCache = `artifacts/datamine-expanded/cache/${commit}/presets`;
+  await Promise.all([cache, presetCache].map((folder) => fs.mkdir(folder, { recursive: true })));
+  async function raw(path, text = false, folder = cache) {
+    const file = `${folder}/${path.replace(/[\\/]/g, '__')}`;
     try {
       const contents = await fs.readFile(file, 'utf8');
       return text ? contents : JSON.parse(contents);
@@ -215,6 +288,7 @@ export async function main(only = new Set()) {
     for (let attempt = 0; ; attempt++) {
       try {
         const response = await fetch(`https://raw.githubusercontent.com/${REPO}/${commit}/${path}`, { headers: { 'User-Agent': 'WTWIKI-ground-ammunition' }, signal: AbortSignal.timeout(120000) });
+        if (response.status === 404 && folder === presetCache) return null;
         if (!response.ok) throw Error(`HTTP ${response.status}: ${path}`);
         const contents = await response.text();
         await fs.writeFile(file, contents);
@@ -274,23 +348,56 @@ export async function main(only = new Set()) {
   const wikiTable = (name, b) => (wikiRounds.get(name) ?? []).find((r) => close(r, b))?.profile;
   /**
    * A belt's wiki table (the best round at each distance) on the vehicle's previous entry: same name and
-   * the same round types (their order and count do not change the best round).
+   * the same round types; with `key`, also the same rounds (mass and velocity as the game has them now).
    */
-  const kinds = (type) => [...new Set(String(type).split('/'))].sort().join('/');
-  const wikiBelt = (previous, name, type) => {
-    const found = roundsOf(previous).find((r) => r.name === name && kinds(r.type) === kinds(type) && (previous.source !== 'datamine' || r.penetration_source === 'wiki'));
-    return found?.penetration_profiles?.find((p) => p.penetration_mm?.length);
+  const wikiBelt = (previous, name, type, key) => {
+    const found = roundsOf(previous).find((r) => r.name === name && kinds(r.type) === kinds(type) && (previous.source !== 'datamine' || r.penetration_source === 'wiki')
+      && (!key || !r.rounds?.length || signature(r.rounds) === key));
+    return found?.penetration_profiles?.find((p) => p.penetration_mm?.length)?.penetration_mm;
   };
+  // The official table of a belt by its rounds, from every vehicle that has one (the most common, should
+  // pages of different age differ).
+  const official = new Map(), seen = new Map();
+  for (const vehicle of Object.values(ammunition.vehicles))
+    for (const belt of roundsOf(vehicle)) {
+      const table = belt.penetration_source === 'wiki' && belt.rounds?.length ? belt.penetration_profiles?.[0]?.penetration_mm : undefined;
+      if (!complete(table)) continue;
+      const key = signature(belt.rounds), text = JSON.stringify(table), counts = seen.get(key) ?? seen.set(key, new Map()).get(key);
+      counts.set(text, (counts.get(text) ?? 0) + 1);
+      if (!official.has(key) || counts.get(text) > counts.get(JSON.stringify(official.get(key)))) official.set(key, table);
+    }
+  // Belts and sub-calibre shells that still need an official table: { round (the entry), id, weapon, name, type,
+  // key, computed, missing, previous, bullet }.
+  const open = [];
 
-  const stats = { vehicles: 0, weapons: 0, rounds: 0, wikiTables: 0, noTable: new Set() };
+  const stats = { vehicles: 0, weapons: 0, rounds: 0, wikiTables: 0, pages: 0, fromPages: 0, unread: [], unfit: new Set(), noTable: new Set() };
   const BANDS = 'ABCDEFGHIJKLMNOP';
   /** One bullet (or a launcher's missile) as a round of the tab. */
-  function roundOf(raw, extra = {}) {
+  const explosiveRows = (b) => {
+    const explosive = locale(`explosiveType/${b.ex[0]}`), tnt = tntOf(b, tables);
+    return [{ label: 'Explosive Type', value: explosive?.en ?? b.ex[0] }, { label: 'Explosive Mass', value: massText(b.ex[1]) },
+      ...(Math.abs(tnt - b.ex[1]) > 1e-9 ? [{ label: 'TNT equivalent', value: massText(tnt) }] : [])];
+  };
+  /** A torpedo, depth charge or mine: neither muzzle velocity nor penetration; the figures of the game's card. */
+  function storeRound(p, name, torpedo, extra) {
+    const b = bulletParams(p), characteristics = [];
+    if (torpedo) {
+      if (b.c) characteristics.push({ label: 'Caliber', value: `${trim(b.c, 1)} mm` });
+      const speed = first(p.maxSpeedInWater), range = first(p.distToLive);
+      if (speed > 0) characteristics.push({ label: 'Maximum speed', value: `${Math.round(speed * 3.6)} km/h` });
+      if (range > 0) characteristics.push({ label: 'Firing range', value: lengthText(range) });
+    }
+    if (b.ex) characteristics.push(...explosiveRows(b));
+    stats.rounds++;
+    return { name: name.en, name_zh: name.zh || name.en, type: 'HE', projectile_mass: massText(first(b.m)), muzzle_velocity: null,
+      characteristics, fragmentation_penetration_mm: null, penetration_profiles: [], ...extra };
+  }
+  function roundOf(raw, extra = {}, weaponName) {
     const b = bulletParams(raw);
     const r = raw.rocket ? { ...raw, ...raw.rocket } : raw;
     const bulletName = typeof raw.bulletName === 'string' ? raw.bulletName : undefined;
     const name = locale(bulletName && `${bulletName}/name`, bulletName, bulletName && `weapons/${bulletName}`)
-      ?? { en: bulletName ?? b.bt, zh: bulletName ?? b.bt };
+      ?? weaponName ?? { en: bulletName ?? b.bt, zh: bulletName ?? b.bt };
     const type = locale(`${b.bt}/name/short`)?.en ?? b.bt.toUpperCase();
     const characteristics = [];
     if (b.c) characteristics.push({ label: 'Caliber', value: `${trim(b.c, 1)} mm` });
@@ -324,18 +431,13 @@ export async function main(only = new Set()) {
       // Wire-guided missiles state how far the wire reaches.
       const range = !r.guidanceType && r.operated ? r.operatedDist ?? r.maxDistance : r.rangeMax ?? r.maxDistance;
       if (range) characteristics.push({ label: !r.guidanceType && r.operated ? 'Firing range' : 'Launch range', value: lengthText(range) });
-      if (r.loadFactorMax) characteristics.push({ label: 'Maximum overload', value: `${Math.round(r.loadFactorMax)} G` });
+      if (first(r.machMax)) characteristics.push({ label: 'Maximum speed', value: `${trim(first(r.machMax), 2)} M` });
+      if (r.loadFactorMax) characteristics.push({ label: 'Maximum overload', value: `${trim(first(r.loadFactorMax), 1)} G` });
       if (r.timeLife) characteristics.push({ label: 'Missile guidance time', value: `${trim(r.timeLife, 1)} s` });
       const irccm = seekerIrccm(r);
       if (irccm !== null) characteristics.push({ label: 'IRCCM', value: irccm });
     }
-    if (b.ex) {
-      const explosive = locale(`explosiveType/${b.ex[0]}`);
-      characteristics.push({ label: 'Explosive Type', value: explosive?.en ?? b.ex[0] });
-      characteristics.push({ label: 'Explosive Mass', value: massText(b.ex[1]) });
-      const tnt = tntOf(b, tables);
-      if (Math.abs(tnt - b.ex[1]) > 1e-9) characteristics.push({ label: 'TNT equivalent', value: massText(tnt) });
-    }
+    if (b.ex) characteristics.push(...explosiveRows(b));
     let profiles = penetrationProfiles(b, tables), source;
     // The files give no formula for sub-calibre cores, and no drag coefficient for some shells (the
     // stat card then uses one the files do not state): the official table of the same round when
@@ -350,7 +452,7 @@ export async function main(only = new Set()) {
       if (wiki) {
         profiles = [{ ...wiki, angles_deg: ANGLES }];
         source = 'wiki';
-      } else if (subCalibre(b) && !extra.inBelt) stats.noTable.add(name.en);
+      }
     }
     const tnt = tntOf(b, tables);
     stats.rounds++;
@@ -368,24 +470,29 @@ export async function main(only = new Set()) {
     };
   }
   /** A belt: its rounds in firing order, the table of its best round at each distance and angle. */
-  function beltOf(bullets, name, previous, extra) {
+  function beltOf(bullets, name, previous, owner, extra) {
     const rounds = bullets.map((raw) => roundOf(raw, { inBelt: true }));
     const type = rounds.map((round) => round.type).join('/');
-    const tablesOf = rounds.map((round) => round.penetration_profiles.find((p) => p.penetration_mm.length)?.penetration_mm).filter(Boolean);
+    const tableOf = (round) => round.penetration_profiles.find((p) => p.penetration_mm.length)?.penetration_mm;
+    const tablesOf = rounds.map(tableOf).filter(Boolean);
     let best = tablesOf.length
       ? DISTANCES.map((distance, i) => ({ distance_m: distance, by_angle: Object.fromEntries(ANGLES.map((angle) => [String(angle), Math.max(...tablesOf.map((t) => t[i]?.by_angle[angle] ?? 0))])) }))
       : [];
     let source;
     // A round without a table (sub-calibre) or with an approximate one may decide the belt's best: the
-    // wiki's table of the same belt on this vehicle, if it has one.
-    if (rounds.some((round) => round.unsure)) {
-      const wiki = wikiBelt(previous, name.en, type);
-      if (wiki) {
-        best = wiki.penetration_mm;
-        source = 'wiki';
-      } else if (rounds.some((round) => round.unsure && !round.penetration_profiles.length)) stats.noTable.add(`${name.en} (${type})`);
-    }
-    return {
+    // wiki's table of the same belt. Until there is one, the other rounds alone say nothing about a belt
+    // with a round left out.
+    const unsure = rounds.some((round) => round.unsure), missing = rounds.some((round) => round.unsure && !round.penetration_profiles.length);
+    const key = signature(rounds), computed = best;
+    const wiki = unsure ? wikiBelt(previous, name.en, type, key) ?? official.get(key) : undefined;
+    if (wiki) {
+      best = wiki;
+      source = 'wiki';
+    } else if (missing) best = [];
+    // The official table of a single round that decides the belt: marked as well, so a later run finds it
+    // by the belt's rounds when that round is gone or changed elsewhere.
+    else if (rounds.some((round) => round.penetration_source === 'wiki' && decides(tableOf(round), best))) source = 'wiki';
+    const belt = {
       name: name.en, name_zh: name.zh, type,
       projectile_mass: null, muzzle_velocity: null, characteristics: [], fragmentation_penetration_mm: null,
       penetration_profiles: best.length ? [{ mechanism: 'Armor penetration (max.)', angles_deg: ANGLES, penetration_mm: best }] : [],
@@ -395,6 +502,66 @@ export async function main(only = new Set()) {
         ({ name: en, name_zh, type: kind, projectile_mass, muzzle_velocity, characteristics: characteristics.filter((c) => c.label !== 'Caliber') })),
       ...extra,
     };
+    if (unsure && !wiki) open.push({ round: belt, ...owner, name: name.en, type, key, computed, missing, previous: wikiBelt(previous, name.en, type) });
+    return belt;
+  }
+
+  /** Reads the official pages for what is still open: one page for every belt, the vehicles with the most of them first. */
+  async function readOfficialPages() {
+    if (open.length) await fs.mkdir('artifacts/wiki-units', { recursive: true });
+    const take = () => {
+      for (const item of open.splice(0)) {
+        const table = official.get(item.key);
+        if (!table) { open.push(item); continue; }
+        item.round.penetration_profiles = [{ mechanism: item.bullet ? 'Kinetic' : 'Armor penetration (max.)', angles_deg: ANGLES, penetration_mm: table }];
+        item.round.penetration_source = 'wiki';
+        stats.wikiTables++;
+        stats.fromPages++;
+      }
+    };
+    const carried = new Map(), tried = new Set();
+    for (const { id, key } of open) (carried.get(id) ?? carried.set(id, new Set()).get(id)).add(key);
+    let failures = 0;
+    // A page may lack a belt (another weapon variant, an older page): then other vehicles are tried, twice.
+    for (let attempt = 0; attempt < 3 && open.length && failures < 4; attempt++) {
+      const ids = pagesFor(carried, open.map((item) => item.key), tried).slice(0, Math.max(0, pageLimit - tried.size));
+      if (!ids.length) break;
+      let cursor = 0;
+      await Promise.all(Array.from({ length: 4 }, async () => {
+        while (cursor < ids.length && failures < 4) {
+          const id = ids[cursor++];
+          tried.add(id);
+          let html;
+          try {
+            html = await readPage(id);
+          } catch (error) {
+            // The wiki is only a help here: without it approximate tables stay and missing ones stay empty.
+            failures++;
+            stats.unread.push(error.message);
+          }
+          if (!html) continue;
+          stats.pages++;
+          const tables = officialTables(html);
+          for (const item of open) {
+            if (item.id !== id || official.has(item.key)) continue;
+            const table = item.bullet
+              ? tables.find((t) => !t.belt && t.name === item.name && close({ mass: kilograms(t.mass), speed: number(t.speed), massText: t.mass, speedText: t.speed }, item.bullet))?.table
+              : beltTable(tables, item);
+            if (!table) continue;
+            if (plausible(table, item.computed, item.missing)) official.set(item.key, table);
+            else stats.unfit.add(`${id} ${item.name} (${item.type}): official ${table.map((r) => r.by_angle[0]).join('/')}, computed ${item.computed.map((r) => r.by_angle[0]).join('/')}`);
+          }
+        }
+      }));
+      take();
+    }
+    // A belt whose rounds changed keeps the table it had when no page has a newer one.
+    for (const item of open)
+      if (item.previous && plausible(item.previous, item.computed, item.missing)) {
+        item.round.penetration_profiles = [{ mechanism: 'Armor penetration (max.)', angles_deg: ANGLES, penetration_mm: item.previous }];
+        item.round.penetration_source = 'wiki';
+        stats.wikiTables++;
+      } else if (item.missing) stats.noTable.add(`${item.name} (${item.type})`);
   }
 
   /**
@@ -432,44 +599,41 @@ export async function main(only = new Set()) {
     const doc = await read('Data' + entry.detailUrl);
     // The vehicle file lists its modifications; wpcost adds the free ammunition items (NATO_APDS_FS …).
     const mods = new Set([...Object.keys(doc.modifications ?? {}), ...Object.keys(wpcost[id]?.modifications ?? {})]);
-    // Each weapon once, with how many of it the vehicle has.
-    const weapons = [];
-    for (const w of list(doc.commonWeapons?.Weapon)) {
-      if (!w?.blk || w.dummy || /dummy_weapon/i.test(w.blk) || w.triggerGroup === 'smoke') continue;
-      const file = `aces.vromfs.bin_u/${w.blk.toLowerCase().replace(/\.blk$/, '.blkx')}`;
-      const url = weaponDocs.get(file);
-      if (!url) continue;
-      const same = weapons.find((x) => x.file === file && x.triggerGroup === w.triggerGroup);
-      if (same) {
-        same.count++;
-        same.bullets += w.bullets ?? 0;
-        continue;
-      }
-      weapons.push({ file, url, triggerGroup: w.triggerGroup, count: 1, bullets: w.bullets ?? 0 });
+    // Each weapon once, with how many of it the vehicle has, those of its modifications included.
+    const upgrades = Object.entries(doc.modifications ?? {}).filter(([, mod]) => mod?.effects?.commonWeapons)
+      .map(([mod, { effects }]) => ({ optional: modDefinitions[mod]?.deactivationIsAllowed === true, weapons: mountedWeapons(effects.commonWeapons.Weapon) }));
+    const weapons = researchedWeapons(mountedWeapons(doc.commonWeapons?.Weapon), upgrades)
+      .filter(({ file }) => weaponDocs.has(file)).map((weapon) => ({ ...weapon, url: weaponDocs.get(weapon.file) }));
+    if (naval) {
+      const presets = await Promise.all(list(doc.weapon_presets?.preset).filter((preset) => preset?.blk).map((preset) => raw(weaponFile(preset.blk), false, presetCache)));
+      for (const weapon of presetWeapons(presets.map((preset) => preset?.Weapon), weapons.map((w) => w.file)))
+        if (weaponDocs.has(weapon.file)) weapons.push({ ...weapon, url: weaponDocs.get(weapon.file), special: true });
     }
     const previous = ammunition.vehicles[id];
     const out = [], rounds = [];
+    let before; // the weapon file of the last entry of `out`
     for (const weapon of weapons) {
       const document = await documentOf(weapon.url);
       // The default ammunition, then the ammunition modifications of this vehicle (in the weapon file's
       // order). Launchers (rocketGun) carry their missile as `rocket` instead of `bullet`.
-      const projectiles = (block) => list(block.bullet ?? block.rocket ?? block.torpedo);
+      const projectiles = (block) => list(block.bullet ?? block.rocket ?? block.torpedo ?? block.bomb);
       const sets = [];
-      if ((document.bullet || document.rocket || document.torpedo) && !document.notUseDefaultBulletInGui) sets.push({ key: null, bullets: projectiles(document) });
+      if (armed(document) && !document.notUseDefaultBulletInGui) sets.push({ key: null, bullets: projectiles(document) });
       const wanted = new Set([...mods].map((mod) => modDefinitions[mod]?.effects?.additiveBulletMod ?? mod));
       for (const [key, value] of Object.entries(document))
-        if (wanted.has(key) && value && typeof value === 'object' && !Array.isArray(value) && (value.bullet || value.rocket || value.torpedo)) sets.push({ key, bullets: projectiles(value) });
+        if (wanted.has(key) && value && typeof value === 'object' && !Array.isArray(value) && armed(value)) sets.push({ key, bullets: projectiles(value) });
       // A weapon whose default ammunition the game does not list, and no other: it fires the default
       // (ships' light anti-aircraft guns).
-      if (!sets.length && (document.bullet || document.rocket || document.torpedo)) sets.push({ key: null, bullets: projectiles(document) });
+      if (!sets.length && armed(document)) sets.push({ key: null, bullets: projectiles(document) });
       if (!sets.length) continue;
       const stem = weapon.file.split('/').at(-1).replace(/\.blkx$/, '');
       const name = locale(`weapons/${stem}`) ?? { en: stem, zh: stem };
       const index = out.length;
+      const store = document.torpedoGun || document.bombGun;
       // Automatic weapons (a magazine or belt, several shots a second) load belts, even of one round
       // type; guns and launchers load single rounds.
       const launcher = sets.some((set) => set.bullets.some((b) => b?.rocket || b?.guidanceType || b?.operated || b?.endSpeed !== undefined));
-      const belts = !launcher && ((document.bulletsCartridge > 0 && document.shotFreq >= 1) || sets.some((set) => set.bullets.length > 1));
+      const belts = !launcher && !store && ((document.bulletsCartridge > 0 && document.shotFreq >= 1) || sets.some((set) => set.bullets.length > 1));
       let added = 0;
       for (const set of sets) {
         const bullets = set.bullets.filter((b) => b && typeof b === 'object' && (b.bulletType || b.rocket || (b.mass && b.explosiveMass)));
@@ -479,12 +643,26 @@ export async function main(only = new Set()) {
         // The weapon's own default belt is "Default".
         const first = bullets[0].bulletName;
         const own = set.key ? locale(`${set.key}/name`) ?? (belts ? beltKind(set.key) : undefined) : undefined;
-        if (belts) rounds.push(beltOf(bullets, own ?? (set.key ? locale(`${first}/name`, first) ?? { en: first, zh: first } : { en: 'Default', zh: '默认' }), previous, { weapon_index: index }));
-        else rounds.push(roundOf(bullets[0], { weapon_index: index }));
+        if (store) rounds.push(storeRound(bullets[0], name, !!document.torpedoGun, { weapon_index: index }));
+        else if (belts) rounds.push(beltOf(bullets, own ?? (set.key ? locale(`${first}/name`, first) ?? { en: first, zh: first } : { en: 'Default', zh: '默认' }), previous, { id, weapon: name.en }, { weapon_index: index }));
+        else {
+          const round = roundOf(bullets[0], { weapon_index: index }, weapon.special ? name : undefined), bullet = bulletParams(bullets[0]);
+          rounds.push(round);
+          if (!round.penetration_profiles.length && subCalibre(bullet))
+            open.push({ round, id, weapon: name.en, name: round.name, type: round.type, key: `shell ${signature([round])}`, computed: [], missing: true, bullet });
+        }
         added++;
       }
       if (!added) continue;
-      const role = naval ? NAVAL_ROLES[weapon.triggerGroup] ?? 'additional' : index === 0 ? 'main' : ROLES[weapon.triggerGroup] ?? 'secondary';
+      // The two weapons of an exchange: one entry when only their mount or stowage differs, else the same role.
+      const pair = weapon.beside && weapon.beside === before ? out.at(-1) : undefined;
+      const shown = (at) => JSON.stringify(rounds.filter((round) => round.weapon_index === at).map(({ weapon_index: _, ...round }) => round));
+      if (pair?.name === name.en && shown(index) === shown(index - 1)) {
+        rounds.splice(-added);
+        continue;
+      }
+      before = weapon.file;
+      const role = pair ? pair.role : weapon.special || store ? 'special' : naval ? NAVAL_ROLES[weapon.triggerGroup] ?? 'additional' : index === 0 ? 'main' : ROLES[weapon.triggerGroup] ?? 'secondary';
       out.push({ name: name.en, name_zh: name.zh || name.en, role, count: weapon.count, ammunition: weapon.bullets || null });
       stats.weapons++;
     }
@@ -509,9 +687,13 @@ export async function main(only = new Set()) {
     };
     stats.vehicles++;
   }
+  await readOfficialPages();
   ammunition.ground_source = { repository: `https://github.com/${REPO}`, commit, version: vehiclesIndex.version, generated_at: new Date().toISOString(), vehicles: stats.vehicles };
   await fs.writeFile('Data/vehicle-ammunition.json', JSON.stringify(ammunition, null, 2) + '\n');
   console.log(`ground ammunition from the game files: ${stats.vehicles} vehicles, ${stats.weapons} weapons, ${stats.rounds} rounds; sub-calibre tables from the wiki ${stats.wikiTables}, without a table ${stats.noTable.size}`);
+  if (stats.unread.length) console.log(`official pages not read: ${stats.unread.join('; ')}`);
+  if (stats.pages) console.log(`official pages read: ${stats.pages}, tables from them ${stats.fromPages}`);
+  if (stats.unfit.size) console.log(`official tables that do not fit the game's rounds: ${[...stats.unfit].sort().join('; ')}`);
   if (stats.noTable.size) console.log(`no penetration table: ${[...stats.noTable].sort().join(', ')}`);
   return stats;
 }

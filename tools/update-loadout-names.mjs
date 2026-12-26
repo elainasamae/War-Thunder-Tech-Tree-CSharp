@@ -38,7 +38,8 @@ export function createLoadoutTranslator(csv) {
     // the wiki's loadout tables keep the old name.
     'Type 130-2 rockets': '130-2 型火箭弹',
   };
-  for (const [en, zh] of Object.entries(aliases)) dictionary.set(normalize(en), zh);
+  // The game's own name wins as soon as it has one.
+  for (const [en, zh] of Object.entries(aliases)) if (!dictionary.has(normalize(en))) dictionary.set(normalize(en), zh);
   // Bare calibre/weight short names are not equipment components ("1500 kg" can
   // be the short name of a Japanese bomb). Do not translate a weight as that bomb.
   const phrases = [...dictionary.keys()]
@@ -146,6 +147,8 @@ export function createLoadoutTranslator(csv) {
     return null;
   }
 
+  // Names made up of the game's names only, without the hand-written rules above.
+  exceptional.game = official;
   return exceptional;
 }
 
@@ -158,7 +161,8 @@ const reviewedRepairs = new Map([
 
 const hasChinese = (value) => typeof value === 'string' && /[\u3400-\u9fff]/u.test(value);
 
-// Preserve reviewed translations. Game-derived grids also carry authoritative name_zh;
+// The game's present name comes first; a reviewed translation stays where the game has none.
+// Game-derived grids also carry authoritative name_zh;
 // publish those in the dictionary because loadDetail looks up the complete English label.
 export function generateLoadoutNames(data, csv, previous = {}) {
   const official = createLoadoutTranslator(csv);
@@ -177,6 +181,11 @@ export function generateLoadoutNames(data, csv, previous = {}) {
   const counts = { previous: 0, restored: 0, embedded: 0, game: 0, untranslated: 0 };
   const untranslated = [], conflictingEmbedded = [];
   const translations = Object.fromEntries([...names].sort().map((name) => {
+    const present = official.game(name);
+    if (hasChinese(present)) {
+      counts.game++;
+      return [name, present];
+    }
     if (hasChinese(previous[name])) {
       const repair = reviewedRepairs.get(name);
       if (repair && previous[name] === repair[0]) {

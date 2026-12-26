@@ -292,7 +292,7 @@
       "mod_count": 18,
       "total_research_rp": 3700,
       "total_purchase_sl": 164,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "it_destroyer_vifor_class_aquila": {
       "vehicle": "RN Aquila",
@@ -616,7 +616,7 @@
       "mod_count": 19,
       "total_research_rp": 2970,
       "total_purchase_sl": 930,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "it_destroyer_dardo": {
       "vehicle": "RN Dardo",
@@ -901,7 +901,7 @@
       "mod_count": 18,
       "total_research_rp": 3950,
       "total_purchase_sl": 2115,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "it_destroyer_maestrale_class_grecale": {
       "vehicle": "Grecale",
@@ -1205,7 +1205,7 @@
       "mod_count": 19,
       "total_research_rp": 5270,
       "total_purchase_sl": 3730,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "it_destroyer_oriani_class_gioberti": {
       "vehicle": "RN Vincenzo Gioberti",
@@ -1554,7 +1554,7 @@
       "mod_count": 20,
       "total_research_rp": 5240,
       "total_purchase_sl": 3720,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "it_destroyer_aquilone": {
       "vehicle": "RN Aquilone",
@@ -1845,7 +1845,7 @@
       "mod_count": 18,
       "total_research_rp": 5100,
       "total_purchase_sl": 510,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "it_destroyer_saetta": {
       "vehicle": "RN Saetta",
@@ -2175,7 +2175,7 @@
       "mod_count": 19,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "it_destroyer_leone_class": {
       "vehicle": "RN Leone",
@@ -2460,7 +2460,7 @@
       "mod_count": 18,
       "total_research_rp": 8530,
       "total_purchase_sl": 9500,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "it_destroyer_comandanti_medaglie_doro": {
       "vehicle": "RN Comandante Margottini",
@@ -2751,7 +2751,7 @@
       "mod_count": 18,
       "total_research_rp": 6750,
       "total_purchase_sl": 6750,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "it_destroyer_soldati_serie1_camicianera": {
       "vehicle": "RN Corazziere",
@@ -3100,7 +3100,7 @@
       "mod_count": 20,
       "total_research_rp": 9580,
       "total_purchase_sl": 13470,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "it_destroyer_impetuoso_class_impetuoso": {
       "vehicle": "Impetuoso",
@@ -3503,7 +3503,7 @@
       "mod_count": 21,
       "total_research_rp": 10870,
       "total_purchase_sl": 16580,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "it_destroyer_fletcher_geniere": {
       "vehicle": "Geniere",
@@ -3659,6 +3659,20 @@
               "purchase_sl": null,
               "ge_display": null,
               "ge_cost": null
+            },
+            {
+              "mod_id": "ship_main_degaussing",
+              "name": "Degaussing Coils",
+              "name_zh": "Degaussing Coils",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_ship_engine.png",
+              "tier": 4,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "column": 3
             }
           ]
         },
@@ -3817,10 +3831,10 @@
           ]
         }
       ],
-      "mod_count": 18,
+      "mod_count": 19,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "it_destroyer_navigatori_class_verazzano": {
       "vehicle": "RN Da Verazzano",
@@ -4105,7 +4119,7 @@
       "mod_count": 18,
       "total_research_rp": 13740,
       "total_purchase_sl": 23840,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "it_cruiser_etna_class": {
       "vehicle": "RN Etna",
@@ -4403,7 +4417,7 @@
       "mod_count": 18,
       "total_research_rp": 15770,
       "total_purchase_sl": 30200,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "it_cruiser_bartolomeocolleoni_1940": {
       "vehicle": "RN Bartolomeo Colleoni",
@@ -4753,7 +4767,7 @@
       "mod_count": 21,
       "total_research_rp": 18840,
       "total_purchase_sl": 37800,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "it_cruiser_capitani_romani_class_attilio_regolo": {
       "vehicle": "RN Attilio Regolo",
@@ -5057,7 +5071,7 @@
       "mod_count": 19,
       "total_research_rp": 24400,
       "total_purchase_sl": 48800,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "it_cruiser_cadorna_class_diaz": {
       "vehicle": "RN Armando Diaz",
@@ -5076,8 +5090,8 @@
               "research_rp": 1700,
               "purchase_display": "3,400",
               "purchase_sl": 3400,
-              "ge_display": "or 290",
-              "ge_cost": 290
+              "ge_display": "or 300",
+              "ge_cost": 300
             },
             {
               "mod_id": "new_ship_rudder",
@@ -5089,8 +5103,8 @@
               "research_rp": 930,
               "purchase_display": "1,900",
               "purchase_sl": 1900,
-              "ge_display": "or 160",
-              "ge_cost": 160
+              "ge_display": "or 165",
+              "ge_cost": 165
             },
             {
               "mod_id": "new_ship_screw",
@@ -5102,8 +5116,8 @@
               "research_rp": 1000,
               "purchase_display": "2,000",
               "purchase_sl": 2000,
-              "ge_display": "or 170",
-              "ge_cost": 170
+              "ge_display": "or 180",
+              "ge_cost": 180
             },
             {
               "mod_id": "new_ship_engine",
@@ -5111,12 +5125,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_ship_engine.png",
               "tier": 4,
               "column": 1,
-              "research_display": "1,300",
-              "research_rp": 1300,
-              "purchase_display": "2,600",
-              "purchase_sl": 2600,
-              "ge_display": "or 220",
-              "ge_cost": 220
+              "research_display": "1,100",
+              "research_rp": 1100,
+              "purchase_display": "2,200",
+              "purchase_sl": 2200,
+              "ge_display": "or 195",
+              "ge_cost": 195
             }
           ]
         },
@@ -5133,8 +5147,8 @@
               "research_rp": 1700,
               "purchase_display": "3,400",
               "purchase_sl": 3400,
-              "ge_display": "or 290",
-              "ge_cost": 290
+              "ge_display": "or 300",
+              "ge_cost": 300
             },
             {
               "mod_id": "manual_ship_extinguisher",
@@ -5146,8 +5160,8 @@
               "research_rp": 930,
               "purchase_display": "1,900",
               "purchase_sl": 1900,
-              "ge_display": "or 160",
-              "ge_cost": 160
+              "ge_display": "or 165",
+              "ge_cost": 165
             },
             {
               "mod_id": "ship_smoke_screen_system_mod",
@@ -5159,8 +5173,8 @@
               "research_rp": 930,
               "purchase_display": "1,900",
               "purchase_sl": 1900,
-              "ge_display": "or 160",
-              "ge_cost": 160
+              "ge_display": "or 165",
+              "ge_cost": 165
             },
             {
               "mod_id": "ship_anti_fragmentation_protection",
@@ -5172,8 +5186,8 @@
               "research_rp": 1000,
               "purchase_display": "2,000",
               "purchase_sl": 2000,
-              "ge_display": "or 170",
-              "ge_cost": 170
+              "ge_display": "or 180",
+              "ge_cost": 180
             },
             {
               "mod_id": "ship_venting",
@@ -5185,8 +5199,8 @@
               "research_rp": 1000,
               "purchase_display": "2,000",
               "purchase_sl": 2000,
-              "ge_display": "or 170",
-              "ge_cost": 170
+              "ge_display": "or 180",
+              "ge_cost": 180
             },
             {
               "mod_id": "new_ship_pumps",
@@ -5194,12 +5208,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_ship_pumps.png",
               "tier": 4,
               "column": 1,
-              "research_display": "1,300",
-              "research_rp": 1300,
-              "purchase_display": "2,600",
-              "purchase_sl": 2600,
-              "ge_display": "or 220",
-              "ge_cost": 220
+              "research_display": "1,100",
+              "research_rp": 1100,
+              "purchase_display": "2,200",
+              "purchase_sl": 2200,
+              "ge_display": "or 195",
+              "ge_cost": 195
             },
             {
               "mod_id": "ship_ammo_wetting",
@@ -5207,12 +5221,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/ship_ammo_wetting.png",
               "tier": 4,
               "column": 2,
-              "research_display": "1,300",
-              "research_rp": 1300,
-              "purchase_display": "2,600",
-              "purchase_sl": 2600,
-              "ge_display": "or 220",
-              "ge_cost": 220
+              "research_display": "1,100",
+              "research_rp": 1100,
+              "purchase_display": "2,200",
+              "purchase_sl": 2200,
+              "ge_display": "or 195",
+              "ge_cost": 195
             }
           ]
         },
@@ -5229,8 +5243,8 @@
               "research_rp": 1700,
               "purchase_display": "3,400",
               "purchase_sl": 3400,
-              "ge_display": "or 290",
-              "ge_cost": 290
+              "ge_display": "or 300",
+              "ge_cost": 300
             },
             {
               "mod_id": "152mm_it_palla_naval_ap_ammo_pack",
@@ -5242,8 +5256,8 @@
               "research_rp": 930,
               "purchase_display": "1,900",
               "purchase_sl": 1900,
-              "ge_display": "or 160",
-              "ge_cost": 160,
+              "ge_display": "or 165",
+              "ge_cost": 165,
               "ammunition": [
                 {
                   "weapon": "152 毫米/53 奥托 1929 型舰炮",
@@ -5268,8 +5282,8 @@
               "research_rp": 930,
               "purchase_display": "1,900",
               "purchase_sl": 1900,
-              "ge_display": "or 160",
-              "ge_cost": 160,
+              "ge_display": "or 165",
+              "ge_cost": 165,
               "ammunition": [
                 {
                   "weapon": "100 毫米/47 奥托 1928 型高平两用炮",
@@ -5294,8 +5308,8 @@
               "research_rp": 930,
               "purchase_display": "1,900",
               "purchase_sl": 1900,
-              "ge_display": "or 160",
-              "ge_cost": 160
+              "ge_display": "or 165",
+              "ge_cost": 165
             },
             {
               "mod_id": "ship_rangefinder",
@@ -5307,8 +5321,8 @@
               "research_rp": 1000,
               "purchase_display": "2,000",
               "purchase_sl": 2000,
-              "ge_display": "or 170",
-              "ge_cost": 170
+              "ge_display": "or 180",
+              "ge_cost": 180
             },
             {
               "mod_id": "100mm_it_dirompente_contro_aerea_navy_he_df_ammo_pack",
@@ -5320,8 +5334,8 @@
               "research_rp": 1000,
               "purchase_display": "2,000",
               "purchase_sl": 2000,
-              "ge_display": "or 170",
-              "ge_cost": 170,
+              "ge_display": "or 180",
+              "ge_cost": 180,
               "ammunition": [
                 {
                   "weapon": "100 毫米/47 奥托 1928 型高平两用炮",
@@ -5346,8 +5360,8 @@
               "research_rp": 1000,
               "purchase_display": "2,000",
               "purchase_sl": 2000,
-              "ge_display": "or 170",
-              "ge_cost": 170
+              "ge_display": "or 180",
+              "ge_cost": 180
             },
             {
               "mod_id": "152mm_it_contro_aerea_naval_he_ammo_pack",
@@ -5355,12 +5369,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_ammo.png",
               "tier": 4,
               "column": 1,
-              "research_display": "1,300",
-              "research_rp": 1300,
-              "purchase_display": "2,600",
-              "purchase_sl": 2600,
-              "ge_display": "or 220",
-              "ge_cost": 220,
+              "research_display": "1,100",
+              "research_rp": 1100,
+              "purchase_display": "2,200",
+              "purchase_sl": 2200,
+              "ge_display": "or 195",
+              "ge_cost": 195,
               "ammunition": [
                 {
                   "weapon": "152 毫米/53 奥托 1929 型舰炮",
@@ -5381,12 +5395,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/shipsupportplane.png",
               "tier": 4,
               "column": 2,
-              "research_display": "1,300",
-              "research_rp": 1300,
-              "purchase_display": "2,600",
-              "purchase_sl": 2600,
-              "ge_display": "or 220",
-              "ge_cost": 220
+              "research_display": "1,100",
+              "research_rp": 1100,
+              "purchase_display": "2,200",
+              "purchase_sl": 2200,
+              "ge_display": "or 195",
+              "ge_cost": 195
             },
             {
               "mod_id": "torpedoes_movement_mode",
@@ -5394,20 +5408,40 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/torpedo.png",
               "tier": 4,
               "column": 3,
-              "research_display": "1,300",
-              "research_rp": 1300,
-              "purchase_display": "2,600",
-              "purchase_sl": 2600,
-              "ge_display": "or 220",
-              "ge_cost": 220
+              "research_display": "1,100",
+              "research_rp": 1100,
+              "purchase_display": "2,200",
+              "purchase_sl": 2200,
+              "ge_display": "or 195",
+              "ge_cost": 195
+            },
+            {
+              "mod_id": "ship_bomb_mortar",
+              "name": "Bomb mortar",
+              "name_zh": "深水炸弹投射装置",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/ship_mortar.png",
+              "tier": 4,
+              "research_display": "1,100",
+              "research_rp": 1100,
+              "purchase_display": "2,200",
+              "purchase_sl": 2200,
+              "ge_display": "or 195",
+              "ge_cost": 195,
+              "column": 4,
+              "stores": {
+                "presets": [
+                  "B TG 深水炸弹",
+                  "533 毫米 Si 250/533.4x7.5 A 型蒸汽轮机鱼雷 + B TG 深水炸弹"
+                ]
+              }
             }
           ]
         }
       ],
-      "mod_count": 21,
-      "total_research_rp": 24480,
-      "total_purchase_sl": 49200,
-      "game_version": "2.60.0.29"
+      "mod_count": 22,
+      "total_research_rp": 24380,
+      "total_purchase_sl": 49000,
+      "game_version": "2.63.0.9"
     },
     "it_destroyer_leone_class_tigre": {
       "vehicle": "RN Tigre",
@@ -5744,7 +5778,7 @@
       "mod_count": 20,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "it_destroyer_soldati_serie1": {
       "vehicle": "RN Aviere",
@@ -6093,7 +6127,7 @@
       "mod_count": 20,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "it_destroyer_soldati_serie1_geniere": {
       "vehicle": "RN Geniere",
@@ -6442,7 +6476,7 @@
       "mod_count": 20,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "it_cruiser_cadorna_class_cadorna": {
       "vehicle": "RN Luigi Cadorna",
@@ -6759,14 +6793,33 @@
                   ]
                 }
               ]
+            },
+            {
+              "mod_id": "ship_bomb_mortar",
+              "name": "Bomb mortar",
+              "name_zh": "深水炸弹投射装置",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/ship_mortar.png",
+              "tier": 4,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "column": 2,
+              "stores": {
+                "presets": [
+                  "B TG 深水炸弹"
+                ]
+              }
             }
           ]
         }
       ],
-      "mod_count": 19,
+      "mod_count": 20,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "it_cruiser_montecuccoli": {
       "vehicle": "RN Raimondo Montecuccoli",
@@ -7135,7 +7188,7 @@
       "mod_count": 22,
       "total_research_rp": 45300,
       "total_purchase_sl": 81800,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "it_cruiser_trento": {
       "vehicle": "RN Trento",
@@ -7485,7 +7538,7 @@
       "mod_count": 21,
       "total_research_rp": 34500,
       "total_purchase_sl": 64500,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "it_cruiser_eugenio_di_savoia": {
       "vehicle": "RN Eugenio di Savoia",
@@ -7854,7 +7907,7 @@
       "mod_count": 22,
       "total_research_rp": 54100,
       "total_purchase_sl": 99400,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "it_cruiser_bolzano": {
       "vehicle": "RN Bolzano",
@@ -8204,7 +8257,7 @@
       "mod_count": 21,
       "total_research_rp": 66900,
       "total_purchase_sl": 119400,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "it_cruiser_zara_class_pola": {
       "vehicle": "RN Pola",
@@ -8541,7 +8594,7 @@
       "mod_count": 20,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "it_cruiser_garibaldi_class_abruzzi": {
       "vehicle": "RN Duca degli Abruzzi",
@@ -8897,7 +8950,7 @@
       "mod_count": 21,
       "total_research_rp": 84600,
       "total_purchase_sl": 145200,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "it_cruiser_zara_class": {
       "vehicle": "RN Zara",
@@ -9234,7 +9287,7 @@
       "mod_count": 20,
       "total_research_rp": 109000,
       "total_purchase_sl": 187800,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "it_battleship_dante_alighieri": {
       "vehicle": "RN Dante Alighieri",
@@ -9467,7 +9520,7 @@
       "mod_count": 15,
       "total_research_rp": 137100,
       "total_purchase_sl": 235000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "it_battleship_andrea_doria": {
       "vehicle": "RN Andrea Doria",
@@ -9765,7 +9818,7 @@
       "mod_count": 18,
       "total_research_rp": 136800,
       "total_purchase_sl": 230200,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "it_battleship_francesco_caracciolo": {
       "vehicle": "RN Francesco Caracciolo",
@@ -9998,7 +10051,7 @@
       "mod_count": 15,
       "total_research_rp": 164400,
       "total_purchase_sl": 282000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "it_battleship_leonardo_da_vinci": {
       "vehicle": "RN Leonardo da Vinci",
@@ -10244,7 +10297,7 @@
       "mod_count": 16,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "it_battleship_conte_di_cavour": {
       "vehicle": "RN Conte di Cavour",
@@ -10529,7 +10582,7 @@
       "mod_count": 17,
       "total_research_rp": 265000,
       "total_purchase_sl": 456000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "it_battleship_caio_duilio": {
       "vehicle": "RN Duilio",
@@ -10814,7 +10867,7 @@
       "mod_count": 17,
       "total_research_rp": 194800,
       "total_purchase_sl": 336000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "it_battleship_giulio_cesare": {
       "vehicle": "RN Giulio Cesare",
@@ -11099,7 +11152,7 @@
       "mod_count": 17,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "it_battleship_littorio_class_roma": {
       "vehicle": "RN Roma",
@@ -11397,7 +11450,7 @@
       "mod_count": 18,
       "total_research_rp": 303000,
       "total_purchase_sl": 502000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "it_battleship_littorio_class_littorio": {
       "vehicle": "RN Italia",
@@ -11695,12 +11748,11 @@
       "mod_count": 18,
       "total_research_rp": 316000,
       "total_purchase_sl": 528000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "it_destroyer_audace": {
       "vehicle": "Audace",
       "source_url": "https://wiki.warthunder.com/unit/it_destroyer_audace",
-      "source": "datamine",
       "categories": [
         {
           "name": "Seakeeping",
@@ -11708,58 +11760,54 @@
             {
               "mod_id": "new_ship_hull",
               "name": "Dry-Docking",
-              "name_zh": "干船坞维护",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_ship_hull.png",
               "tier": 1,
+              "column": 1,
               "research_display": "3,400",
               "research_rp": 3400,
               "purchase_display": "6,100",
               "purchase_sl": 6100,
-              "ge_display": "or 230",
-              "ge_cost": 230,
-              "column": 1
+              "ge_display": "or 250",
+              "ge_cost": 250
             },
             {
               "mod_id": "new_ship_rudder",
               "name": "Rudder Replacement",
-              "name_zh": "更换船舵",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_ship_rudder.png",
               "tier": 2,
+              "column": 1,
               "research_display": "3,000",
               "research_rp": 3000,
               "purchase_display": "5,300",
               "purchase_sl": 5300,
-              "ge_display": "or 210",
-              "ge_cost": 210,
-              "column": 1
+              "ge_display": "or 220",
+              "ge_cost": 220
             },
             {
               "mod_id": "new_ship_screw",
               "name": "Propeller Replacement",
-              "name_zh": "更换桨叶",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_ship_screw.png",
               "tier": 3,
+              "column": 1,
               "research_display": "3,400",
               "research_rp": 3400,
               "purchase_display": "6,100",
               "purchase_sl": 6100,
-              "ge_display": "or 230",
-              "ge_cost": 230,
-              "column": 1
+              "ge_display": "or 250",
+              "ge_cost": 250
             },
             {
               "mod_id": "new_ship_engine",
               "name": "Engine Maintenance",
-              "name_zh": "轮机维护",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_ship_engine.png",
               "tier": 4,
-              "research_display": "7,300",
-              "research_rp": 7300,
-              "purchase_display": "13,000",
-              "purchase_sl": 13000,
-              "ge_display": "or 500",
-              "ge_cost": 500,
-              "column": 1
+              "column": 1,
+              "research_display": "5,500",
+              "research_rp": 5500,
+              "purchase_display": "9,800",
+              "purchase_sl": 9800,
+              "ge_display": "or 400",
+              "ge_cost": 400
             }
           ]
         },
@@ -11769,100 +11817,107 @@
             {
               "mod_id": "ship_tool_kit",
               "name": "Damage Control Division",
-              "name_zh": "损管部门",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/ship_damage_control_crew.png",
               "tier": 1,
+              "column": 1,
               "research_display": "3,400",
               "research_rp": 3400,
               "purchase_display": "6,100",
               "purchase_sl": 6100,
-              "ge_display": "or 230",
-              "ge_cost": 230,
-              "column": 1
+              "ge_display": "or 250",
+              "ge_cost": 250
             },
             {
               "mod_id": "manual_ship_extinguisher",
               "name": "Fire Division",
-              "name_zh": "消防部门",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/ship_fire_control_crew.png",
               "tier": 2,
+              "column": 1,
               "research_display": "3,000",
               "research_rp": 3000,
               "purchase_display": "5,300",
               "purchase_sl": 5300,
-              "ge_display": "or 210",
-              "ge_cost": 210,
-              "column": 1
+              "ge_display": "or 220",
+              "ge_cost": 220
             },
             {
               "mod_id": "ship_smoke_screen_system_mod",
               "name": "Smokescreen",
-              "name_zh": "烟雾系统",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/engine_smoke_screen_system.png",
               "tier": 2,
+              "column": 2,
               "research_display": "3,000",
               "research_rp": 3000,
               "purchase_display": "5,300",
               "purchase_sl": 5300,
-              "ge_display": "or 210",
-              "ge_cost": 210,
-              "column": 2
+              "ge_display": "or 220",
+              "ge_cost": 220
             },
             {
               "mod_id": "ship_anti_fragmentation_protection",
               "name": "Shrapnel Protection",
-              "name_zh": "弹片防护",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/ship_anti_fragmentation_protection.png",
               "tier": 3,
+              "column": 1,
               "research_display": "3,400",
               "research_rp": 3400,
               "purchase_display": "6,100",
               "purchase_sl": 6100,
-              "ge_display": "or 230",
-              "ge_cost": 230,
-              "column": 1
+              "ge_display": "or 250",
+              "ge_cost": 250
             },
             {
               "mod_id": "ship_venting",
               "name": "Ventilation",
-              "name_zh": "通风系统",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/ship_venting.png",
               "tier": 3,
+              "column": 2,
               "research_display": "3,400",
               "research_rp": 3400,
               "purchase_display": "6,100",
               "purchase_sl": 6100,
-              "ge_display": "or 230",
-              "ge_cost": 230,
-              "column": 2
+              "ge_display": "or 250",
+              "ge_cost": 250
             },
             {
               "mod_id": "new_ship_pumps",
               "name": "New Pumps",
-              "name_zh": "水泵",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_ship_pumps.png",
               "tier": 4,
-              "research_display": "7,300",
-              "research_rp": 7300,
-              "purchase_display": "13,000",
-              "purchase_sl": 13000,
-              "ge_display": "or 500",
-              "ge_cost": 500,
-              "column": 1
+              "column": 1,
+              "research_display": "5,500",
+              "research_rp": 5500,
+              "purchase_display": "9,800",
+              "purchase_sl": 9800,
+              "ge_display": "or 400",
+              "ge_cost": 400
             },
             {
               "mod_id": "ship_ammo_wetting",
               "name": "Ammo Wetting",
-              "name_zh": "湿式弹药储备",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/ship_ammo_wetting.png",
               "tier": 4,
-              "research_display": "7,300",
-              "research_rp": 7300,
-              "purchase_display": "13,000",
-              "purchase_sl": 13000,
-              "ge_display": "or 500",
-              "ge_cost": 500,
-              "column": 2
+              "column": 2,
+              "research_display": "5,500",
+              "research_rp": 5500,
+              "purchase_display": "9,800",
+              "purchase_sl": 9800,
+              "ge_display": "or 400",
+              "ge_cost": 400
+            },
+            {
+              "mod_id": "ship_main_degaussing",
+              "name": "Degaussing Coils",
+              "name_zh": "Degaussing Coils",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_ship_engine.png",
+              "tier": 4,
+              "research_display": "5,500",
+              "research_rp": 5500,
+              "purchase_display": "9,800",
+              "purchase_sl": 9800,
+              "ge_display": "or 400",
+              "ge_cost": 400,
+              "column": 3
             }
           ]
         },
@@ -11871,95 +11926,115 @@
           "mods": [
             {
               "mod_id": "127mm_it_mk42_mod0_common_sap_ammo_pack",
-              "name": "127mm_it_mk42_mod0_common_sap_ammo_pack",
-              "name_zh": "127mm_it_mk42_mod0_common_sap_ammo_pack",
+              "name": "127 mm SP Mk.42 common",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_ammo.png",
               "tier": 1,
+              "column": 1,
               "research_display": "3,400",
               "research_rp": 3400,
               "purchase_display": "6,100",
               "purchase_sl": 6100,
-              "ge_display": "or 230",
-              "ge_cost": 230,
-              "column": 1
+              "ge_display": "or 250",
+              "ge_cost": 250,
+              "ammunition": [
+                {
+                  "weapon": "127 毫米/54 奥托·梅莱拉 紧凑型舰炮",
+                  "belts": [
+                    {
+                      "name": "半穿甲",
+                      "rounds": [
+                        "127 毫米 SP Mk.42 常规弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_aa_caliber_turrets",
               "name": "Anti-Air Armament Targeting",
-              "name_zh": "防空火控系统",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_aa_caliber_turrets.png",
               "tier": 1,
+              "column": 2,
               "research_display": "3,400",
               "research_rp": 3400,
               "purchase_display": "6,100",
               "purchase_sl": 6100,
-              "ge_display": "or 230",
-              "ge_cost": 230,
-              "column": 2
+              "ge_display": "or 250",
+              "ge_cost": 250
             },
             {
               "mod_id": "127mm_it_mk41_mod0_he_vt_ammo_pack",
-              "name": "127mm_it_mk41_mod0_he_vt_ammo_pack",
-              "name_zh": "127mm_it_mk41_mod0_he_vt_ammo_pack",
+              "name": "127 mm HC-VT Mk.41",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/he_frag_proxi_fuze_ship.png",
               "tier": 2,
+              "column": 1,
               "research_display": "3,000",
               "research_rp": 3000,
               "purchase_display": "5,300",
               "purchase_sl": 5300,
-              "ge_display": "or 210",
-              "ge_cost": 210,
-              "column": 1
+              "ge_display": "or 220",
+              "ge_cost": 220,
+              "ammunition": [
+                {
+                  "weapon": "127 毫米/54 奥托·梅莱拉 紧凑型舰炮",
+                  "belts": [
+                    {
+                      "name": "近炸高爆",
+                      "rounds": [
+                        "127 毫米 Mk 41 近炸常规弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_aux_caliber_turrets",
               "name": "Auxiliary Armament Targeting",
-              "name_zh": "副炮火控系统",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_aux_caliber_turrets.png",
               "tier": 2,
+              "column": 2,
               "research_display": "3,000",
               "research_rp": 3000,
               "purchase_display": "5,300",
               "purchase_sl": 5300,
-              "ge_display": "or 210",
-              "ge_cost": 210,
-              "column": 2
+              "ge_display": "or 220",
+              "ge_cost": 220
             },
             {
               "mod_id": "new_main_caliber_turrets",
               "name": "Primary Armament Targeting",
-              "name_zh": "主炮火控系统",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_main_caliber_turrets.png",
               "tier": 3,
+              "column": 2,
               "research_display": "3,400",
               "research_rp": 3400,
               "purchase_display": "6,100",
               "purchase_sl": 6100,
-              "ge_display": "or 230",
-              "ge_cost": 230,
-              "column": 2
+              "ge_display": "or 250",
+              "ge_cost": 250
             },
             {
               "mod_id": "ship_rangefinder",
               "name": "Improved Rangefinder",
-              "name_zh": "改进测距仪",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/ship_rangefinder.png",
               "tier": 3,
+              "column": 3,
               "research_display": "3,400",
               "research_rp": 3400,
               "purchase_display": "6,100",
               "purchase_sl": 6100,
-              "ge_display": "or 230",
-              "ge_cost": 230,
-              "column": 3
+              "ge_display": "or 250",
+              "ge_cost": 250
             }
           ]
         }
       ],
-      "mod_count": 17,
-      "total_research_rp": 67500,
-      "total_purchase_sl": 120400,
-      "game_version": "2.60.0.29"
+      "mod_count": 18,
+      "total_research_rp": 67600,
+      "total_purchase_sl": 120600,
+      "game_version": "2.63.0.9"
     }
   }
 }

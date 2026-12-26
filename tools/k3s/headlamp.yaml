@@ -1,0 +1,155 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: wt-monitor
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: panel
+  namespace: wt-monitor
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: panel-read
+  namespace: wt-prod
+subjects:
+- kind: ServiceAccount
+  name: panel
+  namespace: wt-monitor
+roleRef:
+  kind: ClusterRole
+  name: view
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: wt-panel-metrics
+subjects:
+- kind: ServiceAccount
+  name: panel
+  namespace: wt-monitor
+roleRef:
+  kind: ClusterRole
+  name: wt-desktop-metrics
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: panel-scale
+  namespace: wt-prod
+rules:
+- apiGroups: ["apps"]
+  resources: ["deployments/scale"]
+  verbs: ["get","update","patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: panel-scale
+  namespace: wt-prod
+subjects:
+- kind: ServiceAccount
+  name: panel
+  namespace: wt-monitor
+roleRef:
+  kind: Role
+  name: panel-scale
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: headlamp
+  namespace: wt-monitor
+data:
+  config: |
+    apiVersion: v1
+    kind: Config
+    clusters:
+    - name: WTWiki
+      cluster:
+        server: https://10.43.0.1:443
+        certificate-authority: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+    users:
+    - name: panel
+      user:
+        tokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
+    contexts:
+    - name: WTWiki
+      context:
+        cluster: WTWiki
+        user: panel
+        namespace: wt-prod
+    current-context: WTWiki
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: local-ingress
+  namespace: wt-monitor
+spec:
+  podSelector: {}
+  policyTypes: [Ingress]
+  ingress: []
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: headlamp
+  namespace: wt-monitor
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: headlamp}
+  template:
+    metadata:
+      labels: {app: headlamp}
+    spec:
+      serviceAccountName: panel
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+      - name: headlamp
+        image: ghcr.io/headlamp-k8s/headlamp@sha256:8a0ef97527544baa2b35825940ddf4db6e2d09c30cd5aa31fd269ff604cc8b75
+        args: ["-port=8008","-base-url=/k8s","-kubeconfig=/settings/config","-log-level=warn"]
+        env:
+        - {name: HOME, value: /tmp}
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities: {drop: ["ALL"]}
+        resources:
+          requests: {cpu: 15m, memory: 40Mi}
+          limits: {cpu: 400m, memory: 256Mi}
+        ports:
+        - containerPort: 8008
+        readinessProbe:
+          tcpSocket: {port: 8008}
+          periodSeconds: 5
+        volumeMounts:
+        - {name: settings, mountPath: /settings, readOnly: true}
+        - {name: tmp, mountPath: /tmp}
+      volumes:
+      - name: settings
+        configMap: {name: headlamp}
+      - name: tmp
+        emptyDir: {sizeLimit: 32Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: headlamp
+  namespace: wt-monitor
+spec:
+  selector: {app: headlamp}
+  ports:
+  - {port: 8008, targetPort: 8008}

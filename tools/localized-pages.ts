@@ -24,7 +24,7 @@ import {
 } from '../src/shared/site-locales';
 
 type PageText = { heading: string; title: string; description: string; intro?: string };
-const site = 'https://wtwiki.pw';
+const site = 'https://wtwikiapp.com';
 const pages: Record<string, PageText> = catalogue;
 // Page titles and descriptions per language; English is the fallback for a missing entry.
 const catalogues: Partial<Record<SiteLanguage, Record<string, PageText>>> = {
@@ -100,6 +100,8 @@ const fallbackLabels = new Map(prefixedLocales.map(({ code }) => {
   return [code, {
     tools: escapeHtml(strings['功能入口']),
     notice: escapeHtml(strings['本站为社区工具站，与游戏官方无隶属关系。交互工具需要启用 JavaScript。']),
+    signIn: escapeHtml(strings['登录 / 注册']),
+    mine: strings['我的账户'],
   }];
 }));
 
@@ -133,17 +135,20 @@ function localizedHtml(html: string, path: string, language: SiteLanguage) {
     <meta property="og:description" content="${escapeHtml(page.description)}" />
     <meta property="og:url" content="${url}" />
     <script type="application/ld+json">${JSON.stringify(structured).replaceAll('<', '\\u003c')}</script>`;
+  // The account page has its title where the app puts it, so that nothing moves while the sign-in is checked.
+  const account = path === '/account/';
   const fallback = `<div id="root">
-      <main>
-        <h1>${escapeHtml(page.heading)}</h1>
+      ${account ? '<div class="uid-page account-page"><main class="uid-main account-main" data-account="guest">' : '<main>'}
+        ${account ? `<div class="uid-heading"><div><h1>${labels.signIn}</h1></div></div>` : `<h1>${escapeHtml(page.heading)}</h1>`}
         <p>${escapeHtml(page.description)}</p>
         ${page.intro ? `<p>${escapeHtml(page.intro)}</p>` : ''}
         <nav aria-label="${labels.tools}"><ul>${links.join('')}${otherLanguages.join('')}</ul></nav>
         <p>${labels.notice}</p>
-      </main>
-    </div>`;
+      </main>${account ? '</div>' : ''}
+    </div>${account ? `
+    <script>try{if(localStorage.getItem("wt-signed-in")==="1"){const m=document.querySelector(".account-main");m.dataset.account="user";m.querySelector("h1").textContent=${JSON.stringify(labels.mine)}}}catch{}</script>` : ''}`;
 
-  const root = /<div id="root">[\s\S]*?<\/div>/;
+  const root = /<div id="root">[\s\S]*<\/div>(?:\s*<script>try\{if\(localStorage\.getItem\("wt-signed-in"\)[\s\S]*?<\/script>)?/;
   if (!root.test(html)) throw new Error(`Missing app root for ${path}`);
   return html
     .replace('<html lang="zh-CN">', `<html lang="${locale.tag}">`)

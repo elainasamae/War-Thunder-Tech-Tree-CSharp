@@ -33,10 +33,11 @@ replace(renderingImport, `
   import { useVehicleNames } from './src/shared/vehicle-display-names.tsx';
   import { GroundInspection, GroundViewModes } from './src/shot/GroundInspection.tsx';
   import { useGroundModelFiles } from './src/shot/groundModelFiles.ts';
+  import { readGroundView, saveGroundView } from './src/shot/ground-view.ts';
 `);
 replace('a.jsx(Wn,{label:"攻击车辆",', 'a.jsx(GroundVehiclePicker,{side:"attacker",');
 replace('a.jsx(Wn,{label:"目标车辆",', 'a.jsx(GroundVehiclePicker,{side:"target",');
-replace(',on=new URLSearchParams(location.search);function Co(){', ';function Co({switcher}){const names=useVehicleNames();const on=new URLSearchParams(location.search);const [groundView,setGroundView]=de.useState("exterior");');
+replace(',on=new URLSearchParams(location.search);function Co(){', ';function Co({switcher}){const names=useVehicleNames();const on=new URLSearchParams(location.search);const [groundView,setGroundView]=de.useState(readGroundView);de.useEffect(()=>saveGroundView(groundView),[groundView]);');
 replace('children:[z.name," 装甲数据"]','children:[names.label(z.id,z.name)," 装甲数据"]');
 replace('"SHOT SIMULATOR"', '"VEHICLE MODELS"');
 replace('current:"/penetration/"', 'current:"/models/"');

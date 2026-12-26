@@ -286,7 +286,7 @@
       "mod_count": 17,
       "total_research_rp": 34800,
       "total_purchase_sl": 67900,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_asrad_r": {
       "vehicle": "ASRAD-R",
@@ -545,7 +545,7 @@
       "mod_count": 17,
       "total_research_rp": 272900,
       "total_purchase_sl": 454000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_bkan_1c": {
       "vehicle": "Bkan 1C",
@@ -752,7 +752,7 @@
       "mod_count": 13,
       "total_research_rp": 61500,
       "total_purchase_sl": 102800,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_bmp_2md": {
       "vehicle": "BMP-2MD",
@@ -1083,7 +1083,7 @@
       "mod_count": 21,
       "total_research_rp": 133200,
       "total_purchase_sl": 221400,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_bt_42": {
       "vehicle": "BT-42",
@@ -1303,7 +1303,7 @@
       "mod_count": 14,
       "total_research_rp": 4460,
       "total_purchase_sl": 2690,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_charioteer_mk_7": {
       "vehicle": "Charioteer Mk VII",
@@ -1562,7 +1562,7 @@
       "mod_count": 16,
       "total_research_rp": 61500,
       "total_purchase_sl": 102300,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_crotale_ng": {
       "vehicle": "ItO 90M",
@@ -1782,7 +1782,7 @@
       "mod_count": 15,
       "total_research_rp": 280600,
       "total_purchase_sl": 465000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_cv_90_mk4": {
       "vehicle": "CV 90 Mk.IV",
@@ -2106,7 +2106,7 @@
       "mod_count": 21,
       "total_research_rp": 289800,
       "total_purchase_sl": 475000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_cv_90105": {
       "vehicle": "CV 90105 TML",
@@ -2456,7 +2456,7 @@
       "mod_count": 22,
       "total_research_rp": 113400,
       "total_purchase_sl": 189400,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_cv_90105_tml": {
       "vehicle": "CV 90105",
@@ -2858,7 +2858,7 @@
       "mod_count": 24,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_cv_90120": {
       "vehicle": "CV90120-T",
@@ -3182,7 +3182,7 @@
       "mod_count": 21,
       "total_research_rp": 290100,
       "total_purchase_sl": 471000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_cv_9030_fin": {
       "vehicle": "CV 9030FIN",
@@ -3506,7 +3506,7 @@
       "mod_count": 21,
       "total_research_rp": 158500,
       "total_purchase_sl": 266000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_cv_9035_dk": {
       "vehicle": "CV 9035DK",
@@ -3856,7 +3856,7 @@
       "mod_count": 22,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_eldenhet_98": {
       "vehicle": "EldE 98",
@@ -4050,7 +4050,7 @@
       "mod_count": 13,
       "total_research_rp": 281700,
       "total_purchase_sl": 486000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_ikv_103": {
       "vehicle": "Ikv 103",
@@ -4283,7 +4283,7 @@
       "mod_count": 14,
       "total_research_rp": 30000,
       "total_purchase_sl": 58600,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_ikv_72": {
       "vehicle": "Ikv 72",
@@ -4542,7 +4542,7 @@
       "mod_count": 15,
       "total_research_rp": 2975,
       "total_purchase_sl": 885,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_ikv_73": {
       "vehicle": "Ikv 73",
@@ -4814,7 +4814,7 @@
       "mod_count": 16,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_ikv_91": {
       "vehicle": "Ikv 91",
@@ -5060,7 +5060,7 @@
       "mod_count": 17,
       "total_research_rp": 76700,
       "total_purchase_sl": 129200,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_ikv_91_105": {
       "vehicle": "Ikv 91-105",
@@ -5397,7 +5397,7 @@
       "mod_count": 21,
       "total_research_rp": 134100,
       "total_purchase_sl": 225400,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_itpsv_90": {
       "vehicle": "ItPsV Leopard",
@@ -5701,7 +5701,7 @@
       "mod_count": 18,
       "total_research_rp": 134000,
       "total_purchase_sl": 227000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_k9_vidar": {
       "vehicle": "VIDAR",
@@ -5986,7 +5986,7 @@
       "mod_count": 17,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_kungstiger": {
       "vehicle": "Kungstiger",
@@ -6206,7 +6206,7 @@
       "mod_count": 14,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_kv_1_1942_fin": {
       "vehicle": "KV-1 m1942",
@@ -6491,7 +6491,7 @@
       "mod_count": 16,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_l_62_anti_ii": {
       "vehicle": "L-62 ANTI II",
@@ -6742,7 +6742,8 @@
       ],
       "mod_count": 15,
       "total_research_rp": 19810,
-      "total_purchase_sl": 32500
+      "total_purchase_sl": 32500,
+      "game_version": "2.63.0.9"
     },
     "sw_lago_1": {
       "vehicle": "Lago I",
@@ -6988,7 +6989,7 @@
       "mod_count": 15,
       "total_research_rp": 8400,
       "total_purchase_sl": 9490,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_landsverk_ush_204_gk": {
       "vehicle": "U-SH 204 GK",
@@ -7238,7 +7239,7 @@
       "mod_count": 15,
       "total_research_rp": 47100,
       "total_purchase_sl": 85800,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_landsverk_ush_405": {
       "vehicle": "U-SH 405",
@@ -7445,7 +7446,7 @@
       "mod_count": 14,
       "total_research_rp": 87300,
       "total_purchase_sl": 147000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_leopard_1a5no": {
       "vehicle": "Leopard 1A5NO2",
@@ -7756,7 +7757,7 @@
       "mod_count": 19,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_leopard_2a4_fin": {
       "vehicle": "Leopard 2A4",
@@ -8041,7 +8042,7 @@
       "mod_count": 18,
       "total_research_rp": 242400,
       "total_purchase_sl": 402000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_leopard_2a6nl": {
       "vehicle": "Leopard 2A6",
@@ -8300,7 +8301,7 @@
       "mod_count": 17,
       "total_research_rp": 277100,
       "total_purchase_sl": 467000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_lvkv_42": {
       "vehicle": "Lvkv 42",
@@ -8552,7 +8553,7 @@
       "mod_count": 15,
       "total_research_rp": 29600,
       "total_purchase_sl": 57700,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_lvkv_90c": {
       "vehicle": "Lvkv 9040C",
@@ -8811,7 +8812,7 @@
       "mod_count": 17,
       "total_research_rp": 242500,
       "total_purchase_sl": 407000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_lvrbv_701": {
       "vehicle": "Lvrbv 701",
@@ -9044,7 +9045,7 @@
       "mod_count": 15,
       "total_research_rp": 179700,
       "total_purchase_sl": 305000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_m24_chaffee_dk": {
       "vehicle": "M24DK",
@@ -9316,7 +9317,7 @@
       "mod_count": 17,
       "total_research_rp": 19940,
       "total_purchase_sl": 32400,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_nasams_fcs": {
       "vehicle": "NASAMS 3 (TADS)",
@@ -9523,7 +9524,7 @@
       "mod_count": 14,
       "total_research_rp": 295000,
       "total_purchase_sl": 493000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_nomads": {
       "vehicle": "NOMADS",
@@ -9743,7 +9744,7 @@
       "mod_count": 15,
       "total_research_rp": 292000,
       "total_purchase_sl": 488000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_patria_amv_ctcv_105": {
       "vehicle": "CT-CV 105HP",
@@ -10145,7 +10146,7 @@
       "mod_count": 24,
       "total_research_rp": 213500,
       "total_purchase_sl": 351000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_pbil_m40": {
       "vehicle": "Pbil m/40",
@@ -10391,7 +10392,7 @@
       "mod_count": 15,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_pbv_301": {
       "vehicle": "Pbv 301",
@@ -10650,7 +10651,7 @@
       "mod_count": 16,
       "total_research_rp": 6930,
       "total_purchase_sl": 6740,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_pbv_302_bill": {
       "vehicle": "Pbv 302 (BILL)",
@@ -10896,7 +10897,7 @@
       "mod_count": 15,
       "total_research_rp": 131900,
       "total_purchase_sl": 223000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_pbv_501": {
       "vehicle": "Pbv 501",
@@ -11129,7 +11130,7 @@
       "mod_count": 16,
       "total_research_rp": 61600,
       "total_purchase_sl": 102400,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_pt_76b": {
       "vehicle": "PT-76",
@@ -11414,7 +11415,7 @@
       "mod_count": 18,
       "total_research_rp": 29600,
       "total_purchase_sl": 58000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_pvkv_ii": {
       "vehicle": "Pvkv II",
@@ -11620,7 +11621,8 @@
       ],
       "mod_count": 13,
       "total_research_rp": 25100,
-      "total_purchase_sl": 45400
+      "total_purchase_sl": 45400,
+      "game_version": "2.63.0.9"
     },
     "sw_pvkv_iii": {
       "vehicle": "Pvkv III",
@@ -11826,7 +11828,8 @@
       ],
       "mod_count": 13,
       "total_research_rp": 13960,
-      "total_purchase_sl": 20100
+      "total_purchase_sl": 20100,
+      "game_version": "2.63.0.9"
     },
     "sw_pvkv_iv": {
       "vehicle": "Pvkv IV",
@@ -12072,7 +12075,7 @@
       "mod_count": 15,
       "total_research_rp": 19860,
       "total_purchase_sl": 32400,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_pvkv_m43_1946": {
       "vehicle": "Pvkv m/43 (1946)",
@@ -12279,7 +12282,7 @@
       "mod_count": 13,
       "total_research_rp": 25100,
       "total_purchase_sl": 45400,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_pvkv_m43_1963": {
       "vehicle": "Pvkv m/43 (1963)",
@@ -12486,7 +12489,7 @@
       "mod_count": 13,
       "total_research_rp": 29900,
       "total_purchase_sl": 58500,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_pvlvv_fm42": {
       "vehicle": "Pvlvv fm/42",
@@ -12732,7 +12735,7 @@
       "mod_count": 15,
       "total_research_rp": 4430,
       "total_purchase_sl": 2670,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_pvrbv_551": {
       "vehicle": "Pvrbv 551",
@@ -12926,7 +12929,7 @@
       "mod_count": 12,
       "total_research_rp": 87600,
       "total_purchase_sl": 146200,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_pzkpfw_iv_ausf_j": {
       "vehicle": "Pz.IV",
@@ -13210,7 +13213,8 @@
       ],
       "mod_count": 17,
       "total_research_rp": 24600,
-      "total_purchase_sl": 44700
+      "total_purchase_sl": 44700,
+      "game_version": "2.63.0.9"
     },
     "sw_sav_fm48": {
       "vehicle": "SAV 20.12.48",
@@ -13404,7 +13408,7 @@
       "mod_count": 13,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_sav_m43_1944": {
       "vehicle": "Sav m/43 (1944)",
@@ -13663,7 +13667,7 @@
       "mod_count": 15,
       "total_research_rp": 4460,
       "total_purchase_sl": 2690,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_sav_m43_1946": {
       "vehicle": "Sav m/43 (1946)",
@@ -13870,7 +13874,7 @@
       "mod_count": 13,
       "total_research_rp": 10430,
       "total_purchase_sl": 13830,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_sherman_3_4": {
       "vehicle": "Sherman III/IV",
@@ -14116,7 +14120,7 @@
       "mod_count": 15,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_stormpjas_fm43_44": {
       "vehicle": "Spj fm/43-44",
@@ -14297,7 +14301,7 @@
       "mod_count": 12,
       "total_research_rp": 6880,
       "total_purchase_sl": 6750,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_strf_9056": {
       "vehicle": "Strf 9040 BILL",
@@ -14595,7 +14599,7 @@
       "mod_count": 20,
       "total_research_rp": 245400,
       "total_purchase_sl": 400000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_strf_90b": {
       "vehicle": "Strf 9040B",
@@ -14893,7 +14897,7 @@
       "mod_count": 20,
       "total_research_rp": 185000,
       "total_purchase_sl": 301000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_strf_90c": {
       "vehicle": "Strf 9040C",
@@ -15217,7 +15221,7 @@
       "mod_count": 21,
       "total_research_rp": 244400,
       "total_purchase_sl": 402000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_strv_101": {
       "vehicle": "Strv 101",
@@ -15476,7 +15480,7 @@
       "mod_count": 16,
       "total_research_rp": 88000,
       "total_purchase_sl": 147400,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_strv_103_0": {
       "vehicle": "Strv 103-0",
@@ -15735,7 +15739,7 @@
       "mod_count": 15,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_strv_103a": {
       "vehicle": "Strv 103A",
@@ -16007,7 +16011,7 @@
       "mod_count": 16,
       "total_research_rp": 96400,
       "total_purchase_sl": 163800,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_strv_103c": {
       "vehicle": "Strv 103C",
@@ -16292,7 +16296,7 @@
       "mod_count": 17,
       "total_research_rp": 153400,
       "total_purchase_sl": 266000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_strv_104": {
       "vehicle": "Strv 104",
@@ -16603,7 +16607,7 @@
       "mod_count": 19,
       "total_research_rp": 130800,
       "total_purchase_sl": 222000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_strv_105": {
       "vehicle": "Strv 105",
@@ -16914,7 +16918,7 @@
       "mod_count": 19,
       "total_research_rp": 182600,
       "total_purchase_sl": 301000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_strv_121": {
       "vehicle": "Strv 121",
@@ -17212,7 +17216,7 @@
       "mod_count": 19,
       "total_research_rp": 243900,
       "total_purchase_sl": 404000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_strv_122": {
       "vehicle": "Strv 122A",
@@ -17497,7 +17501,7 @@
       "mod_count": 18,
       "total_research_rp": 281200,
       "total_purchase_sl": 473000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_strv_122b_plss": {
       "vehicle": "Strv 122B PLSS",
@@ -17795,7 +17799,7 @@
       "mod_count": 19,
       "total_research_rp": 290500,
       "total_purchase_sl": 477000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_strv_122b_plus": {
       "vehicle": "Strv 122B+",
@@ -18093,7 +18097,7 @@
       "mod_count": 19,
       "total_research_rp": 290500,
       "total_purchase_sl": 477000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_strv_74": {
       "vehicle": "Strv 74",
@@ -18352,7 +18356,7 @@
       "mod_count": 17,
       "total_research_rp": 53100,
       "total_purchase_sl": 91300,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_strv_81": {
       "vehicle": "Strv 81",
@@ -18611,7 +18615,7 @@
       "mod_count": 16,
       "total_research_rp": 76700,
       "total_purchase_sl": 127200,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_strv_81_rb52": {
       "vehicle": "Strv 81 (RB 52)",
@@ -18870,7 +18874,7 @@
       "mod_count": 16,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_strv_m31": {
       "vehicle": "Strv m/31",
@@ -19116,7 +19120,7 @@
       "mod_count": 15,
       "total_research_rp": 3440,
       "total_purchase_sl": 154,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_strv_m38": {
       "vehicle": "Strv m/38",
@@ -19362,7 +19366,7 @@
       "mod_count": 15,
       "total_research_rp": 3440,
       "total_purchase_sl": 154,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_strv_m39": {
       "vehicle": "Strv m/39",
@@ -19608,7 +19612,7 @@
       "mod_count": 15,
       "total_research_rp": 4720,
       "total_purchase_sl": 475,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_strv_m39_td": {
       "vehicle": "Strv m/39 TD",
@@ -19854,7 +19858,7 @@
       "mod_count": 15,
       "total_research_rp": 4460,
       "total_purchase_sl": 2675,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_strv_m40l": {
       "vehicle": "Strv m/40L",
@@ -20100,7 +20104,7 @@
       "mod_count": 15,
       "total_research_rp": 5970,
       "total_purchase_sl": 4540,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_strv_m41_s1": {
       "vehicle": "Strv m/41 S-I",
@@ -20372,7 +20376,7 @@
       "mod_count": 17,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_strv_m41_s2": {
       "vehicle": "Strv m/41 S-II",
@@ -20644,7 +20648,7 @@
       "mod_count": 17,
       "total_research_rp": 8450,
       "total_purchase_sl": 9520,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_strv_m42_delat_torn": {
       "vehicle": "Strv m/42 DT",
@@ -20864,7 +20868,7 @@
       "mod_count": 14,
       "total_research_rp": 29900,
       "total_purchase_sl": 58400,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_strv_m42_eh": {
       "vehicle": "Strv m/42 EH",
@@ -21136,7 +21140,7 @@
       "mod_count": 16,
       "total_research_rp": 10380,
       "total_purchase_sl": 13670,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_strv121b_christian2": {
       "vehicle": "Christian II",
@@ -21434,7 +21438,7 @@
       "mod_count": 19,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_t_28": {
       "vehicle": "T-28",
@@ -21654,7 +21658,7 @@
       "mod_count": 14,
       "total_research_rp": 4450,
       "total_purchase_sl": 2670,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_t_34_1941": {
       "vehicle": "T-34",
@@ -21926,7 +21930,7 @@
       "mod_count": 16,
       "total_research_rp": 19910,
       "total_purchase_sl": 32700,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_t_34_85_zis_53": {
       "vehicle": "T-34-85",
@@ -22172,7 +22176,7 @@
       "mod_count": 15,
       "total_research_rp": 52700,
       "total_purchase_sl": 91000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_t_50_fin": {
       "vehicle": "T-50",
@@ -22444,7 +22448,7 @@
       "mod_count": 17,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_t_54_1951": {
       "vehicle": "T-54",
@@ -22807,7 +22811,7 @@
       "mod_count": 20,
       "total_research_rp": 99000,
       "total_purchase_sl": 166000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_t_55m": {
       "vehicle": "T-55M",
@@ -23144,7 +23148,7 @@
       "mod_count": 20,
       "total_research_rp": 133000,
       "total_purchase_sl": 224400,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_t_72m1": {
       "vehicle": "T-72M1",
@@ -23468,7 +23472,7 @@
       "mod_count": 20,
       "total_research_rp": 185300,
       "total_purchase_sl": 305000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_t_80u": {
       "vehicle": "T 80 U",
@@ -23753,7 +23757,7 @@
       "mod_count": 19,
       "total_research_rp": 289100,
       "total_purchase_sl": 471000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_tgdgb_m40_lv": {
       "vehicle": "Lvtdgb m/40",
@@ -24005,7 +24009,7 @@
       "mod_count": 15,
       "total_research_rp": 8410,
       "total_purchase_sl": 9400,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_udes_33": {
       "vehicle": "UDES 33",
@@ -24199,7 +24203,7 @@
       "mod_count": 12,
       "total_research_rp": 111000,
       "total_purchase_sl": 195000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_veak_40": {
       "vehicle": "VEAK 40",
@@ -24451,7 +24455,7 @@
       "mod_count": 15,
       "total_research_rp": 77500,
       "total_purchase_sl": 130000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_vickers_mk_e_37": {
       "vehicle": "Vickers Mk.E",
@@ -24671,7 +24675,7 @@
       "mod_count": 14,
       "total_research_rp": 2970,
       "total_purchase_sl": 905,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_vickers_mk_e_45": {
       "vehicle": "T-26E",
@@ -24891,7 +24895,7 @@
       "mod_count": 14,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_zsu_57_2": {
       "vehicle": "ZSU-57-2",
@@ -25137,7 +25141,7 @@
       "mod_count": 15,
       "total_research_rp": 68700,
       "total_purchase_sl": 117600,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_patria_bmp_3": {
       "vehicle": "AMV (BMP-3)",
@@ -25465,12 +25469,11 @@
       "mod_count": 21,
       "total_research_rp": 157000,
       "total_purchase_sl": 262000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_pv_m39": {
       "vehicle": "Pbil m/39",
       "source_url": "https://wiki.warthunder.com/unit/sw_pv_m39",
-      "source": "datamine",
       "categories": [
         {
           "name": "Mobility",
@@ -25478,86 +25481,80 @@
             {
               "mod_id": "new_wheels",
               "name": "Tires",
-              "name_zh": "轮胎",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_wheels.png",
               "tier": 1,
+              "column": 1,
               "research_display": null,
               "research_rp": null,
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null,
-              "column": 1
+              "ge_cost": null
             },
             {
               "mod_id": "new_car_suspension",
               "name": "Suspension",
-              "name_zh": "悬挂系统",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_car_suspension.png",
               "tier": 2,
+              "column": 1,
               "research_display": null,
               "research_rp": null,
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null,
-              "column": 1
+              "ge_cost": null
             },
             {
               "mod_id": "new_tank_brakes",
               "name": "Brake System",
-              "name_zh": "刹车装置",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_break.png",
               "tier": 2,
+              "column": 2,
               "research_display": null,
               "research_rp": null,
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null,
-              "column": 2
+              "ge_cost": null
             },
             {
               "mod_id": "new_tank_filter",
               "name": "Filters",
-              "name_zh": "滤清器",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_filter.png",
               "tier": 3,
+              "column": 1,
               "research_display": null,
               "research_rp": null,
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null,
-              "column": 1
+              "ge_cost": null
             },
             {
               "mod_id": "new_tank_transmission",
               "name": "Transmission",
-              "name_zh": "传动装置",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_transmission.png",
               "tier": 4,
+              "column": 1,
               "research_display": null,
               "research_rp": null,
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null,
-              "column": 1
+              "ge_cost": null
             },
             {
               "mod_id": "new_tank_engine",
               "name": "Engine",
-              "name_zh": "发动机",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_engine.png",
               "tier": 4,
+              "column": 2,
               "research_display": null,
               "research_rp": null,
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null,
-              "column": 2
+              "ge_cost": null
             }
           ]
         },
@@ -25567,44 +25564,41 @@
             {
               "mod_id": "tank_tool_kit",
               "name": "Improved Parts",
-              "name_zh": "进阶维修套件",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_tool_kit.png",
               "tier": 1,
+              "column": 1,
               "research_display": null,
               "research_rp": null,
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null,
-              "column": 1
+              "ge_cost": null
             },
             {
               "mod_id": "manual_extinguisher",
               "name": "Improved FPE",
-              "name_zh": "进阶灭火套件",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/extinguisher.png",
               "tier": 2,
+              "column": 1,
               "research_display": null,
               "research_rp": null,
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null,
-              "column": 1
+              "ge_cost": null
             },
             {
               "mod_id": "tank_medical_kit",
               "name": "Crew Replenishment",
-              "name_zh": "补充乘员",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_reinforcement_sw.png",
               "tier": 3,
+              "column": 1,
               "research_display": null,
               "research_rp": null,
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null,
-              "column": 1
+              "ge_cost": null
             }
           ]
         },
@@ -25614,86 +25608,106 @@
             {
               "mod_id": "new_tank_horizontal_aiming",
               "name": "Horizontal Drive",
-              "name_zh": "方向机",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_horizontal_aiming.png",
               "tier": 1,
+              "column": 1,
               "research_display": null,
               "research_rp": null,
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null,
-              "column": 1
+              "ge_cost": null
             },
             {
               "mod_id": "20mm_sw_kan_HE_ammo_pack",
-              "name": "20mm_sw_kan_HE_ammo_pack",
-              "name_zh": "20mm_sw_kan_HE_ammo_pack",
+              "name": "slsgr m/42",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_ammo.png",
               "tier": 1,
+              "column": 2,
               "research_display": null,
               "research_rp": null,
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
               "ge_cost": null,
-              "column": 2
+              "ammunition": [
+                {
+                  "weapon": "20 毫米 m/40B 防空炮",
+                  "belts": [
+                    {
+                      "name": "高爆",
+                      "rounds": [
+                        "20 毫米 m/42 曳光榴弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "tank_new_gun",
               "name": "Adjustment of Fire",
-              "name_zh": "校准主炮",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_cannon.png",
               "tier": 2,
+              "column": 1,
               "research_display": null,
               "research_rp": null,
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null,
-              "column": 1
+              "ge_cost": null
             },
             {
               "mod_id": "20mm_sw_kan_AP_ammo_pack",
-              "name": "20mm_sw_kan_AP_ammo_pack",
-              "name_zh": "20mm_sw_kan_AP_ammo_pack",
+              "name": "slpgr m/42",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_ammo.png",
               "tier": 2,
+              "column": 2,
               "research_display": null,
               "research_rp": null,
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
               "ge_cost": null,
-              "column": 2
+              "ammunition": [
+                {
+                  "weapon": "20 毫米 m/40B 防空炮",
+                  "belts": [
+                    {
+                      "name": "穿甲",
+                      "rounds": [
+                        "20 毫米 m/42 曳光穿甲榴弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_tank_vertical_aiming",
               "name": "Elevation Mechanism",
-              "name_zh": "高低机",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_vertical_aiming.png",
               "tier": 3,
+              "column": 1,
               "research_display": null,
               "research_rp": null,
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null,
-              "column": 1
+              "ge_cost": null
             },
             {
               "mod_id": "art_support",
               "name": "Artillery Support",
-              "name_zh": "火炮支援",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/art_support.png",
               "tier": 4,
+              "column": 1,
               "research_display": null,
               "research_rp": null,
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
-              "ge_cost": null,
-              "column": 1
+              "ge_cost": null
             }
           ]
         }
@@ -25701,12 +25715,11 @@
       "mod_count": 15,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_leopard_2a8no": {
       "vehicle": "Leopard 2A8NO",
       "source_url": "https://wiki.warthunder.com/unit/sw_leopard_2a8no",
-      "source": "datamine",
       "categories": [
         {
           "name": "Mobility",
@@ -25714,86 +25727,80 @@
             {
               "mod_id": "new_tank_tracks",
               "name": "Tracks",
-              "name_zh": "履带",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_traks.png",
               "tier": 1,
+              "column": 1,
               "research_display": "22,000",
               "research_rp": 22000,
               "purchase_display": "34,000",
               "purchase_sl": 34000,
               "ge_display": "or 490",
-              "ge_cost": 490,
-              "column": 1
+              "ge_cost": 490
             },
             {
               "mod_id": "new_tank_suspension",
               "name": "Suspension",
-              "name_zh": "悬挂系统",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_suspension.png",
               "tier": 2,
+              "column": 1,
               "research_display": "15,000",
               "research_rp": 15000,
               "purchase_display": "23,000",
               "purchase_sl": 23000,
               "ge_display": "or 340",
-              "ge_cost": 340,
-              "column": 1
+              "ge_cost": 340
             },
             {
               "mod_id": "new_tank_brakes",
               "name": "Brake System",
-              "name_zh": "刹车装置",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_break.png",
               "tier": 2,
+              "column": 2,
               "research_display": "15,000",
               "research_rp": 15000,
               "purchase_display": "23,000",
               "purchase_sl": 23000,
               "ge_display": "or 340",
-              "ge_cost": 340,
-              "column": 2
+              "ge_cost": 340
             },
             {
               "mod_id": "new_tank_filter",
               "name": "Filters",
-              "name_zh": "滤清器",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_filter.png",
               "tier": 3,
+              "column": 1,
               "research_display": "16,000",
               "research_rp": 16000,
               "purchase_display": "24,000",
               "purchase_sl": 24000,
               "ge_display": "or 360",
-              "ge_cost": 360,
-              "column": 1
+              "ge_cost": 360
             },
             {
               "mod_id": "new_tank_transmission",
               "name": "Transmission",
-              "name_zh": "传动装置",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_transmission.png",
               "tier": 4,
+              "column": 1,
               "research_display": "17,000",
               "research_rp": 17000,
               "purchase_display": "26,000",
               "purchase_sl": 26000,
               "ge_display": "or 380",
-              "ge_cost": 380,
-              "column": 1
+              "ge_cost": 380
             },
             {
               "mod_id": "new_tank_engine",
               "name": "Engine",
-              "name_zh": "发动机",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_engine.png",
               "tier": 4,
+              "column": 2,
               "research_display": "17,000",
               "research_rp": 17000,
               "purchase_display": "26,000",
               "purchase_sl": 26000,
               "ge_display": "or 380",
-              "ge_cost": 380,
-              "column": 2
+              "ge_cost": 380
             }
           ]
         },
@@ -25803,58 +25810,54 @@
             {
               "mod_id": "tank_tool_kit",
               "name": "Improved Parts",
-              "name_zh": "进阶维修套件",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_tool_kit.png",
               "tier": 1,
+              "column": 1,
               "research_display": "6,600",
               "research_rp": 6600,
               "purchase_display": "34,000",
               "purchase_sl": 34000,
               "ge_display": "or 490",
-              "ge_cost": 490,
-              "column": 1
+              "ge_cost": 490
             },
             {
               "mod_id": "manual_extinguisher",
               "name": "Improved FPE",
-              "name_zh": "进阶灭火套件",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/extinguisher.png",
               "tier": 2,
+              "column": 1,
               "research_display": "4,500",
               "research_rp": 4500,
               "purchase_display": "23,000",
               "purchase_sl": 23000,
               "ge_display": "or 340",
-              "ge_cost": 340,
-              "column": 1
+              "ge_cost": 340
             },
             {
               "mod_id": "tank_medical_kit",
               "name": "Crew Replenishment",
-              "name_zh": "补充乘员",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_reinforcement_sw.png",
               "tier": 3,
+              "column": 1,
               "research_display": "16,000",
               "research_rp": 16000,
               "purchase_display": "24,000",
               "purchase_sl": 24000,
               "ge_display": "or 360",
-              "ge_cost": 360,
-              "column": 1
+              "ge_cost": 360
             },
             {
               "mod_id": "mine_protection_improvement",
               "name": "Mine protection",
-              "name_zh": "地雷防护",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_additional_armor.png",
               "tier": 4,
+              "column": 1,
               "research_display": "17,000",
               "research_rp": 17000,
               "purchase_display": "26,000",
               "purchase_sl": 26000,
               "ge_display": "or 380",
-              "ge_cost": 380,
-              "column": 1
+              "ge_cost": 380
             }
           ]
         },
@@ -25864,128 +25867,145 @@
             {
               "mod_id": "new_tank_horizontal_aiming",
               "name": "Horizontal Drive",
-              "name_zh": "方向机",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_horizontal_aiming.png",
               "tier": 1,
+              "column": 1,
               "research_display": "22,000",
               "research_rp": 22000,
               "purchase_display": "34,000",
               "purchase_sl": 34000,
               "ge_display": "or 490",
-              "ge_cost": 490,
-              "column": 1
+              "ge_cost": 490
             },
             {
               "mod_id": "tank_new_gun",
               "name": "Adjustment of Fire",
-              "name_zh": "校准主炮",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_cannon.png",
               "tier": 2,
+              "column": 1,
               "research_display": "15,000",
               "research_rp": 15000,
               "purchase_display": "23,000",
               "purchase_sl": 23000,
               "ge_display": "or 340",
-              "ge_cost": 340,
-              "column": 1
+              "ge_cost": 340
             },
             {
               "mod_id": "120mm_DM_HE_FS_ammo_pack",
-              "name": "120mm_DM_HE_FS_ammo_pack",
-              "name_zh": "120mm_DM_HE_FS_ammo_pack",
+              "name": "DM11",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_ammo.png",
               "tier": 2,
+              "column": 2,
               "research_display": "15,000",
               "research_rp": 15000,
               "purchase_display": "23,000",
               "purchase_sl": 23000,
               "ge_display": "or 340",
               "ge_cost": 340,
-              "column": 2
+              "ammunition": [
+                {
+                  "weapon": "120 毫米 Rh120 L/55 A1 坦克炮",
+                  "belts": [
+                    {
+                      "name": "高爆",
+                      "rounds": [
+                        "DM11"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "new_tank_vertical_aiming",
               "name": "Elevation Mechanism",
-              "name_zh": "高低机",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_vertical_aiming.png",
               "tier": 3,
+              "column": 1,
               "research_display": "16,000",
               "research_rp": 16000,
               "purchase_display": "24,000",
               "purchase_sl": 24000,
               "ge_display": "or 360",
-              "ge_cost": 360,
-              "column": 1
+              "ge_cost": 360
             },
             {
               "mod_id": "tank_smoke_screen_system_mod",
               "name": "Smoke grenade",
-              "name_zh": "烟雾弹",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/smoke_screen.png",
               "tier": 3,
+              "column": 2,
               "research_display": "16,000",
               "research_rp": 16000,
               "purchase_display": "24,000",
               "purchase_sl": 24000,
               "ge_display": "or 360",
-              "ge_cost": 360,
-              "column": 2
+              "ge_cost": 360
             },
             {
               "mod_id": "night_vision_system",
               "name": "NVD",
-              "name_zh": "夜视仪",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/thermal_sight.png",
               "tier": 3,
+              "column": 3,
               "research_display": "16,000",
               "research_rp": 16000,
               "purchase_display": "24,000",
               "purchase_sl": 24000,
               "ge_display": "or 360",
-              "ge_cost": 360,
-              "column": 3
+              "ge_cost": 360
             },
             {
               "mod_id": "art_support",
               "name": "Artillery Support",
-              "name_zh": "火炮支援",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/art_support.png",
               "tier": 4,
+              "column": 1,
               "research_display": "17,000",
               "research_rp": 17000,
               "purchase_display": "26,000",
               "purchase_sl": 26000,
               "ge_display": "or 380",
-              "ge_cost": 380,
-              "column": 1
+              "ge_cost": 380
             },
             {
               "mod_id": "120mm_DM_APDS_FS_ammo_pack",
-              "name": "120mm_DM_APDS_FS_ammo_pack",
-              "name_zh": "120mm_DM_APDS_FS_ammo_pack",
+              "name": "DM53",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/tank_ammo.png",
               "tier": 4,
+              "column": 2,
               "research_display": "17,000",
               "research_rp": 17000,
               "purchase_display": "26,000",
               "purchase_sl": 26000,
               "ge_display": "or 380",
               "ge_cost": 380,
-              "column": 2
+              "ammunition": [
+                {
+                  "weapon": "120 毫米 Rh120 L/55 A1 坦克炮",
+                  "belts": [
+                    {
+                      "name": "尾翼稳定脱壳穿甲",
+                      "rounds": [
+                        "DM53"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "laser_rangefinder_lws",
               "name": "LWS/LR",
-              "name_zh": "激光测距仪/告警系统",
-              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/counterMeasures.png",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/countermeasures.png",
               "tier": 4,
+              "column": 3,
               "research_display": "17,000",
               "research_rp": 17000,
               "purchase_display": "26,000",
               "purchase_sl": 26000,
               "ge_display": "or 380",
-              "ge_cost": 380,
-              "column": 3
+              "ge_cost": 380
             }
           ]
         }
@@ -25993,7 +26013,7 @@
       "mod_count": 19,
       "total_research_rp": 297100,
       "total_purchase_sl": 493000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sw_nasams_launcher": {
       "vehicle": "NASAMS 3 (TADS)",
@@ -26213,7 +26233,7 @@
       "mod_count": 14,
       "total_research_rp": 289700,
       "total_purchase_sl": 488000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     }
   }
 }

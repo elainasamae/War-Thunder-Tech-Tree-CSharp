@@ -152,7 +152,8 @@
         "name_zh": "攻击直升机",
         "icon": "assault",
         "color": "#f2f266"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "V",
@@ -186,7 +187,8 @@
         "name_zh": "通用直升机",
         "icon": "bomber",
         "color": "#9bf266"
-      }
+      },
+      "purchase_ge": 8910
     },
     {
       "rank": "VI",
@@ -346,9 +348,9 @@
       "research_rp": 380000,
       "purchase_display": "1,000,000",
       "purchase_sl": 1000000,
-      "battle_rating_ab": "11.0",
-      "battle_rating_rb": "11.0",
-      "battle_rating_sb": "10.7",
+      "battle_rating_ab": "10.3",
+      "battle_rating_rb": "10.3",
+      "battle_rating_sb": "10.3",
       "fetch_status": "OK",
       "classification": {
         "code": "type_attack_helicopter",
@@ -356,6 +358,21 @@
         "name_zh": "攻击直升机",
         "icon": "assault",
         "color": "#f2f266"
+      },
+      "dynamic_battle_rating": {
+        "base_ranks": {
+          "ab": 28,
+          "rb": 28,
+          "sb": 28,
+          "trb": 28,
+          "tsb": 28
+        },
+        "modifications": {
+          "ah_1_AGM_114_8": 2,
+          "ah_1_AGM_114_16": 2,
+          "us_apkws": 2,
+          "us_aim_9l": 2
+        }
       }
     },
     {
@@ -390,7 +407,8 @@
         "name_zh": "攻击直升机",
         "icon": "assault",
         "color": "#f2f266"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "VI",
@@ -459,7 +477,8 @@
         "name_zh": "攻击直升机",
         "icon": "assault",
         "color": "#f2f266"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "VI",
@@ -528,7 +547,8 @@
         "name_zh": "攻击直升机",
         "icon": "assault",
         "color": "#f2f266"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "VII",
@@ -664,10 +684,31 @@
         "name_zh": "攻击直升机",
         "icon": "assault",
         "color": "#f2f266"
+      },
+      "dynamic_battle_rating": {
+        "base_ranks": {
+          "ab": 37,
+          "rb": 37,
+          "sb": 30,
+          "trb": 37,
+          "tsb": 30
+        },
+        "modifications": {
+          "atgm_spike_nlos_mitl": 1
+        }
       }
     }
   ],
-  "game_data_version": "2.60.0.29",
+  "game_data_version": "2.63.0.9",
   "game_data_source": "War Thunder shop.blkx / wpcost.blkx",
-  "game_data_synced_at": "2026-11-04T12:08:03.072Z"
+  "game_data_synced_at": "2026-12-16T11:49:58.671Z",
+  "unlock_requirements": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 1
+  },
+  "game_data_commit": "e8095d192105e324aa3a89bfed62359e76f01316"
 }

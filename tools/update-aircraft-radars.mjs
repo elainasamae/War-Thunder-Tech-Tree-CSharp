@@ -1,4 +1,5 @@
 import { generateRadarDetails } from './aircraft-radars.mjs';
+import { sensorFiles, upgradedSensors } from './update-auxiliary-equipment.mjs';
 const radarArgs = process.argv.slice(2);
 const radarOption = (name) => {
   const i = radarArgs.indexOf(name);
@@ -15,7 +16,8 @@ if (radarArgs.includes('--details-only')) {
 }
 // Builds Data/aircraft-radars.json: for every aircraft in the datamine snapshot that carries a radar, the
 // radar's tracking limits (azimuth / elevation off the nose) and its largest nominal detection range,
-// read from the radar's own sensor file in the same datamine commit.
+// read from the radar's own sensor file in the same datamine commit. The fully upgraded aircraft counts;
+// a radar in a pod only where there is no built-in one (Su-25TM: Kopyo-25).
 //
 //   node tools/update-aircraft-radars.mjs
 import fs from 'node:fs/promises';
@@ -55,15 +57,14 @@ const list = (v) => (v === undefined ? [] : Array.isArray(v) ? v : [v]);
 const limits = (patterns, pick) => {
   let az = null,
     el = null;
+  // A key given twice in a game file is a list of pairs (AN/APG-78: [[-180, 180], [-180, 180]]); the last one counts.
+  const pair = (value) => (Array.isArray(value?.[0]) ? value.at(-1) : value);
   for (const [name, p] of Object.entries(patterns ?? {})) {
-    if (!pick(name) || !Array.isArray(p?.azimuthLimits) || !Array.isArray(p?.elevationLimits))
-      continue;
-    az = az
-      ? [Math.min(az[0], p.azimuthLimits[0]), Math.max(az[1], p.azimuthLimits[1])]
-      : [...p.azimuthLimits];
-    el = el
-      ? [Math.min(el[0], p.elevationLimits[0]), Math.max(el[1], p.elevationLimits[1])]
-      : [...p.elevationLimits];
+    const azimuth = pair(p?.azimuthLimits),
+      elevation = pair(p?.elevationLimits);
+    if (!pick(name) || !Array.isArray(azimuth) || !Array.isArray(elevation)) continue;
+    az = az ? [Math.min(az[0], azimuth[0]), Math.max(az[1], azimuth[1])] : [...azimuth];
+    el = el ? [Math.min(el[0], elevation[0]), Math.max(el[1], elevation[1])] : [...elevation];
   }
   return az && el ? { azimuth: az, elevation: el } : null;
 };
@@ -84,7 +85,8 @@ function radarOf(d) {
       t &&
       typeof t === 'object' &&
       !/irst|gtm|ground/i.test(name) &&
-      t.visibilityType !== 'infraRed' &&
+      // Infrared, television and radar-intercept receivers are no radars.
+      !/^(infraRed|optic|radarIntercept)/.test(t.targetSignatureType ?? t.visibilityType ?? '') &&
       t.range > 0,
   );
   if (!transceivers.length) return null;
@@ -102,11 +104,14 @@ await Promise.all(
       const entry = queue.shift();
       const doc = JSON.parse(await fs.readFile(`Data${entry.detailUrl}`, 'utf8'));
       let best = null;
-      for (const s of list(doc.sensors?.sensor)) {
-        if (!s?.blk) continue;
-        const radar = radarOf(await sensor(s.blk));
-        if (radar && (!best || radar.range > best.range)) best = radar;
-      }
+      const strongest = async (files) => {
+        for (const blk of files) {
+          const radar = radarOf(await sensor(blk));
+          if (radar && (!best || radar.range > best.range)) best = radar;
+        }
+      };
+      await strongest(upgradedSensors(doc).map((s) => s.blk));
+      if (!best) await strongest(sensorFiles({ pods: doc.WeaponSlots }));
       if (best) out.push({ id: entry.id, name: entry.name, nameEn: entry.nameEn, radar: best });
       if (++done % 100 === 0) console.log(`${done}/${aircraft.length}`);
     }

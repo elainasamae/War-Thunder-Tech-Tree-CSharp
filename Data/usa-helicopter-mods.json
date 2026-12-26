@@ -269,7 +269,7 @@
       "mod_count": 13,
       "total_research_rp": 286000,
       "total_purchase_sl": 428000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "ah_1g": {
       "vehicle": "AH-1G",
@@ -569,7 +569,7 @@
       "mod_count": 13,
       "total_research_rp": 74400,
       "total_purchase_sl": 169000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "ah_1w": {
       "vehicle": "AH-1W",
@@ -983,7 +983,7 @@
       "mod_count": 20,
       "total_research_rp": 293000,
       "total_purchase_sl": 433000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "ah_1z": {
       "vehicle": "AH-1Z",
@@ -1383,7 +1383,7 @@
       "mod_count": 18,
       "total_research_rp": 305000,
       "total_purchase_sl": 451000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "ah_56a": {
       "vehicle": "AH-56A",
@@ -1614,7 +1614,7 @@
       "mod_count": 12,
       "total_research_rp": 303000,
       "total_purchase_sl": 445000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "ah_64a": {
       "vehicle": "AH-64A",
@@ -1899,7 +1899,7 @@
       "mod_count": 16,
       "total_research_rp": 297000,
       "total_purchase_sl": 436000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "ah_64a_greece_usa": {
       "vehicle": "AH-64A (GR)",
@@ -2184,7 +2184,7 @@
       "mod_count": 16,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "ah_64a_peten": {
       "vehicle": "AH-64A Peten",
@@ -2432,7 +2432,7 @@
       "mod_count": 14,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "ah_64d": {
       "vehicle": "AH-64D",
@@ -2704,7 +2704,7 @@
       "mod_count": 15,
       "total_research_rp": 304000,
       "total_purchase_sl": 449000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "ah_64e": {
       "vehicle": "AH-64E",
@@ -2786,16 +2786,28 @@
             {
               "mod_id": "MAW_system_heli_false_thermal_targets_large_dircm",
               "name": "MAWS/DIRCM",
-              "name_zh": "MAWS/DIRCM",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/heli_false_thermal_targets.png",
               "tier": 1,
+              "column": 1,
               "research_display": "15,000",
               "research_rp": 15000,
               "purchase_display": "22,000",
               "purchase_sl": 22000,
               "ge_display": "or 370",
               "ge_cost": 370,
-              "column": 1
+              "ammunition": [
+                {
+                  "weapon": "干扰弹",
+                  "belts": [
+                    {
+                      "name": "箔条",
+                      "rounds": [
+                        "26 毫米 干扰箔"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "heli_flak_jacket",
@@ -2961,29 +2973,46 @@
             {
               "mod_id": "atgm_spike_nlos",
               "name": "Spike NLOS",
-              "name_zh": "长钉 NLOS",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/atgm_heli_preset.png",
               "tier": 4,
+              "column": 2,
               "research_display": "49,000",
               "research_rp": 49000,
               "purchase_display": "72,000",
               "purchase_sl": 72000,
               "ge_display": "or 1,200",
               "ge_cost": 1200,
-              "column": 2,
               "stores": {
                 "options": [
                   "长钉 NLOS 空对地导弹"
+                ]
+              }
+            },
+            {
+              "mod_id": "atgm_spike_nlos_mitl",
+              "name": "Spike NLOS (MITL)",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/atgm_heli_preset.png",
+              "tier": 4,
+              "column": 3,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "stores": {
+                "options": [
+                  "长钉 NLOS (MITL) 空对地导弹"
                 ]
               }
             }
           ]
         }
       ],
-      "mod_count": 16,
+      "mod_count": 17,
       "total_research_rp": 303000,
       "total_purchase_sl": 447000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "ah_6m": {
       "vehicle": "AH-6M",
@@ -3256,7 +3285,7 @@
       "mod_count": 13,
       "total_research_rp": 287000,
       "total_purchase_sl": 428000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "h_34": {
       "vehicle": "H-34",
@@ -3655,21 +3684,21 @@
                       ]
                     },
                     {
-                      "name": "对地",
-                      "rounds": [
-                        "20 毫米 穿甲曳光弹",
-                        "20 毫米 穿甲曳光弹",
-                        "20 毫米 穿甲曳光弹",
-                        "20 毫米 高爆破片燃烧弹"
-                      ]
-                    },
-                    {
                       "name": "对空",
                       "rounds": [
                         "20 毫米 高爆破片燃烧弹",
                         "20 毫米 高爆破片燃烧弹",
                         "20 毫米 高爆破片燃烧弹",
                         "20 毫米 穿甲曳光弹"
+                      ]
+                    },
+                    {
+                      "name": "对地",
+                      "rounds": [
+                        "20 毫米 穿甲曳光弹",
+                        "20 毫米 穿甲曳光弹",
+                        "20 毫米 穿甲曳光弹",
+                        "20 毫米 高爆破片燃烧弹"
                       ]
                     },
                     {
@@ -3777,7 +3806,7 @@
       "mod_count": 17,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "mh_60l_dap": {
       "vehicle": "MH-60L DAP",
@@ -4195,7 +4224,7 @@
       "mod_count": 20,
       "total_research_rp": 302900,
       "total_purchase_sl": 444000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "oh_58d": {
       "vehicle": "OH-58D",
@@ -4582,7 +4611,7 @@
       "mod_count": 18,
       "total_research_rp": 296000,
       "total_purchase_sl": 433000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "rah_66": {
       "vehicle": "RAH-66",
@@ -4822,7 +4851,7 @@
       "mod_count": 12,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "uh_1b": {
       "vehicle": "UH-1B",
@@ -5119,7 +5148,7 @@
       "mod_count": 14,
       "total_research_rp": 113000,
       "total_purchase_sl": 210500,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "uh_1c": {
       "vehicle": "UH-1C",
@@ -5434,7 +5463,7 @@
       "mod_count": 15,
       "total_research_rp": 268000,
       "total_purchase_sl": 424000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "uh_1c_xm_30": {
       "vehicle": "UH-1C XM-30",
@@ -5702,7 +5731,7 @@
       "mod_count": 13,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "yah_64": {
       "vehicle": "YAH-64",
@@ -5893,7 +5922,7 @@
       "mod_count": 11,
       "total_research_rp": 299000,
       "total_purchase_sl": 438000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     }
   }
 }

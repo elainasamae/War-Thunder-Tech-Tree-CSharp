@@ -4,6 +4,18 @@
 const list = value => value == null ? [] : Array.isArray(value) ? value : [value];
 const round = value => Math.round(value * 10) / 10;
 const difficultyName = value => value === 'hardcore' ? 'simulator' : value;
+/** Centre, sides and turn of an area's box. */
+export function areaBox({ type, tm: [ax, , az, pos] }) {
+  // A box turned by 90° steps is the same box with its sides swapped; keep the angle within
+  // ±45° so the grid's rows run top-down and its columns left-right like in the game.
+  // A Box spans its unit cube (scale = side); a Cylinder or Sphere has unit radius (scale = radius),
+  // so it spans twice its scale.
+  const round_ = /^(cylinder|sphere)$/i.test(type ?? '') ? 2 : 1;
+  let angle = (Math.atan2(ax[2], ax[0]) * 180) / Math.PI, w = Math.hypot(...ax) * round_, h = Math.hypot(...az) * round_;
+  while (angle > 45) { angle -= 90; [w, h] = [h, w]; }
+  while (angle <= -45) { angle += 90; [w, h] = [h, w]; }
+  return { x: round(pos[0]), z: round(pos[2]), w: round(w), h: round(h), angle: Math.round(angle * 100) / 100 };
+}
 const GAMEPLAY_CONDITIONS = new Set(['missionIsZoneCaptured', 'unitWhenStatus', 'areaWhenInArea']);
 
 export function resolveGroundCaptures(documents, difficulty, postfix) {

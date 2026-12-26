@@ -13,7 +13,7 @@
     "premium_vehicle_count": 1,
     "group_count": 0,
     "total_research_rp": 2080000,
-    "total_purchase_sl": 5919270,
+    "total_purchase_sl": 5910000,
     "missing_research_count": 0
   },
   "groups": {},
@@ -211,8 +211,8 @@
       "battle_rating_rb": "11.7",
       "battle_rating_sb": "10.3",
       "tree_order": 6,
-      "purchase_display": "9,270",
-      "purchase_sl": 9270,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_attack_helicopter",
@@ -220,7 +220,8 @@
         "name_zh": "攻击直升机",
         "icon": "assault",
         "color": "#f2f266"
-      }
+      },
+      "purchase_ge": 9270
     },
     {
       "rank": "VII",
@@ -254,6 +255,18 @@
         "name_zh": "攻击直升机",
         "icon": "assault",
         "color": "#f2f266"
+      },
+      "dynamic_battle_rating": {
+        "base_ranks": {
+          "ab": 36,
+          "rb": 36,
+          "sb": 29,
+          "trb": 36,
+          "tsb": 29
+        },
+        "modifications": {
+          "atgm_spike_nlos_mitl": 2
+        }
       }
     },
     {
@@ -278,8 +291,8 @@
       "research_rp": 400000,
       "purchase_display": "1,020,000",
       "purchase_sl": 1020000,
-      "battle_rating_ab": "13.0",
-      "battle_rating_rb": "13.0",
+      "battle_rating_ab": "11.3",
+      "battle_rating_rb": "11.3",
       "battle_rating_sb": "10.7",
       "fetch_status": "OK",
       "classification": {
@@ -288,10 +301,33 @@
         "name_zh": "攻击直升机",
         "icon": "assault",
         "color": "#f2f266"
+      },
+      "dynamic_battle_rating": {
+        "base_ranks": {
+          "ab": 31,
+          "rb": 31,
+          "sb": 29,
+          "trb": 31,
+          "tsb": 29
+        },
+        "modifications": {
+          "atgm_spike_x2": 5,
+          "atgm_spike_x4": 5,
+          "atgm_spike_x4_mitl": 7
+        }
       }
     }
   ],
-  "game_data_version": "2.60.0.29",
+  "game_data_version": "2.63.0.9",
   "game_data_source": "War Thunder shop.blkx / wpcost.blkx",
-  "game_data_synced_at": "2026-11-04T12:08:03.072Z"
+  "game_data_synced_at": "2026-12-16T11:49:58.671Z",
+  "unlock_requirements": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 1
+  },
+  "game_data_commit": "e8095d192105e324aa3a89bfed62359e76f01316"
 }

@@ -6,27 +6,9 @@
 //
 //   node tools/build-shot-geometry.mjs "E:/steam/steamapps/common/War Thunder" [--all]
 import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { readCollision, readGrp } from './wt-collision.mjs';
-
-const game = process.argv[2];
-if (!game) throw Error('usage: build-shot-geometry.mjs <War Thunder folder> [--all]');
-const res = `${game}/content/base/res/`;
-const all = process.argv.includes('--all');
-const index = JSON.parse(fs.readFileSync('Data/datamine/vehicles/index.json', 'utf8'));
-const only = process.env.ONLY?.split(',');
-const targets = JSON.parse(fs.readFileSync('Data/shot/targets.json', 'utf8')).targets.filter((t) => (only ? only.includes(t.id) : all || (t.rank ?? 0) >= 7));
-
-// Collision resources are named after the vehicle's model, not its id (variants share models).
-const models = {};
-for (const dir of ['tanks', '']) {
-  for (const file of fs.readdirSync(res + dir).filter((f) => f.endsWith('.grp'))) {
-    const path = res + (dir ? `${dir}/` : '') + file;
-    const fd = fs.openSync(path, 'r'), head = Buffer.alloc(65536);
-    fs.readSync(fd, head, 0, head.length, 0);
-    fs.closeSync(fd);
-    try { for (const r of readGrp(head)) if (r.name.endsWith('_collision')) models[r.name.slice(0, -10)] ??= path; } catch { /* not a pack */ }
-  }
-}
 
 // ---------- vector helpers ----------
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
@@ -37,7 +19,7 @@ const quantile = (v, q) => { const s = [...v].sort((a, b) => a - b); return s.le
 const round = (v, d = 3) => Math.round(v * 10 ** d) / 10 ** d;
 
 /** Part properties as the game merges them: group defaults, then the part's own keys. */
-function partProps(damageParts = {}) {
+export function partProps(damageParts = {}) {
   const props = new Map();
   for (const value of Object.values(damageParts)) {
     if (!value || typeof value !== 'object') continue;
@@ -48,17 +30,17 @@ function partProps(damageParts = {}) {
 }
 // The game's armour classes (armor_classes.blk): material qualities and caps that parts inherit when they
 // do not set their own (spall liners, rubber screens, textolite, glass…).
-const armorClasses = (() => {
-  const dir = `Data/datamine/era/${index.commit}`;
-  for (const file of fs.readdirSync(dir)) {
-    const data = JSON.parse(fs.readFileSync(`${dir}/${file}`, 'utf8'));
-    if (data.RHA_tank_modern) return data;
+export function loadArmorClasses(dataDir = 'Data', commit, fallback = {}) {
+  const dir = commit ? path.join(dataDir, 'datamine/era', commit) : '';
+  if (dir && fs.existsSync(dir)) {
+    for (const file of fs.readdirSync(dir)) {
+      if (!file.endsWith('.json')) continue;
+      const data = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
+      if (data.RHA_tank_modern) return data;
+    }
   }
-  return {};
-})();
-const classOf = (prop) => armorClasses[prop?.armorClass] ?? {};
-/** Spall liners: fabric layers that make no fragments of their own and slow the ones that reach them. */
-const isLiner = (name, prop) => /spall_liner/.test(name) || (classOf(prop).createSecondaryShatters === false && /aramid|kevlar|liner/i.test(String(prop?.armorClass ?? '')));
+  return fallback;
+}
 const ARMOR = /^(?:body|superstructure|turret|gun_mask|gun_trunnion|composite_armor|ex_armor|spall_liner|firewall_armor|track|wheel|body_shield)/;
 const NOT_ARMOR = /drive_turret|turret_hydraulics|_gunner|commander|optic|gun_barrel|^ex_decor|^ex_era/;
 const MODULE = /^(?:driver|gunner|commander|loader|machine_gunner\d*|ammo_|fuel_tank(?!_exterior)|engine|transmission|cannon_breech|autoloader)/;
@@ -107,12 +89,12 @@ function rayHits(o, d, t, out, tag) {
   }
 }
 
-function measure(target) {
-  const entry = index.entries.find((e) => e.id === target.id);
-  const doc = JSON.parse(fs.readFileSync('Data' + entry.detailUrl, 'utf8'));
-  const pack = models[doc.model];
+export function measureVehicleCollision(doc, pack, armorClasses = {}) {
   if (!pack) return undefined;
-  const collision = readCollision(pack);
+  const classOf = (prop) => armorClasses[prop?.armorClass] ?? {};
+  /** Spall liners: fabric layers that make no fragments of their own and slow the ones that reach them. */
+  const isLiner = (name, prop) => /spall_liner/.test(name) || (classOf(prop).createSecondaryShatters === false && /aramid|kevlar|liner/i.test(String(prop?.armorClass ?? '')));
+  const collision = readCollision(pack, doc.model);
   const props = partProps(doc.DamageParts);
   const nodes = collision.nodes.filter((n) => n.tris.length).map((n) => ({ ...n, world: worldTris(n) })).map((n) => ({ ...n, box: boxOf(n.world) }));
   const armor = nodes.filter((n) => ARMOR.test(n.name) && !NOT_ARMOR.test(n.name)).map((n) => ({ ...n, prop: props.get(n.name) ?? {} }))
@@ -120,12 +102,16 @@ function measure(target) {
   const modules = nodes.filter((n) => MODULE.test(n.name));
   const hullParts = nodes.filter((n) => /^(?:body|superstructure)_(?:front|side|back|top|bottom)/.test(n.name));
   const turretParts = nodes.filter((n) => /^turret_(?:\d+_)?(?:front|side|back|top)_dm$/.test(n.name));
-  if (!hullParts.length) return undefined;
+  const bodyShells = nodes.filter((n) => /^cls_body(?:_\d+)?$/.test(n.name));
+  if (!hullParts.length && !bodyShells.length) return undefined;
   // cls_body / cls_turret are the hull and turret collision shells; many hull plates carry
-  // turret_* names, so part names cannot delimit the turret.
-  const shell = (name) => nodes.find((n) => n.name === name)?.box;
-  const hull = shell('cls_body') ?? hullParts.map((n) => n.box).reduce(merge);
-  const turret = shell('cls_turret') ?? (turretParts.length ? turretParts.map((n) => n.box).reduce(merge) : undefined);
+  // turret_* names (especially on truck chassis with cls_body_01/02), so part names cannot delimit the turret.
+  const shell = (pattern) => {
+    const found = nodes.filter((n) => pattern.test(n.name));
+    return found.length ? found.map((n) => n.box).reduce(merge) : undefined;
+  };
+  const hull = shell(/^cls_body(?:_\d+)?$/) ?? hullParts.map((n) => n.box).reduce(merge);
+  const turret = shell(/^cls_turret$/) ?? (turretParts.length ? turretParts.map((n) => n.box).reduce(merge) : undefined);
   const center = (hull.min[0] + hull.max[0]) / 2;
 
   // One ray: armour crossed before the first internal module (or the vehicle's middle).
@@ -286,10 +272,9 @@ function measure(target) {
   const hullProfile = (() => {
     const fromParts = (list) => list.flatMap((n) => { const out = []; for (let i = 0; i < n.world.length; i += 3) out.push([n.world[i] - center, n.world[i + 1]]); return out; });
     const plates = nodes.filter((n) => /^(?:body|superstructure)_(?:front|top|bottom|back|side)/.test(n.name));
-    const shellNode = nodes.find((n) => n.name === 'cls_body');
     let pts = fromParts(plates);
     const hasFront = ['body_front_dm', 'superstructure_front_dm'].every((name) => plates.some((n) => n.name === name));
-    if (shellNode && (!pts.length || !hasFront)) pts = fromParts([shellNode]);
+    if (bodyShells.length && (!pts.length || !hasFront)) pts = fromParts(bodyShells);
     if (pts.length < 6) return undefined;
     const q = pts.sort((a, b) => a[0] - b[0] || a[1] - b[1]), turn = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
     const lower = [], upper = [];
@@ -445,25 +430,68 @@ function measure(target) {
   };
 }
 
-// One file per vehicle (maps are large); the page loads the selected target's file only.
-fs.mkdirSync('Data/shot/geometry', { recursive: true });
-fs.mkdirSync('Data/shot/mesh', { recursive: true });
-const available = [];
-let done = 0;
-for (const target of targets) {
-  try {
-    const measured = measure(target);
-    if (measured) {
-      const { mesh, ...g } = measured;
-      fs.writeFileSync(`Data/shot/geometry/${target.id}.json`, JSON.stringify(g));
-      fs.writeFileSync(`Data/shot/mesh/${target.id}.json`, JSON.stringify(mesh));
-      available.push(target.id);
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const game = process.argv[2];
+  if (!game) throw Error('usage: build-shot-geometry.mjs <War Thunder folder> [--all] [--shot-dir <dir>]');
+  const shotDirArg = process.argv.indexOf('--shot-dir');
+  const shotDir = shotDirArg >= 0 && process.argv[shotDirArg + 1] ? process.argv[shotDirArg + 1] : 'Data/shot';
+  const all = process.argv.includes('--all');
+  const index = JSON.parse(fs.readFileSync('Data/datamine/vehicles/index.json', 'utf8'));
+  const only = process.env.ONLY?.split(',');
+  const targets = JSON.parse(fs.readFileSync(`${shotDir}/targets.json`, 'utf8')).targets.filter((t) => (only ? only.includes(t.id) : all || (t.rank ?? 0) >= 7));
+  const dmClasses = fs.existsSync(`${shotDir}/damage-model.json`) ? JSON.parse(fs.readFileSync(`${shotDir}/damage-model.json`, 'utf8')).classes ?? {} : {};
+  const armorClasses = loadArmorClasses('Data', index.commit, dmClasses);
+
+  // Collision resources are named after the vehicle's model, not its id (variants share models).
+  // Scan patch packs first so incremental client updates override base packs.
+  const models = {};
+  for (const base of ['patch/content/base/res/', 'content/base/res/']) {
+    const res = `${game}/${base}`;
+    for (const dir of ['tanks', '']) {
+      const folder = res + dir;
+      if (!fs.existsSync(folder)) continue;
+      for (const file of fs.readdirSync(folder).filter((f) => f.endsWith('.grp'))) {
+        const fullPath = res + (dir ? `${dir}/` : '') + file;
+        const fd = fs.openSync(fullPath, 'r'), head = Buffer.alloc(Math.min(65536, fs.statSync(fullPath).size));
+        fs.readSync(fd, head, 0, head.length, 0);
+        fs.closeSync(fd);
+        try { for (const r of readGrp(head)) if (r.name.endsWith('_collision')) models[r.name.slice(0, -10)] ??= fullPath; } catch { /* not a pack */ }
+      }
     }
-  } catch (error) { console.warn(target.id, error.message); }
-  if (++done % 20 === 0) console.log(`${done}/${targets.length}`);
+  }
+
+  function resolveVehicleDoc(target) {
+    const candidates = [
+      target.dm && `Data${target.dm}`,
+      index.entries.find((e) => e.id === target.id)?.detailUrl && `Data${index.entries.find((e) => e.id === target.id).detailUrl}`,
+      target.dm && `Data/shot/rollback-20261111/datamine/${path.basename(target.dm)}`,
+    ].filter(Boolean);
+    const found = candidates.find((file) => fs.existsSync(file));
+    if (!found) throw Error(`missing vehicle datamine file for ${target.id}`);
+    return JSON.parse(fs.readFileSync(found, 'utf8'));
+  }
+
+  // One file per vehicle (maps are large); the page loads the selected target's file only.
+  fs.mkdirSync(`${shotDir}/geometry`, { recursive: true });
+  fs.mkdirSync(`${shotDir}/mesh`, { recursive: true });
+  const available = [];
+  let done = 0;
+  for (const target of targets) {
+    try {
+      const doc = resolveVehicleDoc(target);
+      const measured = measureVehicleCollision(doc, models[doc.model], armorClasses);
+      if (measured) {
+        const { mesh, ...g } = measured;
+        fs.writeFileSync(`${shotDir}/geometry/${target.id}.json`, JSON.stringify(g));
+        fs.writeFileSync(`${shotDir}/mesh/${target.id}.json`, JSON.stringify(mesh));
+        available.push(target.id);
+      }
+    } catch (error) { console.warn(target.id, error.message); }
+    if (++done % 20 === 0) console.log(`${done}/${targets.length}`);
+  }
+  const listFile = `${shotDir}/geometry/index.json`;
+  const previous = fs.existsSync(listFile) ? JSON.parse(fs.readFileSync(listFile, 'utf8')).vehicles : [];
+  fs.writeFileSync(listFile, JSON.stringify({ generatedAt: new Date().toISOString(), source: `game damage models (measured values; meshes in ${shotDir}/mesh)`,
+    vehicles: [...new Set([...previous, ...available])].sort() }));
+  console.log(JSON.stringify({ vehicles: available.length, of: targets.length }));
 }
-const listFile = 'Data/shot/geometry/index.json';
-const previous = fs.existsSync(listFile) ? JSON.parse(fs.readFileSync(listFile, 'utf8')).vehicles : [];
-fs.writeFileSync(listFile, JSON.stringify({ generatedAt: new Date().toISOString(), source: 'game damage models (measured values; meshes in Data/shot/mesh)',
-  vehicles: [...new Set([...previous, ...available])].sort() }));
-console.log(JSON.stringify({ vehicles: available.length, of: targets.length }));

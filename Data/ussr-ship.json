@@ -21,7 +21,7 @@
     "2": 4,
     "3": 6,
     "4": 3,
-    "5": 4,
+    "5": 5,
     "6": 4,
     "7": 5
   },
@@ -205,7 +205,8 @@
         "name_zh": "驱逐舰",
         "icon": "destroyer",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 250
     },
     {
       "rank": "I",
@@ -234,14 +235,14 @@
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "tree_order": 6,
       "added_from_game": "2.60.0.21",
-      "in_development": true,
       "classification": {
         "code": "type_destroyer",
         "name": "Destroyer",
         "name_zh": "驱逐舰",
         "icon": "destroyer",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 400
     },
     {
       "rank": "II",
@@ -416,7 +417,8 @@
         "name_zh": "驱逐舰",
         "icon": "destroyer",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 700
     },
     {
       "rank": "II",
@@ -451,7 +453,8 @@
         "name_zh": "驱逐舰",
         "icon": "destroyer",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 1000
     },
     {
       "rank": "III",
@@ -696,7 +699,8 @@
         "name_zh": "驱逐舰",
         "icon": "destroyer",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "III",
@@ -731,7 +735,8 @@
         "name_zh": "驱逐舰",
         "icon": "destroyer",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 4880
     },
     {
       "rank": "III",
@@ -766,7 +771,8 @@
         "name_zh": "驱逐舰",
         "icon": "destroyer",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 2980
     },
     {
       "rank": "III",
@@ -801,7 +807,8 @@
         "name_zh": "轻巡洋舰",
         "icon": "light_cruiser",
         "color": "#ffaaaa"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "III",
@@ -836,7 +843,8 @@
         "name_zh": "驱逐舰",
         "icon": "destroyer",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 6090
     },
     {
       "rank": "IV",
@@ -1046,7 +1054,8 @@
         "name_zh": "轻巡洋舰",
         "icon": "light_cruiser",
         "color": "#ffaaaa"
-      }
+      },
+      "purchase_ge": 6090
     },
     {
       "rank": "IV",
@@ -1116,7 +1125,8 @@
         "name_zh": "轻巡洋舰",
         "icon": "light_cruiser",
         "color": "#ffaaaa"
-      }
+      },
+      "purchase_ge": 8020
     },
     {
       "rank": "V",
@@ -1215,7 +1225,6 @@
       "fetch_status": "OK",
       "tree_order": 34,
       "added_from_game": "2.60.0.21",
-      "in_development": true,
       "classification": {
         "code": "type_battleship",
         "name": "Battleship",
@@ -1272,8 +1281,8 @@
       "premium_kind": null,
       "unit_id": "ussr_battlecruiser_izmail",
       "vehicle": "Izmail",
-      "requirement_id": "ussr_battleship_imperatritsa_mariya",
-      "requirement_name": "Imperatritsa Mariya",
+      "requirement_id": "ussr_battleship_imperator_nikolai_pervyi",
+      "requirement_name": "Nikolay Perviy",
       "role": "Battlecruiser",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/ussr_battlecruiser_izmail.png",
       "url": "https://wiki.warthunder.com/unit/ussr_battlecruiser_izmail",
@@ -1397,7 +1406,8 @@
         "name_zh": "战列舰",
         "icon": "battleship",
         "color": "#ff6666"
-      }
+      },
+      "purchase_ge": 8380
     },
     {
       "rank": "V",
@@ -1607,7 +1617,8 @@
         "name_zh": "战列巡洋舰",
         "icon": "battlecruiser",
         "color": "#ffaaaa"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "VII",
@@ -1645,7 +1656,8 @@
       }
     }
   ],
-  "game_data_version": "2.60.0.29",
+  "game_data_version": "2.63.0.9",
   "game_data_source": "War Thunder shop.blkx / wpcost.blkx",
-  "game_data_synced_at": "2026-11-04T12:08:03.072Z"
+  "game_data_synced_at": "2026-12-16T11:49:58.671Z",
+  "game_data_commit": "e8095d192105e324aa3a89bfed62359e76f01316"
 }

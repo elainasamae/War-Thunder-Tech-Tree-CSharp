@@ -302,7 +302,8 @@
         "name_zh": "鱼雷艇",
         "icon": "gun_boat",
         "color": "#00d5e2"
-      }
+      },
+      "purchase_ge": 250
     },
     {
       "rank": "II",
@@ -512,7 +513,8 @@
         "name_zh": "鱼雷艇",
         "icon": "gun_boat",
         "color": "#00d5e2"
-      }
+      },
+      "purchase_ge": 850
     },
     {
       "rank": "II",
@@ -547,7 +549,8 @@
         "name_zh": "炮艇",
         "icon": "gun_boat",
         "color": "#00d5e2"
-      }
+      },
+      "purchase_ge": 1000
     },
     {
       "rank": "III",
@@ -792,7 +795,8 @@
         "name_zh": "鱼雷艇",
         "icon": "gun_boat",
         "color": "#00d5e2"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "III",
@@ -827,7 +831,8 @@
         "name_zh": "鱼雷艇",
         "icon": "gun_boat",
         "color": "#00d5e2"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "III",
@@ -862,7 +867,8 @@
         "name_zh": "鱼雷艇",
         "icon": "gun_boat",
         "color": "#00d5e2"
-      }
+      },
+      "purchase_ge": 1300
     },
     {
       "rank": "III",
@@ -932,7 +938,8 @@
         "name_zh": "炮艇",
         "icon": "gun_boat",
         "color": "#00d5e2"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "IV",
@@ -1142,7 +1149,8 @@
         "name_zh": "猎潜艇",
         "icon": "heavy_gun_boat",
         "color": "#a3b1ff"
-      }
+      },
+      "purchase_ge": 6090
     },
     {
       "rank": "IV",
@@ -1177,7 +1185,8 @@
         "name_zh": "炮艇",
         "icon": "destroyer",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "IV",
@@ -1212,7 +1221,8 @@
         "name_zh": "护卫舰",
         "icon": "destroyer",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 6090
     },
     {
       "rank": "V",
@@ -1390,7 +1400,8 @@
       }
     }
   ],
-  "game_data_version": "2.60.0.29",
+  "game_data_version": "2.63.0.9",
   "game_data_source": "War Thunder shop.blkx / wpcost.blkx",
-  "game_data_synced_at": "2026-11-04T12:08:03.072Z"
+  "game_data_synced_at": "2026-12-16T11:49:58.671Z",
+  "game_data_commit": "e8095d192105e324aa3a89bfed62359e76f01316"
 }

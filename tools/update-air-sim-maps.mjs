@@ -300,8 +300,27 @@ for (const [name, trigger] of findTriggers(template?.triggers)) {
 }
 airfieldHp.sort((a, b) => a.minBr - b.minBr);
 
+/** The game's highest battle rating: economicRankMax, the first value of the 36 MB wpcost.blkx (only its start is read). */
+async function maximumBattleRating() {
+  const file = `${cache}/economic-rank-max`;
+  let rank = Number(await fs.readFile(file, 'utf8').catch(() => 0));
+  for (let attempt = 0; !rank; attempt++) {
+    try {
+      const response = await fetch(`${rawBase}char.vromfs.bin_u/config/wpcost.blkx`, { headers: { 'User-Agent': 'WTWIKI-datamine', Range: 'bytes=0-4095', 'Accept-Encoding': 'identity' }, signal: AbortSignal.timeout(30000) });
+      if (!response.ok) throw Error(`HTTP ${response.status}: wpcost.blkx`);
+      let start = '';
+      for await (const chunk of response.body) { start += Buffer.from(chunk).toString('latin1'); if (start.length >= 4096) break; }
+      rank = Number(/"economicRankMax":\s*(\d+)/.exec(start.slice(0, 4096))?.[1]);
+      if (!(rank >= 30 && rank < 100)) throw Error('wpcost.blkx: economicRankMax is not at its start');
+      await fs.writeFile(file, String(rank));
+    } catch (error) { rank = 0; if (attempt >= 3) throw error; }
+  }
+  return br(rank);
+}
+
 await fs.writeFile('Data/maps/air-sim.json', JSON.stringify({
   source: { repository: snapshot.repository ?? repo, commit, version: snapshot.version, sourceDate: snapshot.sourceDate },
+  maxBr: await maximumBattleRating(),
   airfieldHp,
   maps,
 }));

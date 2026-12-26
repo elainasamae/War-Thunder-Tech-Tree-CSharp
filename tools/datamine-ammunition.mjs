@@ -10,7 +10,7 @@ export function projectileBlocks(document) {
     const tail = path.at(-1);
     const parent = path.at(-2);
     if ((['bullet', 'rocket', 'bomb', 'torpedo'].includes(tail) || (typeof tail === 'number' && parent === 'bullet')) &&
-        (node.caliber !== undefined || node.bulletName !== undefined || node.rocket)) {
+        (node.caliber !== undefined || node.mass !== undefined || node.bulletName !== undefined || node.rocket)) {
       result.push({ path, raw: node, projectile: node.rocket ?? node });
       return;
     }

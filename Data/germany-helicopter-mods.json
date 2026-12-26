@@ -269,7 +269,7 @@
       "mod_count": 10,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "bo_105pah1": {
       "vehicle": "BO 105 PAH-1",
@@ -536,7 +536,7 @@
       "mod_count": 10,
       "total_research_rp": 277000,
       "total_purchase_sl": 426000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "bo_105pah1_a1": {
       "vehicle": "BO 105 PAH-1A1",
@@ -803,7 +803,7 @@
       "mod_count": 10,
       "total_research_rp": 289000,
       "total_purchase_sl": 431000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "mi_24d_german": {
       "vehicle": "Mi-24D",
@@ -1153,21 +1153,21 @@
                   "weapon": "23 毫米 GSh-23L 机炮",
                   "belts": [
                     {
+                      "name": "穿甲",
+                      "rounds": [
+                        "23 毫米 高爆破片燃烧弹",
+                        "23 毫米 穿甲燃烧弹",
+                        "23 毫米 穿甲燃烧弹",
+                        "23 毫米 穿甲燃烧弹"
+                      ]
+                    },
+                    {
                       "name": "对空",
                       "rounds": [
                         "23 毫米 高爆破片燃烧曳光弹",
                         "23 毫米 高爆破片燃烧弹",
                         "23 毫米 高爆破片燃烧曳光弹",
                         "23 毫米 高爆破片燃烧弹",
-                        "23 毫米 穿甲燃烧弹"
-                      ]
-                    },
-                    {
-                      "name": "穿甲",
-                      "rounds": [
-                        "23 毫米 高爆破片燃烧弹",
-                        "23 毫米 穿甲燃烧弹",
-                        "23 毫米 穿甲燃烧弹",
                         "23 毫米 穿甲燃烧弹"
                       ]
                     },
@@ -1189,7 +1189,7 @@
       "mod_count": 17,
       "total_research_rp": 275000,
       "total_purchase_sl": 418000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "mi_24p_german": {
       "vehicle": "Mi-24P",
@@ -1666,21 +1666,21 @@
                   "weapon": "23 毫米 GSh-23L 机炮",
                   "belts": [
                     {
+                      "name": "穿甲",
+                      "rounds": [
+                        "23 毫米 高爆破片燃烧弹",
+                        "23 毫米 穿甲燃烧弹",
+                        "23 毫米 穿甲燃烧弹",
+                        "23 毫米 穿甲燃烧弹"
+                      ]
+                    },
+                    {
                       "name": "对空",
                       "rounds": [
                         "23 毫米 高爆破片燃烧曳光弹",
                         "23 毫米 高爆破片燃烧弹",
                         "23 毫米 高爆破片燃烧曳光弹",
                         "23 毫米 高爆破片燃烧弹",
-                        "23 毫米 穿甲燃烧弹"
-                      ]
-                    },
-                    {
-                      "name": "穿甲",
-                      "rounds": [
-                        "23 毫米 高爆破片燃烧弹",
-                        "23 毫米 穿甲燃烧弹",
-                        "23 毫米 穿甲燃烧弹",
                         "23 毫米 穿甲燃烧弹"
                       ]
                     },
@@ -1753,7 +1753,7 @@
       "mod_count": 24,
       "total_research_rp": 298300,
       "total_purchase_sl": 434000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "mi_24p_german_hfs80": {
       "vehicle": "Mi-24P HFS 80",
@@ -2222,21 +2222,21 @@
                   "weapon": "23 毫米 GSh-23L 机炮",
                   "belts": [
                     {
+                      "name": "穿甲",
+                      "rounds": [
+                        "23 毫米 高爆破片燃烧弹",
+                        "23 毫米 穿甲燃烧弹",
+                        "23 毫米 穿甲燃烧弹",
+                        "23 毫米 穿甲燃烧弹"
+                      ]
+                    },
+                    {
                       "name": "对空",
                       "rounds": [
                         "23 毫米 高爆破片燃烧曳光弹",
                         "23 毫米 高爆破片燃烧弹",
                         "23 毫米 高爆破片燃烧曳光弹",
                         "23 毫米 高爆破片燃烧弹",
-                        "23 毫米 穿甲燃烧弹"
-                      ]
-                    },
-                    {
-                      "name": "穿甲",
-                      "rounds": [
-                        "23 毫米 高爆破片燃烧弹",
-                        "23 毫米 穿甲燃烧弹",
-                        "23 毫米 穿甲燃烧弹",
                         "23 毫米 穿甲燃烧弹"
                       ]
                     },
@@ -2309,7 +2309,7 @@
       "mod_count": 24,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "mi_8tb": {
       "vehicle": "Mi-8TB",
@@ -2592,7 +2592,7 @@
       "mod_count": 14,
       "total_research_rp": 268000,
       "total_purchase_sl": 421000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sa_313b": {
       "vehicle": "SA 313B Alouette II",
@@ -2725,7 +2725,7 @@
       "mod_count": 7,
       "total_research_rp": 113800,
       "total_purchase_sl": 210000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "tiger_had_spain": {
       "vehicle": "Tigre HAD-E",
@@ -2987,7 +2987,7 @@
       "mod_count": 13,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "tiger_uht": {
       "vehicle": "EC-665 Tiger UHT",
@@ -3361,7 +3361,7 @@
       "mod_count": 16,
       "total_research_rp": 302000,
       "total_purchase_sl": 442000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "uh_1d": {
       "vehicle": "UH-1D",
@@ -3545,7 +3545,7 @@
       "mod_count": 10,
       "total_research_rp": 268000,
       "total_purchase_sl": 418000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "h145m": {
       "vehicle": "H145M",
@@ -3869,17 +3869,36 @@
               "column": 2,
               "stores": {
                 "options": [
-                  "长钉 ER 反坦克导弹"
+                  "长钉 ER 空对地导弹"
+                ]
+              }
+            },
+            {
+              "mod_id": "atgm_spike_x4_mitl",
+              "name": "Spike ER /4 (MITL)",
+              "name_zh": "Spike ER /4 (MITL)",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/atgm_heli_preset.png",
+              "tier": 4,
+              "research_display": "25,000",
+              "research_rp": 25000,
+              "purchase_display": "37,000",
+              "purchase_sl": 37000,
+              "ge_display": "or 560",
+              "ge_cost": 560,
+              "column": 3,
+              "stores": {
+                "options": [
+                  "长钉 ER (MITL) 空对地导弹"
                 ]
               }
             }
           ]
         }
       ],
-      "mod_count": 14,
-      "total_research_rp": 303000,
-      "total_purchase_sl": 443000,
-      "game_version": "2.60.0.29"
+      "mod_count": 15,
+      "total_research_rp": 328000,
+      "total_purchase_sl": 480000,
+      "game_version": "2.63.0.9"
     }
   }
 }

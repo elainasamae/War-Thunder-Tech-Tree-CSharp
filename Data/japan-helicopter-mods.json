@@ -338,7 +338,7 @@
       "mod_count": 15,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "ah_1s_early": {
       "vehicle": "AH-1E",
@@ -631,7 +631,7 @@
       "mod_count": 12,
       "total_research_rp": 278000,
       "total_purchase_sl": 423000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "ah_1s_late": {
       "vehicle": "AH-1S",
@@ -968,7 +968,7 @@
       "mod_count": 15,
       "total_research_rp": 296000,
       "total_purchase_sl": 435000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "ah_64d_japan": {
       "vehicle": "AH-64DJP",
@@ -1203,7 +1203,7 @@
       "mod_count": 13,
       "total_research_rp": 303000,
       "total_purchase_sl": 446000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "ah_64d_lightweight_japan": {
       "vehicle": "AH-64DJP (AT)",
@@ -1438,7 +1438,7 @@
       "mod_count": 13,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "ah_64e_indonesia": {
       "vehicle": "AH-64E",
@@ -1520,16 +1520,28 @@
             {
               "mod_id": "MAW_system_heli_false_thermal_targets_large_dircm",
               "name": "MAWS/DIRCM",
-              "name_zh": "MAWS/DIRCM",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/heli_false_thermal_targets.png",
               "tier": 1,
+              "column": 1,
               "research_display": "15,000",
               "research_rp": 15000,
               "purchase_display": "22,000",
               "purchase_sl": 22000,
               "ge_display": "or 370",
               "ge_cost": 370,
-              "column": 1
+              "ammunition": [
+                {
+                  "weapon": "干扰弹",
+                  "belts": [
+                    {
+                      "name": "箔条",
+                      "rounds": [
+                        "26 毫米 干扰箔"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "heli_flak_jacket",
@@ -1695,29 +1707,46 @@
             {
               "mod_id": "atgm_spike_nlos",
               "name": "Spike NLOS",
-              "name_zh": "长钉 NLOS",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/atgm_heli_preset.png",
               "tier": 4,
+              "column": 2,
               "research_display": "49,000",
               "research_rp": 49000,
               "purchase_display": "72,000",
               "purchase_sl": 72000,
               "ge_display": "or 1,200",
               "ge_cost": 1200,
-              "column": 2,
               "stores": {
                 "options": [
                   "长钉 NLOS 空对地导弹"
+                ]
+              }
+            },
+            {
+              "mod_id": "atgm_spike_nlos_mitl",
+              "name": "Spike NLOS (MITL)",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/atgm_heli_preset.png",
+              "tier": 4,
+              "column": 3,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "stores": {
+                "options": [
+                  "长钉 NLOS (MITL) 空对地导弹"
                 ]
               }
             }
           ]
         }
       ],
-      "mod_count": 16,
+      "mod_count": 17,
       "total_research_rp": 303000,
       "total_purchase_sl": 447000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "mi_35p_indonesia": {
       "vehicle": "Mi-35",
@@ -2193,21 +2222,21 @@
                   "weapon": "23 毫米 GSh-23L 机炮",
                   "belts": [
                     {
+                      "name": "穿甲",
+                      "rounds": [
+                        "23 毫米 高爆破片燃烧弹",
+                        "23 毫米 穿甲燃烧弹",
+                        "23 毫米 穿甲燃烧弹",
+                        "23 毫米 穿甲燃烧弹"
+                      ]
+                    },
+                    {
                       "name": "对空",
                       "rounds": [
                         "23 毫米 高爆破片燃烧曳光弹",
                         "23 毫米 高爆破片燃烧弹",
                         "23 毫米 高爆破片燃烧曳光弹",
                         "23 毫米 高爆破片燃烧弹",
-                        "23 毫米 穿甲燃烧弹"
-                      ]
-                    },
-                    {
-                      "name": "穿甲",
-                      "rounds": [
-                        "23 毫米 高爆破片燃烧弹",
-                        "23 毫米 穿甲燃烧弹",
-                        "23 毫米 穿甲燃烧弹",
                         "23 毫米 穿甲燃烧弹"
                       ]
                     },
@@ -2280,7 +2309,7 @@
       "mod_count": 24,
       "total_research_rp": 284000,
       "total_purchase_sl": 423000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "uh_1b_japan": {
       "vehicle": "UH-1B",
@@ -2391,7 +2420,7 @@
       "mod_count": 7,
       "total_research_rp": 113000,
       "total_purchase_sl": 208000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     }
   }
 }

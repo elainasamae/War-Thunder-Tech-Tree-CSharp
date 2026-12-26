@@ -60,7 +60,7 @@ export function collect(notes, releases, since) {
 
 /** The changelog: generated days (newest first), then the history below its own title. */
 export function render(days, history) {
-  const out = ['# WTWIKI 更新日志', '', '战争雷霆中文工具站 · https://wtwiki.pw', ''];
+  const out = ['# WTWIKI 更新日志', '', '战争雷霆中文工具站 · https://wtwikiapp.com', ''];
   for (const date of [...days.keys()].sort().reverse()) {
     out.push(heading(date), '');
     const day = days.get(date);

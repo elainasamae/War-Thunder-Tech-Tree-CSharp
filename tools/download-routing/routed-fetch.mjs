@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
+import { chownSync, mkdirSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { SOURCE_HOSTS, YUP_MASTER_HOSTS, classify } from './policy.mjs';
@@ -12,6 +12,14 @@ function retryAfterDeadline(value,time,fallbackMs) {
   if(raw && /^\d+$/.test(raw))return Math.min(Number.MAX_SAFE_INTEGER,time+Number(raw)*1000);
   const date=raw && /^[A-Za-z]/.test(raw)?Date.parse(raw):NaN;
   return Number.isFinite(date)?Math.max(time,date):time+fallbackMs;
+}
+
+// The state files belong to the site service's user, but root tasks (the data update) write them as well. A file
+// left to root could not be read by the service again: hand it to the owner of its directory.
+export function keepDirectoryOwner(file,directory=dirname(file),system={getuid:process.getuid?.bind(process),statSync,chownSync}) {
+  if(system.getuid?.()!==0)return;
+  const {uid,gid}=system.statSync(directory);
+  system.chownSync(file,uid,gid);
 }
 
 // Store only allowlisted hostnames and absolute deadlines. The atomic snapshot
@@ -43,6 +51,7 @@ export function createRateLimitStore({filePath,hosts=SOURCE_HOSTS,now=Date.now,
     try{
       mkdirSync(dirname(filePath),{recursive:true});
       writeFileSync(temporary,JSON.stringify({version:1,cooldowns})+'\n',{flag:'wx',mode:0o600,flush:true});
+      keepDirectoryOwner(temporary);
       renameSync(temporary,filePath);
     }catch(error){
       log({event:'download_rate_limit_store_error',operation:'write',code:error.code||'WRITE_FAILED'});

@@ -8,12 +8,12 @@
   "vehicle_type_name": "蓝水舰队",
   "scope": "Researchable and premium/special vehicles",
   "summary": {
-    "vehicle_count": 55,
-    "researchable_vehicle_count": 35,
+    "vehicle_count": 56,
+    "researchable_vehicle_count": 36,
     "premium_vehicle_count": 20,
     "group_count": 1,
-    "total_research_rp": 3681900,
-    "total_purchase_sl": 11280500,
+    "total_research_rp": 3727900,
+    "total_purchase_sl": 11430500,
     "missing_research_count": 0
   },
   "unlock_requirements": {
@@ -170,7 +170,8 @@
         "name_zh": "驱逐舰",
         "icon": "destroyer",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 250
     },
     {
       "rank": "I",
@@ -205,7 +206,8 @@
         "name_zh": "驱逐舰",
         "icon": "destroyer",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 400
     },
     {
       "rank": "II",
@@ -450,7 +452,8 @@
         "name_zh": "驱逐舰",
         "icon": "destroyer",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 1000
     },
     {
       "rank": "II",
@@ -485,7 +488,8 @@
         "name_zh": "驱逐舰",
         "icon": "destroyer",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "II",
@@ -520,7 +524,8 @@
         "name_zh": "驱逐舰",
         "icon": "destroyer",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "III",
@@ -628,6 +633,41 @@
       }
     },
     {
+      "rank": "IV",
+      "rank_number": 4,
+      "tree_section": "researchable",
+      "tree_row": 1,
+      "tree_column": 3,
+      "group_id": null,
+      "group_name": null,
+      "group_image_url": null,
+      "group_position": null,
+      "unit_id": "jp_destroyer_akizuki1959",
+      "vehicle": "JDS Akizuki",
+      "requirement_id": "jp_destroyer_kagero",
+      "requirement_name": "IJN Kagero",
+      "image_url": "https://static.encyclopedia.warthunder.com/slots/jp_destroyer_akizuki1959.png",
+      "url": "https://wiki.warthunder.com/unit/jp_destroyer_akizuki1959",
+      "premium_kind": null,
+      "research_rp": 46000,
+      "research_display": "46,000",
+      "purchase_sl": 150000,
+      "purchase_display": "150,000",
+      "battle_rating_ab": "5.3",
+      "battle_rating_rb": "5.3",
+      "battle_rating_sb": null,
+      "fetch_status": "OK",
+      "tree_order": 18,
+      "added_from_game": "2.63.0.9",
+      "classification": {
+        "code": "type_destroyer",
+        "name": "Destroyer",
+        "name_zh": "驱逐舰",
+        "icon": "destroyer",
+        "color": "#ffac6f"
+      }
+    },
+    {
       "rank": "III",
       "rank_number": 3,
       "tree_section": "researchable",
@@ -645,7 +685,7 @@
       "role": "Heavy cruiser",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/jp_cruiser_kako.png",
       "url": "https://wiki.warthunder.com/unit/jp_cruiser_kako",
-      "tree_order": 18,
+      "tree_order": 19,
       "research_display": "25,000",
       "research_rp": 25000,
       "purchase_display": "87,000",
@@ -680,7 +720,7 @@
       "role": "Light cruiser",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/jp_cruiser_kuma.png",
       "url": "https://wiki.warthunder.com/unit/jp_cruiser_kuma",
-      "tree_order": 19,
+      "tree_order": 20,
       "research_display": "21,000",
       "research_rp": 21000,
       "purchase_display": "70,000",
@@ -715,7 +755,7 @@
       "role": "Light cruiser",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/jp_cruiser_sendai.png",
       "url": "https://wiki.warthunder.com/unit/jp_cruiser_sendai",
-      "tree_order": 20,
+      "tree_order": 21,
       "research_display": "25,000",
       "research_rp": 25000,
       "purchase_display": "87,000",
@@ -750,7 +790,7 @@
       "role": "Destroyer",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/jp_destroyer_yukikaze.png",
       "url": "https://wiki.warthunder.com/unit/jp_destroyer_yukikaze",
-      "tree_order": 21,
+      "tree_order": 22,
       "research_display": "0",
       "research_rp": 0,
       "purchase_display": null,
@@ -765,7 +805,8 @@
         "name_zh": "驱逐舰",
         "icon": "destroyer",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 1450
     },
     {
       "rank": "III",
@@ -785,7 +826,7 @@
       "role": "Destroyer",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/jp_destroyer_hatsuzuki.png",
       "url": "https://wiki.warthunder.com/unit/jp_destroyer_hatsuzuki",
-      "tree_order": 22,
+      "tree_order": 23,
       "research_display": "0",
       "research_rp": 0,
       "purchase_display": null,
@@ -820,7 +861,7 @@
       "role": "Destroyer",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/jp_destroyer_kiyoshimo.png",
       "url": "https://wiki.warthunder.com/unit/jp_destroyer_kiyoshimo",
-      "tree_order": 23,
+      "tree_order": 24,
       "research_display": "0",
       "research_rp": 0,
       "purchase_display": null,
@@ -835,7 +876,8 @@
         "name_zh": "驱逐舰",
         "icon": "destroyer",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": 4880
     },
     {
       "rank": "III",
@@ -855,7 +897,7 @@
       "role": "Destroyer",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/jp_destroyer_yuudachi.png",
       "url": "https://wiki.warthunder.com/unit/jp_destroyer_yuudachi",
-      "tree_order": 24,
+      "tree_order": 25,
       "research_display": "0",
       "research_rp": 0,
       "purchase_display": null,
@@ -870,7 +912,8 @@
         "name_zh": "驱逐舰",
         "icon": "destroyer",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "III",
@@ -890,7 +933,7 @@
       "role": "Light cruiser",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/jp_cruiser_yubari.png",
       "url": "https://wiki.warthunder.com/unit/jp_cruiser_yubari",
-      "tree_order": 25,
+      "tree_order": 26,
       "research_display": "0",
       "research_rp": 0,
       "purchase_display": null,
@@ -905,7 +948,8 @@
         "name_zh": "轻巡洋舰",
         "icon": "light_cruiser",
         "color": "#ffaaaa"
-      }
+      },
+      "purchase_ge": 1750
     },
     {
       "rank": "III",
@@ -925,7 +969,7 @@
       "role": "Destroyer",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/jp_destroyer_suzutsuki.png",
       "url": "https://wiki.warthunder.com/unit/jp_destroyer_suzutsuki",
-      "tree_order": 26,
+      "tree_order": 27,
       "research_display": "0",
       "research_rp": 0,
       "purchase_display": null,
@@ -940,7 +984,8 @@
         "name_zh": "驱逐舰",
         "icon": "destroyer",
         "color": "#ffac6f"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "III",
@@ -960,7 +1005,7 @@
       "role": "Destroyer",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/jp_destroyer_shimakaze.png",
       "url": "https://wiki.warthunder.com/unit/jp_destroyer_shimakaze",
-      "tree_order": 27,
+      "tree_order": 28,
       "research_display": "0",
       "research_rp": 0,
       "purchase_display": "195,000",
@@ -996,7 +1041,7 @@
       "role": "Heavy cruiser",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/jp_cruiser_furutaka.png",
       "url": "https://wiki.warthunder.com/unit/jp_cruiser_furutaka",
-      "tree_order": 28,
+      "tree_order": 29,
       "research_display": "46,000",
       "research_rp": 46000,
       "purchase_display": "150,000",
@@ -1031,7 +1076,7 @@
       "role": "Heavy cruiser",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/jp_cruiser_aoba.png",
       "url": "https://wiki.warthunder.com/unit/jp_cruiser_aoba",
-      "tree_order": 29,
+      "tree_order": 30,
       "research_display": "30,000",
       "research_rp": 30000,
       "purchase_display": "185,000",
@@ -1066,7 +1111,7 @@
       "role": "Light cruiser",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/jp_cruiser_agano.png",
       "url": "https://wiki.warthunder.com/unit/jp_cruiser_agano",
-      "tree_order": 30,
+      "tree_order": 31,
       "research_display": "33,000",
       "research_rp": 33000,
       "purchase_display": "115,000",
@@ -1087,7 +1132,7 @@
       "rank": "IV",
       "rank_number": 4,
       "tree_section": "researchable",
-      "tree_row": 1,
+      "tree_row": 2,
       "tree_column": 3,
       "group_id": null,
       "group_name": null,
@@ -1101,7 +1146,7 @@
       "role": "Battlecruiser",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/jp_armoredcruiser_ikoma.png",
       "url": "https://wiki.warthunder.com/unit/jp_armoredcruiser_ikoma",
-      "tree_order": 31,
+      "tree_order": 32,
       "research_display": "59,000",
       "research_rp": 59000,
       "purchase_display": "185,000",
@@ -1136,7 +1181,7 @@
       "role": "Heavy cruiser",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/jp_cruiser_haguro.png",
       "url": "https://wiki.warthunder.com/unit/jp_cruiser_haguro",
-      "tree_order": 32,
+      "tree_order": 33,
       "research_display": "73,000",
       "research_rp": 73000,
       "purchase_display": "230,000",
@@ -1178,9 +1223,8 @@
       "battle_rating_rb": "6.0",
       "battle_rating_sb": null,
       "fetch_status": "OK",
-      "tree_order": 33,
+      "tree_order": 34,
       "added_from_game": "2.60.0.21",
-      "in_development": true,
       "classification": {
         "code": "type_heavy_cruiser",
         "name": "Heavy Cruiser",
@@ -1207,7 +1251,7 @@
       "role": "Light cruiser",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/jp_cruiser_oyodo.png",
       "url": "https://wiki.warthunder.com/unit/jp_cruiser_oyodo",
-      "tree_order": 34,
+      "tree_order": 35,
       "research_display": "59,000",
       "research_rp": 59000,
       "purchase_display": "185,000",
@@ -1242,7 +1286,7 @@
       "role": "Heavy cruiser",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/jp_cruiser_myoko.png",
       "url": "https://wiki.warthunder.com/unit/jp_cruiser_myoko",
-      "tree_order": 35,
+      "tree_order": 36,
       "research_display": "0",
       "research_rp": 0,
       "purchase_display": null,
@@ -1257,7 +1301,8 @@
         "name_zh": "重巡洋舰",
         "icon": "cruiser",
         "color": "#ffaaaa"
-      }
+      },
+      "purchase_ge": 7480
     },
     {
       "rank": "V",
@@ -1272,12 +1317,12 @@
       "premium_kind": null,
       "unit_id": "jp_cruiser_tone",
       "vehicle": "IJN Tone",
-      "requirement_id": "jp_cruiser_haguro",
-      "requirement_name": "IJN Haguro",
+      "requirement_id": "jp_cruiser_takao",
+      "requirement_name": "IJN Takao",
       "role": "Heavy cruiser",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/jp_cruiser_tone.png",
       "url": "https://wiki.warthunder.com/unit/jp_cruiser_tone",
-      "tree_order": 36,
+      "tree_order": 37,
       "research_display": "110,000",
       "research_rp": 110000,
       "purchase_display": "340,000",
@@ -1312,7 +1357,7 @@
       "role": "Light cruiser",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/jp_cruiser_mogami_suzuya.png",
       "url": "https://wiki.warthunder.com/unit/jp_cruiser_mogami_suzuya",
-      "tree_order": 37,
+      "tree_order": 38,
       "research_display": "110,000",
       "research_rp": 110000,
       "purchase_display": "340,000",
@@ -1347,7 +1392,7 @@
       "role": "Battleship",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/jp_battleship_settsu.png",
       "url": "https://wiki.warthunder.com/unit/jp_battleship_settsu",
-      "tree_order": 38,
+      "tree_order": 39,
       "research_display": "145,000",
       "research_rp": 145000,
       "purchase_display": "440,000",
@@ -1382,7 +1427,7 @@
       "role": "Heavy cruiser",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/jp_cruiser_mogami.png",
       "url": "https://wiki.warthunder.com/unit/jp_cruiser_mogami",
-      "tree_order": 39,
+      "tree_order": 40,
       "research_display": "145,000",
       "research_rp": 145000,
       "purchase_display": "440,000",
@@ -1417,7 +1462,7 @@
       "role": "Battlecruiser",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/jp_battlecruiser_hiei.png",
       "url": "https://wiki.warthunder.com/unit/jp_battlecruiser_hiei",
-      "tree_order": 40,
+      "tree_order": 41,
       "research_display": "180,000",
       "research_rp": 180000,
       "purchase_display": "540,000",
@@ -1452,7 +1497,7 @@
       "role": "Battleship",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/jp_battleship_hyuga.png",
       "url": "https://wiki.warthunder.com/unit/jp_battleship_hyuga",
-      "tree_order": 41,
+      "tree_order": 42,
       "research_display": "180,000",
       "research_rp": 180000,
       "purchase_display": "540,000",
@@ -1487,7 +1532,7 @@
       "role": "Light cruiser",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/jp_cruiser_mogami_mikuma.png",
       "url": "https://wiki.warthunder.com/unit/jp_cruiser_mogami_mikuma",
-      "tree_order": 42,
+      "tree_order": 43,
       "research_display": "0",
       "research_rp": 0,
       "purchase_display": null,
@@ -1502,7 +1547,8 @@
         "name_zh": "轻巡洋舰",
         "icon": "light_cruiser",
         "color": "#ffaaaa"
-      }
+      },
+      "purchase_ge": 8020
     },
     {
       "rank": "V",
@@ -1522,7 +1568,7 @@
       "role": "Battlecruiser",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/jp_armoredcruiser_kurama.png",
       "url": "https://wiki.warthunder.com/unit/jp_armoredcruiser_kurama",
-      "tree_order": 43,
+      "tree_order": 44,
       "research_display": "0",
       "research_rp": 0,
       "purchase_display": null,
@@ -1557,7 +1603,7 @@
       "role": "Battleship",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/jp_battleship_yamashiro.png",
       "url": "https://wiki.warthunder.com/unit/jp_battleship_yamashiro",
-      "tree_order": 44,
+      "tree_order": 45,
       "research_display": "0",
       "research_rp": 0,
       "purchase_display": null,
@@ -1572,7 +1618,8 @@
         "name_zh": "战列舰",
         "icon": "battleship",
         "color": "#ff6666"
-      }
+      },
+      "purchase_ge": 8380
     },
     {
       "rank": "V",
@@ -1592,7 +1639,7 @@
       "role": "Battleship",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/jp_battlecruiser_haruna.png",
       "url": "https://wiki.warthunder.com/unit/jp_battlecruiser_haruna",
-      "tree_order": 45,
+      "tree_order": 46,
       "research_display": "0",
       "research_rp": 0,
       "purchase_display": null,
@@ -1627,7 +1674,7 @@
       "role": "Battleship",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/jp_battlecruiser_kirishima.png",
       "url": "https://wiki.warthunder.com/unit/jp_battlecruiser_kirishima",
-      "tree_order": 46,
+      "tree_order": 47,
       "research_display": "0",
       "research_rp": 0,
       "purchase_display": null,
@@ -1662,7 +1709,7 @@
       "role": "Battleship",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/jp_battleship_fuso.png",
       "url": "https://wiki.warthunder.com/unit/jp_battleship_fuso",
-      "tree_order": 47,
+      "tree_order": 48,
       "research_display": "300,000",
       "research_rp": 300000,
       "purchase_display": "900,000",
@@ -1697,7 +1744,7 @@
       "role": "Battleship",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/jp_battleship_ise.png",
       "url": "https://wiki.warthunder.com/unit/jp_battleship_ise",
-      "tree_order": 48,
+      "tree_order": 49,
       "research_display": "260,000",
       "research_rp": 260000,
       "purchase_display": "780,000",
@@ -1732,7 +1779,7 @@
       "role": "Battleship",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/jp_battlecruiser_kongo.png",
       "url": "https://wiki.warthunder.com/unit/jp_battlecruiser_kongo",
-      "tree_order": 49,
+      "tree_order": 50,
       "research_display": "220,000",
       "research_rp": 220000,
       "purchase_display": "660,000",
@@ -1767,7 +1814,7 @@
       "role": "Battlecruiser",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/jp_battlecruiser_amagi.png",
       "url": "https://wiki.warthunder.com/unit/jp_battlecruiser_amagi",
-      "tree_order": 50,
+      "tree_order": 51,
       "research_display": "350,000",
       "research_rp": 350000,
       "purchase_display": "1,050,000",
@@ -1802,7 +1849,7 @@
       "role": "Battleship",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/jp_battleship_mutsu.png",
       "url": "https://wiki.warthunder.com/unit/jp_battleship_mutsu",
-      "tree_order": 51,
+      "tree_order": 52,
       "research_display": "300,000",
       "research_rp": 300000,
       "purchase_display": "900,000",
@@ -1837,7 +1884,7 @@
       "role": "Battleship",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/jp_battleship_nagato.png",
       "url": "https://wiki.warthunder.com/unit/jp_battleship_nagato",
-      "tree_order": 52,
+      "tree_order": 53,
       "research_display": "0",
       "research_rp": 0,
       "purchase_display": null,
@@ -1852,7 +1899,8 @@
         "name_zh": "战列舰",
         "icon": "battleship",
         "color": "#ff6666"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "VI",
@@ -1872,7 +1920,7 @@
       "role": "Battleship",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/jp_battleship_tosa.png",
       "url": "https://wiki.warthunder.com/unit/jp_battleship_tosa",
-      "tree_order": 53,
+      "tree_order": 54,
       "research_display": "0",
       "research_rp": 0,
       "purchase_display": null,
@@ -1907,7 +1955,7 @@
       "role": "Battleship",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/jp_battleship_yamato.png",
       "url": "https://wiki.warthunder.com/unit/jp_battleship_yamato",
-      "tree_order": 54,
+      "tree_order": 55,
       "research_display": "400,000",
       "research_rp": 400000,
       "purchase_display": "1,150,000",
@@ -1942,7 +1990,7 @@
       "role": "Battleship",
       "image_url": "https://static.encyclopedia.warthunder.com/slots/jp_battleship_musashi.png",
       "url": "https://wiki.warthunder.com/unit/jp_battleship_musashi",
-      "tree_order": 55,
+      "tree_order": 56,
       "research_display": "400,000",
       "research_rp": 400000,
       "purchase_display": "1,150,000",
@@ -1960,7 +2008,8 @@
       }
     }
   ],
-  "game_data_version": "2.60.0.29",
+  "game_data_version": "2.63.0.9",
   "game_data_source": "War Thunder shop.blkx / wpcost.blkx",
-  "game_data_synced_at": "2026-11-04T12:08:03.072Z"
+  "game_data_synced_at": "2026-12-16T11:49:58.671Z",
+  "game_data_commit": "e8095d192105e324aa3a89bfed62359e76f01316"
 }

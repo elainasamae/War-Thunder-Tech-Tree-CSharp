@@ -273,7 +273,7 @@
       "mod_count": 15,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "ah_64e_netherlands": {
       "vehicle": "AH-64E",
@@ -355,16 +355,28 @@
             {
               "mod_id": "MAW_system_heli_false_thermal_targets_large_dircm",
               "name": "MAWS/DIRCM",
-              "name_zh": "MAWS/DIRCM",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/heli_false_thermal_targets.png",
               "tier": 1,
+              "column": 1,
               "research_display": "15,000",
               "research_rp": 15000,
               "purchase_display": "22,000",
               "purchase_sl": 22000,
               "ge_display": "or 370",
               "ge_cost": 370,
-              "column": 1
+              "ammunition": [
+                {
+                  "weapon": "干扰弹",
+                  "belts": [
+                    {
+                      "name": "箔条",
+                      "rounds": [
+                        "26 毫米 干扰箔"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "heli_flak_jacket",
@@ -530,29 +542,46 @@
             {
               "mod_id": "atgm_spike_nlos",
               "name": "Spike NLOS",
-              "name_zh": "长钉 NLOS",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/atgm_heli_preset.png",
               "tier": 4,
+              "column": 2,
               "research_display": "49,000",
               "research_rp": 49000,
               "purchase_display": "72,000",
               "purchase_sl": 72000,
               "ge_display": "or 1,200",
               "ge_cost": 1200,
-              "column": 2,
               "stores": {
                 "options": [
                   "长钉 NLOS 空对地导弹"
+                ]
+              }
+            },
+            {
+              "mod_id": "atgm_spike_nlos_mitl",
+              "name": "Spike NLOS (MITL)",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/atgm_heli_preset.png",
+              "tier": 4,
+              "column": 3,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "stores": {
+                "options": [
+                  "长钉 NLOS (MITL) 空对地导弹"
                 ]
               }
             }
           ]
         }
       ],
-      "mod_count": 16,
+      "mod_count": 17,
       "total_research_rp": 303000,
       "total_purchase_sl": 447000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "h_34_france": {
       "vehicle": "H-34",
@@ -783,7 +812,7 @@
       "mod_count": 10,
       "total_research_rp": 114300,
       "total_purchase_sl": 212000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "iar_316b": {
       "vehicle": "IAR 316B",
@@ -914,7 +943,7 @@
       "mod_count": 7,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sa_313b_france": {
       "vehicle": "SA 313B Alouette II",
@@ -1047,7 +1076,7 @@
       "mod_count": 7,
       "total_research_rp": 268000,
       "total_purchase_sl": 418000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sa_316b": {
       "vehicle": "SA 316B Alouette III",
@@ -1145,7 +1174,7 @@
       "mod_count": 6,
       "total_research_rp": 268000,
       "total_purchase_sl": 418000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sa_341f": {
       "vehicle": "SA.341F Gazelle",
@@ -1387,7 +1416,7 @@
       "mod_count": 11,
       "total_research_rp": 288000,
       "total_purchase_sl": 431000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sa_342m": {
       "vehicle": "SA.342M Gazelle",
@@ -1565,7 +1594,7 @@
       "mod_count": 10,
       "total_research_rp": 296000,
       "total_purchase_sl": 435000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "tiger_hac_france": {
       "vehicle": "EC-665 Tiger HAC",
@@ -1785,7 +1814,7 @@
       "mod_count": 12,
       "total_research_rp": 303000,
       "total_purchase_sl": 445000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "tiger_had_block2_france": {
       "vehicle": "Tiger HAD Block 2",
@@ -2060,7 +2089,7 @@
               "ge_cost": 390,
               "stores": {
                 "options": [
-                  "长钉 ER 反坦克导弹"
+                  "长钉 ER 空对地导弹"
                 ]
               }
             },
@@ -2109,17 +2138,36 @@
               "ge_cost": 870,
               "stores": {
                 "options": [
-                  "长钉 ER 反坦克导弹"
+                  "长钉 ER 空对地导弹"
+                ]
+              }
+            },
+            {
+              "mod_id": "atgm_spike_x4_mitl",
+              "name": "Spike ER /4 (MITL)",
+              "name_zh": "Spike ER /4 (MITL)",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/atgm_heli_preset.png",
+              "tier": 4,
+              "research_display": "25,000",
+              "research_rp": 25000,
+              "purchase_display": "37,000",
+              "purchase_sl": 37000,
+              "ge_display": "or 690",
+              "ge_cost": 690,
+              "column": 3,
+              "stores": {
+                "options": [
+                  "长钉 ER (MITL) 空对地导弹"
                 ]
               }
             }
           ]
         }
       ],
-      "mod_count": 17,
-      "total_research_rp": 302000,
-      "total_purchase_sl": 447000,
-      "game_version": "2.60.0.29"
+      "mod_count": 18,
+      "total_research_rp": 327000,
+      "total_purchase_sl": 484000,
+      "game_version": "2.63.0.9"
     },
     "tiger_had_france": {
       "vehicle": "EC-665 Tiger HAD",
@@ -2358,7 +2406,7 @@
               "ge_cost": 430,
               "stores": {
                 "options": [
-                  "HOT-3 反坦克导弹"
+                  "HOT-3 空对地导弹"
                 ]
               }
             },
@@ -2453,7 +2501,7 @@
       "mod_count": 17,
       "total_research_rp": 302000,
       "total_purchase_sl": 444000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "tiger_hap_france": {
       "vehicle": "EC-665 Tiger HAP",
@@ -2692,7 +2740,7 @@
               "ge_cost": null,
               "stores": {
                 "options": [
-                  "HOT-3 反坦克导弹"
+                  "HOT-3 空对地导弹"
                 ]
               }
             },
@@ -2751,7 +2799,7 @@
       "mod_count": 15,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     }
   }
 }

@@ -263,6 +263,38 @@ def split_mount_nodes(doc, directory, uid):
     doc["scenes"][0]["nodes"] = list(range(len(groups)))
 
 
+def texcoord_flags(doc, binary, painted):
+    """How finely gltfpack keeps the texture coordinates.
+
+    It spreads its steps over all repeats of a material's texture. With the usual 12 bits a texture that runs over sixteen
+    repeats is off by one to two centimetres on the vehicle, which shows in exported skins (/paint/). Each repeat gets 4096
+    steps here. Painted parts also keep the second coordinates, those of the camouflage, where no occlusion map uses them.
+    """
+    widest, loose, spans = 1.0, False, {}
+    data = np.memmap(binary, dtype=np.uint8, mode="r")
+    for prim in (v for mesh in doc["meshes"] for v in mesh["primitives"]):
+        if prim["material"] not in painted:
+            continue
+        if "occlusionTexture" not in doc["materials"][prim["material"]]:
+            loose = loose or "TEXCOORD_1" in prim["attributes"]
+        for name in ("TEXCOORD_0", "TEXCOORD_1"):
+            if name not in prim["attributes"]:
+                continue
+            accessor = doc["accessors"][prim["attributes"][name]]
+            view = doc["bufferViews"][accessor["bufferView"]]
+            if accessor["componentType"] != 5126 or view.get("byteStride", 8) != 8:
+                raise ValueError("Unexpected texture coordinates")
+            start = view.get("byteOffset", 0) + accessor.get("byteOffset", 0)
+            uv = data[start : start + accessor["count"] * 8].view(np.float32).reshape(-1, 2)
+            spans.setdefault(prim["material"], []).append((uv.min(0), uv.max(0)))
+    for ranges in spans.values():
+        low = np.min([v[0] for v in ranges], 0)
+        high = np.max([v[1] for v in ranges], 0)
+        widest = max(widest, float((high - low).max()))
+    bits = min(16, 12 + int(np.ceil(np.log2(widest / 1.05)))) if widest > 1.05 else 12
+    return [*(["-vt", str(bits)] if bits > 12 else []), *(["-kv"] if loose else [])]
+
+
 def variant(uid):
     u = units[uid]
     model = u["model"]
@@ -330,6 +362,11 @@ def variant(uid):
             "-km",
             "-vp",
             "16",
+            *(
+                []
+                if job.get("aircraft")
+                else texcoord_flags(g, dire / (model + ".bin"), {i for i, v in plans[uid].items() if "tile" in v})
+            ),
         ],
         check=True,
         capture_output=True,

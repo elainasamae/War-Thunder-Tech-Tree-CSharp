@@ -14,6 +14,13 @@
 
 `wt-site.service` 在 `127.0.0.1:3108` 运行独立 API，复用原有回放与权限校验代码；账号接口由本机 `wt-accounts` 提供。配置 `/etc/wt-site.env` 仅 root 可读，含官方回放登录态。数据库只监听本机，不公开给浏览器。账号会话 Cookie 绑定当前访问主机，第一次打开新入口需要重新登录；用户数据和原密码保持有效。
 
+正式站账户入口使用以下配置。Nginx 需保留请求的 `Host`。每个入口只接受从自身页面提交的账户操作，登录状态按主机隔离。`www.wtwiki.pw` 继续跳转至 `wtwiki.pw`。
+
+```ini
+PUBLIC_ORIGIN=https://wtwikiapp.com
+PUBLIC_ORIGIN_ALIASES=https://www.wtwikiapp.com,https://wtwiki.pw,https://wtwiki.loc.cc
+```
+
 构建：`npm run build` 和 `npm run build:self-host`。第二项生成 `artifacts/self-host/server.mjs`，部署时复制到账号服务目录并使用其 MySQL 依赖；Node 输出不打包到 Sites 中。运行账号保持现有 SELECT、INSERT、UPDATE、DELETE 权限，建表迁移使用维护账号。
 
 回放授权持久文件位于 `/var/lib/wt-site/replay-session.json`，部署前创建 wtaccounts 属主的 0700 目录，服务通过 `ReadWritePaths=/var/lib/wt-site` 获得该目录写入权限。每个发布版本复用此路径，禁止复制到网站根目录。固定 admin 在账户页验证/更新专用账号授权，见 [回放说明](REPLAYS.md)。

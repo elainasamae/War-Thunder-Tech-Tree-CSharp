@@ -13,7 +13,7 @@
     "premium_vehicle_count": 3,
     "group_count": 1,
     "total_research_rp": 2450000,
-    "total_purchase_sl": 7486540,
+    "total_purchase_sl": 7470000,
     "missing_research_count": 0
   },
   "groups": {
@@ -157,7 +157,8 @@
         "name_zh": "通用直升机",
         "icon": "bomber",
         "color": "#9bf266"
-      }
+      },
+      "purchase_ge": 8560
     },
     {
       "rank": "VI",
@@ -250,8 +251,8 @@
       "battle_rating_rb": "10.7",
       "battle_rating_sb": "10.3",
       "tree_order": 7,
-      "purchase_display": "7,270",
-      "purchase_sl": 7270,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_attack_helicopter",
@@ -259,7 +260,8 @@
         "name_zh": "攻击直升机",
         "icon": "assault",
         "color": "#f2f266"
-      }
+      },
+      "purchase_ge": 7270
     },
     {
       "rank": "VII",
@@ -283,8 +285,8 @@
       "research_rp": 400000,
       "purchase_display": "1,020,000",
       "purchase_sl": 1020000,
-      "battle_rating_ab": "11.3",
-      "battle_rating_rb": "11.3",
+      "battle_rating_ab": "10.7",
+      "battle_rating_rb": "10.7",
       "battle_rating_sb": "10.7",
       "fetch_status": "OK",
       "classification": {
@@ -293,6 +295,19 @@
         "name_zh": "攻击直升机",
         "icon": "assault",
         "color": "#f2f266"
+      },
+      "dynamic_battle_rating": {
+        "base_ranks": {
+          "ab": 29,
+          "rb": 29,
+          "sb": 29,
+          "trb": 29,
+          "tsb": 29
+        },
+        "modifications": {
+          "ah_1_AGM_114_8": 2,
+          "ah_1_AGM_114_16": 2
+        }
       }
     },
     {
@@ -317,9 +332,9 @@
       "research_rp": 200000,
       "purchase_display": "1,030,000",
       "purchase_sl": 1030000,
-      "battle_rating_ab": "13.0",
-      "battle_rating_rb": "13.0",
-      "battle_rating_sb": "11.7",
+      "battle_rating_ab": "10.7",
+      "battle_rating_rb": "10.7",
+      "battle_rating_sb": "10.7",
       "fetch_status": "OK",
       "classification": {
         "code": "type_attack_helicopter",
@@ -327,6 +342,18 @@
         "name_zh": "攻击直升机",
         "icon": "assault",
         "color": "#f2f266"
+      },
+      "dynamic_battle_rating": {
+        "base_ranks": {
+          "ab": 29,
+          "rb": 29,
+          "sb": 29,
+          "trb": 29,
+          "tsb": 29
+        },
+        "modifications": {
+          "tiger_trigat_lr": 7
+        }
       }
     },
     {
@@ -361,6 +388,18 @@
         "name_zh": "攻击直升机",
         "icon": "assault",
         "color": "#f2f266"
+      },
+      "dynamic_battle_rating": {
+        "base_ranks": {
+          "ab": 37,
+          "rb": 37,
+          "sb": 30,
+          "trb": 37,
+          "tsb": 30
+        },
+        "modifications": {
+          "atgm_spike_nlos_mitl": 1
+        }
       }
     },
     {
@@ -395,6 +434,18 @@
         "name_zh": "攻击直升机",
         "icon": "assault",
         "color": "#f2f266"
+      },
+      "dynamic_battle_rating": {
+        "base_ranks": {
+          "ab": 36,
+          "rb": 36,
+          "sb": 32,
+          "trb": 36,
+          "tsb": 32
+        },
+        "modifications": {
+          "atgm_spike_x4_mitl": 2
+        }
       }
     },
     {
@@ -420,8 +471,8 @@
       "battle_rating_rb": "11.7",
       "battle_rating_sb": "10.7",
       "tree_order": 12,
-      "purchase_display": "9,270",
-      "purchase_sl": 9270,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_attack_helicopter",
@@ -429,10 +480,20 @@
         "name_zh": "攻击直升机",
         "icon": "assault",
         "color": "#f2f266"
-      }
+      },
+      "purchase_ge": 9270
     }
   ],
-  "game_data_version": "2.60.0.29",
+  "game_data_version": "2.63.0.9",
   "game_data_source": "War Thunder shop.blkx / wpcost.blkx",
-  "game_data_synced_at": "2026-11-04T12:08:03.072Z"
+  "game_data_synced_at": "2026-12-16T11:49:58.671Z",
+  "unlock_requirements": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 1
+  },
+  "game_data_commit": "e8095d192105e324aa3a89bfed62359e76f01316"
 }

@@ -131,10 +131,11 @@ export function parseAircraftPage(html) {
         out.max_speed_altitude = number(next.header);
       }
     } else if (line.header === 'Flap Speed Limit (IAS)') {
-      const next = all[i + 1];
-      // Which flaps the values are for: "L / T / C" (landing, take-off, combat), or fewer.
-      if (next?.value) {
-        out.flap_speed_limit = strip(next.value);
+      // One kind of flaps: the value is on the line itself (the next one is the gear's). Else it is on the subline,
+      // and the line says which flaps the values are for: "L / T / C" (landing, take-off, combat), or fewer.
+      const limit = line.value ?? (all[i + 1]?.kind === 'subline' ? all[i + 1].value : null);
+      if (limit) {
+        out.flap_speed_limit = strip(limit);
         if (line.info) out.flap_speed_positions = line.info.split('/').map((s) => s.trim());
       }
     } else if (keys[line.header] && line.value != null) {

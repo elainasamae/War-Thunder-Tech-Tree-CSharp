@@ -13,7 +13,7 @@
     "premium_vehicle_count": 3,
     "group_count": 0,
     "total_research_rp": 2570000,
-    "total_purchase_sl": 7368730,
+    "total_purchase_sl": 7360000,
     "missing_research_count": 0
   },
   "groups": {},
@@ -152,7 +152,8 @@
         "name_zh": "通用直升机",
         "icon": "bomber",
         "color": "#9bf266"
-      }
+      },
+      "purchase_ge": 8560
     },
     {
       "rank": "VI",
@@ -313,8 +314,8 @@
       "battle_rating_rb": "10.0",
       "battle_rating_sb": "9.7",
       "tree_order": 9,
-      "purchase_display": "8,730",
-      "purchase_sl": 8730,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_attack_helicopter",
@@ -322,7 +323,8 @@
         "name_zh": "攻击直升机",
         "icon": "assault",
         "color": "#f2f266"
-      }
+      },
+      "purchase_ge": 8730
     },
     {
       "rank": "VII",
@@ -356,6 +358,18 @@
         "name_zh": "攻击直升机",
         "icon": "assault",
         "color": "#f2f266"
+      },
+      "dynamic_battle_rating": {
+        "base_ranks": {
+          "ab": 29,
+          "rb": 29,
+          "sb": 28,
+          "trb": 29,
+          "tsb": 28
+        },
+        "modifications": {
+          "tiger_atgw3": 7
+        }
       }
     },
     {
@@ -390,7 +404,8 @@
         "name_zh": "攻击直升机",
         "icon": "assault",
         "color": "#f2f266"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "VII",
@@ -416,7 +431,7 @@
       "battle_rating_ab": "13.0",
       "battle_rating_rb": "13.0",
       "battle_rating_sb": "12.7",
-      "fetch_status": "Game data; official Wiki tree not yet updated",
+      "fetch_status": "OK",
       "tree_order": 12,
       "classification": {
         "code": "type_utility_helicopter",
@@ -424,10 +439,31 @@
         "name_zh": "通用直升机",
         "icon": "bomber",
         "color": "#9bf266"
+      },
+      "dynamic_battle_rating": {
+        "base_ranks": {
+          "ab": 36,
+          "rb": 36,
+          "sb": 35,
+          "trb": 36,
+          "tsb": 35
+        },
+        "modifications": {
+          "atgm_spike_x4_mitl": 2
+        }
       }
     }
   ],
-  "game_data_version": "2.60.0.29",
+  "game_data_version": "2.63.0.9",
   "game_data_source": "War Thunder shop.blkx / wpcost.blkx",
-  "game_data_synced_at": "2026-11-04T12:08:03.072Z"
+  "game_data_synced_at": "2026-12-16T11:49:58.671Z",
+  "unlock_requirements": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 1
+  },
+  "game_data_commit": "e8095d192105e324aa3a89bfed62359e76f01316"
 }

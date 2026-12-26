@@ -1,5 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { bandText } from './radar-bands.mjs';
+import { upgradedSensors } from './update-auxiliary-equipment.mjs';
 export const list = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
 const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 const bool = (v) => (typeof v === 'boolean' ? v : null);
@@ -16,12 +18,42 @@ const sourceAt = (source, pointer) => source;
 const optical = (name, t) =>
   /irst|infrared|optical|laser|television|^tv$/i.test(name) ||
   ['infraRed', 'optic', 'optical', 'radarIntercept'].includes(t?.visibilityType);
+/**
+ * An infrared or television tracker (Auto tracker): every transceiver receives light only. It is no radar.
+ * The game names the kind targetSignatureType (visibilityType in older files).
+ */
+export const isOpticalTracker = (sensor) => {
+  const transceivers = Object.values(sensor?.transivers ?? {});
+  return transceivers.length > 0 && transceivers.every((t) => /^(infraRed|optic(al)?)$/.test(t?.targetSignatureType ?? t?.visibilityType ?? ''));
+};
+/** The targeting pods' tracker: the page shows it on a card of its own, by this path. */
+const TARGETING_POD_TRACKER = 'gamedata/sensors/ir_tracker_tgp.blkx';
 function walk(value, visit, pointer = '') {
   if (!value || typeof value !== 'object') return;
   for (const [k, v] of Object.entries(value)) {
     visit(k, v, `${pointer}/${k}`);
     walk(v, visit, `${pointer}/${k}`);
   }
+}
+export function parseEsm(d) {
+  const rx = d?.transivers?.common;
+  if (d?.type !== 'radar' || rx?.targetSignatureType !== 'radarIntercept' || rx.active !== false) return null;
+  const signal = d.signals?.search;
+  const scans = Object.values(d.scanPatternSets?.search ?? {}).flatMap(key => {
+    const p = d.scanPatterns?.[key];
+    if (!p?.azimuthLimits || !p.elevationLimits) return [];
+    return [{ key, horizontal: p.azimuthLimits, vertical: p.elevationLimits, period: num(p.period) }];
+  });
+  const limits = new Set();
+  walk(d.fsms, (key, value) => {
+    if (key === 'updateTargetOfInterest' && Number.isInteger(value?.limit)) limits.add(value.limit);
+  });
+  return {
+    name: d.name, bands: bandText(list(rx.band)), range: num(rx.receiver?.range),
+    maximum: num(rx.receiver?.rangeMax), scales: Object.values(d.scopeRangeSets?.search ?? {}).filter(Number.isFinite),
+    targetLimit: limits.size === 1 ? [...limits][0] : null, targets: targets(signal),
+    ranging: bool(signal?.rangeFinder), iff: bool(signal?.friendFoeId), scans,
+  };
 }
 export function parseRadar(d, { sensorPath = '', source = '' } = {}) {
   if (d?.type !== 'radar') return null;
@@ -190,6 +222,11 @@ export function parseRadar(d, { sensorPath = '', source = '' } = {}) {
           )
             counts.push(v.limit);
         });
+      // Raid assessment mode counts its targets in its own state machine (AN/APG-63 PSP: 4).
+      if (!counts.length && /\bRAM\b/.test(name))
+        walk(fsm.transitions, (k, v) => {
+          if (k === 'updateTargetOfInterest' && num(v?.limit) !== null) counts.push(v.limit);
+        });
       const tws =
         scans.some((p) => patterns[p.id]?.tws === true) ||
         active.includes('tws') ||
@@ -269,7 +306,9 @@ export function parseRadar(d, { sensorPath = '', source = '' } = {}) {
         ? false
         : null;
   const counts = distinct.map((m) => m.trackingTargetsMax).filter((x) => x !== null);
+  const esm = parseEsm(d);
   return {
+    ...(esm ? { esm } : {}),
     model: d.name || null,
     sensorPath,
     source,
@@ -409,6 +448,10 @@ export async function generateRadarDetails(options = {}) {
               if (existing) existing.configurations.push(mod);
               else sensorRefs.set(ref.blk, { ...ref, configurations: [mod] });
             }
+          // Fully upgraded aircraft: a stock radar that a modification replaces is left out (Mirage 2000-5EG
+          // Mk.2 of Greece: RDY-2 instead of RDY).
+          const upgraded = new Set(upgradedSensors(doc).map((s) => s.blk.toLowerCase()));
+          for (const blk of [...sensorRefs.keys()]) if (!upgraded.has(blk.toLowerCase())) sensorRefs.delete(blk);
           walk(doc.WeaponSlots, (key, v, pointer) => {
             if (key !== 'sensors') return;
             for (const ref of list(v?.sensor)) {
@@ -424,6 +467,7 @@ export async function generateRadarDetails(options = {}) {
             const sensorPath = s.blk.toLowerCase().replace(/\.blk$/, '.blkx');
             sensorPaths.add(sensorPath);
             const sensor = await get('aces.vromfs.bin_u/' + sensorPath);
+            if (sensorPath !== TARGETING_POD_TRACKER && isOpticalTracker(sensor)) continue;
             const radar = parseRadar(sensor, {
               sensorPath,
               source: `https://github.com/${repo}/blob/${commit}/aces.vromfs.bin_u/${sensorPath}`,

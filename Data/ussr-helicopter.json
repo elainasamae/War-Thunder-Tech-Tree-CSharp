@@ -152,7 +152,8 @@
         "name_zh": "攻击直升机",
         "icon": "assault",
         "color": "#f2f266"
-      }
+      },
+      "purchase_ge": 8560
     },
     {
       "rank": "VI",
@@ -356,7 +357,8 @@
         "name_zh": "攻击直升机",
         "icon": "assault",
         "color": "#f2f266"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "VII",
@@ -492,6 +494,18 @@
         "name_zh": "攻击直升机",
         "icon": "assault",
         "color": "#f2f266"
+      },
+      "dynamic_battle_rating": {
+        "base_ranks": {
+          "ab": 37,
+          "rb": 37,
+          "sb": 30,
+          "trb": 37,
+          "tsb": 30
+        },
+        "modifications": {
+          "su_lmur_mitl": 1
+        }
       }
     },
     {
@@ -513,9 +527,9 @@
       "url": "https://wiki.warthunder.com/unit/mi_35p",
       "research_display": "0",
       "research_rp": 0,
-      "battle_rating_ab": "11.0",
-      "battle_rating_rb": "11.0",
-      "battle_rating_sb": "10.3",
+      "battle_rating_ab": "11.3",
+      "battle_rating_rb": "11.3",
+      "battle_rating_sb": "11.3",
       "tree_order": 15,
       "purchase_display": "1,080,000",
       "purchase_sl": 1080000,
@@ -527,10 +541,31 @@
         "icon": "assault",
         "color": "#f2f266"
       },
-      "squadron_research_rp": 540000
+      "squadron_research_rp": 540000,
+      "dynamic_battle_rating": {
+        "base_ranks": {
+          "ab": 31,
+          "rb": 31,
+          "sb": 31,
+          "trb": 31,
+          "tsb": 31
+        },
+        "modifications": {
+          "ka_9K121": 2
+        }
+      }
     }
   ],
-  "game_data_version": "2.60.0.29",
+  "game_data_version": "2.63.0.9",
   "game_data_source": "War Thunder shop.blkx / wpcost.blkx",
-  "game_data_synced_at": "2026-11-04T12:08:03.072Z"
+  "game_data_synced_at": "2026-12-16T11:49:58.671Z",
+  "unlock_requirements": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 1
+  },
+  "game_data_commit": "e8095d192105e324aa3a89bfed62359e76f01316"
 }

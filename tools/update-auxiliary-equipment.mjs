@@ -1,8 +1,8 @@
 // Auxiliary equipment of every tree vehicle (Data/vehicle-auxiliary-equipment.json, the 辅助设备 tab)
 // from the game files of the datamine snapshot: the tank and flight models (with the effects of
 // their modifications, as a fully upgraded vehicle has them) and the sensor files they refer to.
-//   Ground: gun stabilizer, laser rangefinder, smoke grenade launchers, engine smoke (ESS), the
-//   commander's override, active protection, laser warning, and the gunner's and commander's
+//   Ground: gun stabilizer, laser or optical rangefinder, smoke grenade launchers, engine smoke (ESS), the
+//   commander's override, active protection, laser warning, radars, and the gunner's and commander's
 //   thermal imagers.
 //   Aircraft and helicopters: countermeasures and their dispensers, warning receivers (RWR with the
 //   game's name for it, MAWS, LWS), IRCM / DIRCM, radar and optical detection, fire-control radar,
@@ -12,7 +12,7 @@
 //   node tools/update-auxiliary-equipment.mjs        (snapshot: Data/datamine/vehicles/index.json)
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
-import { countermeasures } from './update-countermeasure-calibers.mjs';
+import { countermeasures, fixedWeapons } from './update-countermeasure-calibers.mjs';
 import { TREE_FILES } from './update-tech-trees.mjs';
 import { bandText } from './radar-bands.mjs';
 
@@ -20,6 +20,25 @@ const list = (x) => (x == null ? [] : Array.isArray(x) ? x : [x]);
 /** The model and the effects of each of its modifications: what a fully upgraded vehicle carries. */
 const layers = (model) => [model, ...Object.values(model.modifications ?? {}).map((m) => m?.effects ?? {})];
 const real = (weapon) => !/dummy_weapon/i.test(weapon.blk ?? '');
+/**
+ * The sensors of the fully upgraded vehicle. A modification that changes them states the whole new list,
+ * kept items included, so its list replaces the stock one (AH-64E of Britain: AN/APR-39A(V)4 and
+ * AN/AVR-2B(V) instead of the stock Sky Guardian 200 and S1223).
+ */
+export function upgradedSensors(model) {
+  const [stock, ...upgrades] = layers(model).map((layer) => list(layer.sensors?.sensor).filter((s) => s?.blk));
+  const merged = new Map(upgrades.flat().map((s) => [s.blk.toLowerCase(), s]));
+  return merged.size ? [...merged.values()] : stock;
+}
+/** The model with those sensors in place of the stock list and the modifications' own lists. */
+export function withUpgradedSensors(model) {
+  const modifications = Object.fromEntries(Object.entries(model.modifications ?? {}).map(([name, mod]) => {
+    if (!mod?.effects?.sensors) return [name, mod];
+    const { sensors: _, ...effects } = mod.effects;
+    return [name, { ...mod, effects }];
+  }));
+  return { ...model, sensors: { ...(model.sensors ?? {}), sensor: upgradedSensors(model) }, modifications };
+}
 
 // Thermal imagers by resolution, as the game's generations go.
 const THERMAL = {
@@ -37,6 +56,39 @@ function thermal(station, label, sight) {
   return [{ station, label, quality, generation, resolution }];
 }
 
+/**
+ * The radars of a ground vehicle (air defence mostly): name, nominal range and where it scans. Optical
+ * trackers are no radars; a second file of the same radar is the one its AI gunner uses.
+ */
+export function groundRadars(sensors) {
+  const found = new Map();
+  for (const s of sensors) {
+    if (s.type !== 'radar') continue;
+    const range = Math.max(0, ...Object.entries(s.transivers ?? { radar: s.transiver })
+      .filter(([name, t]) => !/irst/i.test(name) && !/^(infraRed|optic|radarIntercept)/.test(t?.targetSignatureType ?? t?.visibilityType ?? ''))
+      .map(([, t]) => t?.range ?? 0));
+    if (!range || range <= (found.get(s.name)?.range ?? 0)) continue;
+    // A key given twice in a game file is a list of pairs.
+    const limits = (key) => Object.entries(s.scanPatterns ?? {}).filter(([name]) => !/irst|tv|laser/i.test(name))
+      .map(([, p]) => (Array.isArray(p?.[key]?.[0]) ? p[key].at(-1) : p?.[key])).filter((v) => Array.isArray(v) && v.every(Number.isFinite));
+    const span = (list) => (list.length ? [Math.min(...list.map((v) => v[0])), Math.max(...list.map((v) => v[1]))] : null);
+    found.set(s.name, { range, azimuth: span(limits('azimuthLimits')), elevation: span(limits('elevationLimits')) });
+  }
+  return [...found].map(([name, r]) => ({
+    name: name ?? '',
+    rows: [
+      ['最大探测距离', km(r.range)],
+      ...(r.azimuth && r.elevation ? [['覆盖范围', scanText(r.azimuth, r.elevation)]] : []),
+    ],
+  }));
+}
+const signedDegrees = (n) => (n > 0 ? `+${decimal(n)}` : decimal(n));
+const scanText = ([left, right], [low, high]) => [
+  right - left >= 360 ? '水平 360°' : `水平 ${decimal(right - left)}°${left === -right && right <= 90 ? '（前方）' : ''}`,
+  // A search radar with one fixed bar has no elevation range of its own (Gepard TA: 8.5°).
+  low === high ? null : low === -high ? `俯仰 ±${decimal(high)}°` : `俯仰 ${signedDegrees(low)}° ～ ${signedDegrees(high)}°`,
+].filter(Boolean).join('，');
+
 /** The equipment of a tank model. */
 export function groundEquipment(model, sensor = () => null) {
   const all = layers(model);
@@ -46,23 +98,27 @@ export function groundEquipment(model, sensor = () => null) {
   let stabilizers = weapons.filter((w) => w.trigger === 'gunner0' && real(w)).map((w) => w.gunStabilizer).filter(Boolean);
   if (!stabilizers.length) stabilizers = weapons.filter(real).map((w) => w.gunStabilizer).filter(Boolean);
   const stabilizer = stabilizers.some((s) => s.hasHorizontal && s.hasVertical) ? '双向稳定器' : stabilizers.some((s) => s.hasHorizontal || s.hasVertical) ? '单向稳定器' : null;
-  // Each kind of smoke grenade launcher once, the largest load first.
-  const smoke = new Map();
-  for (const w of weapons.filter((w) => w.triggerGroup === 'smoke')) {
-    const key = JSON.stringify([w.blk, w.salvo, w.bullets]);
-    if (!smoke.has(key)) smoke.set(key, { perSalvo: w.salvo ?? 1, total: w.bullets ?? 0 });
-  }
-  const launchers = [...smoke.values()].sort((a, b) => b.total - a.total);
+  // The smoke grenade launchers, the largest load first. A modification repeats the whole weapon list, so
+  // its launchers replace the stock ones (M1A2 SEP V2: 4/30 instead of 4/12), and two equal ones are two.
+  const [stockSmoke, ...upgradedSmoke] = all.map((l) => list(l.commonWeapons?.Weapon).filter((w) => w.triggerGroup === 'smoke')
+    .map((w) => ({ perSalvo: w.salvo ?? 1, total: w.bullets ?? 0 })));
+  const load = (set) => set.reduce((sum, launcher) => sum + launcher.total, 0);
+  const fullest = upgradedSmoke.reduce((best, set) => (load(set) > load(best) ? set : best), []);
+  const launchers = [...(fullest.length ? fullest : stockSmoke)].sort((a, b) => b.total - a.total);
   const sensors = all.flatMap((l) => list(l.sensors?.sensor)).map((s) => s.blk ?? '');
   // The sensor files themselves (modifications included: a fully upgraded vehicle).
-  const files = sensorFiles(model).map(sensor).filter(Boolean);
+  const files = sensorFiles(withUpgradedSensors(model)).map(sensor).filter(Boolean);
   const laserWarning = specsOf(files, 'lws');
+  const radars = groundRadars(files);
+  // The modification's own effect decides: the Leopard 2 (PT-14)'s "stereo rangefinder" is a laser one.
+  const laser = mods.some((m) => /laser_rangefinder/i.test(m)) || all.some((l) => l.isLaser === true);
   const nightVision = Object.assign({}, ...all.map((l) => l.nightVision ?? {}));
   return {
     platform: 'ground',
     equipment: [
       { id: 'stabilizer', label: stabilizer ?? '火炮稳定器', present: !!stabilizer },
-      { id: 'laser-rangefinder', label: '激光测距仪', present: mods.some((m) => /laser_rangefinder/i.test(m)) },
+      { id: 'laser-rangefinder', label: '激光测距仪', present: laser },
+      ...(!laser && all.some((l) => l.rangefinderMounted === true) ? [{ id: 'optical-rangefinder', label: '光学测距仪', present: true }] : []),
       ...(launchers.length
         ? launchers.map((quantity, i) => ({ id: i ? `smoke-grenades-${i + 1}` : 'smoke-grenades', label: i ? `烟雾弹 ${i + 1}` : '烟雾弹', present: true, quantity }))
         : [{ id: 'smoke-grenades', label: '烟雾弹', present: false }]),
@@ -75,20 +131,21 @@ export function groundEquipment(model, sensor = () => null) {
         present: mods.some((m) => /lws/i.test(m)) || sensors.some((b) => /lws|ralm|lwr/i.test(b)) || files.some((f) => f.type === 'lws'),
         ...(laserWarning.length ? { specs: laserWarning } : {}),
       },
+      ...(radars.length ? [{ id: 'radar', label: '雷达', present: true, specs: radars }] : []),
     ],
     thermal_imaging: [...thermal('gunner', '炮长', nightVision.gunnerThermal), ...thermal('commander', '车长', nightVision.commanderViewThermal)],
   };
 }
 
 const isCountermeasure = (blk = '') => /rocketGuns\/countermeasure/i.test(blk);
+/** Launchers of chaff only (older aircraft and the AH-1F / AH-1S), told apart by the game's launcher files. */
+const chaffOnly = (model) => {
+  const files = [...new Set([...JSON.stringify(model).matchAll(/rocketGuns\/(countermeasure[^"]*)"/gi)].map((m) => m[1]))];
+  return files.length > 0 && files.every((file) => /chaff_only|only_chaff/i.test(file));
+};
 /** "4×120": built-in launchers of one size; else the total cartridges, pods included ("共 192"). */
 function dispensers(model) {
-  const loads = list(model.commonWeapons?.Weapon).filter((w) => isCountermeasure(w.blk)).map((w) => w.bullets ?? 0);
-  for (const slot of list(model.WeaponSlots?.WeaponSlot)) {
-    const presets = list(slot.WeaponPreset);
-    if (presets.length && presets.every((p) => list(p.Weapon).some((w) => isCountermeasure(w.blk))))
-      loads.push(...list(presets[0].Weapon).filter((w) => isCountermeasure(w.blk)).map((w) => w.bullets ?? 0));
-  }
+  const loads = fixedWeapons(model).filter((w) => isCountermeasure(w.blk)).map((w) => w.bullets ?? 0);
   const counts = countermeasures(model);
   if (!counts) return null;
   const optional = counts.optional.large + counts.optional.small;
@@ -116,7 +173,7 @@ const sharpest = (...sights) =>
   sights.filter((s) => s?.resolution).sort((a, b) => b.resolution[0] * b.resolution[1] - a.resolution[0] * a.resolution[1])[0];
 
 const AIR_ORDER = [
-  'countermeasures', 'missile-approach-warning', 'ircm', 'dircm', 'ldircm', 'ircm-unknown', 'radar-optical-detection', 'fire-control-radar',
+  'countermeasures', 'missile-approach-warning', 'distributed-aperture-system', 'ircm', 'dircm', 'ldircm', 'ircm-unknown', 'radar-optical-detection', 'fire-control-radar',
   'radar-warning-receiver', 'laser-warning-system', 'ballistic-computer', 'helmet-designator', 'night-vision',
   'thermal-imager', 'voice-warning-system', 'laser-designator', 'countermeasure-dispenser',
 ];
@@ -229,6 +286,30 @@ export function sensorSpecs(sensor) {
   return rows;
 }
 /** Each differently named sensor of a type once, with its details. */
+// World markers distinguish DAS from ordinary MLWS. displayDistance sets the
+// marker cutoff, while targetRangeFinder controls the target range readout.
+export function distributedApertureSpecs(sensors) {
+  const specs = new Map();
+  for (const s of sensors) {
+    if (s.type !== 'mlws' || setting(s.showWorldMarkers) !== true) continue;
+    const supported = flag => setting(flag) === true ? '支持' : '不支持';
+    const distance = metres => Number.isFinite(metres) && metres > 0 ? km(metres) : '未标明';
+    const limit = setting(s.targetsMax);
+    const rows = [
+      ['导弹识别', '支持'],
+      ['飞机识别', supported(s.aircraftAsTarget)],
+      ['敌我识别', supported(s.friendFoeId)],
+      ['目标距离显示', supported(s.targetRangeFinder)],
+      ['探测距离', distance(setting(s.range))],
+      ['标记显示距离', distance(setting(s.displayDistance))],
+      ['最大同时跟踪目标数', Number.isSafeInteger(limit) && limit > 0 ? `${limit} 个` : '未标明'],
+    ];
+    const name = s.name === 'MLWS' ? '' : s.name ?? '';
+    specs.set(JSON.stringify([name, rows]), { name, rows });
+  }
+  return [...specs.values()];
+}
+
 const specsOf = (sensors, type) => {
   const seen = new Set();
   return sensors
@@ -451,7 +532,8 @@ export function aircraftEquipment(model, sensor, platform, countermeasure = () =
   const all = layers(model);
   // Sensors and countermeasure systems anywhere in the model: its own, its modifications', and those
   // of pods and pylons in its weapon slots.
-  const sensors = sensorFiles(model).map(sensor).filter(Boolean);
+  // A fully upgraded aircraft: a modification's sensor list replaces the stock one.
+  const sensors = sensorFiles(withUpgradedSensors(model)).map(sensor).filter(Boolean);
   const names = (type, test = () => true) => [...new Set(sensors.filter((s) => s.type === type && test(s)).map((s) => s.name).filter(Boolean))];
   const optical = (s) => /infraRed|optic/i.test(JSON.stringify(s.transivers ?? {}));
   const nightVision = Object.assign({}, ...all.map((l) => l.nightVision ?? {}));
@@ -459,10 +541,13 @@ export function aircraftEquipment(model, sensor, platform, countermeasure = () =
   const found = {};
   const dispenser = dispensers(model);
   if (dispenser) {
-    found.countermeasures = '红外干扰弹/箔条';
+    const chaff = chaffOnly(model);
+    found.countermeasures = chaff ? '箔条' : '红外干扰弹/箔条';
     found['countermeasure-dispenser'] = `干扰弹投放器（${dispenser}）`;
   }
-  if (names('mlws').length) found['missile-approach-warning'] = '导弹逼近告警系统（MAWS）';
+  if (sensors.some((s) => s.type === 'mlws')) found['missile-approach-warning'] = '导弹逼近告警系统（MAWS）';
+  const das = distributedApertureSpecs(sensors);
+  if (das.length) found['distributed-aperture-system'] = '分布式孔径系统（DAS）';
   for (const item of infrared) found[item.id] = item.label;
   if (names('lds').length || sensors.some((s) => s.type === 'radar' && optical(s))) found['radar-optical-detection'] = '雷达/光电探测系统';
   // A helicopter's own radar (not an optical tracker): the Longbow's AN/APG-78.
@@ -470,7 +555,8 @@ export function aircraftEquipment(model, sensor, platform, countermeasure = () =
   if (platform === 'helicopter' && radars.length) found['fire-control-radar'] = `火控雷达（${radars.join(' / ')}）`;
   const rwr = names('rwr');
   if (rwr.length) found['radar-warning-receiver'] = `雷达告警接收机（${rwr.join(' / ')}）`;
-  if (names('lws').length) found['laser-warning-system'] = '激光告警系统（LWS）';
+  // Some of these sensor files have no name (it_ralm-101 of the A129 and T129).
+  if (sensors.some((s) => s.type === 'lws')) found['laser-warning-system'] = '激光告警系统（LWS）';
   // A ballistic computer computes impact or release points; a gyro sight alone is not one.
   const modes = ballisticModes(model);
   if (modes.some((mode) => /CC(IP|RP)/.test(mode))) found['ballistic-computer'] = '弹道计算机';
@@ -483,6 +569,7 @@ export function aircraftEquipment(model, sensor, platform, countermeasure = () =
   // Ranges, angles, bands and what the warning receivers tell, from their sensor files.
   const specs = {
     'missile-approach-warning': specsOf(sensors, 'mlws'),
+    'distributed-aperture-system': das,
     'radar-warning-receiver': specsOf(sensors, 'rwr'),
     'laser-warning-system': specsOf(sensors, 'lws'),
   };

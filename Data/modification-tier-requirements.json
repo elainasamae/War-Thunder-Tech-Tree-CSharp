@@ -1,10 +1,10 @@
 {
-  "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/66ab5b5603bceb3a0bf3594cf2c1ffd7607cc1a9/char.vromfs.bin_u/config/wpcost.blkx",
-  "revision": "66ab5b5603bceb3a0bf3594cf2c1ffd7607cc1a9",
-  "game_data_version": "2.60.0.29",
-  "generated_at": "2026-11-04T12:08:10.368Z",
-  "rule_source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/66ab5b5603bceb3a0bf3594cf2c1ffd7607cc1a9/gui.vromfs.bin_u/scripts/weaponry/modstree.nut",
-  "vehicle_count": 3266,
+  "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/e8095d192105e324aa3a89bfed62359e76f01316/char.vromfs.bin_u/config/wpcost.blkx",
+  "revision": "e8095d192105e324aa3a89bfed62359e76f01316",
+  "game_data_version": "2.63.0.9",
+  "generated_at": "2026-12-16T12:01:30.853Z",
+  "rule_source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/e8095d192105e324aa3a89bfed62359e76f01316/gui.vromfs.bin_u/scripts/weaponry/modstree.nut",
+  "vehicle_count": 3309,
   "vehicles": {
     "a_109_eoa2": {
       "game_unit_id": "a_109_eoa2",
@@ -2436,6 +2436,15 @@
         "4": 2
       }
     },
+    "cn_t_34_85_tpo_50": {
+      "game_unit_id": "cn_t_34_85_tpo_50",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 2,
+        "3": 2,
+        "4": 1
+      }
+    },
     "cn_t_34_85_zis_53_no215": {
       "game_unit_id": "cn_t_34_85_zis_53_no215",
       "required_to_unlock_next": {
@@ -2587,6 +2596,15 @@
         "2": 2,
         "3": 2,
         "4": 1
+      }
+    },
+    "cn_vn_20": {
+      "game_unit_id": "cn_vn_20",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 3,
+        "3": 3,
+        "4": 3
       }
     },
     "cn_vt_4": {
@@ -3457,7 +3475,7 @@
       "game_unit_id": "f_15c_golden_eagle",
       "required_to_unlock_next": {
         "1": 1,
-        "2": 2,
+        "2": 3,
         "3": 3,
         "4": 2
       }
@@ -3669,6 +3687,15 @@
         "4": 2
       }
     },
+    "f_16bm_indonesia": {
+      "game_unit_id": "f_16bm_indonesia",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 2
+      }
+    },
     "f_16c_block_40_barak_2": {
       "game_unit_id": "f_16c_block_40_barak_2",
       "required_to_unlock_next": {
@@ -3759,6 +3786,78 @@
         "4": 1
       }
     },
+    "f_35a": {
+      "game_unit_id": "f_35a",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 2
+      }
+    },
+    "f_35a_finland": {
+      "game_unit_id": "f_35a_finland",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 2
+      }
+    },
+    "f_35a_germany": {
+      "game_unit_id": "f_35a_germany",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 2
+      }
+    },
+    "f_35a_italy": {
+      "game_unit_id": "f_35a_italy",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 2
+      }
+    },
+    "f_35a_japan": {
+      "game_unit_id": "f_35a_japan",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 2
+      }
+    },
+    "f_35a_netherlands": {
+      "game_unit_id": "f_35a_netherlands",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 2
+      }
+    },
+    "f_35a_raaf": {
+      "game_unit_id": "f_35a_raaf",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 2
+      }
+    },
+    "f_35i_adir": {
+      "game_unit_id": "f_35i_adir",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 3,
+        "3": 3,
+        "4": 2
+      }
+    },
     "f_47n_25_re_china": {
       "game_unit_id": "f_47n_25_re_china",
       "required_to_unlock_next": {
@@ -3775,6 +3874,15 @@
         "2": 2,
         "3": 3,
         "4": 2
+      }
+    },
+    "f_4f_kws_lv_wtd61": {
+      "game_unit_id": "f_4f_kws_lv_wtd61",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 3,
+        "3": 3,
+        "4": 3
       }
     },
     "f_6c_pakistan": {
@@ -4141,9 +4249,9 @@
       "game_unit_id": "f-5e_switzerland",
       "required_to_unlock_next": {
         "1": 1,
-        "2": 2,
+        "2": 3,
         "3": 2,
-        "4": 2
+        "4": 3
       }
     },
     "f-5t_thailand": {
@@ -4942,8 +5050,8 @@
       "game_unit_id": "fa_18e_block_2",
       "required_to_unlock_next": {
         "1": 1,
-        "2": 2,
-        "3": 4,
+        "2": 3,
+        "3": 3,
         "4": 3
       }
     },
@@ -4951,8 +5059,8 @@
       "game_unit_id": "fa_18f_block_2_raaf",
       "required_to_unlock_next": {
         "1": 1,
-        "2": 2,
-        "3": 4,
+        "2": 3,
+        "3": 3,
         "4": 3
       }
     },
@@ -6018,6 +6126,15 @@
         "4": 2
       }
     },
+    "fr_destroyer_jurien_de_la_graviere_class_duchaffault": {
+      "game_unit_id": "fr_destroyer_jurien_de_la_graviere_class_duchaffault",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 3,
+        "3": 3,
+        "4": 2
+      }
+    },
     "fr_destroyer_le_fantasque_class_le_malin": {
       "game_unit_id": "fr_destroyer_le_fantasque_class_le_malin",
       "required_to_unlock_next": {
@@ -6105,7 +6222,7 @@
         "1": 1,
         "2": 3,
         "3": 2,
-        "4": 1
+        "4": 2
       }
     },
     "fr_frigate_corse_class_brestois": {
@@ -6114,7 +6231,7 @@
         "1": 1,
         "2": 2,
         "3": 2,
-        "4": 1
+        "4": 2
       }
     },
     "fr_frigate_corse_class_corse": {
@@ -6132,7 +6249,7 @@
         "1": 1,
         "2": 3,
         "3": 3,
-        "4": 2
+        "4": 3
       }
     },
     "fr_hotchkiss_h35": {
@@ -6684,6 +6801,15 @@
         "4": 2
       }
     },
+    "fr_vbci_philoctetes": {
+      "game_unit_id": "fr_vbci_philoctetes",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 3
+      }
+    },
     "fr_vbci2_mct30": {
       "game_unit_id": "fr_vbci2_mct30",
       "required_to_unlock_next": {
@@ -6852,6 +6978,15 @@
         "1": 1,
         "2": 1,
         "3": 2,
+        "4": 1
+      }
+    },
+    "fw_190a_8_mistel": {
+      "game_unit_id": "fw_190a_8_mistel",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
         "4": 1
       }
     },
@@ -7275,7 +7410,7 @@
         "1": 1,
         "2": 2,
         "3": 3,
-        "4": 2
+        "4": 3
       }
     },
     "germ_battleship_sachsen": {
@@ -7391,7 +7526,7 @@
       "required_to_unlock_next": {
         "1": 1,
         "2": 3,
-        "3": 3,
+        "3": 4,
         "4": 2
       }
     },
@@ -7599,7 +7734,7 @@
         "1": 1,
         "2": 2,
         "3": 3,
-        "4": 1
+        "4": 2
       }
     },
     "germ_embt": {
@@ -7937,6 +8072,15 @@
     },
     "germ_le_kpz_m41": {
       "game_unit_id": "germ_le_kpz_m41",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 2,
+        "3": 2,
+        "4": 3
+      }
+    },
+    "germ_leopard_1a3": {
+      "game_unit_id": "germ_leopard_1a3",
       "required_to_unlock_next": {
         "1": 1,
         "2": 2,
@@ -8382,7 +8526,7 @@
         "1": 1,
         "2": 2,
         "3": 3,
-        "4": 1
+        "4": 2
       }
     },
     "germ_pz_iv_l70": {
@@ -9267,6 +9411,42 @@
         "4": 1
       }
     },
+    "germ_sub_type_7": {
+      "game_unit_id": "germ_sub_type_7",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1
+      }
+    },
+    "germ_sub_type_7b": {
+      "game_unit_id": "germ_sub_type_7b",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1
+      }
+    },
+    "germ_sub_type_7c_41": {
+      "game_unit_id": "germ_sub_type_7c_41",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1
+      }
+    },
+    "germ_sub_type_9c_40": {
+      "game_unit_id": "germ_sub_type_9c_40",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1
+      }
+    },
     "germ_t_34_747": {
       "game_unit_id": "germ_t_34_747",
       "required_to_unlock_next": {
@@ -9341,6 +9521,15 @@
     },
     "germ_type143_bussard": {
       "game_unit_id": "germ_type143_bussard",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 3,
+        "3": 2,
+        "4": 1
+      }
+    },
+    "germ_type148_marder": {
+      "game_unit_id": "germ_type148_marder",
       "required_to_unlock_next": {
         "1": 1,
         "2": 3,
@@ -11517,6 +11706,15 @@
         "4": 2
       }
     },
+    "it_c1_ariete_hitfact_mk2": {
+      "game_unit_id": "it_c1_ariete_hitfact_mk2",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 3
+      }
+    },
     "it_c1_ariete_preserie": {
       "game_unit_id": "it_c1_ariete_preserie",
       "required_to_unlock_next": {
@@ -11559,7 +11757,7 @@
         "1": 1,
         "2": 3,
         "3": 3,
-        "4": 1
+        "4": 2
       }
     },
     "it_centauro_2": {
@@ -11730,7 +11928,7 @@
         "1": 1,
         "2": 2,
         "3": 3,
-        "4": 1
+        "4": 2
       }
     },
     "it_destroyer_comandanti_medaglie_doro": {
@@ -12808,7 +13006,7 @@
       "game_unit_id": "j_10c",
       "required_to_unlock_next": {
         "1": 1,
-        "2": 2,
+        "2": 3,
         "3": 4,
         "4": 3
       }
@@ -12840,6 +13038,15 @@
         "4": 2
       }
     },
+    "j_15": {
+      "game_unit_id": "j_15",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 2,
+        "3": 2,
+        "4": 2
+      }
+    },
     "j_15t": {
       "game_unit_id": "j_15t",
       "required_to_unlock_next": {
@@ -12865,6 +13072,15 @@
         "2": 3,
         "3": 3,
         "4": 3
+      }
+    },
+    "j_35": {
+      "game_unit_id": "j_35",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 2,
+        "3": 2,
+        "4": 2
       }
     },
     "j_7_mk2": {
@@ -13461,6 +13677,15 @@
         "4": 2
       }
     },
+    "jp_destroyer_akizuki1959": {
+      "game_unit_id": "jp_destroyer_akizuki1959",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 3,
+        "3": 3,
+        "4": 2
+      }
+    },
     "jp_destroyer_ayanami": {
       "game_unit_id": "jp_destroyer_ayanami",
       "required_to_unlock_next": {
@@ -13683,7 +13908,7 @@
         "1": 1,
         "2": 3,
         "3": 3,
-        "4": 1
+        "4": 2
       }
     },
     "jp_escort_hiburi_class_shisaka": {
@@ -13899,6 +14124,15 @@
         "1": 1,
         "2": 3,
         "3": 3,
+        "4": 2
+      }
+    },
+    "jp_mmpm": {
+      "game_unit_id": "jp_mmpm",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 2,
+        "3": 1,
         "4": 2
       }
     },
@@ -16701,6 +16935,15 @@
         "4": 2
       }
     },
+    "mig_29k_india": {
+      "game_unit_id": "mig_29k_india",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 3,
+        "3": 3,
+        "4": 2
+      }
+    },
     "mig_29kr_9_41r": {
       "game_unit_id": "mig_29kr_9_41r",
       "required_to_unlock_next": {
@@ -16716,6 +16959,15 @@
         "1": 1,
         "2": 2,
         "3": 2,
+        "4": 2
+      }
+    },
+    "mig_29m2_egypt": {
+      "game_unit_id": "mig_29m2_egypt",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 3,
+        "3": 4,
         "4": 2
       }
     },
@@ -17077,6 +17329,15 @@
         "2": 3,
         "3": 3,
         "4": 3
+      }
+    },
+    "mirage_2000_9ead_uae": {
+      "game_unit_id": "mirage_2000_9ead_uae",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 3,
+        "3": 2,
+        "4": 2
       }
     },
     "mirage_2000c_s4": {
@@ -17491,6 +17752,15 @@
         "2": 2,
         "3": 2,
         "4": 2
+      }
+    },
+    "p_35a": {
+      "game_unit_id": "p_35a",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 1,
+        "3": 2,
+        "4": 1
       }
     },
     "p-26a_33": {
@@ -19136,7 +19406,7 @@
       "required_to_unlock_next": {
         "1": 1,
         "2": 3,
-        "3": 3,
+        "3": 4,
         "4": 2
       }
     },
@@ -20108,7 +20378,7 @@
       "required_to_unlock_next": {
         "1": 1,
         "2": 3,
-        "3": 3,
+        "3": 4,
         "4": 3
       }
     },
@@ -20117,7 +20387,7 @@
       "required_to_unlock_next": {
         "1": 1,
         "2": 3,
-        "3": 3,
+        "3": 4,
         "4": 3
       }
     },
@@ -20146,6 +20416,15 @@
         "2": 3,
         "3": 4,
         "4": 2
+      }
+    },
+    "su_35s": {
+      "game_unit_id": "su_35s",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 3,
+        "3": 3,
+        "4": 3
       }
     },
     "su_6_single": {
@@ -22584,7 +22863,7 @@
         "1": 1,
         "2": 2,
         "3": 3,
-        "4": 1
+        "4": 2
       }
     },
     "uk_corvette_peacock": {
@@ -22612,6 +22891,15 @@
         "2": 3,
         "3": 3,
         "4": 2
+      }
+    },
+    "uk_cruiser_danae_class": {
+      "game_unit_id": "uk_cruiser_danae_class",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 3,
+        "3": 3,
+        "4": 1
       }
     },
     "uk_cruiser_dido": {
@@ -23151,7 +23439,7 @@
         "1": 1,
         "2": 3,
         "3": 3,
-        "4": 1
+        "4": 2
       }
     },
     "uk_fremantle_class": {
@@ -23169,7 +23457,7 @@
         "1": 1,
         "2": 3,
         "3": 3,
-        "4": 1
+        "4": 2
       }
     },
     "uk_frigate_river": {
@@ -23178,7 +23466,7 @@
         "1": 1,
         "2": 3,
         "3": 3,
-        "4": 2
+        "4": 3
       }
     },
     "uk_frigate_whitby": {
@@ -23528,7 +23816,7 @@
       "required_to_unlock_next": {
         "1": 1,
         "2": 2,
-        "3": 2,
+        "3": 3,
         "4": 3
       }
     },
@@ -23898,7 +24186,7 @@
         "1": 1,
         "2": 3,
         "3": 2,
-        "4": 1
+        "4": 2
       }
     },
     "us_ags_teledyne": {
@@ -24153,6 +24441,15 @@
         "4": 2
       }
     },
+    "us_cruiser_juneau_class": {
+      "game_unit_id": "us_cruiser_juneau_class",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 3,
+        "3": 3,
+        "4": 1
+      }
+    },
     "us_cruiser_new_orleans_class": {
       "game_unit_id": "us_cruiser_new_orleans_class",
       "required_to_unlock_next": {
@@ -24311,7 +24608,7 @@
       "required_to_unlock_next": {
         "1": 1,
         "2": 3,
-        "3": 3,
+        "3": 4,
         "4": 2
       }
     },
@@ -24531,6 +24828,15 @@
         "4": 1
       }
     },
+    "us_erie_class": {
+      "game_unit_id": "us_erie_class",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 2
+      }
+    },
     "us_flagstaff_pgh1": {
       "game_unit_id": "us_flagstaff_pgh1",
       "required_to_unlock_next": {
@@ -24546,7 +24852,7 @@
         "1": 1,
         "2": 3,
         "3": 2,
-        "4": 1
+        "4": 2
       }
     },
     "us_frigate_dealey": {
@@ -24555,7 +24861,7 @@
         "1": 1,
         "2": 2,
         "3": 2,
-        "4": 1
+        "4": 2
       }
     },
     "us_frigate_tacoma": {
@@ -24564,7 +24870,7 @@
         "1": 1,
         "2": 3,
         "3": 2,
-        "4": 1
+        "4": 2
       }
     },
     "us_halftrack_m13": {
@@ -24817,6 +25123,15 @@
         "2": 3,
         "3": 3,
         "4": 3
+      }
+    },
+    "us_m1134": {
+      "game_unit_id": "us_m1134",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 1,
+        "3": 2,
+        "4": 2
       }
     },
     "us_m1296_dragoon": {
@@ -25584,6 +25899,15 @@
         "4": 3
       }
     },
+    "us_mark6": {
+      "game_unit_id": "us_mark6",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 3,
+        "3": 1,
+        "4": 1
+      }
+    },
     "us_mbt_70": {
       "game_unit_id": "us_mbt_70",
       "required_to_unlock_next": {
@@ -25681,6 +26005,15 @@
         "2": 3,
         "3": 2,
         "4": 1
+      }
+    },
+    "us_pce_842_class": {
+      "game_unit_id": "us_pce_842_class",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 3,
+        "3": 2,
+        "4": 2
       }
     },
     "us_pgm_59_class": {
@@ -25816,6 +26149,42 @@
         "2": 2,
         "3": 3,
         "4": 3
+      }
+    },
+    "us_sub_cachalot": {
+      "game_unit_id": "us_sub_cachalot",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1
+      }
+    },
+    "us_sub_dolphin": {
+      "game_unit_id": "us_sub_dolphin",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1
+      }
+    },
+    "us_sub_plunger": {
+      "game_unit_id": "us_sub_plunger",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1
+      }
+    },
+    "us_sub_porpoise": {
+      "game_unit_id": "us_sub_porpoise",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1
       }
     },
     "us_t114": {
@@ -26292,7 +26661,7 @@
         "1": 1,
         "2": 2,
         "3": 3,
-        "4": 2
+        "4": 3
       }
     },
     "ussr_battlecruiser_stalingrad": {
@@ -26319,7 +26688,7 @@
         "1": 1,
         "2": 2,
         "3": 3,
-        "4": 1
+        "4": 2
       }
     },
     "ussr_battleship_imperatritsa_mariya": {
@@ -26886,7 +27255,7 @@
         "1": 1,
         "2": 2,
         "3": 3,
-        "4": 2
+        "4": 3
       }
     },
     "ussr_destroyer_pr56_blagorodny": {
@@ -26895,7 +27264,7 @@
         "1": 1,
         "2": 2,
         "3": 3,
-        "4": 2
+        "4": 3
       }
     },
     "ussr_destroyer_pr56_bravy": {
@@ -26904,7 +27273,7 @@
         "1": 1,
         "2": 2,
         "3": 3,
-        "4": 2
+        "4": 3
       }
     },
     "ussr_destroyer_pr56_spokoinyy": {
@@ -27390,7 +27759,7 @@
         "1": 1,
         "2": 2,
         "3": 2,
-        "4": 1
+        "4": 2
       }
     },
     "ussr_mpk_pr11451": {
@@ -27426,7 +27795,7 @@
         "1": 1,
         "2": 2,
         "3": 3,
-        "4": 1
+        "4": 2
       }
     },
     "ussr_object_120": {
@@ -27777,7 +28146,7 @@
         "1": 1,
         "2": 3,
         "3": 3,
-        "4": 1
+        "4": 2
       }
     },
     "ussr_smk": {
@@ -28428,6 +28797,15 @@
         "4": 3
       }
     },
+    "ussr_t_80bv_rm": {
+      "game_unit_id": "ussr_t_80bv_rm",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 3,
+        "3": 3,
+        "4": 2
+      }
+    },
     "ussr_t_80bvm": {
       "game_unit_id": "ussr_t_80bvm",
       "required_to_unlock_next": {
@@ -28525,6 +28903,15 @@
         "2": 3,
         "3": 3,
         "4": 3
+      }
+    },
+    "ussr_tk_1003": {
+      "game_unit_id": "ussr_tk_1003",
+      "required_to_unlock_next": {
+        "1": 1,
+        "2": 2,
+        "3": 2,
+        "4": 2
       }
     },
     "ussr_to_55": {

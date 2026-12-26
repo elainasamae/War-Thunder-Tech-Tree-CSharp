@@ -1,0 +1,9 @@
+[Unit]
+Description=Check WTWIKI for a new release each minute
+[Timer]
+OnBootSec=90s
+OnCalendar=*-*-* *:*:00
+AccuracySec=2s
+Persistent=true
+[Install]
+WantedBy=timers.target

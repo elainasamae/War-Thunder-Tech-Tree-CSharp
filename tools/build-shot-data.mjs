@@ -42,7 +42,7 @@ function shellRecord(shell, weapon = '') {
   return {
     name: shell.name, type: shell.type, family, belt: shell.type.includes('/') || undefined,
     caliber: number(characteristic(shell, 'Caliber')) ?? number(weapon.match(/([\d.]+)\s*mm/)?.[1]), mass: kilograms(shell.projectile_mass),
-    velocity: number(shell.muzzle_velocity), tnt: number(characteristic(shell, 'TNT equivalent')),
+    velocity: number(shell.muzzle_velocity), tnt: kilograms(characteristic(shell, 'TNT equivalent')),
     fuse: number(characteristic(shell, 'Fuse Delay')), cumulative: profile.mechanism === 'Cumulative jet',
     distances: profile.penetration_mm.map((row) => row.distance_m), angles, table,
   };
@@ -58,14 +58,15 @@ const readDocument = async (url) => documents.get(url) ?? documents.set(url, JSO
 // Bullet types of each simulated family (a belt is simulated by its most armour-piercing round).
 const FAMILY_BULLETS = {
   apfsds: /apds_fs/, apds: /^apds(?!_fs)/, apcr: /apcr|hvap/, ap: /^ap(?:_|c|bc|cbc)?(?:_|$)|^apc|^apbc|^apcbc|ball/, aphe: /aphe|^sap/,
-  heat: /heat|atgm(?!_he|_vt)/, hesh: /hesh/, he: /^he|frag|atgm_he|atgm_vt|ahead|shrapnel|^mp/,
+  heat: /heat|atgm(?!_he|_vt)/, hesh: /hesh/, he: /^he|frag|atgm_he|atgm_vt|ahead|shrapnel|^mp|^ac_shell/,
 };
 /** The datamine bullet of one wiki round: same name, else same mass and muzzle velocity, of the round's family. */
 function bulletEntry(files, shell, family) {
   const candidates = [...new Set(files.flatMap((file) => bulletsByFile.get(file) ?? []))];
   const mass = kilograms(shell.projectile_mass), speed = number(shell.muzzle_velocity);
   const fits = (e) => !FAMILY_BULLETS[family] || FAMILY_BULLETS[family].test(e.type ?? '');
-  const close = (e) => (!mass || Math.abs(e.mass - mass) / mass < 0.02) && (!speed || Math.abs(e.speed - speed) / speed < 0.02);
+  // A rocket leaves its launcher at speed 0: the index states no velocity to compare.
+  const close = (e) => (!mass || Math.abs(e.mass - mass) / mass < 0.02) && (!speed || !e.speed || Math.abs(e.speed - speed) / speed < 0.02);
   return candidates.find((e) => e.nameEn === shell.name && close(e) && fits(e)) ?? candidates.find((e) => e.nameEn === shell.name && fits(e))
     ?? candidates.find((e) => (e.nameEn ?? '').startsWith(shell.name + ' ') && close(e) && fits(e)) ?? candidates.find((e) => close(e) && fits(e))
     // Belts list their rounds' mass and velocity loosely: any round of the family on this gun.
@@ -105,18 +106,117 @@ function gameBullet(raw) {
   if (b.pressureDamage) out.pd = 1;
   if (b.cumulativeByNormal || /hesh/.test(b.bulletType ?? '')) out.hesh = 1;
   if (/tandem/.test(b.bulletType ?? '')) out.tandem = 1;
+  // Core break-up after penetration (APCR, APDS): at an impact speed of at least the critical speed, a plate
+  // in the thickness range breaks the core this far behind it; its pieces keep a share of the penetration
+  // by plate thickness, and lose more with the distance they fly.
+  // [critical speed m/s, distance m, [min, max] mm, [[mm, share]…], effective thickness 1/0, [[m, share]…]]
+  if (b.breakingCriticalSpeed !== undefined && b.breakingDistance !== undefined) {
+    const range = [].concat(b.breakingArmorThickness ?? []);
+    out.bk = [b.breakingCriticalSpeed, b.breakingDistance, [range[0] ?? 0, range[1] ?? 1e6], points(b.damage?.breakingScaleByArmor),
+      b.breakingArmorThicknessEffective ? 1 : 0, points(b.damage?.breakingScaleByAir)];
+  }
   return out;
 }
+/** The stock weapon list, then those of the modifications that change it (BMP-1: 9M113 instead of 9M14). */
+const weaponLists = (document) => [document, ...Object.values(document?.modifications ?? {}).map((mod) => mod?.effects)]
+  .map((layer) => layer?.commonWeapons).filter(Boolean);
 /** Main weapon files of a vehicle, as the ammunition index names them. */
-const weaponFiles = (document) => [].concat(document?.commonWeapons?.Weapon ?? []).filter((w) => w?.blk)
-  .map((w) => `aces.vromfs.bin_u/${w.blk.toLowerCase()}x`);
+const weaponFiles = (document) => [...new Set(weaponLists(document).flatMap((weapons) => [].concat(weapons.Weapon ?? [])).filter((w) => w?.blk)
+  .map((w) => `aces.vromfs.bin_u/${w.blk.toLowerCase()}x`))];
+/** Every weapon file of a vehicle: its guns and the launchers of its weapon slots (missiles, rockets). */
+function allWeaponFiles(document) {
+  const files = new Set();
+  const walk = (value) => {
+    if (Array.isArray(value)) value.forEach(walk);
+    else if (value && typeof value === 'object')
+      for (const [key, item] of Object.entries(value))
+        if (key === 'blk' && typeof item === 'string' && /weapons\//i.test(item)) files.add(`aces.vromfs.bin_u/${item.toLowerCase()}x`);
+        else walk(item);
+  };
+  weaponLists(document).forEach(walk);
+  walk(document?.WeaponPilons);
+  return [...files];
+}
+
+// ---- Rounds the wiki tables leave out (launcher missiles, rockets, vehicles without a table) ----
+// The page computes penetration from each round's game parameters; the table is only its fallback.
+// [bullet type, designation, family]; types not listed (smoke, practice, rifle balls, toys) are skipped.
+const GAME_ROUNDS = [
+  [/^atgm_tandem/, 'ATGM (tandem)', 'heat'], [/^atgm_he/, 'ATGM-HE', 'he'], [/^atgm_vt/, 'ATGM-VT', 'he'], [/^atgm(?!_ke)/, 'ATGM', 'heat'],
+  [/^(?:sam|aam)/, 'SAM', 'he'], [/^heat_fs_rocket|^rocket/, 'R', 'he'],
+  [/^apds_fs/, 'APFSDS', 'apfsds'], [/^apds/, 'APDS', 'apds'], [/^apcr|hvap/, 'APCR', 'apcr'],
+  [/^aphebc/, 'APHEBC', 'aphe'], [/^aphe/, 'APHE', 'aphe'], [/^sap/, 'SAP', 'aphe'],
+  [/^apcbc/, 'APCBC', 'ap'], [/^apbc/, 'APBC', 'ap'], [/^apc(?!r)/, 'APC', 'ap'], [/^ap_i|^api/, 'API', 'ap'], [/^ap(?:t|_|$)/, 'AP', 'ap'],
+  [/^heat_fs/, 'HEATFS', 'heat'], [/^heat/, 'HEAT', 'heat'], [/^hesh/, 'HESH', 'hesh'],
+  [/^shrapnel/, 'Shrapnel', 'he'], [/^ahead/, 'AHEAD', 'he'], [/^(?:he|frag)/, 'HE', 'he'],
+];
+// Smoke, practice, incendiary-only and tracer-only rounds and event toys do nothing to armour.
+const SKIPPED_ROUNDS = /smoke|practice|^tp|napalm|snow|football|sonic|cannon_ball|^incendiary|^i_|^t_ball|^ball$|^unknown$/;
+function gameRound(entry, game) {
+  const bt = entry.type ?? game.bt ?? '';
+  if (SKIPPED_ROUNDS.test(bt)) return undefined;
+  const kind = GAME_ROUNDS.find(([pattern]) => pattern.test(bt));
+  if (!kind) return undefined;
+  let [, type, family] = kind;
+  // A plain AP shot with a filler is an APHE round; an explosive-less APHE is solid.
+  if (family === 'ap' && game.ex?.[1] > 0.01 * game.m) family = 'aphe';
+  const usable = family === 'heat' || family === 'hesh' ? game.cu : family === 'he' ? game.ex || game.de : game.lo || game.de || game.ap?.length;
+  if (!usable || !(game.c > 0) || !(game.m > 0)) return undefined;
+  return { type, family };
+}
+
+// Ports of the page's penetration formulas (src/shot/sim.ts at 2026-11-11), for the fallback table.
+const lerp = (table, x, fallback = 1) => {
+  if (!table?.length) return fallback;
+  if (x <= table[0][0]) return table[0][1];
+  for (let i = 1; i < table.length; i++) if (x <= table[i][0]) {
+    const [x0, y0] = table[i - 1], [x1, y1] = table[i];
+    return x1 === x0 ? y1 : y0 + (y1 - y0) * (x - x0) / (x1 - x0);
+  }
+  return table[table.length - 1][1];
+};
+const speedAt = (b, distance) => { const d = (b.bc ?? b.c) / 1000, area = Math.PI * d * d / 4; return b.v * Math.exp(-1.225 * (b.cx ?? 0.38) * area * Math.max(distance, 0) / (2 * b.m)); };
+const LONG_ROD = { tungsten: [0.994, 134.5, -0.148], depletedUranium: [0.825, 90, -0.0849] };
+function kineticPenetration(b, distance, model) {
+  const v = speedAt(b, distance);
+  if (b.lo) {
+    const [material, length, density, hardness] = b.lo, rho = density / 1000, speed = v / 1000, d = b.dc ?? b.c, bhn = 260;
+    let a, c;
+    if (material === 'steel') { a = 1.104; c = 9874 * bhn ** 0.3598 * (hardness || 500) ** -0.2342; }
+    else { const [k, x, y] = LONG_ROD[material] ?? LONG_ROD.tungsten; a = k; c = (x + y * bhn) * bhn; }
+    return length * a / Math.tanh(0.283 + 0.0656 * length / d) * Math.sqrt(rho / 7.85) * Math.exp(-c / 1000 / (rho * speed * speed));
+  }
+  if (b.de && !(b.dm && b.dc && b.dc < b.c)) {
+    const [k, sp, mp, cp] = b.de, mass = b.dm ?? b.m, caliber = b.dc ?? b.c;
+    let pen = k * 100 * v ** sp * mass ** mp / ((model.k.armorResistance ?? 1900) ** sp * (caliber / 100) ** cp);
+    if (b.ex) pen *= lerp(model.k.explosiveMass, b.ex[1] / b.m);
+    return pen;
+  }
+  if (b.ap?.length) return lerp(b.ap, distance, 0);
+  return undefined;
+}
+const tntOf = (b, model) => (b.ex ? b.ex[1] * (model.explosive.types[b.ex[0]]?.[0] ?? 1) : 0);
+/** The wiki-style table of a game-only round: rows by distance, columns 0°/30°/60° from the normal. */
+function fallbackTable(b, family, model) {
+  const distances = [10, 100, 500, 1000, 1500, 2000], angles = [0, 30, 60];
+  const flat = family === 'heat' || family === 'hesh' ? b.cu?.[0] : family === 'he' && !b.de ? lerp(model.explosive.splash.pen, tntOf(b, model), 0) : undefined;
+  const table = distances.map((distance) => {
+    const pen = flat ?? kineticPenetration(b, distance, model) ?? 0;
+    return angles.map((angle) => Math.round(pen * (flat !== undefined && family === 'he' ? 1 : Math.cos(angle * Math.PI / 180))));
+  });
+  return { distances, angles, table };
+}
 
 // DamageParts groups carry defaults (armorClass, qualities) that each *_dm part may override.
-function armorParts(damageParts = {}) {
+function armorParts(damageParts = {}, rootDefaults = false) {
   const parts = [];
+  // rootDefaults: values at the top of DamageParts as defaults for every group (FIAT 6614/6616 list
+  // armorThickness 8 and armorClass only there). Used only when the plates alone give no armour model,
+  // so vehicles that already have one are not changed (2026-12-16).
+  const root = rootDefaults ? Object.fromEntries(Object.entries(damageParts).filter(([, v]) => v === null || typeof v !== 'object')) : {};
   for (const [group, value] of Object.entries(damageParts)) {
     if (!value || typeof value !== 'object') continue;
-    const defaults = Object.fromEntries(Object.entries(value).filter(([key]) => !key.endsWith('_dm')));
+    const defaults = { ...root, ...Object.fromEntries(Object.entries(value).filter(([key]) => !key.endsWith('_dm'))) };
     for (const [name, part] of Object.entries(value)) {
       if (!name.endsWith('_dm') || !part || typeof part !== 'object') continue;
       const merged = { ...defaults, ...part };
@@ -234,24 +334,27 @@ for (const file of (await fs.readdir('Data')).filter((name) => name.endsWith('-g
 const targets = [], attackers = [];
 // Bullets shared by several guns are stored once, keyed by name and muzzle velocity.
 const bullets = {};
+// Vehicles whose game-only rounds are added once the damage-model tables are read.
+const pending = [];
 let matched = 0;
 for (const entry of index.entries) {
   const vehicle = ammunition.vehicles[entry.id];
   const name = clean(entry.name);
-  const wanted = vehicle || (entry.group === 'ground' && !/_ai_|dummy|tutorial/.test(entry.id) && name && name !== entry.id);
+  const player = entry.group === 'ground' && !/_ai_|dummy|tutorial/.test(entry.id) && name && name !== entry.id;
+  const wanted = vehicle || player;
   // Vehicle files are read once each (only weapon files are cached: many guns share them).
   const document = wanted && entry.detailUrl ? await fs.readFile('Data' + entry.detailUrl, 'utf8').then(JSON.parse).catch(() => undefined) : undefined;
-  if (vehicle && entry.group === 'ground') {
+  if (vehicle && entry.group === 'ground' || player && document) {
     const files = weaponFiles(document);
     const shells = [];
     // Every weapon's rounds (update-ground-ammunition.mjs); rifle-calibre machine guns do nothing to
     // armour worth simulating (heavy machine guns from 12.7 mm stay), unless they are all it has.
     const rifle = (shell) => vehicle.weapons?.[shell.weapon_index] && (shellRecord(shell, vehicle.weapons[shell.weapon_index].name ?? '')?.caliber ?? 99) < 12;
-    const all = vehicle.ammunition ?? [];
+    const all = vehicle?.ammunition ?? [];
     const chosen = all.some((shell) => shellRecord(shell, vehicle.weapons?.[shell.weapon_index]?.name ?? vehicle.weapon ?? '') && !rifle(shell)) ? all.filter((shell) => !rifle(shell)) : all;
     for (const shell of chosen) {
       const weapon = vehicle.weapons?.[shell.weapon_index];
-      const gun = weapon?.name ?? vehicle.weapon ?? '';
+      const gun = weapon?.name ?? vehicle?.weapon ?? '';
       const record = shellRecord(shell, gun);
       if (!record) continue;
       // A belt is matched through its most armour-piercing round.
@@ -273,12 +376,16 @@ for (const entry of index.entries) {
       }
       shells.push(record);
     }
-    if (shells.length) attackers.push({ id: entry.id, name: name || entry.id, type: entry.type, rank: ranks.get(entry.id), weapon: vehicle.weapon, shells });
+    const attacker = { id: entry.id, name: name || entry.id, type: entry.type, rank: ranks.get(entry.id), weapon: vehicle?.weapon, shells };
+    if (document) pending.push({ attacker, files: allWeaponFiles(document) });
+    else if (shells.length) attackers.push(attacker);
   }
   // AI launchers, radars, tutorial copies and unnamed internal units are not player vehicles.
   if (entry.group !== 'ground' || /_ai_|dummy|tutorial/.test(entry.id) || !name || name === entry.id || !document) continue;
   const crew = crewOf(document.tank_crew);
-  const armor = zoneArmor(armorParts(document.DamageParts));
+  let armor = zoneArmor(armorParts(document.DamageParts));
+  // Trucks and event race copies (500 mm everywhere) that only the fallback would add stay out.
+  if (Object.keys(armor).length < 11 && !/_truck_|_race$/.test(entry.id)) armor = zoneArmor(armorParts(document.DamageParts, true));
   if (!crew.length || Object.keys(armor).length < 11) continue;
   // A rank VII+ main battle tank with under 300 mm on the turret face is almost certainly a
   // volumetric armour model the files cannot describe; flag it rather than present it as exact.
@@ -343,9 +450,16 @@ function tiers(preset, prefix) {
 const shatterPresets = {};
 for (const [name, preset] of Object.entries(config.secondaryShatters ?? {})) {
   const sections = Object.entries(preset).filter(([key, v]) => key.startsWith('section') && v?.shatter && v.angles)
-    .map(([, v]) => ({ a: v.angles, d: v.shatter.distance ?? 1, n: v.shatter.count ?? 0, p: [].concat(v.shatter.penetration ?? 0), h: [].concat(v.shatter.damage ?? 0), f: v.shatter.onHitChanceMultFire ?? 1 }));
-  shatterPresets[name] = { ...(preset.byNormal ? { normal: 1 } : {}), count: preset.residualArmorPenetrationToShatterCountMult, pen: preset.residualArmorPenetrationToShatterPenetrationMult,
-    dmg: preset.residualArmorPenetrationToShatterDamageMult, ratio: preset.caliberToArmorToShatterCountMult, sections };
+    .map(([, v]) => ({ a: v.angles, d: v.shatter.distance ?? 1, n: v.shatter.count ?? 0, p: [].concat(v.shatter.penetration ?? 0), h: [].concat(v.shatter.damage ?? 0), f: v.shatter.onHitChanceMultFire ?? 1,
+      // The newer presets (apcr, apds, ap_large_caliber…) split pieces of the round from pieces of the armour plug.
+      ...(v.shatter.countPortion !== undefined ? { cp: v.shatter.countPortion, s: v.shatter.shellShatter ? 1 : 0 } : {}) }));
+  shatterPresets[name] = preset.shellMassToShatterCount || preset.armorMassToShatterCount
+    // [x0, x1, y0, y1] lines: shell / armour-plug mass (kg) -> pieces; residual penetration (mm) -> their penetration / damage.
+    ? { v2: 1, ...(preset.byNormal ? { normal: 1 } : {}), shellCount: preset.shellMassToShatterCount, armorCount: preset.armorMassToShatterCount,
+      shellPen: preset.residualPenetrationToShellShatterPenetrationMult, shellDmg: preset.residualPenetrationToShellShatterDamageMult,
+      armorPen: preset.residualPenetrationToArmorShatterPenetrationMult, armorDmg: preset.residualPenetrationToArmorShatterDamageMult, sections }
+    : { ...(preset.byNormal ? { normal: 1 } : {}), count: preset.residualArmorPenetrationToShatterCountMult, pen: preset.residualArmorPenetrationToShatterPenetrationMult,
+      dmg: preset.residualArmorPenetrationToShatterDamageMult, ratio: preset.caliberToArmorToShatterCountMult, sections };
 }
 // Armour classes: only what the simulation reads (qualities, caps, damage multipliers, pass-through).
 const CLASS_FIELD = /Quality$|EffectiveThicknessMax$|DamageMult$|^armorThrough$|^restrainDamage$|^createSecondaryShatters$|^allowRicochet$/i;
@@ -388,6 +502,71 @@ const damageModel = {
 if (!Object.keys(damageModel.ricochet).length || !Object.keys(damageModel.slope).length || !Object.keys(shatterPresets).length || !Object.keys(classes).length)
   throw Error('damage model tables missing');
 
+// Rounds of the vehicle's weapon files the wiki tables do not list. A file the wiki already covers
+// (one of its rounds matched) only adds missiles and rockets: its belts are the wiki's.
+const MISSILE = /^(?:atgm|sam|aam|rocket|heat_fs_rocket)/;
+// The wiki's table of a bullet on any vehicle: the game files do not say how sub-calibre rounds penetrate.
+const wikiTables = new Map();
+for (const { attacker } of pending) for (const s of attacker.shells)
+  if (s.bullet && !s.belt && s.table.some((row) => row[0] > 0) && !wikiTables.has(s.bullet)) wikiTables.set(s.bullet, s);
+let gameOnly = 0;
+for (const { attacker, files } of pending) {
+  const shells = attacker.shells;
+  // A wiki round whose table is empty borrows the same bullet's table from another vehicle.
+  for (const s of shells) if (s.bullet && !s.table.some((row) => row[0] > 0) && wikiTables.get(s.bullet)?.family === s.family) {
+    const { distances, angles, table } = wikiTables.get(s.bullet);
+    Object.assign(s, { distances, angles, table });
+  }
+  const have = new Set(shells.map((s) => s.bullet?.split('@')[0]).filter(Boolean));
+  const names = new Map(shells.map((s) => [s.name, s]));
+  const added = [], small = [];
+  for (const file of files) {
+    const entries = [...new Map((bulletsByFile.get(file) ?? []).map((e) => [e.bulletName, e])).values()];
+    const covered = entries.some((e) => have.has(e.bulletName));
+    for (const found of entries) {
+      if (have.has(found.bulletName) || covered && !MISSILE.test(found.type ?? '')) continue;
+      let bullet = await readDocument(found.detailUrl).catch(() => undefined);
+      for (const key of found.path) bullet = bullet?.[key];
+      if (Array.isArray(bullet)) bullet = bullet.find((b) => b?.bulletName === found.bulletName) ?? bullet[0];
+      if (!bullet || typeof bullet !== 'object') continue;
+      const game = gameBullet(bullet);
+      const kind = gameRound(found, game);
+      if (!kind) continue;
+      // A surface-to-air missile hurts armour with its warhead, not by the body's own kinetic hit.
+      if (kind.type === 'SAM') { delete game.de; delete game.lo; delete game.ap; }
+      const name = found.nameEn || found.name || found.bulletName;
+      const key = `${bullet.bulletName ?? found.bulletName}@${game.v}`;
+      // The wiki lists it but its bullet was not found (rockets): it gets the game's parameters.
+      const listed = names.get(name);
+      if (listed) {
+        if (!listed.bullet && !listed.belt && listed.family === kind.family) {
+          bullets[key] ??= game; listed.bullet = key; have.add(found.bulletName);
+          // A rocket's wiki table is its body's kinetic hit (1–3 mm); the page fires its warhead.
+          if (kind.type === 'R' && game.ex && !game.de && !game.ap?.length) Object.assign(listed, fallbackTable(game, 'he', damageModel));
+        }
+        continue;
+      }
+      have.add(found.bulletName);
+      bullets[key] ??= game;
+      const tnt = tntOf(game, damageModel);
+      const borrowed = wikiTables.get(key)?.family === kind.family ? wikiTables.get(key) : undefined;
+      let table = borrowed ? { distances: borrowed.distances, angles: borrowed.angles, table: borrowed.table } : fallbackTable(game, kind.family, damageModel);
+      // No wiki table and a sub-calibre core: its own core by de Marre, a low estimate.
+      if (!table.table.some((row) => row[0] > 0) && game.de && game.dc && game.dm)
+        table = fallbackTable({ ...game, c: game.dc, m: game.dm, dc: undefined, dm: undefined }, kind.family, damageModel);
+      const record = { name, type: kind.type, family: kind.family, caliber: game.c, mass: game.m, velocity: Math.round(game.v),
+        ...(tnt ? { tnt: Math.round(tnt * 100) / 100 } : {}), cumulative: kind.family === 'heat', ...table, bullet: key };
+      names.set(name, record);
+      // Rifle-calibre rounds only when the vehicle has nothing else (as for the wiki rounds).
+      (game.c < 12 ? small : added).push(record);
+    }
+  }
+  const before = shells.length;
+  shells.push(...added, ...(shells.length || added.length ? [] : small));
+  gameOnly += shells.length - before;
+  if (shells.length) attackers.push(attacker);
+}
+
 const sort = (a, b) => a.name.localeCompare(b.name, 'zh-CN');
 targets.sort(sort); attackers.sort(sort);
 await fs.mkdir('Data/shot', { recursive: true });
@@ -395,4 +574,4 @@ const meta = { generatedAt: new Date().toISOString(), datamine: index.commit, ve
 await fs.writeFile('Data/shot/targets.json', JSON.stringify({ ...meta, targets }));
 await fs.writeFile('Data/shot/attackers.json', JSON.stringify({ ...meta, attackers, bullets }));
 await fs.writeFile('Data/shot/damage-model.json', JSON.stringify(damageModel));
-console.log(JSON.stringify({ targets: targets.length, attackers: attackers.length, shells: attackers.reduce((sum, a) => sum + a.shells.length, 0), withBullet: matched, bullets: Object.keys(bullets).length }));
+console.log(JSON.stringify({ targets: targets.length, attackers: attackers.length, shells: attackers.reduce((sum, a) => sum + a.shells.length, 0), withBullet: matched, gameOnly, bullets: Object.keys(bullets).length }));

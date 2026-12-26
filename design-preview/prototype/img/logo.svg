@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs>
+<linearGradient id="wtfav-tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d6e3ff"/></linearGradient>
+<radialGradient id="wtfav-glow" cx=".2" cy=".06" r=".85"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<radialGradient id="wtfav-tint" cx=".9" cy=".95" r=".8"><stop offset="0" stop-color="#7fb0ff" stop-opacity="0.5"/><stop offset="1" stop-color="#7fb0ff" stop-opacity="0"/></radialGradient>
+<linearGradient id="wtfav-rimg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#6f97ea"/></linearGradient>
+<linearGradient id="wtfav-wrench" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4f80ec"/><stop offset="1" stop-color="#2448b0"/></linearGradient>
+<linearGradient id="wtfav-hammer" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4f80ec"/><stop offset="1" stop-color="#2448b0"/></linearGradient>
+<mask id="wtfav-gap" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+<rect width="64" height="64" fill="#fff"/>
+<path d="M29 24h6v27a3 3 0 0 1-6 0Z M28.6 6.4A9.4 9.4 0 1 0 35.4 6.4V15.6H28.6Z" transform="rotate(45 32 32)" fill="#000" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+</mask>
+<filter id="wtfav-drop" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.4" flood-color="rgba(30,60,140,.22)" flood-opacity="1"/></filter>
+</defs>
+<rect width="64" height="64" rx="16" fill="url(#wtfav-tile)"/>
+<rect width="64" height="64" rx="16" fill="url(#wtfav-glow)"/>
+<rect width="64" height="64" rx="16" fill="url(#wtfav-tint)"/>
+<g transform="translate(0 3)"><g filter="url(#wtfav-drop)">
+<g mask="url(#wtfav-gap)">
+<path d="M29.3 17h5.4v34.5a2.7 2.7 0 0 1-5.4 0Z" transform="rotate(-45 32 32)" fill="url(#wtfav-hammer)"/>
+<path d="M19.5 11.2a3.2 3.2 0 0 1 3.2-3.2h18.6a3.2 3.2 0 0 1 3.2 3.2v6.6a3.2 3.2 0 0 1-3.2 3.2H22.7a3.2 3.2 0 0 1-3.2-3.2Z" transform="rotate(-45 32 32)" fill="url(#wtfav-hammer)"/>
+</g>
+<path d="M29 24h6v27a3 3 0 0 1-6 0Z M28.6 6.4A9.4 9.4 0 1 0 35.4 6.4V15.6H28.6Z" transform="rotate(45 32 32)" fill="url(#wtfav-wrench)"/>
+</g></g>
+<rect x="1" y="1" width="62" height="62" rx="15" fill="none" stroke="url(#wtfav-rimg)" stroke-width="2"/>
+</svg>

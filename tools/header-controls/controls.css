@@ -1,0 +1,91 @@
+/* Mirror the preview's two controls without changing navigation, branding or page styles. */
+#site-header-root .site-header[data-wt-controls] {
+  --wt-control-height: 38px;
+  --wt-language-room: 20px;
+  --wt-language-panel: #fcfcf9;
+}
+:root[data-theme="dark"] #site-header-root .site-header[data-wt-controls] {
+  --wt-language-panel: #1c232c;
+}
+
+#site-header-root [data-wt-controls] .theme-control,
+#site-header-root [data-wt-controls] .site-menu-panel .wt-theme-switch,
+#site-header-root [data-wt-controls] .site-header-actions .wt-theme-switch span,
+:root[data-theme="dark"] #site-header-root [data-wt-controls] .wt-moon,
+:root[data-theme="light"] #site-header-root [data-wt-controls] .wt-sun {
+  display: none;
+}
+#site-header-root [data-wt-controls] .site-header-actions .wt-theme-switch,
+#site-header-root [data-wt-controls] .site-language-button {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  width: 44px;
+  min-width: 44px;
+  height: var(--wt-control-height);
+  min-height: var(--wt-control-height);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font: 500 14px/1.4 Inter, "Segoe UI", "Microsoft YaHei", sans-serif;
+  background: var(--surface);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  text-decoration: none;
+}
+#site-header-root [data-wt-controls] .site-header-actions :is(.wt-theme-switch, .site-language-button):is(:hover,[aria-expanded="true"]),
+#site-header-root [data-wt-controls] .site-menu-panel .wt-theme-switch:hover {
+  color: var(--accent-hover);
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+}
+#site-header-root [data-wt-controls] .wt-theme-switch:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+#site-header-root [data-wt-controls] .site-language-control { margin: 0; }
+#site-header-root [data-wt-controls] .site-language-control .site-language-button {
+  width: 52px;
+  min-width: 52px;
+  max-width: 52px;
+  gap: 4px;
+}
+#site-header-root [data-wt-controls] .site-language-chevron { display: block; }
+#site-header-root [data-wt-controls] .site-language-control .site-language-menu {
+  box-sizing: border-box;
+  background: var(--wt-language-panel);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  max-height: calc(100vh - var(--site-header-height) - var(--wt-language-room));
+  max-height: calc(100dvh - var(--site-header-height) - var(--wt-language-room) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  scroll-padding-block: 6px;
+  right: 0;
+  max-width: calc(100vw - 92px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+}
+@media (max-width: 800px), (pointer: coarse) {
+  #site-header-root .site-header[data-wt-controls] { --wt-control-height: 44px; }
+  #site-header-root [data-wt-controls] .site-language-menu [role="option"] { min-height: 44px; }
+}
+@media (max-width: 430px) {
+  #site-header-root .site-header[data-wt-controls] { --wt-language-room: 10px; }
+  #site-header-root [data-wt-controls] .site-header-actions .wt-theme-switch { display: none; }
+  #site-header-root [data-wt-controls] .site-menu-panel .wt-theme-switch {
+    display: flex;
+    width: 100%;
+    min-height: 44px;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font: 500 14px/1.5 Inter, "Segoe UI", "Microsoft YaHei", sans-serif;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    margin-bottom: 6px;
+    padding: 8px 13px;
+  }
+}

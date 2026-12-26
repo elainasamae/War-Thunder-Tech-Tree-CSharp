@@ -12,8 +12,8 @@
     "researchable_vehicle_count": 76,
     "premium_vehicle_count": 23,
     "group_count": 11,
-    "total_research_rp": 9459100,
-    "total_purchase_sl": 30422280,
+    "total_research_rp": 9869100,
+    "total_purchase_sl": 31481100,
     "missing_research_count": 0
   },
   "groups": {
@@ -392,8 +392,8 @@
       "battle_rating_rb": "1.0",
       "battle_rating_sb": "1.0",
       "tree_order": 10,
-      "purchase_display": "250",
-      "purchase_sl": 250,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_light_tank",
@@ -401,7 +401,8 @@
         "name_zh": "轻型坦克",
         "icon": "light_tank",
         "color": "#ffeeee"
-      }
+      },
+      "purchase_ge": 250
     },
     {
       "rank": "I",
@@ -460,8 +461,8 @@
       "battle_rating_rb": "1.0",
       "battle_rating_sb": "1.0",
       "tree_order": 12,
-      "purchase_display": "400",
-      "purchase_sl": 400,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_light_tank",
@@ -469,7 +470,8 @@
         "name_zh": "轻型坦克",
         "icon": "light_tank",
         "color": "#ffeeee"
-      }
+      },
+      "purchase_ge": 400
     },
     {
       "rank": "I",
@@ -503,7 +505,8 @@
         "name_zh": "轻型坦克",
         "icon": "light_tank",
         "color": "#ffeeee"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "I",
@@ -532,14 +535,14 @@
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "tree_order": 14,
       "added_from_game": "2.60.0.21",
-      "in_development": true,
       "classification": {
         "code": "type_light_tank",
         "name": "Light Tank",
         "name_zh": "轻型坦克",
         "icon": "light_tank",
         "color": "#ffeeee"
-      }
+      },
+      "purchase_ge": 400
     },
     {
       "rank": "II",
@@ -836,8 +839,8 @@
       "battle_rating_rb": "2.7",
       "battle_rating_sb": "2.7",
       "tree_order": 23,
-      "purchase_display": "850",
-      "purchase_sl": 850,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_light_tank",
@@ -845,7 +848,8 @@
         "name_zh": "轻型坦克",
         "icon": "light_tank",
         "color": "#ffeeee"
-      }
+      },
+      "purchase_ge": 850
     },
     {
       "rank": "II",
@@ -870,8 +874,8 @@
       "battle_rating_rb": "3.0",
       "battle_rating_sb": "3.0",
       "tree_order": 24,
-      "purchase_display": "1,000",
-      "purchase_sl": 1000,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_light_tank",
@@ -879,7 +883,8 @@
         "name_zh": "轻型坦克",
         "icon": "light_tank",
         "color": "#ffeeee"
-      }
+      },
+      "purchase_ge": 1000
     },
     {
       "rank": "II",
@@ -913,7 +918,8 @@
         "name_zh": "中型坦克",
         "icon": "medium_tank",
         "color": "#ffaaaa"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "III",
@@ -1389,7 +1395,8 @@
         "name_zh": "坦克歼击车",
         "icon": "tank_destroyer",
         "color": "#bde9b5"
-      }
+      },
+      "purchase_ge": 1300
     },
     {
       "rank": "III",
@@ -1414,8 +1421,8 @@
       "battle_rating_rb": "4.7",
       "battle_rating_sb": "4.7",
       "tree_order": 40,
-      "purchase_display": "2,980",
-      "purchase_sl": 2980,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_heavy_tank",
@@ -1423,7 +1430,8 @@
         "name_zh": "重型坦克",
         "icon": "heavy_tank",
         "color": "#ff6666"
-      }
+      },
+      "purchase_ge": 2980
     },
     {
       "rank": "III",
@@ -1448,8 +1456,8 @@
       "battle_rating_rb": "3.7",
       "battle_rating_sb": "3.7",
       "tree_order": 41,
-      "purchase_display": "1,300",
-      "purchase_sl": 1300,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_medium_tank",
@@ -1457,7 +1465,8 @@
         "name_zh": "中型坦克",
         "icon": "medium_tank",
         "color": "#ffaaaa"
-      }
+      },
+      "purchase_ge": 1300
     },
     {
       "rank": "IV",
@@ -1695,7 +1704,8 @@
         "name_zh": "重型坦克",
         "icon": "heavy_tank",
         "color": "#ff6666"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "V",
@@ -2026,8 +2036,8 @@
       "battle_rating_rb": "7.7",
       "battle_rating_sb": "7.7",
       "tree_order": 58,
-      "purchase_display": "8,020",
-      "purchase_sl": 8020,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_medium_tank",
@@ -2035,7 +2045,8 @@
         "name_zh": "中型坦克",
         "icon": "medium_tank",
         "color": "#ffaaaa"
-      }
+      },
+      "purchase_ge": 8020
     },
     {
       "rank": "V",
@@ -2069,7 +2080,8 @@
         "name_zh": "坦克歼击车",
         "icon": "tank_destroyer",
         "color": "#bde9b5"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "V",
@@ -2094,8 +2106,8 @@
       "battle_rating_rb": "8.3",
       "battle_rating_sb": "8.3",
       "tree_order": 60,
-      "purchase_display": "8,380",
-      "purchase_sl": 8380,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_medium_tank",
@@ -2103,7 +2115,8 @@
         "name_zh": "中型坦克",
         "icon": "medium_tank",
         "color": "#ffaaaa"
-      }
+      },
+      "purchase_ge": 8380
     },
     {
       "rank": "VI",
@@ -2570,8 +2583,8 @@
       "battle_rating_rb": "9.3",
       "battle_rating_sb": "9.3",
       "tree_order": 74,
-      "purchase_display": "8,910",
-      "purchase_sl": 8910,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_medium_tank",
@@ -2579,7 +2592,8 @@
         "name_zh": "中型坦克",
         "icon": "medium_tank",
         "color": "#ffaaaa"
-      }
+      },
+      "purchase_ge": 8910
     },
     {
       "rank": "VI",
@@ -2674,8 +2688,8 @@
       "battle_rating_rb": "10.0",
       "battle_rating_sb": "10.0",
       "tree_order": 77,
-      "purchase_display": "9,090",
-      "purchase_sl": 9090,
+      "purchase_display": null,
+      "purchase_sl": null,
       "fetch_status": "Non-researchable vehicle; stored as 0",
       "classification": {
         "code": "type_light_tank",
@@ -2683,7 +2697,8 @@
         "name_zh": "轻型坦克",
         "icon": "light_tank",
         "color": "#ffeeee"
-      }
+      },
+      "purchase_ge": 9090
     },
     {
       "rank": "VII",
@@ -2921,7 +2936,8 @@
         "name_zh": "轻型坦克",
         "icon": "light_tank",
         "color": "#ffeeee"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "VII",
@@ -2989,7 +3005,8 @@
         "name_zh": "中型坦克",
         "icon": "medium_tank",
         "color": "#ffaaaa"
-      }
+      },
+      "purchase_ge": null
     },
     {
       "rank": "VIII",
@@ -3256,7 +3273,6 @@
       "fetch_status": "OK",
       "tree_order": 94,
       "added_from_game": "2.60.0.21",
-      "in_development": true,
       "classification": {
         "code": "type_medium_tank",
         "name": "Medium Tank",
@@ -3385,9 +3401,9 @@
       "image_url": "https://static.encyclopedia.warthunder.com/slots/sw_nasams_launcher.png",
       "url": "https://wiki.warthunder.com/unit/sw_nasams_launcher",
       "tree_order": 98,
-      "research_display": "0",
-      "research_rp": 0,
-      "fetch_status": "Research field not found; stored as 0",
+      "research_display": "410,000",
+      "research_rp": 410000,
+      "fetch_status": "OK",
       "battle_rating_ab": "13.0",
       "battle_rating_rb": "13.0",
       "battle_rating_sb": "13.0",
@@ -3397,7 +3413,9 @@
         "name_zh": "自行防空炮",
         "icon": "spaa",
         "color": "#c6a0ff"
-      }
+      },
+      "purchase_sl": 1100000,
+      "purchase_display": "1,100,000"
     },
     {
       "rank": "VIII",
@@ -3435,7 +3453,17 @@
       "squadron_research_rp": 570000
     }
   ],
-  "game_data_version": "2.60.0.29",
+  "game_data_version": "2.63.0.9",
   "game_data_source": "War Thunder shop.blkx / wpcost.blkx",
-  "game_data_synced_at": "2026-11-04T12:08:03.072Z"
+  "game_data_synced_at": "2026-12-16T11:49:58.671Z",
+  "unlock_requirements": {
+    "1": 6,
+    "2": 6,
+    "3": 6,
+    "4": 6,
+    "5": 5,
+    "6": 5,
+    "7": 5
+  },
+  "game_data_commit": "e8095d192105e324aa3a89bfed62359e76f01316"
 }

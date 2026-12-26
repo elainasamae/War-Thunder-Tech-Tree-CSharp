@@ -1,7 +1,7 @@
 {
-  "source": "https://wiki.warthunder.com",
-  "generated_at": "2026-10-18T14:19:54.157Z",
-  "vehicle_count": 3266,
+  "source": "War Thunder 2.63.0.9 · local client · char.vromfs.bin · wpcost.blk + Wiki",
+  "generated_at": "2026-12-16T08:53:55.161Z",
+  "vehicle_count": 3309,
   "vehicles": {
     "a_109_eoa2": {
       "bmg50_new_gun": [
@@ -129,6 +129,9 @@
       ],
       "atgm_spike_x4": [
         "atgm_spike_x2"
+      ],
+      "atgm_spike_x4_mitl": [
+        "atgm_spike_x4"
       ]
     },
     "a_20g_30_ussr": {
@@ -307,14 +310,14 @@
       "mk_12_mod3_new_gun": [
         "mk_12_mod3_belt_pack"
       ],
+      "f4c_zuni": [
+        "us_2_75_in_ffar_lau_3a"
+      ],
       "us_1000lb_mk83": [
         "us_500lb_mk82"
       ],
       "us_2000lb_mk84": [
         "us_1000lb_mk83"
-      ],
-      "f4c_zuni": [
-        "us_2_75_in_ffar_lau_3a"
       ]
     },
     "a_5c": {
@@ -407,26 +410,26 @@
       ]
     },
     "a_7e_greece": {
+      "us_750lb_m117a1": [
+        "us_500lb_mk82"
+      ],
+      "f4c_zuni": [
+        "us_2_75_in_ffar_lau_3a"
+      ],
       "M60_new_gun": [
         "M60_belt_pack"
       ],
       "GAU_13A_belt_pack": [
         "a_7d_gpu_5a"
       ],
-      "GAU_13A_new_gun": [
-        "GAU_13A_belt_pack"
-      ],
-      "us_750lb_m117a1": [
-        "us_500lb_mk82"
-      ],
       "us_1000lb_mk83": [
         "us_750lb_m117a1"
       ],
+      "GAU_13A_new_gun": [
+        "GAU_13A_belt_pack"
+      ],
       "us_2000lb_mk84": [
         "us_1000lb_mk83"
-      ],
-      "f4c_zuni": [
-        "us_2_75_in_ffar_lau_3a"
       ],
       "us_agm_62_2_erdl": [
         "us_agm_62"
@@ -459,26 +462,26 @@
       ]
     },
     "a_7h_greece": {
+      "us_750lb_m117a1": [
+        "us_500lb_mk82"
+      ],
+      "f4c_zuni": [
+        "us_2_75_in_ffar_lau_3a"
+      ],
       "M60_new_gun": [
         "M60_belt_pack"
       ],
       "GAU_13A_belt_pack": [
         "a_7d_gpu_5a"
       ],
-      "GAU_13A_new_gun": [
-        "GAU_13A_belt_pack"
-      ],
-      "us_750lb_m117a1": [
-        "us_500lb_mk82"
-      ],
       "us_1000lb_mk83": [
         "us_750lb_m117a1"
       ],
+      "GAU_13A_new_gun": [
+        "GAU_13A_belt_pack"
+      ],
       "us_2000lb_mk84": [
         "us_1000lb_mk83"
-      ],
-      "f4c_zuni": [
-        "us_2_75_in_ffar_lau_3a"
       ]
     },
     "a_7k": {
@@ -505,11 +508,11 @@
       "bmg50_new_gun": [
         "bmg50_belt_pack"
       ],
-      "bmg50_turret_new_gun": [
-        "bmg50_turret_belt_pack"
-      ],
       "b-25_mbc": [
         "b-25_sbc"
+      ],
+      "bmg50_turret_new_gun": [
+        "bmg50_turret_belt_pack"
       ]
     },
     "a-26b": {
@@ -938,6 +941,9 @@
       ],
       "atgm_spike_x4": [
         "atgm_spike_x2"
+      ],
+      "atgm_spike_x4_mitl": [
+        "atgm_spike_x4"
       ]
     },
     "ah_64a": {
@@ -997,6 +1003,9 @@
       ],
       "atgm_spike_nlos": [
         "ah_1_AGM_114_16"
+      ],
+      "atgm_spike_nlos_mitl": [
+        "atgm_spike_nlos"
       ]
     },
     "ah_64d_japan": {
@@ -1023,6 +1032,9 @@
       ],
       "atgm_spike_nlos": [
         "us_agm_179_ir"
+      ],
+      "atgm_spike_nlos_mitl": [
+        "atgm_spike_nlos"
       ]
     },
     "ah_64e_britain": {
@@ -1034,6 +1046,9 @@
       ],
       "atgm_spike_nlos": [
         "us_agm_179_ir"
+      ],
+      "atgm_spike_nlos_mitl": [
+        "atgm_spike_nlos"
       ]
     },
     "ah_64e_china": {
@@ -1045,6 +1060,9 @@
       ],
       "atgm_spike_nlos": [
         "us_agm_179_ir"
+      ],
+      "atgm_spike_nlos_mitl": [
+        "atgm_spike_nlos"
       ]
     },
     "ah_64e_indonesia": {
@@ -1056,6 +1074,9 @@
       ],
       "atgm_spike_nlos": [
         "us_agm_179_ir"
+      ],
+      "atgm_spike_nlos_mitl": [
+        "atgm_spike_nlos"
       ]
     },
     "ah_64e_netherlands": {
@@ -1067,6 +1088,9 @@
       ],
       "atgm_spike_nlos": [
         "us_agm_179_ir"
+      ],
+      "atgm_spike_nlos_mitl": [
+        "atgm_spike_nlos"
       ]
     },
     "ah_6m": {
@@ -1181,33 +1205,33 @@
       ]
     },
     "arado_234b_2_mt": {
-      "mg15120_new_gun": [
-        "mg15120_belt_pack"
-      ],
       "ar234_SC1000": [
         "ju-88_2xSC500"
+      ],
+      "mg15120_new_gun": [
+        "mg15120_belt_pack"
       ]
     },
     "arado-196a-3": {
       "mg17_new_gun": [
         "mg_belt_pack"
       ],
-      "mg15_turret_new_gun": [
-        "mg_turret_belt_pack"
-      ],
       "mgffm_new_gun": [
         "mgff_belt_pack"
+      ],
+      "mg15_turret_new_gun": [
+        "mg_turret_belt_pack"
       ]
     },
     "arado-196a-5": {
       "mg17_new_gun": [
         "mg_belt_pack"
       ],
-      "mg81_turret_new_gun": [
-        "mg_turret_belt_pack"
-      ],
       "mgffm_new_gun": [
         "mgff_belt_pack"
+      ],
+      "mg81_turret_new_gun": [
+        "mg_turret_belt_pack"
       ]
     },
     "arado-234": {
@@ -1388,6 +1412,9 @@
     "aw_159": {
       "atgm_spike_nlos": [
         "uk_martlet"
+      ],
+      "atgm_spike_nlos_mitl": [
+        "atgm_spike_nlos"
       ]
     },
     "b_10b": {
@@ -1550,14 +1577,14 @@
       ]
     },
     "b_48_firecrest": {
+      "halker_mbc": [
+        "halker_sbc"
+      ],
       "bmg50_new_gun": [
         "bmg50_belt_pack"
       ],
       "blackburn_tc": [
         "halker_mbc"
-      ],
-      "halker_mbc": [
-        "halker_sbc"
       ]
     },
     "b_52h": {
@@ -1696,28 +1723,28 @@
       "type97_new_gun": [
         "type89_belt_pack"
       ],
-      "b5n2_12in_mod30": [
-        "improved_torpedo_mod"
+      "13in_mod35": [
+        "b5n2_12in_mod30"
       ],
       "type92_turret_new_gun": [
         "type92_turret_belt_pack"
       ],
       "b5n2_14in_mod35": [
-        "b5n2_12in_mod30"
+        "13in_mod35"
       ]
     },
     "b6n2": {
       "improved_torpedo_mod": [
         "b5n2_17-34in_mod45"
       ],
-      "b5n2_12in_mod30": [
-        "improved_torpedo_mod"
+      "13in_mod35": [
+        "b5n2_12in_mod30"
       ],
       "type92_turret_new_gun": [
         "type92_turret_belt_pack"
       ],
       "b5n2_14in_mod35": [
-        "b5n2_12in_mod30"
+        "13in_mod35"
       ]
     },
     "b6n2a": {
@@ -1727,14 +1754,14 @@
       "mg15_turret_new_gun": [
         "mg_turret_belt_pack"
       ],
-      "b5n2_12in_mod30": [
-        "improved_torpedo_mod"
+      "13in_mod35": [
+        "b5n2_12in_mod30"
       ],
       "type2_turret_new_gun": [
         "type2_turret_belt_pack"
       ],
       "b5n2_14in_mod35": [
-        "b5n2_12in_mod30"
+        "13in_mod35"
       ]
     },
     "b7a2": {
@@ -1744,15 +1771,14 @@
       "b5n2_12in_mod30": [
         "b5n2_17-34in_mod45"
       ],
-      "b5n2_14in_mod35": [
-        "b5n2_12in_mod30",
-        "14in_mod30"
+      "14in_mod30": [
+        "b5n2_12in_mod30"
       ],
       "type99mk2_new_gun": [
         "type99mk2_belt_pack"
       ],
-      "14in_mod30": [
-        "b5n2_12in_mod30"
+      "b5n2_14in_mod35": [
+        "14in_mod30"
       ]
     },
     "b7a2_homare_23": {
@@ -1762,15 +1788,14 @@
       "b5n2_12in_mod30": [
         "b5n2_17-34in_mod45"
       ],
-      "b5n2_14in_mod35": [
-        "b5n2_12in_mod30",
-        "14in_mod30"
+      "14in_mod30": [
+        "b5n2_12in_mod30"
       ],
       "type99mk2_new_gun": [
         "type99mk2_belt_pack"
       ],
-      "14in_mod30": [
-        "b5n2_12in_mod30"
+      "b5n2_14in_mod35": [
+        "14in_mod30"
       ]
     },
     "ba_65_a80": {
@@ -1991,11 +2016,11 @@
       "Bf-109E-3_SC250": [
         "Bf-109E-3_4xSC50"
       ],
-      "Bf-109F-4_SC500": [
-        "Bf-109E-3_SC250"
-      ],
       "mgffm_new_gun": [
         "mgff_belt_pack"
+      ],
+      "Bf-109F-4_SC500": [
+        "Bf-109E-3_SC250"
       ]
     },
     "bf-109e-3_japan": {
@@ -3046,20 +3071,20 @@
       "mg17_new_gun": [
         "mg_belt_pack"
       ],
+      "ju-88_2xSC500": [
+        "ju-88_4xSC250"
+      ],
+      "flamm_500": [
+        "flamm_250"
+      ],
+      "etc1000_1_mod": [
+        "ju-88_2xSC500"
+      ],
       "mgffm_new_gun": [
         "mgff_belt_pack"
       ],
       "mg131_turret_new_gun": [
         "mg131_turret_belt_pack"
-      ],
-      "ju-88_2xSC500": [
-        "ju-88_4xSC250"
-      ],
-      "etc1000_1_mod": [
-        "ju-88_2xSC500"
-      ],
-      "flamm_500": [
-        "flamm_250"
       ]
     },
     "do_217j_2": {
@@ -3117,17 +3142,17 @@
       "mg17_new_gun": [
         "mg_belt_pack"
       ],
+      "flamm_500": [
+        "flamm_250"
+      ],
       "mg131_turret_new_gun": [
         "mg131_turret_belt_pack"
-      ],
-      "mg15120_new_gun": [
-        "mg15120_belt_pack"
       ],
       "Bf-109F-4_SC500": [
         "ju-88_4xSC250"
       ],
-      "flamm_500": [
-        "flamm_250"
+      "mg15120_new_gun": [
+        "mg15120_belt_pack"
       ]
     },
     "do_217n_2": {
@@ -3295,6 +3320,9 @@
       ],
       "us_aim_120c": [
         "us_aim_120b"
+      ],
+      "de_aim2000": [
+        "us_aim_120c"
       ]
     },
     "ef_2000_block_10": {
@@ -3315,6 +3343,9 @@
       ],
       "us_aim_120c": [
         "us_aim_120b"
+      ],
+      "de_aim2000": [
+        "us_aim_120c"
       ]
     },
     "ef_2000_fgr4": {
@@ -3335,6 +3366,9 @@
       ],
       "us_aim_120c": [
         "us_aim_120b"
+      ],
+      "uk_aim132": [
+        "us_aim_120c"
       ]
     },
     "ef_2000_typhoon_aesa": {
@@ -3355,6 +3389,9 @@
       ],
       "us_aim_120c": [
         "us_aim_120b"
+      ],
+      "uk_aim132": [
+        "us_aim_120c"
       ]
     },
     "ef_2000a": {
@@ -3375,6 +3412,9 @@
       ],
       "us_aim_120c": [
         "us_aim_120b"
+      ],
+      "de_aim2000": [
+        "us_aim_120c"
       ]
     },
     "ef_2000a_aesa": {
@@ -3395,6 +3435,9 @@
       ],
       "us_aim_120c": [
         "us_aim_120b"
+      ],
+      "de_aim2000": [
+        "us_aim_120c"
       ]
     },
     "er-2_ach30b_early": {
@@ -3670,31 +3713,31 @@
       "M60_new_gun": [
         "M60_belt_pack"
       ],
-      "us_aim_9m": [
-        "us_aim_9l"
-      ],
       "us_aim_54a": [
         "us_aim_7m"
+      ],
+      "us_aim_9m": [
+        "us_aim_9l"
       ],
       "us_aim_54c": [
         "us_aim_54a"
       ]
     },
     "f_14d_vf_11": {
-      "M60_new_gun": [
-        "M60_belt_pack"
-      ],
       "us_gbu_laser": [
         "us_lantirn_pod"
       ],
       "uk_ltc_bol": [
         "countermeasures_belt_pack"
       ],
-      "us_aim_9m": [
-        "us_aim_9l"
+      "M60_new_gun": [
+        "M60_belt_pack"
       ],
       "us_aim_54a": [
         "us_aim_7m"
+      ],
+      "us_aim_9m": [
+        "us_aim_9l"
       ],
       "us_aim_54c": [
         "us_aim_54a"
@@ -3775,6 +3818,9 @@
       ],
       "us_aim_120d": [
         "us_aim_120c"
+      ],
+      "us_aim_9x_block_2": [
+        "us_aim_120d"
       ]
     },
     "f_15c_msip2": {
@@ -3838,11 +3884,17 @@
       ],
       "il_spice_1000_2000": [
         "us_gbu_15v1"
+      ],
+      "il_python_4": [
+        "us_aim_9m"
       ]
     },
     "f_15j": {
       "us_aim_7m": [
         "us_aim_9l"
+      ],
+      "M60_new_gun": [
+        "M60_belt_pack"
       ],
       "us_2000lb_mk84": [
         "us_500lb_mk82"
@@ -3852,14 +3904,14 @@
       ],
       "jp_aam3": [
         "us_aim_9m"
-      ],
-      "M60_new_gun": [
-        "M60_belt_pack"
       ]
     },
     "f_15j_kai": {
       "us_aim_7m": [
         "us_aim_9l"
+      ],
+      "M60_new_gun": [
+        "M60_belt_pack"
       ],
       "us_2000lb_mk84": [
         "us_500lb_mk82"
@@ -3875,9 +3927,6 @@
       ],
       "jp_aam4": [
         "us_aim_120a"
-      ],
-      "M60_new_gun": [
-        "M60_belt_pack"
       ]
     },
     "f_16a_block_10": {
@@ -4070,14 +4119,14 @@
       "us_aim_9l": [
         "us_aim_9p"
       ],
+      "M60_new_gun": [
+        "M60_belt_pack"
+      ],
       "us_2000lb_mk84": [
         "us_500lb_mk82"
       ],
       "us_agm_65b": [
         "jp_jlau_3a"
-      ],
-      "M60_new_gun": [
-        "M60_belt_pack"
       ]
     },
     "f_16am_block_15_mlu_belgium": {
@@ -4231,20 +4280,20 @@
       "us_aim_7m": [
         "us_aim_9l"
       ],
+      "is_delilah": [
+        "us_gbu_15v1"
+      ],
       "us_aim_9m": [
         "us_aim_7m"
       ],
       "il_spice_2000": [
         "il_spice_1000"
       ],
-      "il_derby": [
-        "us_aim_9m"
-      ],
-      "is_delilah": [
-        "us_gbu_15v1"
-      ],
       "is_delilah_ir": [
         "is_delilah"
+      ],
+      "il_derby": [
+        "us_aim_9m"
       ]
     },
     "f_16i_sufa": {
@@ -4260,20 +4309,23 @@
       "us_aim_9m": [
         "us_aim_9l"
       ],
+      "is_delilah": [
+        "us_gbu_15v1"
+      ],
       "us_aim_120b": [
         "us_aim_9m"
       ],
       "il_spice_2000": [
         "il_spice_250_1000"
       ],
+      "is_delilah_ir": [
+        "is_delilah"
+      ],
       "us_aim_120c": [
         "us_aim_120b"
       ],
-      "is_delilah": [
-        "us_gbu_15v1"
-      ],
-      "is_delilah_ir": [
-        "is_delilah"
+      "il_python_4": [
+        "us_aim_120c"
       ]
     },
     "f_16xl": {
@@ -4322,37 +4374,40 @@
       ]
     },
     "f_2a": {
-      "M60_new_gun": [
-        "M60_belt_pack"
-      ],
       "us_aim_7m": [
         "us_aim_9l"
-      ],
-      "us_aim_9m": [
-        "us_aim_7m"
-      ],
-      "jp_aam4": [
-        "us_aim_9m"
       ],
       "us_ljdam": [
         "sniper_atp_pod"
       ],
-      "jp_aam3": [
-        "us_aim_9m"
-      ]
-    },
-    "f_2a_adtw": {
       "M60_new_gun": [
         "M60_belt_pack"
-      ],
-      "us_aim_7m": [
-        "us_aim_9l"
       ],
       "us_aim_9m": [
         "us_aim_7m"
       ],
       "jp_aam3": [
         "us_aim_9m"
+      ],
+      "jp_aam4": [
+        "us_aim_9m"
+      ]
+    },
+    "f_2a_adtw": {
+      "us_aim_7m": [
+        "us_aim_9l"
+      ],
+      "M60_new_gun": [
+        "M60_belt_pack"
+      ],
+      "us_aim_9m": [
+        "us_aim_7m"
+      ],
+      "jp_aam3": [
+        "us_aim_9m"
+      ],
+      "jp_aam4": [
+        "jp_aam3"
       ]
     },
     "f_47n_25_re_china": {
@@ -4370,14 +4425,14 @@
       "M60_new_gun": [
         "M60_belt_pack"
       ],
+      "us_gbu_laser": [
+        "gr_litening_pod"
+      ],
       "us_aim_9m": [
         "us_aim_9l"
       ],
       "us_aim_120a": [
         "us_aim_9m"
-      ],
-      "us_gbu_laser": [
-        "gr_litening_pod"
       ],
       "us_agm_65g": [
         "us_agm_65d"
@@ -4392,11 +4447,11 @@
       ]
     },
     "f_86em_greece": {
-      "bmg50_new_gun": [
-        "bmg50_belt_pack"
-      ],
       "us_750lb_m117": [
         "frc_mk2"
+      ],
+      "bmg50_new_gun": [
+        "bmg50_belt_pack"
       ],
       "flbc_mk2": [
         "us_750lb_m117"
@@ -4784,23 +4839,26 @@
       "us_2000lb_mk84": [
         "us_1000lb_mk83"
       ],
-      "us_3000lb_mk118": [
-        "us_2000lb_mk84"
-      ],
-      "us_agm_65d": [
-        "us_agm_65b"
-      ],
       "is_delilah": [
         "us_gbu_15v1"
       ],
       "is_delilah_ir": [
         "is_delilah"
+      ],
+      "us_3000lb_mk118": [
+        "us_2000lb_mk84"
+      ],
+      "us_agm_65d": [
+        "us_agm_65b"
       ]
     },
     "f-4ej": {
       "us_aim_9p": [
         "us_aim_9e"
       ],
+      "M60_new_gun": [
+        "M60_belt_pack"
+      ],
       "jp_750lb_jm117": [
         "us_500lb_mk82"
       ],
@@ -4812,15 +4870,15 @@
       ],
       "us_aim_7e": [
         "us_aim_7d"
-      ],
-      "M60_new_gun": [
-        "M60_belt_pack"
       ]
     },
     "f-4ej_adtw": {
       "us_aim_9p": [
         "us_aim_9e"
       ],
+      "M60_new_gun": [
+        "M60_belt_pack"
+      ],
       "jp_750lb_jm117": [
         "us_500lb_mk82"
       ],
@@ -4832,17 +4890,17 @@
       ],
       "us_aim_7e": [
         "us_aim_7d"
-      ],
-      "M60_new_gun": [
-        "M60_belt_pack"
       ]
     },
     "f-4ej_kai": {
+      "jp_750lb_jm117": [
+        "us_500lb_mk82"
+      ],
       "us_aim_7e": [
         "us_aim_9p"
       ],
-      "jp_750lb_jm117": [
-        "us_500lb_mk82"
+      "M60_new_gun": [
+        "M60_belt_pack"
       ],
       "us_aim_7m": [
         "us_aim_7e"
@@ -4852,9 +4910,6 @@
       ],
       "us_aim_9l": [
         "us_aim_7m"
-      ],
-      "M60_new_gun": [
-        "M60_belt_pack"
       ]
     },
     "f-4f": {
@@ -5220,23 +5275,29 @@
       ]
     },
     "f-5e_switzerland": {
+      "f4c_zuni": [
+        "us_2_75_in_ffar_lau_3a"
+      ],
       "t_160_new_gun": [
         "t_160_belt_pack"
       ],
       "us_750lb_m117": [
         "us_500lb_mk82"
       ],
-      "f4c_zuni": [
-        "us_2_75_in_ffar_lau_3a"
-      ],
       "us_1000lb_mk83": [
         "us_750lb_m117"
       ],
-      "us_agm_65b": [
-        "f4c_zuni"
+      "us_agm_65d": [
+        "us_agm_65b"
+      ],
+      "us_agm_65g": [
+        "us_agm_65d"
       ],
       "us_2000lb_mk84": [
         "us_1000lb_mk83"
+      ],
+      "sws_flz_lwf_63_90": [
+        "sws_flz_lwf_63_80"
       ]
     },
     "f-5t_thailand": {
@@ -5492,20 +5553,20 @@
       ]
     },
     "f-84g_greece": {
-      "bmg50_new_gun": [
-        "bmg50_belt_pack"
-      ],
       "frc_mk7_additional": [
         "frc_mk7"
-      ],
-      "frc_mk3": [
-        "frc_mk7_additional"
       ],
       "fsbc_mk5": [
         "fsbc_mk1"
       ],
+      "bmg50_new_gun": [
+        "bmg50_belt_pack"
+      ],
       "fmbc_mk1": [
         "fsbc_mk5"
+      ],
+      "frc_mk3": [
+        "frc_mk7_additional"
       ],
       "flbc_mk1": [
         "fmbc_mk1"
@@ -5762,17 +5823,17 @@
       ]
     },
     "f1": {
-      "jp_jlau_3a": [
-        "t2_rl4_zuni"
-      ],
       "jp_750lb_jm117": [
         "us_500lb_m82"
       ],
-      "us_aim_9p": [
-        "us_aim_9e"
+      "jp_jlau_3a": [
+        "t2_rl4_zuni"
       ],
       "M60_new_gun": [
         "M60_belt_pack"
+      ],
+      "us_aim_9p": [
+        "us_aim_9e"
       ]
     },
     "f11f_1_late": {
@@ -6016,20 +6077,14 @@
       ]
     },
     "f4u-7": {
-      "fsbc_mk5": [
-        "fr_100_gp_standart"
-      ],
       "fr_matra_t_10": [
         "frc_mk2"
       ],
       "anm3_new_gun": [
         "anm3_belt_pack"
       ],
-      "fmbc_mk1": [
-        "fsbc_mk5"
-      ],
-      "an_mk1": [
-        "flbc_mk2"
+      "fsbc_mk5": [
+        "fr_100_gp_standart"
       ],
       "fr_matra_t_10_150": [
         "fr_matra_t_10"
@@ -6037,11 +6092,17 @@
       "frc_mk3": [
         "fr_matra_t_10_150"
       ],
-      "btd_lbc": [
-        "an_mk1"
+      "fmbc_mk1": [
+        "fsbc_mk5"
+      ],
+      "an_mk1": [
+        "flbc_mk2"
       ],
       "fr_matra_sneb": [
         "fr_matra_t_10_150"
+      ],
+      "btd_lbc": [
+        "an_mk1"
       ]
     },
     "f6f-3": {
@@ -6459,6 +6520,9 @@
       ],
       "us_aim_120d": [
         "us_aim_120c"
+      ],
+      "us_aim_9x_block_2": [
+        "us_aim_120d"
       ]
     },
     "fa_18f_block_2_raaf": {
@@ -6482,6 +6546,9 @@
       ],
       "us_aim_120d": [
         "us_aim_120c"
+      ],
+      "us_aim_9x_block_2": [
+        "us_aim_120d"
       ]
     },
     "fc_20_bis": {
@@ -7402,7 +7469,11 @@
     "germ_destroyer_class1936_z20_karlgalster": {},
     "germ_destroyer_class1936a_mob_z32": {},
     "germ_destroyer_class1936a_z25": {},
-    "germ_destroyer_class1936b": {},
+    "germ_destroyer_class1936b": {
+      "ship_bomb_mortar": [
+        "ship_depth_charge"
+      ]
+    },
     "germ_destroyer_class1936c_z46": {},
     "germ_destroyer_class1936c_z47": {},
     "germ_destroyer_class1939_t22": {},
@@ -7424,6 +7495,12 @@
     "germ_flakpanzer_iv_kugelblitz": {
       "30mm_mk_103_38_AP_ammo_pack": [
         "30mm_mk_103_38_HE_ammo_pack"
+      ],
+      "30mm_mk_103_38_SAPHEI_ammo_pack": [
+        "30mm_mk_103_38_AP_ammo_pack"
+      ],
+      "30mm_mk_103_38_APCR_ammo_pack": [
+        "30mm_mk_103_38_SAPHEI_ammo_pack"
       ]
     },
     "germ_flakpanzer_iv_ostwind": {
@@ -7889,6 +7966,9 @@
       ],
       "atgm_spike_x4": [
         "fr_fz275"
+      ],
+      "atgm_spike_x4_mitl": [
+        "atgm_spike_x4"
       ]
     },
     "h6k4": {
@@ -9437,6 +9517,12 @@
       ],
       "ch_kd_88a": [
         "ch_kd_88"
+      ],
+      "cn_pl10": [
+        "cn_pl12a"
+      ],
+      "ch_kd_88": [
+        "su_25_x29te"
       ]
     },
     "j_11": {
@@ -9514,6 +9600,9 @@
       ],
       "cn_pl12a": [
         "cn_pl12"
+      ],
+      "cn_pl10": [
+        "cn_pl12a"
       ]
     },
     "j_16": {
@@ -9537,6 +9626,9 @@
       ],
       "ch_kd_88a": [
         "ch_kd_88"
+      ],
+      "cn_pl10": [
+        "cn_pl12a"
       ]
     },
     "j_22m1a": {
@@ -12365,6 +12457,9 @@
       ],
       "su_lmur": [
         "ka_9K121"
+      ],
+      "su_lmur_mitl": [
+        "su_lmur"
       ]
     },
     "mi_35m": {
@@ -12738,6 +12833,9 @@
       ],
       "mig_23_r_24t": [
         "mig_23_r_24r"
+      ],
+      "mig_29_r_73": [
+        "mi_24_r_60m"
       ]
     },
     "mig_25pd": {
@@ -12834,6 +12932,9 @@
       ],
       "su_fab_500_us_mk83": [
         "su_fab_250_us_mk82"
+      ],
+      "mig_29_r_73": [
+        "mig_29_r_27t1"
       ]
     },
     "mig_29_9_12b_hungary": {
@@ -13015,6 +13116,9 @@
       ],
       "su_25_x38ml": [
         "su_17_x29l"
+      ],
+      "su_r_74m": [
+        "su_r_77_1"
       ]
     },
     "mig-15": {
@@ -15491,6 +15595,9 @@
       ],
       "fr_aasm_250_sbu_54": [
         "us_gbu_laser"
+      ],
+      "fr_mica_ir": [
+        "fr_mica_em"
       ]
     },
     "rafale_eg_greece": {
@@ -15499,6 +15606,9 @@
       ],
       "fr_aasm_250_sbu_54": [
         "us_gbu_laser"
+      ],
+      "fr_mica_ir": [
+        "fr_mica_em"
       ]
     },
     "rafale_m_f3r": {
@@ -15507,6 +15617,9 @@
       ],
       "fr_aasm_250_sbu_54": [
         "us_gbu_laser"
+      ],
+      "fr_mica_ir": [
+        "fr_mica_em"
       ]
     },
     "rah_66": {
@@ -16266,6 +16379,9 @@
       ],
       "us_aim_120c": [
         "swd_rb99"
+      ],
+      "swd_rb98": [
+        "us_aim_120c"
       ]
     },
     "saab_sk60b": {
@@ -17964,20 +18080,11 @@
       "GSh-30-2_new_gun": [
         "GSh-30-2_belt_pack"
       ],
-      "su_17_s25": [
-        "il_28sh_s24"
-      ],
       "su_17_x29l": [
         "su_17_x25"
       ],
-      "mi_28_C13": [
-        "su_17_s25"
-      ],
       "su_25_x29te": [
         "su_17_x29l"
-      ],
-      "mi_24_fab_500": [
-        "mi_24_fab_250"
       ],
       "ns23_belt_pack": [
         "su_17_sppu_22_gunpod"
@@ -17985,8 +18092,20 @@
       "ka_9K121": [
         "su_25_x29te"
       ],
-      "mig_27_kab_500": [
-        "mi_24_fab_500"
+      "mig_29_r_27r": [
+        "mig_29_r_73"
+      ],
+      "mig_29_r_27t": [
+        "mig_29_r_27r"
+      ],
+      "yak_141_r_77": [
+        "mig_29_r_27t"
+      ],
+      "su_27sm_r_27r_r_27er": [
+        "mig_29_r_27r"
+      ],
+      "su_27sm_r_27t_r_27et": [
+        "mig_29_r_27t"
       ]
     },
     "su_27": {
@@ -18093,6 +18212,12 @@
       ],
       "su_rvv_sd": [
         "mig_29_r_27er1"
+      ],
+      "su_rvv_md": [
+        "mig_29_r_27er1"
+      ],
+      "su_rvv_md2": [
+        "su_rvv_md"
       ]
     },
     "su_30sm": {
@@ -18110,23 +18235,32 @@
       ],
       "su_r_77_1": [
         "mig_29_r_27er"
+      ],
+      "su_r_74m": [
+        "mig_29_r_27er"
+      ],
+      "su_r_74m2": [
+        "su_r_74m"
       ]
     },
     "su_30sm2": {
-      "mig_29_r_73": [
-        "mig_29_r_27et"
-      ],
       "su_kab_laser": [
         "t_220"
       ],
       "GSh_301_new_gun": [
         "GSh_301_belt_pack"
       ],
-      "mig_29_r_27er": [
-        "mig_29_r_73"
-      ],
       "su_r_77_1": [
         "mig_29_r_27er"
+      ],
+      "su_r_74m": [
+        "mig_29_r_27et"
+      ],
+      "mig_29_r_27er": [
+        "su_r_74m"
+      ],
+      "su_r_74m2": [
+        "su_r_77_1"
       ]
     },
     "su_33": {
@@ -18736,6 +18870,9 @@
       ],
       "atgm_spike_x4": [
         "atgm_spike_x2"
+      ],
+      "atgm_spike_x4_mitl": [
+        "atgm_spike_x4"
       ]
     },
     "tiger_had_france": {
@@ -19614,7 +19751,11 @@
     "us_destroyer_clemson_litchfield": {},
     "us_destroyer_clemson_welborn_c_wood": {},
     "us_destroyer_farragut_1942": {},
-    "us_destroyer_fletcher": {},
+    "us_destroyer_fletcher": {
+      "ship_bomb_mortar": [
+        "ship_depth_charge"
+      ]
+    },
     "us_destroyer_fletcher_bennion": {},
     "us_destroyer_fletcher_cowell": {},
     "us_destroyer_forrestsherman_class": {},
@@ -20644,9 +20785,6 @@
       "mi_24_fab_500": [
         "mi_24_fab_250"
       ],
-      "mig_29_r_27r": [
-        "mi_24_r_60m"
-      ],
       "GSh_301_new_gun": [
         "GSh_301_belt_pack"
       ],
@@ -20661,6 +20799,9 @@
       ],
       "ns23_new_gun": [
         "ns23_belt_pack"
+      ],
+      "yak_141_r_77": [
+        "mig_29_r_27t"
       ]
     },
     "yak_2_kabb": {
@@ -21016,6 +21157,10 @@
         "qjk_99_belt_pack"
       ],
       "cn_ba_11": [
+        "cn_cm_502kg",
+        "cn_cm_502kg_mitl"
+      ],
+      "cn_cm_502kg_mitl": [
         "cn_cm_502kg"
       ]
     },
@@ -21073,46 +21218,49 @@
       "M60_new_gun": [
         "M60_belt_pack"
       ],
-      "us_aim_120b_c": [
-        "us_aim_9m"
-      ],
-      "us_aim_120d": [
-        "us_aim_120b_c"
+      "us_gbu_laser": [
+        "us_sniper_pod"
       ],
       "us_ljdam": [
         "us_gbu_laser"
       ],
-      "us_gbu_laser": [
-        "us_sniper_pod"
+      "us_aim_120b_c": [
+        "us_aim_9m"
       ],
       "us_apkws": [
         "us_gbu_laser"
+      ],
+      "us_aim_120d": [
+        "us_aim_120b_c"
+      ],
+      "us_aim_9x_block_2": [
+        "us_aim_120d"
       ]
     },
     "fa_18d_late": {
-      "us_aim_9m": [
-        "us_aim_7p"
-      ],
-      "us_aim_120b": [
-        "us_aim_9m"
-      ],
       "M60_new_gun": [
         "M60_belt_pack"
-      ],
-      "us_gbu54b": [
-        "us_gbu_laser"
-      ],
-      "us_agm_84h": [
-        "us_agm_65f"
       ],
       "us_gbu_laser": [
         "gr_litening_pod"
       ],
+      "us_gbu54b": [
+        "us_gbu_laser"
+      ],
+      "us_aim_9m": [
+        "us_aim_7p"
+      ],
       "us_apkws": [
         "us_gbu_laser"
       ],
+      "us_aim_120b": [
+        "us_aim_9m"
+      ],
       "us_agm_65e": [
         "us_apkws"
+      ],
+      "us_agm_84h": [
+        "us_agm_65f"
       ]
     },
     "germ_iris_slm_launcher": {},
@@ -21124,17 +21272,17 @@
       "mig_21_ub32": [
         "mig_21_ub16"
       ],
-      "il_28sh_s24": [
-        "mig_21_ub32"
-      ],
       "ns23_new_gun": [
         "ns23_belt_pack"
       ],
-      "su_r_98mr": [
-        "su_r_98mt"
+      "il_28sh_s24": [
+        "mig_21_ub32"
       ],
       "mi_24_fab_250": [
         "su_17_ofab_100"
+      ],
+      "su_r_98mr": [
+        "su_r_98mt"
       ],
       "mi_24_fab_500": [
         "mi_24_fab_250"
@@ -21160,17 +21308,17 @@
       "hispano_mk2_new_gun": [
         "hispano_belt_pack"
       ],
-      "hispano_mk_2_narrow_chamber_new_gun": [
-        "hispano_mk2_new_gun"
-      ],
-      "hispano_mk_2_1943_new_gun": [
-        "hispano_mk_2_narrow_chamber_new_gun"
-      ],
       "halker_mbc": [
         "halker_sbc"
       ],
+      "hispano_mk_2_narrow_chamber_new_gun": [
+        "hispano_mk2_new_gun"
+      ],
       "halker_lbc": [
         "halker_mbc"
+      ],
+      "hispano_mk_2_1943_new_gun": [
+        "hispano_mk_2_narrow_chamber_new_gun"
       ],
       "halker_rc": [
         "halker_lbc"
@@ -21193,11 +21341,11 @@
       "ns23_new_gun": [
         "ns23_belt_pack"
       ],
-      "cn_q5_type_500": [
-        "cn_q5_type_250"
-      ],
       "q_5b_type130": [
         "cn_q5_hf6"
+      ],
+      "cn_q5_type_500": [
+        "cn_q5_type_250"
       ]
     },
     "it_v_4_straussler": {},
@@ -21209,6 +21357,9 @@
       ],
       "atgm_spike_x4": [
         "atgm_spike_x2"
+      ],
+      "atgm_spike_x4_mitl": [
+        "atgm_spike_x4"
       ]
     },
     "it_destroyer_audace": {},
@@ -21225,14 +21376,14 @@
     "sw_leopard_2a8no": {},
     "sw_nasams_launcher": {},
     "saab_jas39_pre_serie": {
-      "akan_85_new_gun": [
-        "akan_85_belt_pack"
-      ],
-      "swd_rb75t": [
-        "swd_rb75"
-      ],
       "swe_rb71": [
         "swd_rb74"
+      ],
+      "us_gbu_laser": [
+        "gr_litening_pod"
+      ],
+      "akan_85_new_gun": [
+        "akan_85_belt_pack"
       ],
       "swd_rb74m": [
         "swe_rb71"
@@ -21240,8 +21391,8 @@
       "swd_rb99": [
         "swd_rb74m"
       ],
-      "us_gbu_laser": [
-        "gr_litening_pod"
+      "swd_rb75t": [
+        "swd_rb75"
       ]
     },
     "f_15ia": {
@@ -21251,21 +21402,338 @@
       "il_derby": [
         "us_aim_9m"
       ],
-      "us_aim_120b_c": [
-        "il_derby"
-      ],
-      "us_aim_120d": [
-        "us_aim_120b_c"
-      ],
       "us_gbu_laser": [
         "gr_litening_iii_pod"
+      ],
+      "us_ljdam": [
+        "us_gbu_laser"
+      ],
+      "us_aim_120b_c": [
+        "il_derby"
       ],
       "us_apkws": [
         "us_gbu_laser"
       ],
+      "us_aim_120d": [
+        "us_aim_120b_c"
+      ],
+      "il_python_5": [
+        "us_aim_120d"
+      ]
+    },
+    "fw_190a_8_mistel": {},
+    "us_erie_class": {},
+    "uk_cruiser_danae_class": {},
+    "us_pce_842_class": {
+      "ship_bomb_mortar": [
+        "ship_depth_charge"
+      ]
+    },
+    "cn_t_34_85_tpo_50": {},
+    "us_m1134": {},
+    "p_35a": {
+      "bmg50_new_gun": [
+        "bmg50_belt_pack"
+      ],
+      "bmg30_new_gun": [
+        "bmg30_belt_pack"
+      ]
+    },
+    "f_35a": {
+      "us_jdam": [
+        "us_gbu_laser"
+      ],
+      "us_ljdam": [
+        "us_jdam"
+      ],
+      "us_gbu_53": [
+        "us_ljdam"
+      ],
+      "gau_22_new_gun": [
+        "gau_22_belt_pack"
+      ],
+      "us_aim_120d": [
+        "us_aim_120c"
+      ]
+    },
+    "us_sub_cachalot": {},
+    "us_sub_porpoise": {},
+    "us_sub_dolphin": {},
+    "us_sub_plunger": {},
+    "us_cruiser_juneau_class": {},
+    "us_mark6": {},
+    "germ_leopard_1a3": {},
+    "f_4f_kws_lv_wtd61": {
+      "us_750lb_m117a1": [
+        "us_500lb_mk82"
+      ],
+      "us_1000lb_mk83": [
+        "us_750lb_m117a1"
+      ],
+      "us_2000lb_mk84": [
+        "us_1000lb_mk83"
+      ],
+      "M60_new_gun": [
+        "M60_belt_pack"
+      ],
+      "us_3000lb_mk118": [
+        "us_2000lb_mk84"
+      ],
+      "f4c_zuni": [
+        "us_2_75_in_ffar_lau_3a"
+      ],
+      "us_agm_65g": [
+        "us_agm_65d"
+      ],
+      "us_aim_120a": [
+        "us_aim_9l_i"
+      ]
+    },
+    "f_35a_germany": {
+      "us_jdam": [
+        "us_gbu_laser"
+      ],
+      "us_ljdam": [
+        "us_jdam"
+      ],
+      "us_gbu_53": [
+        "us_ljdam"
+      ],
+      "gau_22_new_gun": [
+        "gau_22_belt_pack"
+      ],
+      "us_aim_120d": [
+        "us_aim_120c"
+      ]
+    },
+    "germ_sub_type_7": {},
+    "germ_sub_type_7c_41": {},
+    "germ_sub_type_9c_40": {},
+    "germ_sub_type_7b": {},
+    "germ_type148_marder": {},
+    "ussr_t_80bv_rm": {},
+    "mig_29m2_egypt": {
+      "GSh_301_new_gun": [
+        "GSh_301_belt_pack"
+      ],
+      "mig_29_r_73e": [
+        "su_r_27t1_r_27et1"
+      ],
+      "su_r_27r1_r_27er1": [
+        "mig_29_r_73e"
+      ],
+      "j_11a_rvv_ae": [
+        "su_r_27r1_r_27er1"
+      ],
+      "su_kab_laser": [
+        "t_220"
+      ],
+      "su_17_x25": [
+        "su_s25l"
+      ],
+      "su_17_x29l": [
+        "su_17_x25"
+      ]
+    },
+    "su_35s": {
+      "GSh_301_new_gun": [
+        "GSh_301_belt_pack"
+      ],
+      "su_r_74m": [
+        "mig_29_r_27et"
+      ],
+      "mig_29_r_27er": [
+        "su_r_74m"
+      ],
+      "su_r_77_1": [
+        "mig_29_r_27er"
+      ],
+      "su_r_74m2": [
+        "su_r_77_1"
+      ],
+      "su_kab_laser": [
+        "t_220"
+      ]
+    },
+    "ussr_tk_1003": {},
+    "mig_29k_india": {
+      "GSh_301_new_gun": [
+        "GSh_301_belt_pack"
+      ],
+      "j_11a_rvv_ae": [
+        "mig_29_r_73e"
+      ],
+      "us_gbu_laser": [
+        "gr_litening_pod"
+      ],
+      "su_17_x25": [
+        "su_s25l"
+      ],
+      "su_17_x29l": [
+        "su_17_x25"
+      ]
+    },
+    "f_35a_raaf": {
+      "us_jdam": [
+        "us_gbu_laser"
+      ],
+      "us_ljdam": [
+        "us_jdam"
+      ],
+      "us_gbu_53": [
+        "us_ljdam"
+      ],
+      "gau_22_new_gun": [
+        "gau_22_belt_pack"
+      ],
+      "us_aim_120d": [
+        "us_aim_120c"
+      ]
+    },
+    "jp_mmpm": {},
+    "f_35a_japan": {
+      "us_jdam": [
+        "us_gbu_laser"
+      ],
+      "us_ljdam": [
+        "us_jdam"
+      ],
+      "us_gbu_53": [
+        "us_ljdam"
+      ],
+      "gau_22_new_gun": [
+        "gau_22_belt_pack"
+      ],
+      "us_aim_120d": [
+        "us_aim_120c"
+      ]
+    },
+    "f_16bm_indonesia": {
+      "M60_new_gun": [
+        "M60_belt_pack"
+      ],
+      "us_gbu_laser": [
+        "us_sniper_pod"
+      ],
       "us_ljdam": [
         "us_gbu_laser"
+      ],
+      "us_agm_65g": [
+        "us_agm_65d"
+      ],
+      "us_aim_120b": [
+        "us_aim_9p5"
+      ]
+    },
+    "jp_destroyer_akizuki1959": {},
+    "cn_vn_20": {},
+    "j_15": {
+      "GSh_301_new_gun": [
+        "GSh_301_belt_pack"
+      ],
+      "cn_pl12": [
+        "cn_pl8b"
+      ]
+    },
+    "j_35": {
+      "cn_pl10": [
+        "cn_pl12a"
+      ],
+      "cn_glide_bomb_ir": [
+        "cn_glide_bomb"
+      ]
+    },
+    "it_c1_ariete_hitfact_mk2": {},
+    "f_35a_italy": {
+      "us_jdam": [
+        "us_gbu_laser"
+      ],
+      "us_ljdam": [
+        "us_jdam"
+      ],
+      "us_gbu_53": [
+        "us_ljdam"
+      ],
+      "gau_22_new_gun": [
+        "gau_22_belt_pack"
+      ],
+      "us_aim_120d": [
+        "us_aim_120c"
+      ]
+    },
+    "fr_vbci_philoctetes": {},
+    "f_35a_netherlands": {
+      "us_jdam": [
+        "us_gbu_laser"
+      ],
+      "us_ljdam": [
+        "us_jdam"
+      ],
+      "us_gbu_53": [
+        "us_ljdam"
+      ],
+      "gau_22_new_gun": [
+        "gau_22_belt_pack"
+      ],
+      "us_aim_120d": [
+        "us_aim_120c"
+      ]
+    },
+    "mirage_2000_9ead_uae": {
+      "aden_new_gun": [
+        "aden_belt_pack"
+      ],
+      "us_gbu_laser": [
+        "sniper_atp_pod"
+      ],
+      "fr_pgm_laser": [
+        "us_gbu_laser"
+      ],
+      "fr_matra_r_530_d": [
+        "fr_matra_r_550_magic_2"
+      ],
+      "fr_mica_em": [
+        "fr_matra_r_530_d"
+      ]
+    },
+    "fr_destroyer_jurien_de_la_graviere_class_duchaffault": {},
+    "f_35a_finland": {
+      "us_jdam": [
+        "us_gbu_laser"
+      ],
+      "us_ljdam": [
+        "us_jdam"
+      ],
+      "us_gbu_53": [
+        "us_ljdam"
+      ],
+      "gau_22_new_gun": [
+        "gau_22_belt_pack"
+      ],
+      "us_aim_120d": [
+        "us_aim_120c"
+      ]
+    },
+    "f_35i_adir": {
+      "us_jdam": [
+        "us_gbu_laser"
+      ],
+      "us_ljdam": [
+        "us_jdam"
+      ],
+      "il_spice_1000_2000": [
+        "us_jdam"
+      ],
+      "us_gbu_53": [
+        "us_ljdam"
+      ],
+      "gau_22_new_gun": [
+        "gau_22_belt_pack"
+      ],
+      "us_aim_120d": [
+        "us_aim_120c"
       ]
     }
-  }
+  },
+  "game_data_version": "2.63.0.9"
 }

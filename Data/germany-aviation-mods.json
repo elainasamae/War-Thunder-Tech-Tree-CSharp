@@ -220,7 +220,8 @@
               "ge_cost": 210,
               "stores": {
                 "options": [
-                  "M116A2 燃烧弹"
+                  "M116A2 燃烧弹",
+                  "BL755 综合效应弹药"
                 ]
               }
             },
@@ -298,7 +299,7 @@
       "mod_count": 14,
       "total_research_rp": 127500,
       "total_purchase_sl": 202500,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "alpha_jet_a_jabog41": {
       "vehicle": "Alpha Jet A (JaboG 41)",
@@ -517,7 +518,8 @@
               "ge_cost": null,
               "stores": {
                 "options": [
-                  "M116A2 燃烧弹"
+                  "M116A2 燃烧弹",
+                  "BL755 综合效应弹药"
                 ]
               }
             },
@@ -595,7 +597,7 @@
       "mod_count": 14,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "arado-196a-3": {
       "vehicle": "Ar 196 A-3",
@@ -884,6 +886,34 @@
               ]
             },
             {
+              "mod_id": "mgffm_new_gun",
+              "name": "New 20 mm cannons",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/weapon.png",
+              "tier": 3,
+              "column": 2,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "ammunition": [
+                {
+                  "weapon": "20 毫米 MG FF 机炮",
+                  "belts": [
+                    {
+                      "name": "武器默认",
+                      "rounds": [
+                        "20 毫米 燃烧曳光弹",
+                        "20 毫米 燃烧曳光弹",
+                        "20 毫米 穿甲榴弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "mod_id": "mg15_turret_new_gun",
               "name": "New 7.92 mm MGs (turret)",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/turret_gun.png",
@@ -912,35 +942,6 @@
                   ]
                 }
               ]
-            },
-            {
-              "mod_id": "mgffm_new_gun",
-              "name": "mgffm_new_gun",
-              "name_zh": "mgffm_new_gun",
-              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/weapon.png",
-              "tier": 3,
-              "research_display": null,
-              "research_rp": null,
-              "purchase_display": null,
-              "purchase_sl": null,
-              "ge_display": null,
-              "ge_cost": null,
-              "column": 2,
-              "ammunition": [
-                {
-                  "weapon": "20 毫米 MG FF 机炮",
-                  "belts": [
-                    {
-                      "name": "武器默认",
-                      "rounds": [
-                        "20 毫米 燃烧曳光弹",
-                        "20 毫米 燃烧曳光弹",
-                        "20 毫米 穿甲榴弹"
-                      ]
-                    }
-                  ]
-                }
-              ]
             }
           ]
         }
@@ -948,7 +949,7 @@
       "mod_count": 14,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "arado-234": {
       "vehicle": "Ar 234 B-2",
@@ -1082,7 +1083,7 @@
       "mod_count": 8,
       "total_research_rp": 71100,
       "total_purchase_sl": 116200,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "arado-234c-3": {
       "vehicle": "Ar 234 C-3",
@@ -1311,16 +1312,15 @@
             {
               "mod_id": "etc1600",
               "name": "PC 1600",
-              "name_zh": "PC 1600",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/pilon_bomb.png",
               "tier": 4,
+              "column": 2,
               "research_display": "8,700",
               "research_rp": 8700,
               "purchase_display": "14,000",
               "purchase_sl": 14000,
               "ge_display": "or 370",
               "ge_cost": 370,
-              "column": 2,
               "stores": {
                 "options": [
                   "1,600 千克 PC1600 穿甲炸弹"
@@ -1333,7 +1333,7 @@
       "mod_count": 11,
       "total_research_rp": 80100,
       "total_purchase_sl": 130800,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "bf_109t_2": {
       "vehicle": "Bf 109 T-2",
@@ -1681,7 +1681,7 @@
       "mod_count": 15,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "bf_110g_4": {
       "vehicle": "Bf 110 G-4",
@@ -2156,7 +2156,7 @@
       "mod_count": 19,
       "total_research_rp": 24530,
       "total_purchase_sl": 44400,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "bf-109a_1": {
       "vehicle": "Flegel's Bf 109 A",
@@ -2358,7 +2358,7 @@
       "mod_count": 10,
       "total_research_rp": 4340,
       "total_purchase_sl": 440,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "bf-109b_2": {
       "vehicle": "Bf 109 B-1",
@@ -2560,7 +2560,7 @@
       "mod_count": 10,
       "total_research_rp": 2970,
       "total_purchase_sl": 895,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "bf-109c_1": {
       "vehicle": "Bf 109 C-1",
@@ -2762,7 +2762,7 @@
       "mod_count": 10,
       "total_research_rp": 4450,
       "total_purchase_sl": 2680,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "bf-109c_1_promo": {
       "vehicle": "Bf 109 C-1",
@@ -2964,7 +2964,7 @@
       "mod_count": 10,
       "total_research_rp": 4450,
       "total_purchase_sl": 2680,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "bf-109e-1": {
       "vehicle": "Bf 109 E-1",
@@ -3220,7 +3220,7 @@
       "mod_count": 13,
       "total_research_rp": 6910,
       "total_purchase_sl": 6750,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "bf-109e-3": {
       "vehicle": "Bf 109 E-3",
@@ -3508,17 +3508,16 @@
             },
             {
               "mod_id": "mgffm_new_gun",
-              "name": "mgffm_new_gun",
-              "name_zh": "mgffm_new_gun",
+              "name": "New 20 mm cannons",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/weapon.png",
               "tier": 4,
+              "column": 1,
               "research_display": "680",
               "research_rp": 680,
               "purchase_display": "770",
               "purchase_sl": 770,
               "ge_display": "or 130",
               "ge_cost": 130,
-              "column": 1,
               "ammunition": [
                 {
                   "weapon": "20 毫米 MG FF 机炮",
@@ -3559,7 +3558,7 @@
       "mod_count": 15,
       "total_research_rp": 8410,
       "total_purchase_sl": 9490,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "bf-109e-4": {
       "vehicle": "Bf 109 E-4",
@@ -3918,7 +3917,7 @@
       "mod_count": 16,
       "total_research_rp": 10400,
       "total_purchase_sl": 13640,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "bf-109e-7": {
       "vehicle": "Bf 109 E-7/U2",
@@ -4273,7 +4272,7 @@
       "mod_count": 16,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "bf-109f-1": {
       "vehicle": "Bf 109 F-1",
@@ -4614,7 +4613,7 @@
       "mod_count": 15,
       "total_research_rp": 10340,
       "total_purchase_sl": 13740,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "bf-109f-2": {
       "vehicle": "Bf 109 F-2",
@@ -4970,7 +4969,7 @@
       "mod_count": 16,
       "total_research_rp": 13850,
       "total_purchase_sl": 20150,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "bf-109f-4": {
       "vehicle": "Bf 109 F-4",
@@ -5440,7 +5439,7 @@
       "mod_count": 18,
       "total_research_rp": 19600,
       "total_purchase_sl": 32400,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "bf-109f-4_trop": {
       "vehicle": "Bf 109 F-4/trop",
@@ -5910,7 +5909,7 @@
       "mod_count": 18,
       "total_research_rp": 24450,
       "total_purchase_sl": 44200,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "bf-109g-10": {
       "vehicle": "Bf 109 G-10",
@@ -6418,7 +6417,7 @@
       "mod_count": 19,
       "total_research_rp": 52500,
       "total_purchase_sl": 90800,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "bf-109g-14": {
       "vehicle": "Bf 109 G-14",
@@ -6926,7 +6925,7 @@
       "mod_count": 19,
       "total_research_rp": 47400,
       "total_purchase_sl": 86300,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "bf-109g-2": {
       "vehicle": "Bf 109 G-2/trop",
@@ -7314,7 +7313,7 @@
       "mod_count": 16,
       "total_research_rp": 40200,
       "total_purchase_sl": 77700,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "bf-109g-2_romania": {
       "vehicle": "Bf 109 G-2",
@@ -7702,7 +7701,7 @@
       "mod_count": 16,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "bf-109g-6": {
       "vehicle": "Bf 109 G-6",
@@ -8246,7 +8245,7 @@
       "mod_count": 21,
       "total_research_rp": 47600,
       "total_purchase_sl": 86400,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "bf-109k-4": {
       "vehicle": "Bf 109 K-4",
@@ -8542,15 +8541,15 @@
                       ]
                     },
                     {
-                      "name": "匿踪",
-                      "rounds": [
-                        "30 毫米 高爆燃烧弹 (薄壳弹)"
-                      ]
-                    },
-                    {
                       "name": "对轻装甲目标",
                       "rounds": [
                         "30 毫米 M-PzGr 半穿甲燃烧曳光榴弹"
+                      ]
+                    },
+                    {
+                      "name": "匿踪",
+                      "rounds": [
+                        "30 毫米 高爆燃烧弹 (薄壳弹)"
                       ]
                     }
                   ]
@@ -8706,7 +8705,7 @@
       "mod_count": 17,
       "total_research_rp": 61600,
       "total_purchase_sl": 102200,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "bf-109z": {
       "vehicle": "Bf 109 Z-1",
@@ -8947,7 +8946,7 @@
       "mod_count": 12,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "bf-110c-4": {
       "vehicle": "Bf 110 C-7",
@@ -9405,7 +9404,7 @@
       "mod_count": 20,
       "total_research_rp": 10440,
       "total_purchase_sl": 13860,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "bf-110c-6": {
       "vehicle": "Bf 110 C-6",
@@ -9624,6 +9623,13 @@
                       ]
                     },
                     {
+                      "name": "对轻装甲目标",
+                      "rounds": [
+                        "30 毫米 半穿甲燃烧曳光榴弹",
+                        "30 毫米 M-PzGr 半穿甲燃烧曳光榴弹"
+                      ]
+                    },
+                    {
                       "name": "对空",
                       "rounds": [
                         "30 毫米 高爆燃烧曳光弹 (薄壳弹)",
@@ -9636,13 +9642,6 @@
                       "name": "匿踪",
                       "rounds": [
                         "30 毫米 穿甲燃烧弹"
-                      ]
-                    },
-                    {
-                      "name": "对轻装甲目标",
-                      "rounds": [
-                        "30 毫米 半穿甲燃烧曳光榴弹",
-                        "30 毫米 M-PzGr 半穿甲燃烧曳光榴弹"
                       ]
                     }
                   ]
@@ -9751,7 +9750,7 @@
       "mod_count": 14,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "bf-110f-2": {
       "vehicle": "Bf 110 F-2",
@@ -10313,7 +10312,7 @@
       "mod_count": 22,
       "total_research_rp": 13830,
       "total_purchase_sl": 19960,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "bf-110g-2": {
       "vehicle": "Bf 110 G-2",
@@ -10893,7 +10892,7 @@
       "mod_count": 22,
       "total_research_rp": 19850,
       "total_purchase_sl": 32300,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "bv-138c-1": {
       "vehicle": "BV 138 C-1",
@@ -11148,7 +11147,7 @@
       "mod_count": 12,
       "total_research_rp": 4440,
       "total_purchase_sl": 2670,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "bv-155b-1": {
       "vehicle": "BV 155 B-1",
@@ -11451,7 +11450,7 @@
       "mod_count": 12,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "bv-238": {
       "vehicle": "BV 238",
@@ -11719,7 +11718,7 @@
       "mod_count": 13,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "c_3604": {
       "vehicle": "C-3604",
@@ -12191,7 +12190,7 @@
       "mod_count": 18,
       "total_research_rp": 8430,
       "total_purchase_sl": 9400,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "do_17e_1": {
       "vehicle": "Do 17 E-1",
@@ -12497,7 +12496,7 @@
       "mod_count": 14,
       "total_research_rp": 2970,
       "total_purchase_sl": 890,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "do_17z_2": {
       "vehicle": "Do 17 Z-2",
@@ -12804,7 +12803,7 @@
       "mod_count": 14,
       "total_research_rp": 4430,
       "total_purchase_sl": 2670,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "do_17z_7": {
       "vehicle": "Do 17 Z-7",
@@ -13208,7 +13207,7 @@
       "mod_count": 16,
       "total_research_rp": 2960,
       "total_purchase_sl": 900,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "do_217e_2": {
       "vehicle": "Do 217 E-2",
@@ -13655,7 +13654,7 @@
       "mod_count": 19,
       "total_research_rp": 24450,
       "total_purchase_sl": 44400,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "do_217e_4": {
       "vehicle": "Do 217 E-4",
@@ -14168,7 +14167,7 @@
       "mod_count": 21,
       "total_research_rp": 29600,
       "total_purchase_sl": 58200,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "do_217j_1": {
       "vehicle": "Do 217 J-1",
@@ -14339,16 +14338,15 @@
             {
               "mod_id": "ju-88_4xSC250",
               "name": "SC 250",
-              "name_zh": "SC 250",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/pilon_bomb.png",
               "tier": 1,
+              "column": 3,
               "research_display": "180",
               "research_rp": 180,
               "purchase_display": "110",
               "purchase_sl": 110,
               "ge_display": "or 50",
               "ge_cost": 50,
-              "column": 3,
               "stores": {
                 "presets": [
                   "250 千克 SC260JA 炸弹"
@@ -14358,16 +14356,15 @@
             {
               "mod_id": "flamm_250",
               "name": "Flamm C 250",
-              "name_zh": "Flamm C 250",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/napalm_fire_bomb.png",
               "tier": 1,
+              "column": 4,
               "research_display": "180",
               "research_rp": 180,
               "purchase_display": "110",
               "purchase_sl": 110,
               "ge_display": "or 50",
               "ge_cost": 50,
-              "column": 4,
               "stores": {
                 "presets": [
                   "Flam C 250 燃烧弹"
@@ -14434,16 +14431,15 @@
             {
               "mod_id": "ju-88_2xSC500",
               "name": "SC 500",
-              "name_zh": "SC 500",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/pilon_bomb.png",
               "tier": 2,
+              "column": 3,
               "research_display": "165",
               "research_rp": 165,
               "purchase_display": "100",
               "purchase_sl": 100,
               "ge_display": "or 50",
               "ge_cost": 50,
-              "column": 3,
               "stores": {
                 "presets": [
                   "500 千克 SC500K 炸弹",
@@ -14454,16 +14450,15 @@
             {
               "mod_id": "flamm_500",
               "name": "Flamm C 500",
-              "name_zh": "Flamm C 500",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/napalm_fire_bomb.png",
               "tier": 2,
+              "column": 4,
               "research_display": "165",
               "research_rp": 165,
               "purchase_display": "100",
               "purchase_sl": 100,
               "ge_display": "or 50",
               "ge_cost": 50,
-              "column": 4,
               "stores": {
                 "presets": [
                   "Flam C 500 燃烧弹"
@@ -14530,16 +14525,15 @@
             {
               "mod_id": "etc1000_1_mod",
               "name": "SC 1000",
-              "name_zh": "SC 1000",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/pilon_bomb.png",
               "tier": 3,
+              "column": 3,
               "research_display": "280",
               "research_rp": 280,
               "purchase_display": "170",
               "purchase_sl": 170,
               "ge_display": "or 80",
               "ge_cost": 80,
-              "column": 3,
               "stores": {
                 "presets": [
                   "1,000 千克 SC1000L2 炸弹",
@@ -14610,7 +14604,7 @@
       "mod_count": 19,
       "total_research_rp": 4450,
       "total_purchase_sl": 2710,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "do_217j_2": {
       "vehicle": "Do 217 J-2",
@@ -14955,7 +14949,7 @@
       "mod_count": 14,
       "total_research_rp": 5940,
       "total_purchase_sl": 4480,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "do_217k_1": {
       "vehicle": "Do 217 K-1",
@@ -15319,7 +15313,7 @@
       "mod_count": 18,
       "total_research_rp": 40200,
       "total_purchase_sl": 77800,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "do_217m_1": {
       "vehicle": "Do 217 M-1",
@@ -15683,7 +15677,7 @@
       "mod_count": 18,
       "total_research_rp": 46800,
       "total_purchase_sl": 85300,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "do_217n_1": {
       "vehicle": "Do 217 N-1",
@@ -15854,16 +15848,15 @@
             {
               "mod_id": "flamm_250",
               "name": "Flamm C 250",
-              "name_zh": "Flamm C 250",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/napalm_fire_bomb.png",
               "tier": 1,
+              "column": 4,
               "research_display": "420",
               "research_rp": 420,
               "purchase_display": "470",
               "purchase_sl": 470,
               "ge_display": "or 95",
               "ge_cost": 95,
-              "column": 4,
               "stores": {
                 "presets": [
                   "Flam C 250 燃烧弹"
@@ -15930,16 +15923,15 @@
             {
               "mod_id": "ju-88_4xSC250",
               "name": "SC 250",
-              "name_zh": "SC 250",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/pilon_bomb.png",
               "tier": 2,
+              "column": 3,
               "research_display": "320",
               "research_rp": 320,
               "purchase_display": "360",
               "purchase_sl": 360,
               "ge_display": "or 75",
               "ge_cost": 75,
-              "column": 3,
               "stores": {
                 "presets": [
                   "250 千克 SC260JA 炸弹"
@@ -15949,16 +15941,15 @@
             {
               "mod_id": "flamm_500",
               "name": "Flamm C 500",
-              "name_zh": "Flamm C 500",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/napalm_fire_bomb.png",
               "tier": 2,
+              "column": 4,
               "research_display": "320",
               "research_rp": 320,
               "purchase_display": "360",
               "purchase_sl": 360,
               "ge_display": "or 75",
               "ge_cost": 75,
-              "column": 4,
               "stores": {
                 "presets": [
                   "Flam C 500 燃烧弹"
@@ -16066,16 +16057,15 @@
             {
               "mod_id": "Bf-109F-4_SC500",
               "name": "SC 500",
-              "name_zh": "SC 500",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/pilon_bomb.png",
               "tier": 3,
+              "column": 3,
               "research_display": "420",
               "research_rp": 420,
               "purchase_display": "470",
               "purchase_sl": 470,
               "ge_display": "or 95",
               "ge_cost": 95,
-              "column": 3,
               "stores": {
                 "presets": [
                   "500 千克 SC500K 炸弹",
@@ -16118,7 +16108,7 @@
       "mod_count": 18,
       "total_research_rp": 8430,
       "total_purchase_sl": 9390,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "do_217n_2": {
       "vehicle": "Do 217 N-2",
@@ -16418,7 +16408,7 @@
       "mod_count": 12,
       "total_research_rp": 10320,
       "total_purchase_sl": 13830,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "do_335a_0": {
       "vehicle": "Do 335 A-0",
@@ -16699,19 +16689,19 @@
                       ]
                     },
                     {
+                      "name": "对轻装甲目标",
+                      "rounds": [
+                        "30 毫米 半穿甲燃烧曳光榴弹",
+                        "30 毫米 M-PzGr 半穿甲燃烧曳光榴弹"
+                      ]
+                    },
+                    {
                       "name": "对空",
                       "rounds": [
                         "30 毫米 高爆燃烧曳光弹 (薄壳弹)",
                         "30 毫米 高爆燃烧曳光弹 (薄壳弹)",
                         "30 毫米 高爆燃烧曳光弹 (薄壳弹)",
                         "30 毫米 半穿甲燃烧曳光榴弹"
-                      ]
-                    },
-                    {
-                      "name": "对轻装甲目标",
-                      "rounds": [
-                        "30 毫米 半穿甲燃烧曳光榴弹",
-                        "30 毫米 M-PzGr 半穿甲燃烧曳光榴弹"
                       ]
                     },
                     {
@@ -16816,7 +16806,7 @@
       "mod_count": 15,
       "total_research_rp": 34600,
       "total_purchase_sl": 67700,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "do_335a_1": {
       "vehicle": "Do 335 A-1",
@@ -17028,19 +17018,19 @@
                       ]
                     },
                     {
+                      "name": "对轻装甲目标",
+                      "rounds": [
+                        "30 毫米 半穿甲燃烧曳光榴弹",
+                        "30 毫米 M-PzGr 半穿甲燃烧曳光榴弹"
+                      ]
+                    },
+                    {
                       "name": "对空",
                       "rounds": [
                         "30 毫米 高爆燃烧曳光弹 (薄壳弹)",
                         "30 毫米 高爆燃烧曳光弹 (薄壳弹)",
                         "30 毫米 高爆燃烧曳光弹 (薄壳弹)",
                         "30 毫米 半穿甲燃烧曳光榴弹"
-                      ]
-                    },
-                    {
-                      "name": "对轻装甲目标",
-                      "rounds": [
-                        "30 毫米 半穿甲燃烧曳光榴弹",
-                        "30 毫米 M-PzGr 半穿甲燃烧曳光榴弹"
                       ]
                     },
                     {
@@ -17154,7 +17144,7 @@
       "mod_count": 15,
       "total_research_rp": 29800,
       "total_purchase_sl": 58100,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "do_335b_2": {
       "vehicle": "Do 335 B-2",
@@ -17382,19 +17372,19 @@
                       ]
                     },
                     {
+                      "name": "对轻装甲目标",
+                      "rounds": [
+                        "30 毫米 半穿甲燃烧曳光榴弹",
+                        "30 毫米 M-PzGr 半穿甲燃烧曳光榴弹"
+                      ]
+                    },
+                    {
                       "name": "对空",
                       "rounds": [
                         "30 毫米 高爆燃烧曳光弹 (薄壳弹)",
                         "30 毫米 高爆燃烧曳光弹 (薄壳弹)",
                         "30 毫米 高爆燃烧曳光弹 (薄壳弹)",
                         "30 毫米 半穿甲燃烧曳光榴弹"
-                      ]
-                    },
-                    {
-                      "name": "对轻装甲目标",
-                      "rounds": [
-                        "30 毫米 半穿甲燃烧曳光榴弹",
-                        "30 毫米 M-PzGr 半穿甲燃烧曳光榴弹"
                       ]
                     },
                     {
@@ -17508,7 +17498,7 @@
       "mod_count": 15,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "ef_2000_aesa": {
       "vehicle": "EF-2000 (AESA)",
@@ -17523,12 +17513,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/jet_compressor.png",
               "tier": 1,
               "column": 1,
-              "research_display": "13,000",
-              "research_rp": 13000,
-              "purchase_display": "20,000",
-              "purchase_sl": 20000,
-              "ge_display": "or 500",
-              "ge_cost": 500
+              "research_display": "10,000",
+              "research_rp": 10000,
+              "purchase_display": "15,000",
+              "purchase_sl": 15000,
+              "ge_display": "or 400",
+              "ge_cost": 400
             },
             {
               "mod_id": "f_4c_CdMin_Fuse",
@@ -17536,12 +17526,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/aerodinamic_fuse.png",
               "tier": 1,
               "column": 2,
-              "research_display": "13,000",
-              "research_rp": 13000,
-              "purchase_display": "20,000",
-              "purchase_sl": 20000,
-              "ge_display": "or 500",
-              "ge_cost": 500
+              "research_display": "10,000",
+              "research_rp": 10000,
+              "purchase_display": "15,000",
+              "purchase_sl": 15000,
+              "ge_display": "or 400",
+              "ge_cost": 400
             },
             {
               "mod_id": "hydravlic_power",
@@ -17553,8 +17543,8 @@
               "research_rp": 12000,
               "purchase_display": "18,000",
               "purchase_sl": 18000,
-              "ge_display": "or 460",
-              "ge_cost": 460
+              "ge_display": "or 480",
+              "ge_cost": 480
             },
             {
               "mod_id": "structure_str",
@@ -17566,8 +17556,8 @@
               "research_rp": 12000,
               "purchase_display": "18,000",
               "purchase_sl": 18000,
-              "ge_display": "or 460",
-              "ge_cost": 460
+              "ge_display": "or 480",
+              "ge_cost": 480
             },
             {
               "mod_id": "cd_98",
@@ -17579,8 +17569,8 @@
               "research_rp": 13000,
               "purchase_display": "20,000",
               "purchase_sl": 20000,
-              "ge_display": "or 500",
-              "ge_cost": 500
+              "ge_display": "or 520",
+              "ge_cost": 520
             },
             {
               "mod_id": "new_cover",
@@ -17592,8 +17582,8 @@
               "research_rp": 13000,
               "purchase_display": "20,000",
               "purchase_sl": 20000,
-              "ge_display": "or 500",
-              "ge_cost": 500
+              "ge_display": "or 520",
+              "ge_cost": 520
             },
             {
               "mod_id": "hp_105_jet",
@@ -17605,8 +17595,8 @@
               "research_rp": 20000,
               "purchase_display": "31,000",
               "purchase_sl": 31000,
-              "ge_display": "or 770",
-              "ge_cost": 770
+              "ge_display": "or 800",
+              "ge_cost": 800
             }
           ]
         },
@@ -17619,12 +17609,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/heli_false_thermal_targets.png",
               "tier": 1,
               "column": 1,
-              "research_display": "13,000",
-              "research_rp": 13000,
-              "purchase_display": "20,000",
-              "purchase_sl": 20000,
-              "ge_display": "or 500",
-              "ge_cost": 500,
+              "research_display": "10,000",
+              "research_rp": 10000,
+              "purchase_display": "15,000",
+              "purchase_sl": 15000,
+              "ge_display": "or 400",
+              "ge_cost": 400,
               "ammunition": [
                 {
                   "weapon": "干扰弹 (BOL 复合干扰系统)",
@@ -17660,8 +17650,8 @@
               "research_rp": 12000,
               "purchase_display": "18,000",
               "purchase_sl": 18000,
-              "ge_display": "or 460",
-              "ge_cost": 460
+              "ge_display": "or 480",
+              "ge_cost": 480
             },
             {
               "mod_id": "air_extinguisher",
@@ -17673,8 +17663,8 @@
               "research_rp": 20000,
               "purchase_display": "31,000",
               "purchase_sl": 31000,
-              "ge_display": "or 770",
-              "ge_cost": 770
+              "ge_display": "or 800",
+              "ge_cost": 800
             }
           ]
         },
@@ -17687,12 +17677,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/ammo.png",
               "tier": 1,
               "column": 1,
-              "research_display": "13,000",
-              "research_rp": 13000,
-              "purchase_display": "20,000",
-              "purchase_sl": 20000,
-              "ge_display": "or 500",
-              "ge_cost": 500,
+              "research_display": "10,000",
+              "research_rp": 10000,
+              "purchase_display": "15,000",
+              "purchase_sl": 15000,
+              "ge_display": "or 400",
+              "ge_cost": 400,
               "ammunition": [
                 {
                   "weapon": "27 毫米 毛瑟 BK27 机炮",
@@ -17743,15 +17733,34 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/thermal_sight.png",
               "tier": 1,
               "column": 2,
-              "research_display": "13,000",
-              "research_rp": 13000,
-              "purchase_display": "20,000",
-              "purchase_sl": 20000,
-              "ge_display": "or 500",
-              "ge_cost": 500,
+              "research_display": "10,000",
+              "research_rp": 10000,
+              "purchase_display": "15,000",
+              "purchase_sl": 15000,
+              "ge_display": "or 400",
+              "ge_cost": 400,
               "stores": {
                 "options": [
                   "LITENING III 瞄准吊舱"
+                ]
+              }
+            },
+            {
+              "mod_id": "us_aim_9m",
+              "name": "AIM-9M",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/air_to_air_missile.png",
+              "tier": 1,
+              "column": 3,
+              "research_display": "10,000",
+              "research_rp": 10000,
+              "purchase_display": "15,000",
+              "purchase_sl": 15000,
+              "ge_display": "or 400",
+              "ge_cost": 400,
+              "stores": {
+                "options": [
+                  "AIM-9L/I-1 响尾蛇 空对空导弹",
+                  "AIM-9M 响尾蛇 空对空导弹"
                 ]
               }
             },
@@ -17765,8 +17774,8 @@
               "research_rp": 12000,
               "purchase_display": "18,000",
               "purchase_sl": 18000,
-              "ge_display": "or 460",
-              "ge_cost": 460,
+              "ge_display": "or 480",
+              "ge_cost": 480,
               "ammunition": [
                 {
                   "weapon": "27 毫米 毛瑟 BK27 机炮",
@@ -17794,8 +17803,8 @@
               "research_rp": 12000,
               "purchase_display": "18,000",
               "purchase_sl": 18000,
-              "ge_display": "or 460",
-              "ge_cost": 460,
+              "ge_display": "or 480",
+              "ge_cost": 480,
               "stores": {
                 "options": [
                   "宝石路 IV 制导炸弹",
@@ -17804,21 +17813,20 @@
               }
             },
             {
-              "mod_id": "us_aim_9m",
-              "name": "AIM-9M",
-              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/air_to_air_missile.png",
+              "mod_id": "us_aim_120b",
+              "name": "AIM-120B",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/air_to_air_type_b_midrange_missile.png",
               "tier": 2,
               "column": 3,
               "research_display": "12,000",
               "research_rp": 12000,
               "purchase_display": "18,000",
               "purchase_sl": 18000,
-              "ge_display": "or 460",
-              "ge_cost": 460,
+              "ge_display": "or 480",
+              "ge_cost": 480,
               "stores": {
                 "options": [
-                  "AIM-9L/I-1 响尾蛇 空对空导弹",
-                  "AIM-9M 响尾蛇 空对空导弹"
+                  "AIM-120B AMRAAM 空对空导弹"
                 ]
               }
             },
@@ -17832,8 +17840,8 @@
               "research_rp": 13000,
               "purchase_display": "20,000",
               "purchase_sl": 20000,
-              "ge_display": "or 500",
-              "ge_cost": 500,
+              "ge_display": "or 520",
+              "ge_cost": 520,
               "stores": {
                 "options": [
                   "HOSBO 制导炸弹"
@@ -17850,8 +17858,8 @@
               "research_rp": 13000,
               "purchase_display": "20,000",
               "purchase_sl": 20000,
-              "ge_display": "or 500",
-              "ge_cost": 500,
+              "ge_display": "or 520",
+              "ge_cost": 520,
               "stores": {
                 "options": [
                   "GBU-54B LJDAM 制导炸弹",
@@ -17860,8 +17868,8 @@
               }
             },
             {
-              "mod_id": "us_aim_120b",
-              "name": "AIM-120B",
+              "mod_id": "us_aim_120c",
+              "name": "AIM-120C",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/air_to_air_type_b_midrange_missile.png",
               "tier": 3,
               "column": 3,
@@ -17869,11 +17877,11 @@
               "research_rp": 13000,
               "purchase_display": "20,000",
               "purchase_sl": 20000,
-              "ge_display": "or 500",
-              "ge_cost": 500,
+              "ge_display": "or 520",
+              "ge_cost": 520,
               "stores": {
                 "options": [
-                  "AIM-120B AMRAAM 空对空导弹"
+                  "AIM-120C-5 AMRAAM 空对空导弹"
                 ]
               }
             },
@@ -17887,8 +17895,8 @@
               "research_rp": 13000,
               "purchase_display": "20,000",
               "purchase_sl": 20000,
-              "ge_display": "or 500",
-              "ge_cost": 500,
+              "ge_display": "or 520",
+              "ge_cost": 520,
               "stores": {
                 "options": [
                   "AGM-88C HARM 反辐射导弹"
@@ -17905,8 +17913,8 @@
               "research_rp": 20000,
               "purchase_display": "31,000",
               "purchase_sl": 31000,
-              "ge_display": "or 770",
-              "ge_cost": 770,
+              "ge_display": "or 800",
+              "ge_cost": 800,
               "stores": {
                 "options": [
                   "SPICE 250 制导炸弹"
@@ -17923,8 +17931,8 @@
               "research_rp": 20000,
               "purchase_display": "31,000",
               "purchase_sl": 31000,
-              "ge_display": "or 770",
-              "ge_cost": 770,
+              "ge_display": "or 800",
+              "ge_cost": 800,
               "stores": {
                 "options": [
                   "半主动激光制导模式 硫磺石 空对地导弹"
@@ -17932,30 +17940,31 @@
               }
             },
             {
-              "mod_id": "us_aim_120c",
-              "name": "AIM-120C",
-              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/air_to_air_type_b_midrange_missile.png",
+              "mod_id": "de_aim2000",
+              "name": "IRIS-T",
+              "name_zh": "AIM-2000",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/air_to_air_mica_ir_missile.png",
               "tier": 4,
-              "column": 3,
               "research_display": "20,000",
               "research_rp": 20000,
               "purchase_display": "31,000",
               "purchase_sl": 31000,
-              "ge_display": "or 770",
-              "ge_cost": 770,
+              "ge_display": "or 800",
+              "ge_cost": 800,
+              "column": 3,
               "stores": {
                 "options": [
-                  "AIM-120C-5 AMRAAM 空对空导弹"
+                  "AIM-2000 IRIS-T 空对空导弹"
                 ]
               }
             }
           ]
         }
       ],
-      "mod_count": 22,
-      "total_research_rp": 315000,
-      "total_purchase_sl": 483000,
-      "game_version": "2.60.0.29"
+      "mod_count": 23,
+      "total_research_rp": 310000,
+      "total_purchase_sl": 473000,
+      "game_version": "2.63.0.9"
     },
     "ef_2000_block_10": {
       "vehicle": "EF-2000",
@@ -17970,12 +17979,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/jet_compressor.png",
               "tier": 1,
               "column": 1,
-              "research_display": "12,000",
-              "research_rp": 12000,
-              "purchase_display": "18,000",
-              "purchase_sl": 18000,
-              "ge_display": "or 440",
-              "ge_cost": 440
+              "research_display": "10,000",
+              "research_rp": 10000,
+              "purchase_display": "15,000",
+              "purchase_sl": 15000,
+              "ge_display": "or 390",
+              "ge_cost": 390
             },
             {
               "mod_id": "f_4c_CdMin_Fuse",
@@ -17983,12 +17992,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/aerodinamic_fuse.png",
               "tier": 1,
               "column": 2,
-              "research_display": "12,000",
-              "research_rp": 12000,
-              "purchase_display": "18,000",
-              "purchase_sl": 18000,
-              "ge_display": "or 440",
-              "ge_cost": 440
+              "research_display": "10,000",
+              "research_rp": 10000,
+              "purchase_display": "15,000",
+              "purchase_sl": 15000,
+              "ge_display": "or 390",
+              "ge_cost": 390
             },
             {
               "mod_id": "hydravlic_power",
@@ -18000,8 +18009,8 @@
               "research_rp": 12000,
               "purchase_display": "18,000",
               "purchase_sl": 18000,
-              "ge_display": "or 440",
-              "ge_cost": 440
+              "ge_display": "or 470",
+              "ge_cost": 470
             },
             {
               "mod_id": "structure_str",
@@ -18013,8 +18022,8 @@
               "research_rp": 12000,
               "purchase_display": "18,000",
               "purchase_sl": 18000,
-              "ge_display": "or 440",
-              "ge_cost": 440
+              "ge_display": "or 470",
+              "ge_cost": 470
             },
             {
               "mod_id": "cd_98",
@@ -18026,8 +18035,8 @@
               "research_rp": 15000,
               "purchase_display": "23,000",
               "purchase_sl": 23000,
-              "ge_display": "or 560",
-              "ge_cost": 560
+              "ge_display": "or 580",
+              "ge_cost": 580
             },
             {
               "mod_id": "new_cover",
@@ -18039,8 +18048,8 @@
               "research_rp": 15000,
               "purchase_display": "23,000",
               "purchase_sl": 23000,
-              "ge_display": "or 560",
-              "ge_cost": 560
+              "ge_display": "or 580",
+              "ge_cost": 580
             },
             {
               "mod_id": "hp_105_jet",
@@ -18052,8 +18061,8 @@
               "research_rp": 20000,
               "purchase_display": "31,000",
               "purchase_sl": 31000,
-              "ge_display": "or 740",
-              "ge_cost": 740
+              "ge_display": "or 780",
+              "ge_cost": 780
             }
           ]
         },
@@ -18066,12 +18075,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/heli_false_thermal_targets.png",
               "tier": 1,
               "column": 1,
-              "research_display": "12,000",
-              "research_rp": 12000,
-              "purchase_display": "18,000",
-              "purchase_sl": 18000,
-              "ge_display": "or 440",
-              "ge_cost": 440,
+              "research_display": "10,000",
+              "research_rp": 10000,
+              "purchase_display": "15,000",
+              "purchase_sl": 15000,
+              "ge_display": "or 390",
+              "ge_cost": 390,
               "ammunition": [
                 {
                   "weapon": "干扰弹 (BOL 复合干扰系统)",
@@ -18107,8 +18116,8 @@
               "research_rp": 12000,
               "purchase_display": "18,000",
               "purchase_sl": 18000,
-              "ge_display": "or 440",
-              "ge_cost": 440
+              "ge_display": "or 470",
+              "ge_cost": 470
             },
             {
               "mod_id": "air_extinguisher",
@@ -18120,8 +18129,8 @@
               "research_rp": 20000,
               "purchase_display": "31,000",
               "purchase_sl": 31000,
-              "ge_display": "or 740",
-              "ge_cost": 740
+              "ge_display": "or 780",
+              "ge_cost": 780
             }
           ]
         },
@@ -18134,12 +18143,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/ammo.png",
               "tier": 1,
               "column": 1,
-              "research_display": "12,000",
-              "research_rp": 12000,
-              "purchase_display": "18,000",
-              "purchase_sl": 18000,
-              "ge_display": "or 440",
-              "ge_cost": 440,
+              "research_display": "10,000",
+              "research_rp": 10000,
+              "purchase_display": "15,000",
+              "purchase_sl": 15000,
+              "ge_display": "or 390",
+              "ge_cost": 390,
               "ammunition": [
                 {
                   "weapon": "27 毫米 毛瑟 BK27 机炮",
@@ -18190,15 +18199,34 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/thermal_sight.png",
               "tier": 1,
               "column": 2,
-              "research_display": "12,000",
-              "research_rp": 12000,
-              "purchase_display": "18,000",
-              "purchase_sl": 18000,
-              "ge_display": "or 440",
-              "ge_cost": 440,
+              "research_display": "10,000",
+              "research_rp": 10000,
+              "purchase_display": "15,000",
+              "purchase_sl": 15000,
+              "ge_display": "or 390",
+              "ge_cost": 390,
               "stores": {
                 "options": [
                   "LITENING III 瞄准吊舱"
+                ]
+              }
+            },
+            {
+              "mod_id": "us_aim_9m",
+              "name": "AIM-9M",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/air_to_air_missile.png",
+              "tier": 1,
+              "column": 3,
+              "research_display": "10,000",
+              "research_rp": 10000,
+              "purchase_display": "15,000",
+              "purchase_sl": 15000,
+              "ge_display": "or 390",
+              "ge_cost": 390,
+              "stores": {
+                "options": [
+                  "AIM-9L/I-1 响尾蛇 空对空导弹",
+                  "AIM-9M 响尾蛇 空对空导弹"
                 ]
               }
             },
@@ -18212,8 +18240,8 @@
               "research_rp": 12000,
               "purchase_display": "18,000",
               "purchase_sl": 18000,
-              "ge_display": "or 440",
-              "ge_cost": 440,
+              "ge_display": "or 470",
+              "ge_cost": 470,
               "ammunition": [
                 {
                   "weapon": "27 毫米 毛瑟 BK27 机炮",
@@ -18241,8 +18269,8 @@
               "research_rp": 12000,
               "purchase_display": "18,000",
               "purchase_sl": 18000,
-              "ge_display": "or 440",
-              "ge_cost": 440,
+              "ge_display": "or 470",
+              "ge_cost": 470,
               "stores": {
                 "options": [
                   "宝石路 IV 制导炸弹",
@@ -18251,21 +18279,20 @@
               }
             },
             {
-              "mod_id": "us_aim_9m",
-              "name": "AIM-9M",
-              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/air_to_air_missile.png",
+              "mod_id": "us_aim_120b",
+              "name": "AIM-120B",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/air_to_air_type_b_midrange_missile.png",
               "tier": 2,
               "column": 3,
               "research_display": "12,000",
               "research_rp": 12000,
               "purchase_display": "18,000",
               "purchase_sl": 18000,
-              "ge_display": "or 440",
-              "ge_cost": 440,
+              "ge_display": "or 470",
+              "ge_cost": 470,
               "stores": {
                 "options": [
-                  "AIM-9L/I-1 响尾蛇 空对空导弹",
-                  "AIM-9M 响尾蛇 空对空导弹"
+                  "AIM-120B AMRAAM 空对空导弹"
                 ]
               }
             },
@@ -18279,8 +18306,8 @@
               "research_rp": 15000,
               "purchase_display": "23,000",
               "purchase_sl": 23000,
-              "ge_display": "or 560",
-              "ge_cost": 560,
+              "ge_display": "or 580",
+              "ge_cost": 580,
               "stores": {
                 "options": [
                   "AGM-88C HARM 反辐射导弹"
@@ -18297,8 +18324,8 @@
               "research_rp": 15000,
               "purchase_display": "23,000",
               "purchase_sl": 23000,
-              "ge_display": "or 560",
-              "ge_cost": 560,
+              "ge_display": "or 580",
+              "ge_cost": 580,
               "stores": {
                 "options": [
                   "GBU-54B LJDAM 制导炸弹",
@@ -18307,8 +18334,8 @@
               }
             },
             {
-              "mod_id": "us_aim_120b",
-              "name": "AIM-120B",
+              "mod_id": "us_aim_120c",
+              "name": "AIM-120C",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/air_to_air_type_b_midrange_missile.png",
               "tier": 3,
               "column": 3,
@@ -18316,11 +18343,11 @@
               "research_rp": 15000,
               "purchase_display": "23,000",
               "purchase_sl": 23000,
-              "ge_display": "or 560",
-              "ge_cost": 560,
+              "ge_display": "or 580",
+              "ge_cost": 580,
               "stores": {
                 "options": [
-                  "AIM-120B AMRAAM 空对空导弹"
+                  "AIM-120C-5 AMRAAM 空对空导弹"
                 ]
               }
             },
@@ -18334,8 +18361,8 @@
               "research_rp": 20000,
               "purchase_display": "31,000",
               "purchase_sl": 31000,
-              "ge_display": "or 740",
-              "ge_cost": 740,
+              "ge_display": "or 780",
+              "ge_cost": 780,
               "stores": {
                 "options": [
                   "HOSBO 制导炸弹"
@@ -18352,8 +18379,8 @@
               "research_rp": 20000,
               "purchase_display": "31,000",
               "purchase_sl": 31000,
-              "ge_display": "or 740",
-              "ge_cost": 740,
+              "ge_display": "or 780",
+              "ge_cost": 780,
               "stores": {
                 "options": [
                   "半主动激光制导模式 硫磺石 空对地导弹"
@@ -18361,33 +18388,34 @@
               }
             },
             {
-              "mod_id": "us_aim_120c",
-              "name": "AIM-120C",
-              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/air_to_air_type_b_midrange_missile.png",
+              "mod_id": "de_aim2000",
+              "name": "IRIS-T",
+              "name_zh": "AIM-2000",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/air_to_air_mica_ir_missile.png",
               "tier": 4,
-              "column": 3,
               "research_display": "20,000",
               "research_rp": 20000,
               "purchase_display": "31,000",
               "purchase_sl": 31000,
-              "ge_display": "or 740",
-              "ge_cost": 740,
+              "ge_display": "or 780",
+              "ge_cost": 780,
+              "column": 3,
               "stores": {
                 "options": [
-                  "AIM-120C-5 AMRAAM 空对空导弹"
+                  "AIM-2000 IRIS-T 空对空导弹"
                 ]
               }
             }
           ]
         }
       ],
-      "mod_count": 21,
+      "mod_count": 22,
       "total_research_rp": 307000,
       "total_purchase_sl": 468000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "f-104g": {
-      "vehicle": "F-104G",
+      "vehicle": "◄F-104G",
       "source_url": "https://wiki.warthunder.com/unit/f-104g",
       "categories": [
         {
@@ -18809,7 +18837,8 @@
               "ge_cost": 650,
               "stores": {
                 "options": [
-                  "1,000 磅 LDGP Mk 83 炸弹"
+                  "1,000 磅 LDGP Mk 83 炸弹",
+                  "BL755 综合效应弹药"
                 ]
               }
             },
@@ -18837,10 +18866,10 @@
       "mod_count": 23,
       "total_research_rp": 172200,
       "total_purchase_sl": 265600,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "f-4f": {
-      "vehicle": "F-4F Early",
+      "vehicle": "◄F-4F Early",
       "source_url": "https://wiki.warthunder.com/unit/f-4f",
       "categories": [
         {
@@ -19209,7 +19238,8 @@
               "ge_cost": 390,
               "stores": {
                 "options": [
-                  "1,000 磅 LDGP Mk 83 炸弹"
+                  "1,000 磅 LDGP Mk 83 炸弹",
+                  "BL755 综合效应弹药"
                 ]
               }
             },
@@ -19309,10 +19339,10 @@
       "mod_count": 21,
       "total_research_rp": 171700,
       "total_purchase_sl": 266000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "f-4f_kws_lv": {
-      "vehicle": "F-4F KWS LV",
+      "vehicle": "◄F-4F KWS LV",
       "source_url": "https://wiki.warthunder.com/unit/f-4f_kws_lv",
       "categories": [
         {
@@ -19703,7 +19733,8 @@
               "ge_cost": 610,
               "stores": {
                 "options": [
-                  "1,000 磅 LDGP Mk 83 炸弹"
+                  "1,000 磅 LDGP Mk 83 炸弹",
+                  "BL755 综合效应弹药"
                 ]
               }
             },
@@ -19836,10 +19867,10 @@
       "mod_count": 23,
       "total_research_rp": 261200,
       "total_purchase_sl": 406000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "f-4f_late": {
-      "vehicle": "F-4F",
+      "vehicle": "◄F-4F",
       "source_url": "https://wiki.warthunder.com/unit/f-4f_late",
       "categories": [
         {
@@ -20245,7 +20276,8 @@
               "ge_cost": 450,
               "stores": {
                 "options": [
-                  "1,000 磅 LDGP Mk 83 炸弹"
+                  "1,000 磅 LDGP Mk 83 炸弹",
+                  "BL755 综合效应弹药"
                 ]
               }
             },
@@ -20363,10 +20395,10 @@
       "mod_count": 23,
       "total_research_rp": 197600,
       "total_purchase_sl": 310000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "f-5e_switzerland": {
-      "vehicle": "F-5E",
+      "vehicle": "◌F-5E",
       "source_url": "https://wiki.warthunder.com/unit/f-5e_switzerland",
       "categories": [
         {
@@ -20382,8 +20414,8 @@
               "research_rp": 5600,
               "purchase_display": "8,800",
               "purchase_sl": 8800,
-              "ge_display": "or 270",
-              "ge_cost": 270
+              "ge_display": "or 310",
+              "ge_cost": 310
             },
             {
               "mod_id": "f_4c_CdMin_Fuse",
@@ -20395,8 +20427,8 @@
               "research_rp": 5600,
               "purchase_display": "8,800",
               "purchase_sl": 8800,
-              "ge_display": "or 270",
-              "ge_cost": 270
+              "ge_display": "or 310",
+              "ge_cost": 310
             },
             {
               "mod_id": "hydravlic_power",
@@ -20404,12 +20436,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/booster.png",
               "tier": 2,
               "column": 1,
-              "research_display": "8,800",
-              "research_rp": 8800,
-              "purchase_display": "14,000",
-              "purchase_sl": 14000,
-              "ge_display": "or 420",
-              "ge_cost": 420
+              "research_display": "7,300",
+              "research_rp": 7300,
+              "purchase_display": "11,000",
+              "purchase_sl": 11000,
+              "ge_display": "or 400",
+              "ge_cost": 400
             },
             {
               "mod_id": "structure_str",
@@ -20417,12 +20449,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/armor_frame.png",
               "tier": 2,
               "column": 2,
-              "research_display": "8,800",
-              "research_rp": 8800,
-              "purchase_display": "14,000",
-              "purchase_sl": 14000,
-              "ge_display": "or 420",
-              "ge_cost": 420
+              "research_display": "7,300",
+              "research_rp": 7300,
+              "purchase_display": "11,000",
+              "purchase_sl": 11000,
+              "ge_display": "or 400",
+              "ge_cost": 400
             },
             {
               "mod_id": "cd_98",
@@ -20430,12 +20462,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/aerodinamic_wing.png",
               "tier": 3,
               "column": 1,
-              "research_display": "16,000",
-              "research_rp": 16000,
-              "purchase_display": "25,000",
-              "purchase_sl": 25000,
-              "ge_display": "or 770",
-              "ge_cost": 770
+              "research_display": "12,000",
+              "research_rp": 12000,
+              "purchase_display": "19,000",
+              "purchase_sl": 19000,
+              "ge_display": "or 660",
+              "ge_cost": 660
             },
             {
               "mod_id": "hp_105_jet",
@@ -20443,12 +20475,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/jet_engine.png",
               "tier": 4,
               "column": 1,
-              "research_display": "13,000",
-              "research_rp": 13000,
-              "purchase_display": "20,000",
-              "purchase_sl": 20000,
-              "ge_display": "or 630",
-              "ge_cost": 630
+              "research_display": "11,000",
+              "research_rp": 11000,
+              "purchase_display": "17,000",
+              "purchase_sl": 17000,
+              "ge_display": "or 610",
+              "ge_cost": 610
             },
             {
               "mod_id": "new_cover",
@@ -20456,12 +20488,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/armor_cover.png",
               "tier": 4,
               "column": 2,
-              "research_display": "13,000",
-              "research_rp": 13000,
-              "purchase_display": "20,000",
-              "purchase_sl": 20000,
-              "ge_display": "or 630",
-              "ge_cost": 630
+              "research_display": "11,000",
+              "research_rp": 11000,
+              "purchase_display": "17,000",
+              "purchase_sl": 17000,
+              "ge_display": "or 610",
+              "ge_cost": 610
             }
           ]
         },
@@ -20478,8 +20510,8 @@
               "research_rp": 5600,
               "purchase_display": "8,800",
               "purchase_sl": 8800,
-              "ge_display": "or 270",
-              "ge_cost": 270,
+              "ge_display": "or 310",
+              "ge_cost": 310,
               "ammunition": [
                 {
                   "weapon": "大口径干扰弹",
@@ -20511,12 +20543,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/g_suit.png",
               "tier": 2,
               "column": 1,
-              "research_display": "8,800",
-              "research_rp": 8800,
-              "purchase_display": "14,000",
-              "purchase_sl": 14000,
-              "ge_display": "or 420",
-              "ge_cost": 420
+              "research_display": "7,300",
+              "research_rp": 7300,
+              "purchase_display": "11,000",
+              "purchase_sl": 11000,
+              "ge_display": "or 400",
+              "ge_cost": 400
             }
           ]
         },
@@ -20524,17 +20556,35 @@
           "name": "Weaponry",
           "mods": [
             {
-              "mod_id": "t_160_belt_pack",
-              "name": "Offensive 20 mm belts",
-              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/ammo.png",
+              "mod_id": "us_2_75_in_ffar_lau_3a",
+              "name": "LAU-3/A",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/pilon_block_rocket.png",
               "tier": 1,
               "column": 1,
               "research_display": "5,600",
               "research_rp": 5600,
               "purchase_display": "8,800",
               "purchase_sl": 8800,
-              "ge_display": "or 270",
-              "ge_cost": 270,
+              "ge_display": "or 310",
+              "ge_cost": 310,
+              "stores": {
+                "options": [
+                  "FFAR 太空飞鼠 火箭弹"
+                ]
+              }
+            },
+            {
+              "mod_id": "t_160_belt_pack",
+              "name": "Offensive 20 mm belts",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/ammo.png",
+              "tier": 1,
+              "column": 2,
+              "research_display": "5,600",
+              "research_rp": 5600,
+              "purchase_display": "8,800",
+              "purchase_sl": 8800,
+              "ge_display": "or 310",
+              "ge_cost": 310,
               "ammunition": [
                 {
                   "weapon": "20 毫米 Flz Kan 76 机炮",
@@ -20579,17 +20629,73 @@
               ]
             },
             {
-              "mod_id": "t_160_new_gun",
-              "name": "New 20 mm cannons",
-              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/weapon.png",
+              "mod_id": "us_500lb_mk82",
+              "name": "Mk82",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/pilon_bomb.png",
               "tier": 1,
-              "column": 2,
+              "column": 3,
               "research_display": "5,600",
               "research_rp": 5600,
               "purchase_display": "8,800",
               "purchase_sl": 8800,
-              "ge_display": "or 270",
-              "ge_cost": 270,
+              "ge_display": "or 310",
+              "ge_cost": 310,
+              "stores": {
+                "options": [
+                  "500 磅 LDGP Mk 82 炸弹",
+                  "500 磅 Mk 82 蛇眼 尾翼减速高阻炸弹",
+                  "BL755 综合效应弹药"
+                ]
+              }
+            },
+            {
+              "mod_id": "us_blu_1",
+              "name": "BLU-1",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/napalm_fire_bomb.png",
+              "tier": 1,
+              "column": 4,
+              "research_display": "5,600",
+              "research_rp": 5600,
+              "purchase_display": "8,800",
+              "purchase_sl": 8800,
+              "ge_display": "or 310",
+              "ge_cost": 310,
+              "stores": {
+                "options": [
+                  "BLU-1 燃烧弹"
+                ]
+              }
+            },
+            {
+              "mod_id": "f4c_zuni",
+              "name": "LAU-10/A",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/pilon_block_rocket_large.png",
+              "tier": 2,
+              "column": 1,
+              "research_display": "7,300",
+              "research_rp": 7300,
+              "purchase_display": "11,000",
+              "purchase_sl": 11000,
+              "ge_display": "or 400",
+              "ge_cost": 400,
+              "stores": {
+                "options": [
+                  "Mk 32 Mod 0 祖尼人 反坦克/步兵火箭弹"
+                ]
+              }
+            },
+            {
+              "mod_id": "t_160_new_gun",
+              "name": "New 20 mm cannons",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/weapon.png",
+              "tier": 2,
+              "column": 2,
+              "research_display": "7,300",
+              "research_rp": 7300,
+              "purchase_display": "11,000",
+              "purchase_sl": 11000,
+              "ge_display": "or 400",
+              "ge_cost": 400,
               "ammunition": [
                 {
                   "weapon": "20 毫米 Flz Kan 76 机炮",
@@ -20608,72 +20714,17 @@
               ]
             },
             {
-              "mod_id": "us_500lb_mk82",
-              "name": "Mk82",
-              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/pilon_bomb.png",
-              "tier": 1,
-              "column": 3,
-              "research_display": "5,600",
-              "research_rp": 5600,
-              "purchase_display": "8,800",
-              "purchase_sl": 8800,
-              "ge_display": "or 270",
-              "ge_cost": 270,
-              "stores": {
-                "options": [
-                  "500 磅 LDGP Mk 82 炸弹",
-                  "500 磅 Mk 82 蛇眼 尾翼减速高阻炸弹"
-                ]
-              }
-            },
-            {
-              "mod_id": "us_blu_1",
-              "name": "BLU-1",
-              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/napalm_fire_bomb.png",
-              "tier": 1,
-              "column": 4,
-              "research_display": "5,600",
-              "research_rp": 5600,
-              "purchase_display": "8,800",
-              "purchase_sl": 8800,
-              "ge_display": "or 270",
-              "ge_cost": 270,
-              "stores": {
-                "options": [
-                  "BLU-1 燃烧弹"
-                ]
-              }
-            },
-            {
-              "mod_id": "us_2_75_in_ffar_lau_3a",
-              "name": "LAU-3/A",
-              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/pilon_block_rocket.png",
-              "tier": 2,
-              "column": 2,
-              "research_display": "8,800",
-              "research_rp": 8800,
-              "purchase_display": "14,000",
-              "purchase_sl": 14000,
-              "ge_display": "or 420",
-              "ge_cost": 420,
-              "stores": {
-                "options": [
-                  "FFAR 太空飞鼠 火箭弹"
-                ]
-              }
-            },
-            {
               "mod_id": "us_750lb_m117",
               "name": "M117",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/pilon_bomb.png",
               "tier": 2,
               "column": 3,
-              "research_display": "8,800",
-              "research_rp": 8800,
-              "purchase_display": "14,000",
-              "purchase_sl": 14000,
-              "ge_display": "or 420",
-              "ge_cost": 420,
+              "research_display": "7,300",
+              "research_rp": 7300,
+              "purchase_display": "11,000",
+              "purchase_sl": 11000,
+              "ge_display": "or 400",
+              "ge_cost": 400,
               "stores": {
                 "options": [
                   "750 磅 M117 炸弹 (45 尾翼)"
@@ -20681,20 +20732,20 @@
               }
             },
             {
-              "mod_id": "f4c_zuni",
-              "name": "LAU-10/A",
-              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/pilon_block_rocket_large.png",
+              "mod_id": "us_agm_65b",
+              "name": "AGM-65B",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/agm_middle_missile.png",
               "tier": 3,
-              "column": 2,
-              "research_display": "16,000",
-              "research_rp": 16000,
-              "purchase_display": "25,000",
-              "purchase_sl": 25000,
-              "ge_display": "or 770",
-              "ge_cost": 770,
+              "column": 1,
+              "research_display": "12,000",
+              "research_rp": 12000,
+              "purchase_display": "19,000",
+              "purchase_sl": 19000,
+              "ge_display": "or 660",
+              "ge_cost": 660,
               "stores": {
                 "options": [
-                  "Mk 32 Mod 0 祖尼人 反坦克/步兵火箭弹"
+                  "AGM-65B 小牛 空对地导弹"
                 ]
               }
             },
@@ -20704,12 +20755,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/pilon_bomb.png",
               "tier": 3,
               "column": 3,
-              "research_display": "16,000",
-              "research_rp": 16000,
-              "purchase_display": "25,000",
-              "purchase_sl": 25000,
-              "ge_display": "or 770",
-              "ge_cost": 770,
+              "research_display": "12,000",
+              "research_rp": 12000,
+              "purchase_display": "19,000",
+              "purchase_sl": 19000,
+              "ge_display": "or 660",
+              "ge_cost": 660,
               "stores": {
                 "options": [
                   "1,000 磅 LDGP Mk 83 炸弹"
@@ -20717,20 +20768,56 @@
               }
             },
             {
-              "mod_id": "us_agm_65b",
-              "name": "AGM-65B",
+              "mod_id": "sws_flz_lwf_63_80",
+              "name": "Flz Lwf 63/80",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/air_to_air_missile.png",
+              "tier": 3,
+              "column": 4,
+              "research_display": "12,000",
+              "research_rp": 12000,
+              "purchase_display": "19,000",
+              "purchase_sl": 19000,
+              "ge_display": "or 660",
+              "ge_cost": 660,
+              "stores": {
+                "options": [
+                  "Flz Lwf 63/80 空对空导弹"
+                ]
+              }
+            },
+            {
+              "mod_id": "us_agm_65d",
+              "name": "AGM-65D",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/agm_middle_missile.png",
+              "tier": 4,
+              "column": 1,
+              "research_display": "11,000",
+              "research_rp": 11000,
+              "purchase_display": "17,000",
+              "purchase_sl": 17000,
+              "ge_display": "or 610",
+              "ge_cost": 610,
+              "stores": {
+                "options": [
+                  "AGM-65D 小牛 空对地导弹"
+                ]
+              }
+            },
+            {
+              "mod_id": "us_agm_65g",
+              "name": "AGM-65G",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/agm_middle_missile.png",
               "tier": 4,
               "column": 2,
-              "research_display": "13,000",
-              "research_rp": 13000,
-              "purchase_display": "20,000",
-              "purchase_sl": 20000,
-              "ge_display": "or 630",
-              "ge_cost": 630,
+              "research_display": "11,000",
+              "research_rp": 11000,
+              "purchase_display": "17,000",
+              "purchase_sl": 17000,
+              "ge_display": "or 610",
+              "ge_cost": 610,
               "stores": {
                 "options": [
-                  "AGM-65B 小牛 空对地导弹"
+                  "AGM-65G 小牛 空对地导弹"
                 ]
               }
             },
@@ -20740,12 +20827,12 @@
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/pilon_bomb.png",
               "tier": 4,
               "column": 3,
-              "research_display": "13,000",
-              "research_rp": 13000,
-              "purchase_display": "20,000",
-              "purchase_sl": 20000,
-              "ge_display": "or 630",
-              "ge_cost": 630,
+              "research_display": "11,000",
+              "research_rp": 11000,
+              "purchase_display": "17,000",
+              "purchase_sl": 17000,
+              "ge_display": "or 610",
+              "ge_cost": 610,
               "stores": {
                 "options": [
                   "2,000 磅 LDGP Mk 84 炸弹"
@@ -20753,33 +20840,33 @@
               }
             },
             {
-              "mod_id": "sws_flz_lwf_63_80",
-              "name": "Flz Lwf 63/80",
+              "mod_id": "sws_flz_lwf_63_90",
+              "name": "Flz Lwf 63/90",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/air_to_air_missile.png",
               "tier": 4,
               "column": 4,
-              "research_display": "13,000",
-              "research_rp": 13000,
-              "purchase_display": "20,000",
-              "purchase_sl": 20000,
-              "ge_display": "or 630",
-              "ge_cost": 630,
+              "research_display": "11,000",
+              "research_rp": 11000,
+              "purchase_display": "17,000",
+              "purchase_sl": 17000,
+              "ge_display": "or 610",
+              "ge_cost": 610,
               "stores": {
                 "options": [
-                  "Flz Lwf 63/80 空对空导弹"
+                  "Flz Lwf 63/90 空对空导弹"
                 ]
               }
             }
           ]
         }
       ],
-      "mod_count": 20,
-      "total_research_rp": 196200,
-      "total_purchase_sl": 306600,
-      "game_version": "2.60.0.29"
+      "mod_count": 23,
+      "total_research_rp": 197000,
+      "total_purchase_sl": 305600,
+      "game_version": "2.63.0.9"
     },
     "f-84f_germany": {
-      "vehicle": "F-84F",
+      "vehicle": "◄F-84F",
       "source_url": "https://wiki.warthunder.com/unit/f-84f_germany",
       "categories": [
         {
@@ -21125,10 +21212,10 @@
       "mod_count": 17,
       "total_research_rp": 114200,
       "total_purchase_sl": 180500,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "f-86_canadair_german": {
-      "vehicle": "CL-13A Mk 5",
+      "vehicle": "◄CL-13A Mk 5",
       "source_url": "https://wiki.warthunder.com/unit/f-86_canadair_german",
       "categories": [
         {
@@ -21393,10 +21480,10 @@
       "mod_count": 13,
       "total_research_rp": 112700,
       "total_purchase_sl": 176000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "f-86_cl_13b_mk6": {
-      "vehicle": "CL-13B Mk.6",
+      "vehicle": "◄CL-13B Mk.6",
       "source_url": "https://wiki.warthunder.com/unit/f-86_cl_13b_mk6",
       "categories": [
         {
@@ -21661,10 +21748,10 @@
       "mod_count": 13,
       "total_research_rp": 145800,
       "total_purchase_sl": 227000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "f-86k_late_german": {
-      "vehicle": "F-86K",
+      "vehicle": "◄F-86K",
       "source_url": "https://wiki.warthunder.com/unit/f-86k_late_german",
       "categories": [
         {
@@ -21891,10 +21978,10 @@
       "mod_count": 11,
       "total_research_rp": 143800,
       "total_purchase_sl": 227000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "fa_18c_late_switzerland": {
-      "vehicle": "F/A-18C Late",
+      "vehicle": "◌F/A-18C Late",
       "source_url": "https://wiki.warthunder.com/unit/fa_18c_late_switzerland",
       "categories": [
         {
@@ -22319,7 +22406,7 @@
             },
             {
               "mod_id": "us_agm_84d",
-              "name": "AGM-84D",
+              "name": "AGM-84",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/anti_ship_agm_84_missile.png",
               "tier": 4,
               "column": 1,
@@ -22395,10 +22482,10 @@
       "mod_count": 26,
       "total_research_rp": 299200,
       "total_purchase_sl": 462000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "fa_18c_switzerland": {
-      "vehicle": "F/A-18C",
+      "vehicle": "◌F/A-18C",
       "source_url": "https://wiki.warthunder.com/unit/fa_18c_switzerland",
       "categories": [
         {
@@ -22751,10 +22838,10 @@
       "mod_count": 18,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "ffa_p16": {
-      "vehicle": "FFA P-16",
+      "vehicle": "◌FFA P-16",
       "source_url": "https://wiki.warthunder.com/unit/ffa_p16",
       "categories": [
         {
@@ -23079,10 +23166,10 @@
       "mod_count": 18,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "fiat_cr42": {
-      "vehicle": "CR.42",
+      "vehicle": "▀CR.42",
       "source_url": "https://wiki.warthunder.com/unit/fiat_cr42",
       "categories": [
         {
@@ -23304,10 +23391,10 @@
       "mod_count": 11,
       "total_research_rp": 2970,
       "total_purchase_sl": 890,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "fiat_cr42_marcolin": {
-      "vehicle": "Marcolin's C.R.42 CN",
+      "vehicle": "▀Marcolin's C.R.42 CN",
       "source_url": "https://wiki.warthunder.com/unit/fiat_cr42_marcolin",
       "categories": [
         {
@@ -23529,10 +23616,10 @@
       "mod_count": 11,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "fiat_g50_seria2": {
-      "vehicle": "G.50 serie 2",
+      "vehicle": "▀G.50 serie 2",
       "source_url": "https://wiki.warthunder.com/unit/fiat_g50_seria2",
       "categories": [
         {
@@ -23754,10 +23841,10 @@
       "mod_count": 11,
       "total_research_rp": 4450,
       "total_purchase_sl": 2670,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "fiat_g50_seria7as": {
-      "vehicle": "G.50 AS serie 7",
+      "vehicle": "▀G.50 AS serie 7",
       "source_url": "https://wiki.warthunder.com/unit/fiat_g50_seria7as",
       "categories": [
         {
@@ -23997,10 +24084,10 @@
       "mod_count": 12,
       "total_research_rp": 4440,
       "total_purchase_sl": 2670,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "fiat_g91_r3": {
-      "vehicle": "G.91 R/3",
+      "vehicle": "◄G.91 R/3",
       "source_url": "https://wiki.warthunder.com/unit/fiat_g91_r3",
       "categories": [
         {
@@ -24253,6 +24340,7 @@
               "stores": {
                 "options": [
                   "500 磅 AN-M64A1 炸弹",
+                  "BL755 综合效应弹药",
                   "250 千克 SAMP 25 型炸弹",
                   "500 磅 Mk 82 蛇眼 尾翼减速高阻炸弹"
                 ]
@@ -24346,10 +24434,10 @@
       "mod_count": 18,
       "total_research_rp": 112700,
       "total_purchase_sl": 177500,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "fiat_g91_r4_german": {
-      "vehicle": "G.91 R/4",
+      "vehicle": "◄G.91 R/4",
       "source_url": "https://wiki.warthunder.com/unit/fiat_g91_r4_german",
       "categories": [
         {
@@ -24687,7 +24775,7 @@
       "mod_count": 17,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "fw_189c_0": {
       "vehicle": "Fw 189 C",
@@ -25070,7 +25158,7 @@
       "mod_count": 16,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "fw_190a_5_u14": {
       "vehicle": "Fw 190 A-5/U14",
@@ -25315,7 +25403,7 @@
       "mod_count": 11,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "fw_200c_1": {
       "vehicle": "Fw 200 C-1",
@@ -25563,7 +25651,7 @@
       "mod_count": 13,
       "total_research_rp": 6920,
       "total_purchase_sl": 6760,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "fw-189a-1": {
       "vehicle": "Fw 189 A-1",
@@ -25846,7 +25934,7 @@
       "mod_count": 13,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "fw-190a-1": {
       "vehicle": "Fw 190 A-1",
@@ -26133,7 +26221,7 @@
       "mod_count": 12,
       "total_research_rp": 10320,
       "total_purchase_sl": 13830,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "fw-190a-4": {
       "vehicle": "Fw 190 A-4",
@@ -26518,7 +26606,7 @@
       "mod_count": 14,
       "total_research_rp": 19600,
       "total_purchase_sl": 32200,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "fw-190a-5": {
       "vehicle": "Fw 190 A-5/U12",
@@ -26852,7 +26940,7 @@
       "mod_count": 13,
       "total_research_rp": 46700,
       "total_purchase_sl": 84800,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "fw-190a-5_cannons": {
       "vehicle": "Fw 190 A-5",
@@ -27255,7 +27343,7 @@
       "mod_count": 15,
       "total_research_rp": 40500,
       "total_purchase_sl": 78000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "fw-190a-5_u2": {
       "vehicle": "Fw 190 A-5/U2",
@@ -27590,7 +27678,7 @@
       "mod_count": 16,
       "total_research_rp": 24600,
       "total_purchase_sl": 44600,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "fw-190a-8": {
       "vehicle": "Fw 190 A-8",
@@ -27911,7 +27999,7 @@
       "mod_count": 13,
       "total_research_rp": 46700,
       "total_purchase_sl": 85100,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "fw-190c": {
       "vehicle": "Fw 190 C",
@@ -28211,7 +28299,7 @@
       "mod_count": 12,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "fw-190d-12": {
       "vehicle": "Fw 190 D-12",
@@ -28617,7 +28705,7 @@
       "mod_count": 18,
       "total_research_rp": 52900,
       "total_purchase_sl": 90900,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "fw-190d-13": {
       "vehicle": "Fw 190 D-13",
@@ -28950,7 +29038,7 @@
       "mod_count": 16,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "fw-190d-9": {
       "vehicle": "Fw 190 D-9",
@@ -29359,7 +29447,7 @@
       "mod_count": 18,
       "total_research_rp": 29700,
       "total_purchase_sl": 58100,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "fw-190f-8": {
       "vehicle": "Fw 190 F-8",
@@ -29848,7 +29936,7 @@
       "mod_count": 20,
       "total_research_rp": 40200,
       "total_purchase_sl": 77400,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "go229_v3": {
       "vehicle": "Ho 229 V3",
@@ -29962,15 +30050,6 @@
                   "weapon": "30 毫米 MK 103 机炮",
                   "belts": [
                     {
-                      "name": "穿甲",
-                      "rounds": [
-                        "30 毫米 高速穿甲曳光弹",
-                        "30 毫米 半穿甲燃烧曳光榴弹",
-                        "30 毫米 高速穿甲曳光弹",
-                        "30 毫米 穿甲燃烧弹"
-                      ]
-                    },
-                    {
                       "name": "对轻装甲目标",
                       "rounds": [
                         "30 毫米 半穿甲燃烧曳光榴弹",
@@ -29989,6 +30068,15 @@
                     {
                       "name": "匿踪",
                       "rounds": [
+                        "30 毫米 穿甲燃烧弹"
+                      ]
+                    },
+                    {
+                      "name": "穿甲",
+                      "rounds": [
+                        "30 毫米 高速穿甲曳光弹",
+                        "30 毫米 半穿甲燃烧曳光榴弹",
+                        "30 毫米 高速穿甲曳光弹",
                         "30 毫米 穿甲燃烧弹"
                       ]
                     }
@@ -30030,7 +30118,7 @@
       "mod_count": 8,
       "total_research_rp": 90200,
       "total_purchase_sl": 146000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "h-75a-2_finland": {
       "vehicle": "Hawk H-75A-2",
@@ -30234,7 +30322,7 @@
       "mod_count": 10,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "he_100d_1": {
       "vehicle": "He 100 D-1",
@@ -30436,7 +30524,7 @@
       "mod_count": 10,
       "total_research_rp": 4450,
       "total_purchase_sl": 2700,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "he_112a_0": {
       "vehicle": "He 112 A-0",
@@ -30620,7 +30708,7 @@
       "mod_count": 9,
       "total_research_rp": 4450,
       "total_purchase_sl": 2700,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "he_112b_0": {
       "vehicle": "He 112 B-0",
@@ -30905,7 +30993,7 @@
       "mod_count": 12,
       "total_research_rp": 6930,
       "total_purchase_sl": 6750,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "he_112b_1": {
       "vehicle": "He 112 B-1/U2",
@@ -31190,7 +31278,7 @@
       "mod_count": 12,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "he_112b_2": {
       "vehicle": "He 112 B-2/U2",
@@ -31475,7 +31563,7 @@
       "mod_count": 12,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "he_112v_5": {
       "vehicle": "He 112 V-5",
@@ -31677,7 +31765,7 @@
       "mod_count": 10,
       "total_research_rp": 2960,
       "total_purchase_sl": 885,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "he_115c_1": {
       "vehicle": "He 115 C-1",
@@ -32048,7 +32136,7 @@
       "mod_count": 15,
       "total_research_rp": 4440,
       "total_purchase_sl": 2690,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "he_219a_7": {
       "vehicle": "He 219 A-7",
@@ -32341,19 +32429,19 @@
                       ]
                     },
                     {
+                      "name": "对轻装甲目标",
+                      "rounds": [
+                        "30 毫米 半穿甲燃烧曳光榴弹",
+                        "30 毫米 M-PzGr 半穿甲燃烧曳光榴弹"
+                      ]
+                    },
+                    {
                       "name": "对空",
                       "rounds": [
                         "30 毫米 高爆燃烧曳光弹 (薄壳弹)",
                         "30 毫米 高爆燃烧曳光弹 (薄壳弹)",
                         "30 毫米 高爆燃烧曳光弹 (薄壳弹)",
                         "30 毫米 半穿甲燃烧曳光榴弹"
-                      ]
-                    },
-                    {
-                      "name": "对轻装甲目标",
-                      "rounds": [
-                        "30 毫米 半穿甲燃烧曳光榴弹",
-                        "30 毫米 M-PzGr 半穿甲燃烧曳光榴弹"
                       ]
                     },
                     {
@@ -32427,7 +32515,7 @@
       "mod_count": 14,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "he-111h-16_winter": {
       "vehicle": "He 111 H-16",
@@ -32820,7 +32908,7 @@
       "mod_count": 18,
       "total_research_rp": 13720,
       "total_purchase_sl": 19750,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "he-111h-2": {
       "vehicle": "He 111 H-3",
@@ -33053,7 +33141,7 @@
       "mod_count": 12,
       "total_research_rp": 5990,
       "total_purchase_sl": 4540,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "he-111h-6": {
       "vehicle": "He 111 H-6",
@@ -33379,7 +33467,7 @@
       "mod_count": 15,
       "total_research_rp": 10340,
       "total_purchase_sl": 13740,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "he-162a-1": {
       "vehicle": "He 162 A-1",
@@ -33558,7 +33646,7 @@
       "mod_count": 8,
       "total_research_rp": 80100,
       "total_purchase_sl": 130000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "he-162a-2": {
       "vehicle": "He 162 A-2",
@@ -33759,7 +33847,7 @@
       "mod_count": 8,
       "total_research_rp": 80000,
       "total_purchase_sl": 130000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "he-177a-3": {
       "vehicle": "He 177 A-3",
@@ -34224,7 +34312,7 @@
       "mod_count": 22,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "he-177a-5": {
       "vehicle": "He 177 A-5",
@@ -34689,7 +34777,7 @@
       "mod_count": 22,
       "total_research_rp": 61300,
       "total_purchase_sl": 102300,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "he51a1": {
       "vehicle": "He 51 A-1",
@@ -34878,7 +34966,7 @@
       "mod_count": 9,
       "total_research_rp": 1700,
       "total_purchase_sl": 74,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "he51b_2w": {
       "vehicle": "He 51 B-2/H",
@@ -35067,7 +35155,7 @@
       "mod_count": 9,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "he51b1": {
       "vehicle": "He 51 B-1",
@@ -35256,7 +35344,7 @@
       "mod_count": 9,
       "total_research_rp": 1700,
       "total_purchase_sl": 74,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "he51c1": {
       "vehicle": "He 51 C-1",
@@ -35463,7 +35551,7 @@
       "mod_count": 10,
       "total_research_rp": 2450,
       "total_purchase_sl": 109,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "he51c1_late": {
       "vehicle": "He 51 C-1/L",
@@ -35670,7 +35758,7 @@
       "mod_count": 10,
       "total_research_rp": 2970,
       "total_purchase_sl": 890,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "hs-123a-1": {
       "vehicle": "Hs 123 A-1",
@@ -35890,7 +35978,7 @@
       "mod_count": 11,
       "total_research_rp": 2960,
       "total_purchase_sl": 890,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "hs-129b-2": {
       "vehicle": "Hs 129 B-2",
@@ -36338,7 +36426,7 @@
       "mod_count": 20,
       "total_research_rp": 8420,
       "total_purchase_sl": 9530,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "hs-129b-2_romania": {
       "vehicle": "Hs 129 B-2 (Romania)",
@@ -36786,7 +36874,7 @@
       "mod_count": 20,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "hs-129b-3": {
       "vehicle": "Hs 129 B-3",
@@ -37059,7 +37147,7 @@
       "mod_count": 13,
       "total_research_rp": 6910,
       "total_purchase_sl": 6750,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "hunter_f58_switzerland": {
       "vehicle": "Hunter F.58",
@@ -37394,7 +37482,8 @@
               "ge_cost": 510,
               "stores": {
                 "options": [
-                  "450 千克 68/70 高爆炸弹"
+                  "450 千克 68/70 高爆炸弹",
+                  "BL755 综合效应弹药"
                 ]
               }
             },
@@ -37422,7 +37511,7 @@
       "mod_count": 19,
       "total_research_rp": 157000,
       "total_purchase_sl": 245800,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "hunter_f58a_1971_switzerland": {
       "vehicle": "Hunter F.58A (1971)",
@@ -37749,7 +37838,8 @@
               "ge_cost": 610,
               "stores": {
                 "options": [
-                  "450 千克 68/70 高爆炸弹"
+                  "450 千克 68/70 高爆炸弹",
+                  "BL755 综合效应弹药"
                 ]
               }
             }
@@ -37759,7 +37849,7 @@
       "mod_count": 18,
       "total_research_rp": 145000,
       "total_purchase_sl": 227500,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "ia_58a_pucara": {
       "vehicle": "IA.58A Pucara",
@@ -38169,7 +38259,7 @@
       "mod_count": 19,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "il_2_1942_luftwaffe": {
       "vehicle": "IL-2 (1942)",
@@ -38467,7 +38557,7 @@
       "mod_count": 14,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "il_28_german": {
       "vehicle": "IL-28",
@@ -38754,7 +38844,7 @@
       "mod_count": 13,
       "total_research_rp": 91100,
       "total_purchase_sl": 146400,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "ju-188a-2": {
       "vehicle": "Ju 188 A-2",
@@ -39183,7 +39273,7 @@
       "mod_count": 20,
       "total_research_rp": 47400,
       "total_purchase_sl": 86500,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "ju-288c": {
       "vehicle": "Ju 288 C",
@@ -39579,7 +39669,7 @@
       "mod_count": 20,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "ju-388j": {
       "vehicle": "Ju 388 J",
@@ -39940,7 +40030,7 @@
       "mod_count": 14,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "ju-87b-2": {
       "vehicle": "Ju 87 B-2",
@@ -40277,7 +40367,7 @@
       "mod_count": 16,
       "total_research_rp": 4430,
       "total_purchase_sl": 2680,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "ju-87d-3": {
       "vehicle": "Ju 87 D-3",
@@ -40670,7 +40760,7 @@
       "mod_count": 19,
       "total_research_rp": 8470,
       "total_purchase_sl": 9550,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "ju-87d-5": {
       "vehicle": "Ju 87 D-5",
@@ -41210,7 +41300,7 @@
       "mod_count": 22,
       "total_research_rp": 10400,
       "total_purchase_sl": 13810,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "ju-87g_1": {
       "vehicle": "Ju 87 G-1",
@@ -41478,7 +41568,7 @@
       "mod_count": 12,
       "total_research_rp": 5970,
       "total_purchase_sl": 4500,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "ju-87g_2": {
       "vehicle": "Ju 87 G-2",
@@ -41746,7 +41836,7 @@
       "mod_count": 12,
       "total_research_rp": 6930,
       "total_purchase_sl": 6750,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "ju-87r-2": {
       "vehicle": "Ju 87 R-2",
@@ -42011,7 +42101,7 @@
       "mod_count": 12,
       "total_research_rp": 5970,
       "total_purchase_sl": 4500,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "ju-87r-2_snake": {
       "vehicle": "Ju 87 R-2 Libya",
@@ -42276,7 +42366,7 @@
       "mod_count": 12,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "ju-88a-1": {
       "vehicle": "Ju 88 A-1",
@@ -42632,7 +42722,7 @@
       "mod_count": 17,
       "total_research_rp": 8420,
       "total_purchase_sl": 9500,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "ju-88a-4": {
       "vehicle": "Ju 88 A-4",
@@ -43007,7 +43097,7 @@
       "mod_count": 18,
       "total_research_rp": 10410,
       "total_purchase_sl": 13740,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "ju-88c-6": {
       "vehicle": "Ju 88 C-6",
@@ -43380,7 +43470,7 @@
       "mod_count": 15,
       "total_research_rp": 6930,
       "total_purchase_sl": 6750,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "la-5fn_luftwaffe": {
       "vehicle": "La-5FN",
@@ -43597,7 +43687,7 @@
       "mod_count": 10,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "mc-202": {
       "vehicle": "C. 202",
@@ -43897,7 +43987,7 @@
       "mod_count": 13,
       "total_research_rp": 6920,
       "total_purchase_sl": 6760,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "mc200_serie3": {
       "vehicle": "C. 200 serie 3",
@@ -44122,7 +44212,7 @@
       "mod_count": 11,
       "total_research_rp": 5960,
       "total_purchase_sl": 4500,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "mc200_serie7": {
       "vehicle": "C. 200 serie 7",
@@ -44347,7 +44437,7 @@
       "mod_count": 11,
       "total_research_rp": 5960,
       "total_purchase_sl": 4500,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "me_210a_1": {
       "vehicle": "Me 210 A-1",
@@ -44742,7 +44832,7 @@
       "mod_count": 16,
       "total_research_rp": 10400,
       "total_purchase_sl": 13860,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "me_264": {
       "vehicle": "Me 264",
@@ -45066,7 +45156,7 @@
       "mod_count": 16,
       "total_research_rp": 19560,
       "total_purchase_sl": 32000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "me-163b": {
       "vehicle": "Me 163 B",
@@ -45232,7 +45322,7 @@
       "mod_count": 7,
       "total_research_rp": 90900,
       "total_purchase_sl": 147000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "me-163b-0": {
       "vehicle": "Me 163 B-0",
@@ -45420,7 +45510,7 @@
       "mod_count": 7,
       "total_research_rp": 103000,
       "total_purchase_sl": 165000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "me-262a-1a": {
       "vehicle": "Me 262 A-1a",
@@ -45635,7 +45725,7 @@
       "mod_count": 10,
       "total_research_rp": 80100,
       "total_purchase_sl": 129100,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "me-262a-1a_early": {
       "vehicle": "Me 262 A-1a/Jabo",
@@ -45904,7 +45994,7 @@
       "mod_count": 13,
       "total_research_rp": 91000,
       "total_purchase_sl": 146800,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "me-262a-1a_u4": {
       "vehicle": "Me 262 A-1/U4",
@@ -46079,7 +46169,7 @@
       "mod_count": 8,
       "total_research_rp": 61400,
       "total_purchase_sl": 102000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "me-262a-2a": {
       "vehicle": "Me 262 A-2a",
@@ -46312,7 +46402,7 @@
       "mod_count": 11,
       "total_research_rp": 91100,
       "total_purchase_sl": 147000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "me-262a1_u1": {
       "vehicle": "Me 262 A-1a/U1",
@@ -46579,19 +46669,19 @@
                       ]
                     },
                     {
+                      "name": "对轻装甲目标",
+                      "rounds": [
+                        "30 毫米 半穿甲燃烧曳光榴弹",
+                        "30 毫米 M-PzGr 半穿甲燃烧曳光榴弹"
+                      ]
+                    },
+                    {
                       "name": "对空",
                       "rounds": [
                         "30 毫米 高爆燃烧曳光弹 (薄壳弹)",
                         "30 毫米 高爆燃烧曳光弹 (薄壳弹)",
                         "30 毫米 高爆燃烧曳光弹 (薄壳弹)",
                         "30 毫米 半穿甲燃烧曳光榴弹"
-                      ]
-                    },
-                    {
-                      "name": "对轻装甲目标",
-                      "rounds": [
-                        "30 毫米 半穿甲燃烧曳光榴弹",
-                        "30 毫米 M-PzGr 半穿甲燃烧曳光榴弹"
                       ]
                     },
                     {
@@ -46665,7 +46755,7 @@
       "mod_count": 12,
       "total_research_rp": 101700,
       "total_purchase_sl": 165000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "me-262c-1a": {
       "vehicle": "Me 262 C-1a",
@@ -46844,7 +46934,7 @@
       "mod_count": 8,
       "total_research_rp": 90200,
       "total_purchase_sl": 146000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "me-262c-2b": {
       "vehicle": "Me 262 C-2b",
@@ -47023,7 +47113,7 @@
       "mod_count": 8,
       "total_research_rp": 102000,
       "total_purchase_sl": 164000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "me-410a-1": {
       "vehicle": "Me 410 A-1",
@@ -47437,7 +47527,7 @@
       "mod_count": 17,
       "total_research_rp": 24300,
       "total_purchase_sl": 44000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "me-410a-1_u2": {
       "vehicle": "Me 410 A-1/U2",
@@ -47813,7 +47903,7 @@
       "mod_count": 15,
       "total_research_rp": 24500,
       "total_purchase_sl": 44300,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "me-410a-1_u4": {
       "vehicle": "Me 410 A-1/U4",
@@ -48169,7 +48259,7 @@
       "mod_count": 14,
       "total_research_rp": 13880,
       "total_purchase_sl": 19800,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "me-410b-1": {
       "vehicle": "Me 410 B-1",
@@ -48586,7 +48676,7 @@
       "mod_count": 17,
       "total_research_rp": 29700,
       "total_purchase_sl": 57700,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "me-410b-1_u2": {
       "vehicle": "Me 410 B-1/U2",
@@ -48965,7 +49055,7 @@
       "mod_count": 15,
       "total_research_rp": 30000,
       "total_purchase_sl": 58500,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "me-410b-2_u4": {
       "vehicle": "Me 410 B-2/U4",
@@ -49321,7 +49411,7 @@
       "mod_count": 14,
       "total_research_rp": 13880,
       "total_purchase_sl": 19800,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "me-410b-6_r3": {
       "vehicle": "Me 410 B-6/R3",
@@ -49525,19 +49615,19 @@
                       ]
                     },
                     {
+                      "name": "对轻装甲目标",
+                      "rounds": [
+                        "30 毫米 半穿甲燃烧曳光榴弹",
+                        "30 毫米 M-PzGr 半穿甲燃烧曳光榴弹"
+                      ]
+                    },
+                    {
                       "name": "对空",
                       "rounds": [
                         "30 毫米 高爆燃烧曳光弹 (薄壳弹)",
                         "30 毫米 高爆燃烧曳光弹 (薄壳弹)",
                         "30 毫米 高爆燃烧曳光弹 (薄壳弹)",
                         "30 毫米 半穿甲燃烧曳光榴弹"
-                      ]
-                    },
-                    {
-                      "name": "对轻装甲目标",
-                      "rounds": [
-                        "30 毫米 半穿甲燃烧曳光榴弹",
-                        "30 毫米 M-PzGr 半穿甲燃烧曳光榴弹"
                       ]
                     },
                     {
@@ -49682,7 +49772,7 @@
       "mod_count": 14,
       "total_research_rp": 40300,
       "total_purchase_sl": 77800,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "mig_23bn": {
       "vehicle": "MiG-23BN",
@@ -50050,7 +50140,9 @@
               "stores": {
                 "options": [
                   "500 千克 FAB-500 M-62 炸弹",
-                  "500 千克 FAB-500Sh 伞式减速高阻炸弹"
+                  "500 千克 FAB-500Sh 伞式减速高阻炸弹",
+                  "500 千克 RBK-500 集束炸弹",
+                  "500 千克 RBK-500-PTAB 集束炸弹"
                 ]
               }
             },
@@ -50078,7 +50170,7 @@
       "mod_count": 20,
       "total_research_rp": 156500,
       "total_purchase_sl": 244000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "mig_23mf_germany": {
       "vehicle": "MiG-23MF",
@@ -50462,7 +50554,9 @@
               "stores": {
                 "options": [
                   "500 千克 FAB-500 M-62 炸弹",
-                  "500 千克 FAB-500Sh 伞式减速高阻炸弹"
+                  "500 千克 FAB-500Sh 伞式减速高阻炸弹",
+                  "500 千克 RBK-500 集束炸弹",
+                  "500 千克 RBK-500-PTAB 集束炸弹"
                 ]
               }
             },
@@ -50558,7 +50652,7 @@
       "mod_count": 25,
       "total_research_rp": 197800,
       "total_purchase_sl": 311600,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "mig_23mla": {
       "vehicle": "MiG-23MLA",
@@ -50944,7 +51038,9 @@
               "stores": {
                 "options": [
                   "500 千克 FAB-500 M-62 炸弹",
-                  "500 千克 FAB-500Sh 伞式减速高阻炸弹"
+                  "500 千克 FAB-500Sh 伞式减速高阻炸弹",
+                  "500 千克 RBK-500 集束炸弹",
+                  "500 千克 RBK-500-PTAB 集束炸弹"
                 ]
               }
             },
@@ -51094,7 +51190,7 @@
       "mod_count": 27,
       "total_research_rp": 219200,
       "total_purchase_sl": 337200,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "mig_29_9_12_germany": {
       "vehicle": "MiG-29 (9-12A)",
@@ -51515,7 +51611,9 @@
                 "options": [
                   "500 千克 FAB-500Sh 伞式减速高阻炸弹",
                   "500 千克 FAB-500 M-62 炸弹",
-                  "500 千克 FAB-500 M-54 炸弹"
+                  "500 千克 FAB-500 M-54 炸弹",
+                  "500 千克 RBK-500 集束炸弹",
+                  "500 千克 RBK-500-PTAB 集束炸弹"
                 ]
               }
             }
@@ -51525,7 +51623,7 @@
       "mod_count": 22,
       "total_research_rp": 242300,
       "total_purchase_sl": 375000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "mig_29_9_12g": {
       "vehicle": "MiG-29G",
@@ -51946,7 +52044,9 @@
                 "options": [
                   "500 千克 FAB-500Sh 伞式减速高阻炸弹",
                   "500 千克 FAB-500 M-62 炸弹",
-                  "500 千克 FAB-500 M-54 炸弹"
+                  "500 千克 FAB-500 M-54 炸弹",
+                  "500 千克 RBK-500 集束炸弹",
+                  "500 千克 RBK-500-PTAB 集束炸弹"
                 ]
               }
             }
@@ -51956,7 +52056,7 @@
       "mod_count": 22,
       "total_research_rp": 263800,
       "total_purchase_sl": 406000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "mig-15bis_nr23_german": {
       "vehicle": "MiG-15bis",
@@ -52303,7 +52403,7 @@
       "mod_count": 17,
       "total_research_rp": 101800,
       "total_purchase_sl": 162200,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "mig-17p_lim_5p": {
       "vehicle": "Lim-5P",
@@ -52516,7 +52616,7 @@
       "mod_count": 11,
       "total_research_rp": 125800,
       "total_purchase_sl": 200000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "mig-19s": {
       "vehicle": "MiG-19S",
@@ -52778,7 +52878,7 @@
       "mod_count": 14,
       "total_research_rp": 160600,
       "total_purchase_sl": 248000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "mig-21_bis_lazur": {
       "vehicle": "MiG-21 \"Lazur-M\"",
@@ -53201,7 +53301,7 @@
       "mod_count": 22,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "mig-21_bis_sau": {
       "vehicle": "MiG-21bis-SAU",
@@ -53624,7 +53724,7 @@
       "mod_count": 22,
       "total_research_rp": 195700,
       "total_purchase_sl": 303000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "mig-21_mf": {
       "vehicle": "MiG-21MF",
@@ -53993,7 +54093,7 @@
       "mod_count": 19,
       "total_research_rp": 173000,
       "total_purchase_sl": 273000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "mig-21_sps_k": {
       "vehicle": "MiG-21 SPS-K",
@@ -54142,14 +54242,6 @@
                       ]
                     },
                     {
-                      "name": "匿踪",
-                      "rounds": [
-                        "23 毫米 穿甲燃烧弹",
-                        "23 毫米 高爆破片燃烧弹",
-                        "23 毫米 高爆破片燃烧弹"
-                      ]
-                    },
-                    {
                       "name": "对空",
                       "rounds": [
                         "23 毫米 高爆破片燃烧曳光弹",
@@ -54157,6 +54249,14 @@
                         "23 毫米 高爆破片燃烧曳光弹",
                         "23 毫米 高爆破片燃烧弹",
                         "23 毫米 穿甲燃烧弹"
+                      ]
+                    },
+                    {
+                      "name": "匿踪",
+                      "rounds": [
+                        "23 毫米 穿甲燃烧弹",
+                        "23 毫米 高爆破片燃烧弹",
+                        "23 毫米 高爆破片燃烧弹"
                       ]
                     }
                   ]
@@ -54380,7 +54480,7 @@
       "mod_count": 20,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "mirage_3s_c70_switzerland": {
       "vehicle": "Mirage IIIS C.70",
@@ -54656,7 +54756,7 @@
       "mod_count": 13,
       "total_research_rp": 173800,
       "total_purchase_sl": 273000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "p-47d_16_re_germany": {
       "vehicle": "P-47D-16-RE",
@@ -54883,7 +54983,7 @@
       "mod_count": 11,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "p-47d_luftwaffe": {
       "vehicle": "P-47D",
@@ -55092,7 +55192,7 @@
       "mod_count": 10,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sea_hawk_mk100": {
       "vehicle": "Sea Hawk Mk.100",
@@ -55253,15 +55353,6 @@
                       ]
                     },
                     {
-                      "name": "对地",
-                      "rounds": [
-                        "20 毫米 穿甲曳光弹",
-                        "20 毫米 半穿甲燃烧弹",
-                        "20 毫米 高爆燃烧弹",
-                        "20 毫米 穿甲曳光弹"
-                      ]
-                    },
-                    {
                       "name": "对空",
                       "rounds": [
                         "20 毫米 半穿甲燃烧弹",
@@ -55275,6 +55366,15 @@
                       "name": "曳光",
                       "rounds": [
                         "20 毫米 穿甲曳光弹",
+                        "20 毫米 高爆燃烧弹",
+                        "20 毫米 穿甲曳光弹"
+                      ]
+                    },
+                    {
+                      "name": "对地",
+                      "rounds": [
+                        "20 毫米 穿甲曳光弹",
+                        "20 毫米 半穿甲燃烧弹",
                         "20 毫米 高爆燃烧弹",
                         "20 毫米 穿甲曳光弹"
                       ]
@@ -55487,7 +55587,7 @@
       "mod_count": 20,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sm_79_1936": {
       "vehicle": "S.M.79 serie 1",
@@ -55887,7 +55987,7 @@
       "mod_count": 17,
       "total_research_rp": 8430,
       "total_purchase_sl": 9500,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sm_79_1937": {
       "vehicle": "S.M.79 serie 4",
@@ -56287,7 +56387,7 @@
       "mod_count": 17,
       "total_research_rp": 10400,
       "total_purchase_sl": 13780,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sm_79_1939": {
       "vehicle": "S.M.79 serie 8",
@@ -56700,7 +56800,7 @@
       "mod_count": 18,
       "total_research_rp": 8440,
       "total_purchase_sl": 9520,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sm_79_1941": {
       "vehicle": "S.M.79 AS",
@@ -57131,7 +57231,7 @@
       "mod_count": 19,
       "total_research_rp": 10390,
       "total_purchase_sl": 13740,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sm_79_1942": {
       "vehicle": "S.M.79 bis/N",
@@ -57562,7 +57662,7 @@
       "mod_count": 19,
       "total_research_rp": 10390,
       "total_purchase_sl": 13740,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sm_79_1943": {
       "vehicle": "S.M.79 bis/T.M",
@@ -57925,7 +58025,7 @@
       "mod_count": 17,
       "total_research_rp": 10400,
       "total_purchase_sl": 13780,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sm_79_iar": {
       "vehicle": "S.M.79 B",
@@ -58255,7 +58355,7 @@
       "mod_count": 16,
       "total_research_rp": 13740,
       "total_purchase_sl": 19900,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "su_22m4": {
       "vehicle": "Su-22M4",
@@ -58651,7 +58751,9 @@
               "stores": {
                 "options": [
                   "500 千克 FAB-500 M-62 炸弹",
-                  "500 千克 FAB-500Sh 伞式减速高阻炸弹"
+                  "500 千克 FAB-500Sh 伞式减速高阻炸弹",
+                  "500 千克 RBK-500 集束炸弹",
+                  "500 千克 RBK-500-PTAB 集束炸弹"
                 ]
               }
             },
@@ -58802,7 +58904,7 @@
       "mod_count": 26,
       "total_research_rp": 217200,
       "total_purchase_sl": 334200,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "su_22m4_de_wtd61": {
       "vehicle": "Su-22M4 WTD61",
@@ -59198,7 +59300,9 @@
               "stores": {
                 "options": [
                   "500 千克 FAB-500 M-62 炸弹",
-                  "500 千克 FAB-500Sh 伞式减速高阻炸弹"
+                  "500 千克 FAB-500Sh 伞式减速高阻炸弹",
+                  "500 千克 RBK-500 集束炸弹",
+                  "500 千克 RBK-500-PTAB 集束炸弹"
                 ]
               }
             },
@@ -59349,7 +59453,7 @@
       "mod_count": 26,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "su_22um3k": {
       "vehicle": "Su-22UM3K",
@@ -59634,7 +59738,9 @@
               "stores": {
                 "options": [
                   "500 千克 FAB-500 M-62 炸弹",
-                  "500 千克 FAB-500Sh 伞式减速高阻炸弹"
+                  "500 千克 FAB-500Sh 伞式减速高阻炸弹",
+                  "500 千克 RBK-500 集束炸弹",
+                  "500 千克 RBK-500-PTAB 集束炸弹"
                 ]
               }
             },
@@ -59883,7 +59989,7 @@
       "mod_count": 26,
       "total_research_rp": 173800,
       "total_purchase_sl": 272200,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "ta_154a_1": {
       "vehicle": "Ta 154 A-1",
@@ -60186,7 +60292,7 @@
       "mod_count": 12,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "ta-152c": {
       "vehicle": "Ta 152 C-3",
@@ -60401,19 +60507,19 @@
                       ]
                     },
                     {
+                      "name": "对轻装甲目标",
+                      "rounds": [
+                        "30 毫米 半穿甲燃烧曳光榴弹",
+                        "30 毫米 M-PzGr 半穿甲燃烧曳光榴弹"
+                      ]
+                    },
+                    {
                       "name": "对空",
                       "rounds": [
                         "30 毫米 高爆燃烧曳光弹 (薄壳弹)",
                         "30 毫米 高爆燃烧曳光弹 (薄壳弹)",
                         "30 毫米 高爆燃烧曳光弹 (薄壳弹)",
                         "30 毫米 半穿甲燃烧曳光榴弹"
-                      ]
-                    },
-                    {
-                      "name": "对轻装甲目标",
-                      "rounds": [
-                        "30 毫米 半穿甲燃烧曳光榴弹",
-                        "30 毫米 M-PzGr 半穿甲燃烧曳光榴弹"
                       ]
                     },
                     {
@@ -60489,7 +60595,7 @@
       "mod_count": 12,
       "total_research_rp": 61400,
       "total_purchase_sl": 102000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "ta-152h-1": {
       "vehicle": "Ta 152 H-1",
@@ -60792,7 +60898,7 @@
       "mod_count": 12,
       "total_research_rp": 61200,
       "total_purchase_sl": 101700,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "tempest_mkv_luftwaffe": {
       "vehicle": "Tempest Mk V",
@@ -60940,15 +61046,6 @@
                       ]
                     },
                     {
-                      "name": "对地",
-                      "rounds": [
-                        "20 毫米 穿甲曳光弹",
-                        "20 毫米 半穿甲燃烧弹",
-                        "20 毫米 高爆燃烧弹",
-                        "20 毫米 穿甲曳光弹"
-                      ]
-                    },
-                    {
                       "name": "对空",
                       "rounds": [
                         "20 毫米 半穿甲燃烧弹",
@@ -60962,6 +61059,15 @@
                       "name": "曳光",
                       "rounds": [
                         "20 毫米 穿甲曳光弹",
+                        "20 毫米 高爆燃烧弹",
+                        "20 毫米 穿甲曳光弹"
+                      ]
+                    },
+                    {
+                      "name": "对地",
+                      "rounds": [
+                        "20 毫米 穿甲曳光弹",
+                        "20 毫米 半穿甲燃烧弹",
                         "20 毫米 高爆燃烧弹",
                         "20 毫米 穿甲曳光弹"
                       ]
@@ -61011,7 +61117,7 @@
       "mod_count": 10,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "tornado_ids_de_assta1": {
       "vehicle": "Tornado IDS ASSTA1",
@@ -61244,7 +61350,27 @@
               "stores": {
                 "options": [
                   "1,000 磅 LDGP Mk 83 炸弹",
+                  "BL755 综合效应弹药",
                   "1,000 磅 Mk 83 AIR 球伞减速高阻炸弹"
+                ]
+              }
+            },
+            {
+              "mod_id": "asm",
+              "name": "ASM",
+              "name_zh": "反舰导弹",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/anti_radiation_type_a_missile.png",
+              "tier": 1,
+              "research_display": "7,300",
+              "research_rp": 7300,
+              "purchase_display": "11,000",
+              "purchase_sl": 11000,
+              "ge_display": "or 300",
+              "ge_cost": 300,
+              "column": 3,
+              "stores": {
+                "options": [
+                  "AS.34 鸬鹚 II 反舰导弹"
                 ]
               }
             },
@@ -61348,25 +61474,6 @@
                   "GBU-24 宝石路 III 制导炸弹"
                 ]
               }
-            },
-            {
-              "mod_id": "asm",
-              "name": "ASM",
-              "name_zh": "反舰导弹",
-              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/anti_radiation_type_a_missile.png",
-              "tier": 1,
-              "research_display": "7,300",
-              "research_rp": 7300,
-              "purchase_display": "11,000",
-              "purchase_sl": 11000,
-              "ge_display": "or 300",
-              "ge_cost": 300,
-              "column": 3,
-              "stores": {
-                "options": [
-                  "AS.34 鸬鹚 II 反舰导弹"
-                ]
-              }
             }
           ]
         }
@@ -61374,7 +61481,7 @@
       "mod_count": 18,
       "total_research_rp": 220800,
       "total_purchase_sl": 340000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "tornado_ids_de_assta3_sle": {
       "vehicle": "Tornado IDS SLE",
@@ -61629,6 +61736,25 @@
               }
             },
             {
+              "mod_id": "asm",
+              "name": "ASM",
+              "name_zh": "反舰导弹",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/anti_radiation_type_a_missile.png",
+              "tier": 1,
+              "research_display": "8,000",
+              "research_rp": 8000,
+              "purchase_display": "12,000",
+              "purchase_sl": 12000,
+              "ge_display": "or 340",
+              "ge_cost": 340,
+              "column": 3,
+              "stores": {
+                "options": [
+                  "AS.34 鸬鹚 II 反舰导弹"
+                ]
+              }
+            },
+            {
               "mod_id": "bk_27_new_gun",
               "name": "New 27 mm cannons",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/weapon.png",
@@ -61747,25 +61873,6 @@
                   "半主动激光制导模式 硫磺石 空对地导弹"
                 ]
               }
-            },
-            {
-              "mod_id": "asm",
-              "name": "ASM",
-              "name_zh": "反舰导弹",
-              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/anti_radiation_type_a_missile.png",
-              "tier": 1,
-              "research_display": "8,000",
-              "research_rp": 8000,
-              "purchase_display": "12,000",
-              "purchase_sl": 12000,
-              "ge_display": "or 340",
-              "ge_cost": 340,
-              "column": 3,
-              "stores": {
-                "options": [
-                  "AS.34 鸬鹚 II 反舰导弹"
-                ]
-              }
             }
           ]
         }
@@ -61773,7 +61880,7 @@
       "mod_count": 20,
       "total_research_rp": 240000,
       "total_purchase_sl": 366000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "tornado_ids_de_mfg": {
       "vehicle": "Tornado IDS MFG",
@@ -62006,6 +62113,7 @@
               "stores": {
                 "options": [
                   "1,000 磅 LDGP Mk 83 炸弹",
+                  "BL755 综合效应弹药",
                   "1,000 磅 Mk 83 AIR 球伞减速高阻炸弹"
                 ]
               }
@@ -62064,7 +62172,7 @@
       "mod_count": 14,
       "total_research_rp": 242000,
       "total_purchase_sl": 376000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "tornado_ids_de_wtd61": {
       "vehicle": "Tornado IDS WTD61",
@@ -62297,6 +62405,7 @@
               "stores": {
                 "options": [
                   "1,000 磅 LDGP Mk 83 炸弹",
+                  "BL755 综合效应弹药",
                   "1,000 磅 Mk 83 AIR 球伞减速高阻炸弹"
                 ]
               }
@@ -62355,7 +62464,7 @@
       "mod_count": 14,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "wellington_mk1c_luftwaffe": {
       "vehicle": "Wellington Mk Ic",
@@ -62637,7 +62746,7 @@
       "mod_count": 13,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "yak-1b_luftwaffe": {
       "vehicle": "Yak-1B",
@@ -62932,7 +63041,7 @@
       "mod_count": 11,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "arado_234b_2_mt": {
       "vehicle": "Ar 234 B-2 (WB 151)",
@@ -63114,16 +63223,15 @@
             {
               "mod_id": "ar234_SC1000",
               "name": "SC 1000",
-              "name_zh": "SC 1000",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/pilon_bomb.png",
               "tier": 3,
+              "column": 2,
               "research_display": null,
               "research_rp": null,
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
               "ge_cost": null,
-              "column": 2,
               "stores": {
                 "options": [
                   "1,000 千克 SC1000L2 炸弹"
@@ -63132,17 +63240,16 @@
             },
             {
               "mod_id": "mg15120_new_gun",
-              "name": "mg15120_new_gun",
-              "name_zh": "mg15120_new_gun",
+              "name": "New 20 mm cannons",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/weapon.png",
               "tier": 4,
+              "column": 1,
               "research_display": null,
               "research_rp": null,
               "purchase_display": null,
               "purchase_sl": null,
               "ge_display": null,
               "ge_cost": null,
-              "column": 1,
               "ammunition": [
                 {
                   "weapon": "20 毫米 MG 151/20 机炮",
@@ -63166,7 +63273,1096 @@
       "mod_count": 10,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
+    },
+    "fw_190a_8_mistel": {
+      "vehicle": "Mistel 2",
+      "source_url": "https://wiki.warthunder.com/unit/fw_190a_8_mistel",
+      "categories": [
+        {
+          "name": "Flight performance",
+          "mods": [
+            {
+              "mod_id": "CdMin_Fuse",
+              "name": "Fuselage repair",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/aerodinamic_fuse.png",
+              "tier": 1,
+              "column": 1,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null
+            },
+            {
+              "mod_id": "new_radiator",
+              "name": "Radiator",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/radiator.png",
+              "tier": 1,
+              "column": 2,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null
+            },
+            {
+              "mod_id": "new_compressor",
+              "name": "Compressor",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/compressor.png",
+              "tier": 2,
+              "column": 2,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null
+            },
+            {
+              "mod_id": "cd_98",
+              "name": "Wings repair",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/aerodinamic_wing.png",
+              "tier": 3,
+              "column": 1,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null
+            },
+            {
+              "mod_id": "hp_105",
+              "name": "Engine",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/new_engine.png",
+              "tier": 3,
+              "column": 2,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null
+            },
+            {
+              "mod_id": "new_engine_injection",
+              "name": "Engine injection",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/metanol.png",
+              "tier": 4,
+              "column": 2,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null
+            }
+          ]
+        },
+        {
+          "name": "Survivability",
+          "mods": [
+            {
+              "mod_id": "structure_str",
+              "name": "Airframe",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/armor_frame.png",
+              "tier": 2,
+              "column": 1,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null
+            },
+            {
+              "mod_id": "new_cover",
+              "name": "Cover",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/armor_cover.png",
+              "tier": 4,
+              "column": 1,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null
+            }
+          ]
+        }
+      ],
+      "mod_count": 8,
+      "total_research_rp": 0,
+      "total_purchase_sl": 0,
+      "game_version": "2.63.0.9"
+    },
+    "f_4f_kws_lv_wtd61": {
+      "vehicle": "◄F-4F KWS LV WTD61",
+      "source_url": "https://wiki.warthunder.com/unit/f_4f_kws_lv_wtd61",
+      "source": "datamine",
+      "categories": [
+        {
+          "name": "Flight performance",
+          "mods": [
+            {
+              "mod_id": "new_compressor_jet",
+              "name": "Compressor",
+              "name_zh": "压缩机",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/jet_compressor.png",
+              "tier": 1,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "column": 1
+            },
+            {
+              "mod_id": "f_4c_CdMin_Fuse",
+              "name": "Fuselage repair",
+              "name_zh": "维修机身",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/aerodinamic_fuse.png",
+              "tier": 1,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "column": 2
+            },
+            {
+              "mod_id": "hydravlic_power",
+              "name": "New boosters",
+              "name_zh": "液压助力",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/booster.png",
+              "tier": 2,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "column": 1
+            },
+            {
+              "mod_id": "structure_str",
+              "name": "Airframe",
+              "name_zh": "机体翻新",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/armor_frame.png",
+              "tier": 2,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "column": 2
+            },
+            {
+              "mod_id": "cd_98",
+              "name": "Wings repair",
+              "name_zh": "维修机翼",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/aerodinamic_wing.png",
+              "tier": 3,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "column": 1
+            },
+            {
+              "mod_id": "hp_105_jet",
+              "name": "Engine",
+              "name_zh": "发动机",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/jet_engine.png",
+              "tier": 4,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "column": 1
+            },
+            {
+              "mod_id": "new_cover",
+              "name": "Cover",
+              "name_zh": "蒙皮",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/armor_cover.png",
+              "tier": 4,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "column": 2
+            }
+          ]
+        },
+        {
+          "name": "Survivability",
+          "mods": [
+            {
+              "mod_id": "countermeasures_belt_pack",
+              "name": "Flares/Chaff",
+              "name_zh": "热焰弹/干扰箔",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/heli_false_thermal_targets.png",
+              "tier": 1,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "column": 1,
+              "ammunition": [
+                {
+                  "weapon": "大口径干扰弹",
+                  "belts": [
+                    {
+                      "name": "箔条",
+                      "rounds": [
+                        "50 毫米 干扰箔"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "weapon": "干扰弹",
+                  "belts": [
+                    {
+                      "name": "箔条",
+                      "rounds": [
+                        "26 毫米 干扰箔"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mod_id": "f_4c_g_suit",
+              "name": "G-suit",
+              "name_zh": "抗荷服",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/g_suit.png",
+              "tier": 3,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "column": 1
+            }
+          ]
+        },
+        {
+          "name": "Weaponry",
+          "mods": [
+            {
+              "mod_id": "us_500lb_mk82",
+              "name": "Mk82",
+              "name_zh": "Mk 82",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/pilon_bomb.png",
+              "tier": 1,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "column": 1,
+              "stores": {
+                "options": [
+                  "250 磅 LDGP Mk 81 炸弹",
+                  "500 磅 LDGP Mk 82 炸弹",
+                  "500 磅 Mk 82 蛇眼 尾翼减速高阻炸弹",
+                  "250 千克 SAMP 25 型炸弹",
+                  "250 千克 SAMP 25 200 型伞式减速高阻炸弹"
+                ]
+              }
+            },
+            {
+              "mod_id": "M60_belt_pack",
+              "name": "M60_belt_pack",
+              "name_zh": "M60_belt_pack",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/ammo.png",
+              "tier": 1,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "column": 2,
+              "ammunition": [
+                {
+                  "weapon": "20 毫米 M61A1 机炮",
+                  "belts": [
+                    {
+                      "name": "对空",
+                      "rounds": [
+                        "20 毫米 高爆破片燃烧弹",
+                        "20 毫米 高爆破片燃烧弹",
+                        "20 毫米 穿甲燃烧曳光弹",
+                        "20 毫米 高爆破片燃烧弹",
+                        "20 毫米 高爆破片燃烧弹",
+                        "20 毫米 穿甲燃烧弹"
+                      ]
+                    },
+                    {
+                      "name": "穿甲",
+                      "rounds": [
+                        "20 毫米 穿甲燃烧曳光弹",
+                        "20 毫米 穿甲燃烧弹",
+                        "20 毫米 穿甲燃烧弹",
+                        "20 毫米 穿甲燃烧弹",
+                        "20 毫米 高爆破片燃烧弹"
+                      ]
+                    },
+                    {
+                      "name": "匿踪",
+                      "rounds": [
+                        "20 毫米 高爆破片燃烧弹",
+                        "20 毫米 穿甲燃烧弹",
+                        "20 毫米 穿甲燃烧弹"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "weapon": "20 毫米 GAU-4 机炮",
+                  "belts": [
+                    {
+                      "name": "对空",
+                      "rounds": [
+                        "20 毫米 高爆破片燃烧弹",
+                        "20 毫米 高爆破片燃烧弹",
+                        "20 毫米 穿甲燃烧曳光弹",
+                        "20 毫米 高爆破片燃烧弹",
+                        "20 毫米 高爆破片燃烧弹",
+                        "20 毫米 穿甲燃烧弹"
+                      ]
+                    },
+                    {
+                      "name": "穿甲",
+                      "rounds": [
+                        "20 毫米 穿甲燃烧曳光弹",
+                        "20 毫米 穿甲燃烧弹",
+                        "20 毫米 穿甲燃烧弹",
+                        "20 毫米 穿甲燃烧弹",
+                        "20 毫米 高爆破片燃烧弹"
+                      ]
+                    },
+                    {
+                      "name": "匿踪",
+                      "rounds": [
+                        "20 毫米 高爆破片燃烧弹",
+                        "20 毫米 穿甲燃烧弹",
+                        "20 毫米 穿甲燃烧弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mod_id": "us_2_75_in_ffar_lau_3a",
+              "name": "LAU-3/A",
+              "name_zh": "LAU-3/A",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/pilon_block_rocket.png",
+              "tier": 1,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "column": 3,
+              "stores": {
+                "options": [
+                  "FFAR 太空飞鼠 火箭弹"
+                ]
+              }
+            },
+            {
+              "mod_id": "us_750lb_m117a1",
+              "name": "M117",
+              "name_zh": "M117",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/pilon_bomb.png",
+              "tier": 2,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "column": 1,
+              "stores": {
+                "options": [
+                  "750 磅 M117 炸弹 (45 尾翼)",
+                  "BLU-27/B 燃烧弹",
+                  "BLU-1 燃烧弹"
+                ]
+              }
+            },
+            {
+              "mod_id": "M60_new_gun",
+              "name": "M60_new_gun",
+              "name_zh": "M60_new_gun",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/weapon.png",
+              "tier": 2,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "column": 2,
+              "ammunition": [
+                {
+                  "weapon": "20 毫米 M61A1 机炮",
+                  "belts": [
+                    {
+                      "name": "武器默认",
+                      "rounds": [
+                        "20 毫米 高爆破片燃烧弹",
+                        "20 毫米 穿甲燃烧曳光弹",
+                        "20 毫米 穿甲燃烧弹"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "weapon": "20 毫米 GAU-4 机炮",
+                  "belts": [
+                    {
+                      "name": "武器默认",
+                      "rounds": [
+                        "20 毫米 高爆破片燃烧弹",
+                        "20 毫米 穿甲燃烧曳光弹",
+                        "20 毫米 穿甲燃烧弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mod_id": "f4c_zuni",
+              "name": "LAU-10/A",
+              "name_zh": "LAU-10/A",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/pilon_block_rocket_large.png",
+              "tier": 2,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "column": 3,
+              "stores": {
+                "options": [
+                  "Mk 32 Mod 0 祖尼人 反坦克/步兵火箭弹"
+                ]
+              }
+            },
+            {
+              "mod_id": "us_aim_9l_i",
+              "name": "AIM-9L/I",
+              "name_zh": "AIM-9L/I-1",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/air_to_air_missile.png",
+              "tier": 2,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "column": 4,
+              "stores": {
+                "options": [
+                  "AIM-9L/I 响尾蛇 空对空导弹"
+                ]
+              }
+            },
+            {
+              "mod_id": "us_1000lb_mk83",
+              "name": "Mk83",
+              "name_zh": "Mk 83",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/pilon_bomb.png",
+              "tier": 3,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "column": 1,
+              "stores": {
+                "options": [
+                  "1,000 磅 LDGP Mk 83 炸弹",
+                  "BL755 综合效应弹药"
+                ]
+              }
+            },
+            {
+              "mod_id": "f4c_suu_23a",
+              "name": "SUU-23/A. gun pod",
+              "name_zh": "SUU-23/A 吊舱",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/gunpods.png",
+              "tier": 3,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "column": 2,
+              "ammunition": [
+                {
+                  "weapon": "20 毫米 GAU-4 机炮",
+                  "belts": [
+                    {
+                      "name": "武器默认",
+                      "rounds": [
+                        "20 毫米 高爆破片燃烧弹",
+                        "20 毫米 穿甲燃烧曳光弹",
+                        "20 毫米 穿甲燃烧弹"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "stores": {
+                "options": [
+                  "20 毫米 GAU-4 机炮"
+                ]
+              }
+            },
+            {
+              "mod_id": "us_agm_65d",
+              "name": "AGM-65D",
+              "name_zh": "AGM-65D",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/agm_middle_missile.png",
+              "tier": 3,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "column": 3,
+              "stores": {
+                "options": [
+                  "AGM-65D 小牛 空对地导弹"
+                ]
+              }
+            },
+            {
+              "mod_id": "us_2000lb_mk84",
+              "name": "Mk84",
+              "name_zh": "Mk 84",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/pilon_bomb.png",
+              "tier": 4,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "column": 1,
+              "stores": {
+                "options": [
+                  "2,000 磅 LDGP Mk 84 炸弹"
+                ]
+              }
+            },
+            {
+              "mod_id": "us_3000lb_mk118",
+              "name": "Mk118",
+              "name_zh": "M118",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/pilon_bomb.png",
+              "tier": 4,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "column": 2,
+              "stores": {
+                "options": [
+                  "3,000 磅 M118 爆破炸弹"
+                ]
+              }
+            },
+            {
+              "mod_id": "us_agm_65g",
+              "name": "AGM-65G",
+              "name_zh": "AGM-65G",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/agm_middle_missile.png",
+              "tier": 4,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "column": 3,
+              "stores": {
+                "options": [
+                  "AGM-65G 小牛 空对地导弹"
+                ]
+              }
+            },
+            {
+              "mod_id": "us_aim_120a",
+              "name": "AIM-120A",
+              "name_zh": "AIM-120A",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/air_to_air_type_b_midrange_missile.png",
+              "tier": 4,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "column": 4,
+              "stores": {
+                "options": [
+                  "AIM-120A AMRAAM 空对空导弹"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "mod_count": 23,
+      "total_research_rp": 0,
+      "total_purchase_sl": 0,
+      "game_version": "2.63.0.9"
+    },
+    "f_35a_germany": {
+      "vehicle": "◄F-35A",
+      "source_url": "https://wiki.warthunder.com/unit/f_35a_germany",
+      "source": "datamine",
+      "categories": [
+        {
+          "name": "Flight performance",
+          "mods": [
+            {
+              "mod_id": "new_compressor_jet",
+              "name": "Compressor",
+              "name_zh": "压缩机",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/jet_compressor.png",
+              "tier": 1,
+              "research_display": "13,000",
+              "research_rp": 13000,
+              "purchase_display": "20,000",
+              "purchase_sl": 20000,
+              "ge_display": "or 450",
+              "ge_cost": 450,
+              "column": 1
+            },
+            {
+              "mod_id": "f_4c_CdMin_Fuse",
+              "name": "Fuselage repair",
+              "name_zh": "维修机身",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/aerodinamic_fuse.png",
+              "tier": 1,
+              "research_display": "13,000",
+              "research_rp": 13000,
+              "purchase_display": "20,000",
+              "purchase_sl": 20000,
+              "ge_display": "or 450",
+              "ge_cost": 450,
+              "column": 2
+            },
+            {
+              "mod_id": "hydravlic_power",
+              "name": "New boosters",
+              "name_zh": "液压助力",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/booster.png",
+              "tier": 2,
+              "research_display": "14,000",
+              "research_rp": 14000,
+              "purchase_display": "21,000",
+              "purchase_sl": 21000,
+              "ge_display": "or 490",
+              "ge_cost": 490,
+              "column": 1
+            },
+            {
+              "mod_id": "structure_str",
+              "name": "Airframe",
+              "name_zh": "机体翻新",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/armor_frame.png",
+              "tier": 2,
+              "research_display": "14,000",
+              "research_rp": 14000,
+              "purchase_display": "21,000",
+              "purchase_sl": 21000,
+              "ge_display": "or 490",
+              "ge_cost": 490,
+              "column": 2
+            },
+            {
+              "mod_id": "cd_98",
+              "name": "Wings repair",
+              "name_zh": "维修机翼",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/aerodinamic_wing.png",
+              "tier": 3,
+              "research_display": "16,000",
+              "research_rp": 16000,
+              "purchase_display": "24,000",
+              "purchase_sl": 24000,
+              "ge_display": "or 560",
+              "ge_cost": 560,
+              "column": 1
+            },
+            {
+              "mod_id": "new_cover",
+              "name": "Cover",
+              "name_zh": "蒙皮",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/armor_cover.png",
+              "tier": 3,
+              "research_display": "16,000",
+              "research_rp": 16000,
+              "purchase_display": "24,000",
+              "purchase_sl": 24000,
+              "ge_display": "or 560",
+              "ge_cost": 560,
+              "column": 2
+            },
+            {
+              "mod_id": "hp_105_jet",
+              "name": "Engine",
+              "name_zh": "发动机",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/jet_engine.png",
+              "tier": 4,
+              "research_display": "20,000",
+              "research_rp": 20000,
+              "purchase_display": "31,000",
+              "purchase_sl": 31000,
+              "ge_display": "or 700",
+              "ge_cost": 700,
+              "column": 1
+            }
+          ]
+        },
+        {
+          "name": "Survivability",
+          "mods": [
+            {
+              "mod_id": "MAW_system_heli_false_thermal_targets_large",
+              "name": "MAW",
+              "name_zh": "导弹逼近告警系统",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/heli_false_thermal_targets.png",
+              "tier": 1,
+              "research_display": "13,000",
+              "research_rp": 13000,
+              "purchase_display": "20,000",
+              "purchase_sl": 20000,
+              "ge_display": "or 450",
+              "ge_cost": 450,
+              "column": 1,
+              "ammunition": [
+                {
+                  "weapon": "干扰弹",
+                  "belts": [
+                    {
+                      "name": "箔条",
+                      "rounds": [
+                        "26 毫米 干扰箔"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mod_id": "f_4c_g_suit",
+              "name": "G-suit",
+              "name_zh": "抗荷服",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/g_suit.png",
+              "tier": 2,
+              "research_display": "14,000",
+              "research_rp": 14000,
+              "purchase_display": "21,000",
+              "purchase_sl": 21000,
+              "ge_display": "or 490",
+              "ge_cost": 490,
+              "column": 1
+            },
+            {
+              "mod_id": "air_extinguisher",
+              "name": "EFS",
+              "name_zh": "引擎灭火系统",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/jet_engine_extinguisher.png",
+              "tier": 4,
+              "research_display": "20,000",
+              "research_rp": 20000,
+              "purchase_display": "31,000",
+              "purchase_sl": 31000,
+              "ge_display": "or 700",
+              "ge_cost": 700,
+              "column": 1
+            }
+          ]
+        },
+        {
+          "name": "Weaponry",
+          "mods": [
+            {
+              "mod_id": "us_gbu_laser",
+              "name": "LGBU",
+              "name_zh": "LGBU",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/laser_guided_bomb.png",
+              "tier": 1,
+              "research_display": "13,000",
+              "research_rp": 13000,
+              "purchase_display": "20,000",
+              "purchase_sl": 20000,
+              "ge_display": "or 450",
+              "ge_cost": 450,
+              "column": 1,
+              "stores": {
+                "options": [
+                  "GBU-12 宝石路 II 制导炸弹",
+                  "GBU-49 宝石路 II 制导炸弹",
+                  "GBU-48 宝石路 II 制导炸弹"
+                ]
+              }
+            },
+            {
+              "mod_id": "gau_22_belt_pack",
+              "name": "gau_22_belt_pack",
+              "name_zh": "gau_22_belt_pack",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/ammo.png",
+              "tier": 1,
+              "research_display": "13,000",
+              "research_rp": 13000,
+              "purchase_display": "20,000",
+              "purchase_sl": 20000,
+              "ge_display": "or 450",
+              "ge_cost": 450,
+              "column": 3,
+              "ammunition": [
+                {
+                  "weapon": "25 毫米 GAU-22/A 机炮",
+                  "belts": [
+                    {
+                      "name": "对空",
+                      "rounds": [
+                        "25 毫米 半穿甲燃烧曳光榴弹",
+                        "25 毫米 高爆燃烧弹",
+                        "25 毫米 高速穿甲弹",
+                        "25 毫米 高爆燃烧弹"
+                      ]
+                    },
+                    {
+                      "name": "对地",
+                      "rounds": [
+                        "25 毫米 半穿甲燃烧曳光榴弹",
+                        "25 毫米 高速穿甲弹"
+                      ]
+                    },
+                    {
+                      "name": "匿踪",
+                      "rounds": [
+                        "25 毫米 高速穿甲弹",
+                        "25 毫米 高爆燃烧弹",
+                        "25 毫米 高爆燃烧弹",
+                        "25 毫米 高速穿甲弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mod_id": "us_jdam",
+              "name": "JDAM",
+              "name_zh": "JDAM",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/bomb_jdam_01.png",
+              "tier": 2,
+              "research_display": "14,000",
+              "research_rp": 14000,
+              "purchase_display": "21,000",
+              "purchase_sl": 21000,
+              "ge_display": "or 490",
+              "ge_cost": 490,
+              "column": 1,
+              "stores": {
+                "options": [
+                  "GBU-38 联合直接攻击弹药",
+                  "GBU-31 联合直接攻击弹药",
+                  "GBU-32 联合直接攻击弹药",
+                  "GBU-64 JDAM-ER 制导炸弹",
+                  "GBU-39/B (SDB I) 制导炸弹",
+                  "AGM-154A1 联合防区外武器",
+                  "AGM-154A 联合防区外武器 制导集束炸弹"
+                ]
+              }
+            },
+            {
+              "mod_id": "gau_22_new_gun",
+              "name": "gau_22_new_gun",
+              "name_zh": "gau_22_new_gun",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/weapon.png",
+              "tier": 2,
+              "research_display": "14,000",
+              "research_rp": 14000,
+              "purchase_display": "21,000",
+              "purchase_sl": 21000,
+              "ge_display": "or 490",
+              "ge_cost": 490,
+              "column": 3,
+              "ammunition": [
+                {
+                  "weapon": "25 毫米 GAU-22/A 机炮",
+                  "belts": [
+                    {
+                      "name": "武器默认",
+                      "rounds": [
+                        "25 毫米 半穿甲燃烧曳光榴弹",
+                        "25 毫米 高爆燃烧弹"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mod_id": "us_ljdam",
+              "name": "LJDAM",
+              "name_zh": "LJDAM",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/bomb_jdam_01.png",
+              "tier": 3,
+              "research_display": "16,000",
+              "research_rp": 16000,
+              "purchase_display": "24,000",
+              "purchase_sl": 24000,
+              "ge_display": "or 560",
+              "ge_cost": 560,
+              "column": 1,
+              "stores": {
+                "options": [
+                  "GBU-54B LJDAM 制导炸弹"
+                ]
+              }
+            },
+            {
+              "mod_id": "us_gbu_53",
+              "name": "GBU-53",
+              "name_zh": "GBU-53",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/bomb_glide_little.png",
+              "tier": 3,
+              "research_display": "16,000",
+              "research_rp": 16000,
+              "purchase_display": "24,000",
+              "purchase_sl": 24000,
+              "ge_display": "or 560",
+              "ge_cost": 560,
+              "column": 2,
+              "stores": {
+                "options": [
+                  "GBU-53 (SDB II) 制导炸弹"
+                ]
+              }
+            },
+            {
+              "mod_id": "us_aim_120c",
+              "name": "AIM-120C",
+              "name_zh": "AIM-120C",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/air_to_air_type_b_midrange_missile.png",
+              "tier": 3,
+              "research_display": "16,000",
+              "research_rp": 16000,
+              "purchase_display": "24,000",
+              "purchase_sl": 24000,
+              "ge_display": "or 560",
+              "ge_cost": 560,
+              "column": 3,
+              "stores": {
+                "options": [
+                  "AIM-120C-5 AMRAAM 空对空导弹"
+                ]
+              }
+            },
+            {
+              "mod_id": "us_agm154c1_jsow",
+              "name": "AGM-154C1",
+              "name_zh": "AGM-154C1",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/agm_heavy_long_range_missile.png",
+              "tier": 4,
+              "research_display": "20,000",
+              "research_rp": 20000,
+              "purchase_display": "31,000",
+              "purchase_sl": 31000,
+              "ge_display": "or 700",
+              "ge_cost": 700,
+              "column": 1,
+              "stores": {
+                "options": [
+                  "AGM-154C1 JSOW guided bomb"
+                ]
+              }
+            },
+            {
+              "mod_id": "us_arm",
+              "name": "ARM",
+              "name_zh": "反辐射导弹",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/anti_radiation_type_b_missile.png",
+              "tier": 4,
+              "research_display": "20,000",
+              "research_rp": 20000,
+              "purchase_display": "31,000",
+              "purchase_sl": 31000,
+              "ge_display": "or 700",
+              "ge_cost": 700,
+              "column": 2,
+              "stores": {
+                "options": [
+                  "AGM-88G AARGM-ER 反辐射导弹"
+                ]
+              }
+            },
+            {
+              "mod_id": "us_aim_120d",
+              "name": "AIM-120D",
+              "name_zh": "AIM-120D",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/air_to_air_type_b_midrange_missile.png",
+              "tier": 4,
+              "research_display": "20,000",
+              "research_rp": 20000,
+              "purchase_display": "31,000",
+              "purchase_sl": 31000,
+              "ge_display": "or 700",
+              "ge_cost": 700,
+              "column": 3,
+              "stores": {
+                "options": [
+                  "AIM-120D AMRAAM 空对空导弹"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "mod_count": 20,
+      "total_research_rp": 315000,
+      "total_purchase_sl": 480000,
+      "game_version": "2.63.0.9"
     }
   }
 }

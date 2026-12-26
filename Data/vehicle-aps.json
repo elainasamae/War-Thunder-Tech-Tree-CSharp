@@ -1,7 +1,7 @@
 {
  "source": "https://github.com/gszabi99/War-Thunder-Datamine",
- "commit": "66ab5b5603bceb3a0bf3594cf2c1ffd7607cc1a9",
- "version": "2.60.0.29",
+ "commit": "e8095d192105e324aa3a89bfed62359e76f01316",
+ "version": "2.63.0.9",
  "note": "Angles in degrees, 0° straight ahead and negative to the left; target speeds in m/s.",
  "vehicles": {
   "il_eitan": {
@@ -77,6 +77,164 @@
        "speed": [
         70,
         800
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "germ_leopard_2a8": {
+   "model": "trophy_hv",
+   "horizontal": [
+    -180,
+    180
+   ],
+   "vertical": [
+    -15,
+    35
+   ],
+   "targetSpeed": [
+    70,
+    1000
+   ],
+   "reactionTime": 0.3,
+   "reloadTime": 1.5,
+   "shotCount": 6,
+   "rearmTime": 45,
+   "modules": [
+    {
+     "name": "LeftModule",
+     "mount": "turret",
+     "horizontal": [
+      -185,
+      15
+     ],
+     "vertical": [
+      -15,
+      35
+     ],
+     "shotCount": 3,
+     "targets": [
+      {
+       "type": "fpv",
+       "speed": [
+        2,
+        200
+       ]
+      },
+      {
+       "type": "lowspeed",
+       "speed": [
+        70,
+        1000
+       ]
+      }
+     ]
+    },
+    {
+     "name": "RightModule",
+     "mount": "turret",
+     "horizontal": [
+      -15,
+      185
+     ],
+     "vertical": [
+      -15,
+      35
+     ],
+     "shotCount": 3,
+     "targets": [
+      {
+       "type": "fpv",
+       "speed": [
+        2,
+        200
+       ]
+      },
+      {
+       "type": "lowspeed",
+       "speed": [
+        70,
+        1000
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "sw_leopard_2a8no": {
+   "model": "trophy_hv",
+   "horizontal": [
+    -180,
+    180
+   ],
+   "vertical": [
+    -15,
+    35
+   ],
+   "targetSpeed": [
+    70,
+    1000
+   ],
+   "reactionTime": 0.3,
+   "reloadTime": 1.5,
+   "shotCount": 6,
+   "rearmTime": 45,
+   "modules": [
+    {
+     "name": "LeftModule",
+     "mount": "turret",
+     "horizontal": [
+      -185,
+      15
+     ],
+     "vertical": [
+      -15,
+      35
+     ],
+     "shotCount": 3,
+     "targets": [
+      {
+       "type": "fpv",
+       "speed": [
+        2,
+        200
+       ]
+      },
+      {
+       "type": "lowspeed",
+       "speed": [
+        70,
+        1000
+       ]
+      }
+     ]
+    },
+    {
+     "name": "RightModule",
+     "mount": "turret",
+     "horizontal": [
+      -15,
+      185
+     ],
+     "vertical": [
+      -15,
+      35
+     ],
+     "shotCount": 3,
+     "targets": [
+      {
+       "type": "fpv",
+       "speed": [
+        2,
+        200
+       ]
+      },
+      {
+       "type": "lowspeed",
+       "speed": [
+        70,
+        1000
        ]
       }
      ]
@@ -1173,164 +1331,6 @@
     }
    ]
   },
-  "germ_leopard_2a8": {
-   "model": "trophy_hv",
-   "horizontal": [
-    -180,
-    180
-   ],
-   "vertical": [
-    -15,
-    35
-   ],
-   "targetSpeed": [
-    70,
-    1000
-   ],
-   "reactionTime": 0.3,
-   "reloadTime": 1.5,
-   "shotCount": 6,
-   "rearmTime": 45,
-   "modules": [
-    {
-     "name": "LeftModule",
-     "mount": "turret",
-     "horizontal": [
-      -185,
-      15
-     ],
-     "vertical": [
-      -15,
-      35
-     ],
-     "shotCount": 3,
-     "targets": [
-      {
-       "type": "fpv",
-       "speed": [
-        2,
-        200
-       ]
-      },
-      {
-       "type": "lowspeed",
-       "speed": [
-        70,
-        1000
-       ]
-      }
-     ]
-    },
-    {
-     "name": "RightModule",
-     "mount": "turret",
-     "horizontal": [
-      -15,
-      185
-     ],
-     "vertical": [
-      -15,
-      35
-     ],
-     "shotCount": 3,
-     "targets": [
-      {
-       "type": "fpv",
-       "speed": [
-        2,
-        200
-       ]
-      },
-      {
-       "type": "lowspeed",
-       "speed": [
-        70,
-        1000
-       ]
-      }
-     ]
-    }
-   ]
-  },
-  "sw_leopard_2a8no": {
-   "model": "trophy_hv",
-   "horizontal": [
-    -180,
-    180
-   ],
-   "vertical": [
-    -15,
-    35
-   ],
-   "targetSpeed": [
-    70,
-    1000
-   ],
-   "reactionTime": 0.3,
-   "reloadTime": 1.5,
-   "shotCount": 6,
-   "rearmTime": 45,
-   "modules": [
-    {
-     "name": "LeftModule",
-     "mount": "turret",
-     "horizontal": [
-      -185,
-      15
-     ],
-     "vertical": [
-      -15,
-      35
-     ],
-     "shotCount": 3,
-     "targets": [
-      {
-       "type": "fpv",
-       "speed": [
-        2,
-        200
-       ]
-      },
-      {
-       "type": "lowspeed",
-       "speed": [
-        70,
-        1000
-       ]
-      }
-     ]
-    },
-    {
-     "name": "RightModule",
-     "mount": "turret",
-     "horizontal": [
-      -15,
-      185
-     ],
-     "vertical": [
-      -15,
-      35
-     ],
-     "shotCount": 3,
-     "targets": [
-      {
-       "type": "fpv",
-       "speed": [
-        2,
-        200
-       ]
-      },
-      {
-       "type": "lowspeed",
-       "speed": [
-        70,
-        1000
-       ]
-      }
-     ]
-    }
-   ]
-  },
   "us_m1a2_sep2_abrams_trophy": {
    "model": "trophy_hv",
    "horizontal": [
@@ -1787,6 +1787,636 @@
        "speed": [
         70,
         1000
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "ussr_t_80bv_rm": {
+   "model": "arena",
+   "horizontal": [
+    -68,
+    50
+   ],
+   "vertical": [
+    -10,
+    15
+   ],
+   "targetSpeed": [
+    70,
+    700
+   ],
+   "reactionTime": 0.05,
+   "reloadTime": 0.3,
+   "shotCount": 29,
+   "rearmTime": 45,
+   "modules": [
+    {
+     "name": "RightModule_7",
+     "mount": "turret",
+     "horizontal": [
+      104,
+      134
+     ],
+     "vertical": [
+      -10,
+      15
+     ],
+     "shotCount": 2,
+     "targets": [
+      {
+       "type": "fpv",
+       "speed": [
+        2,
+        200
+       ]
+      },
+      {
+       "type": "shells",
+       "speed": [
+        70,
+        700
+       ]
+      }
+     ]
+    },
+    {
+     "name": "RightModule_9",
+     "mount": "turret",
+     "horizontal": [
+      110,
+      140
+     ],
+     "vertical": [
+      -10,
+      15
+     ],
+     "shotCount": 2,
+     "targets": [
+      {
+       "type": "fpv",
+       "speed": [
+        2,
+        200
+       ]
+      },
+      {
+       "type": "shells",
+       "speed": [
+        70,
+        700
+       ]
+      }
+     ]
+    },
+    {
+     "name": "RightModule_11",
+     "mount": "turret",
+     "horizontal": [
+      119,
+      149
+     ],
+     "vertical": [
+      -10,
+      15
+     ],
+     "shotCount": 2,
+     "targets": [
+      {
+       "type": "fpv",
+       "speed": [
+        2,
+        200
+       ]
+      },
+      {
+       "type": "shells",
+       "speed": [
+        70,
+        700
+       ]
+      }
+     ]
+    },
+    {
+     "name": "RightModule_13",
+     "mount": "turret",
+     "horizontal": [
+      142,
+      172
+     ],
+     "vertical": [
+      -10,
+      15
+     ],
+     "shotCount": 2,
+     "targets": [
+      {
+       "type": "fpv",
+       "speed": [
+        2,
+        200
+       ]
+      },
+      {
+       "type": "shells",
+       "speed": [
+        70,
+        700
+       ]
+      }
+     ]
+    },
+    {
+     "name": "RightModule_15",
+     "mount": "turret",
+     "horizontal": [
+      150,
+      180
+     ],
+     "vertical": [
+      -10,
+      15
+     ],
+     "shotCount": 2,
+     "targets": [
+      {
+       "type": "fpv",
+       "speed": [
+        2,
+        200
+       ]
+      },
+      {
+       "type": "shells",
+       "speed": [
+        70,
+        700
+       ]
+      }
+     ]
+    },
+    {
+     "name": "RightModule_17",
+     "mount": "turret",
+     "horizontal": [
+      -180,
+      -146
+     ],
+     "vertical": [
+      -10,
+      15
+     ],
+     "shotCount": 2,
+     "targets": [
+      {
+       "type": "fpv",
+       "speed": [
+        2,
+        200
+       ]
+      },
+      {
+       "type": "shells",
+       "speed": [
+        70,
+        700
+       ]
+      }
+     ]
+    },
+    {
+     "name": "RightModule_27",
+     "mount": "turret",
+     "horizontal": [
+      -100,
+      -68
+     ],
+     "vertical": [
+      -10,
+      15
+     ],
+     "shotCount": 3,
+     "targets": [
+      {
+       "type": "fpv",
+       "speed": [
+        2,
+        200
+       ]
+      },
+      {
+       "type": "shells",
+       "speed": [
+        70,
+        700
+       ]
+      }
+     ]
+    },
+    {
+     "name": "RightModule_1",
+     "mount": "turret",
+     "horizontal": [
+      50,
+      80
+     ],
+     "vertical": [
+      -10,
+      15
+     ],
+     "shotCount": 1,
+     "targets": [
+      {
+       "type": "fpv",
+       "speed": [
+        2,
+        200
+       ]
+      },
+      {
+       "type": "shells",
+       "speed": [
+        70,
+        700
+       ]
+      }
+     ]
+    },
+    {
+     "name": "RightModule_2",
+     "mount": "turret",
+     "horizontal": [
+      68,
+      98
+     ],
+     "vertical": [
+      -10,
+      15
+     ],
+     "shotCount": 1,
+     "targets": [
+      {
+       "type": "fpv",
+       "speed": [
+        2,
+        200
+       ]
+      },
+      {
+       "type": "shells",
+       "speed": [
+        70,
+        700
+       ]
+      }
+     ]
+    },
+    {
+     "name": "RightModule_3",
+     "mount": "turret",
+     "horizontal": [
+      75,
+      105
+     ],
+     "vertical": [
+      -10,
+      15
+     ],
+     "shotCount": 1,
+     "targets": [
+      {
+       "type": "fpv",
+       "speed": [
+        2,
+        200
+       ]
+      },
+      {
+       "type": "shells",
+       "speed": [
+        70,
+        700
+       ]
+      }
+     ]
+    },
+    {
+     "name": "RightModule_4",
+     "mount": "turret",
+     "horizontal": [
+      82.5,
+      112.5
+     ],
+     "vertical": [
+      -10,
+      15
+     ],
+     "shotCount": 1,
+     "targets": [
+      {
+       "type": "fpv",
+       "speed": [
+        2,
+        200
+       ]
+      },
+      {
+       "type": "shells",
+       "speed": [
+        70,
+        700
+       ]
+      }
+     ]
+    },
+    {
+     "name": "RightModule_5",
+     "mount": "turret",
+     "horizontal": [
+      90,
+      120
+     ],
+     "vertical": [
+      -10,
+      15
+     ],
+     "shotCount": 1,
+     "targets": [
+      {
+       "type": "fpv",
+       "speed": [
+        2,
+        200
+       ]
+      },
+      {
+       "type": "shells",
+       "speed": [
+        70,
+        700
+       ]
+      }
+     ]
+    },
+    {
+     "name": "RightModule_6",
+     "mount": "turret",
+     "horizontal": [
+      96,
+      126
+     ],
+     "vertical": [
+      -10,
+      15
+     ],
+     "shotCount": 1,
+     "targets": [
+      {
+       "type": "fpv",
+       "speed": [
+        2,
+        200
+       ]
+      },
+      {
+       "type": "shells",
+       "speed": [
+        70,
+        700
+       ]
+      }
+     ]
+    },
+    {
+     "name": "RightModule_19",
+     "mount": "turret",
+     "horizontal": [
+      -170,
+      -140
+     ],
+     "vertical": [
+      -10,
+      15
+     ],
+     "shotCount": 1,
+     "targets": [
+      {
+       "type": "fpv",
+       "speed": [
+        2,
+        200
+       ]
+      },
+      {
+       "type": "shells",
+       "speed": [
+        70,
+        700
+       ]
+      }
+     ]
+    },
+    {
+     "name": "RightModule_26",
+     "mount": "turret",
+     "horizontal": [
+      -115,
+      -85
+     ],
+     "vertical": [
+      -10,
+      15
+     ],
+     "shotCount": 1,
+     "targets": [
+      {
+       "type": "fpv",
+       "speed": [
+        2,
+        200
+       ]
+      },
+      {
+       "type": "shells",
+       "speed": [
+        70,
+        700
+       ]
+      }
+     ]
+    },
+    {
+     "name": "RightModule_25",
+     "mount": "turret",
+     "horizontal": [
+      -123,
+      -93
+     ],
+     "vertical": [
+      -10,
+      15
+     ],
+     "shotCount": 1,
+     "targets": [
+      {
+       "type": "fpv",
+       "speed": [
+        2,
+        200
+       ]
+      },
+      {
+       "type": "shells",
+       "speed": [
+        70,
+        700
+       ]
+      }
+     ]
+    },
+    {
+     "name": "RightModule_24",
+     "mount": "turret",
+     "horizontal": [
+      -130,
+      -100
+     ],
+     "vertical": [
+      -10,
+      15
+     ],
+     "shotCount": 1,
+     "targets": [
+      {
+       "type": "fpv",
+       "speed": [
+        2,
+        200
+       ]
+      },
+      {
+       "type": "shells",
+       "speed": [
+        70,
+        700
+       ]
+      }
+     ]
+    },
+    {
+     "name": "RightModule_23",
+     "mount": "turret",
+     "horizontal": [
+      -137,
+      -107
+     ],
+     "vertical": [
+      -10,
+      15
+     ],
+     "shotCount": 1,
+     "targets": [
+      {
+       "type": "fpv",
+       "speed": [
+        2,
+        200
+       ]
+      },
+      {
+       "type": "shells",
+       "speed": [
+        70,
+        700
+       ]
+      }
+     ]
+    },
+    {
+     "name": "RightModule_22",
+     "mount": "turret",
+     "horizontal": [
+      -145,
+      -115
+     ],
+     "vertical": [
+      -10,
+      15
+     ],
+     "shotCount": 1,
+     "targets": [
+      {
+       "type": "fpv",
+       "speed": [
+        2,
+        200
+       ]
+      },
+      {
+       "type": "shells",
+       "speed": [
+        70,
+        700
+       ]
+      }
+     ]
+    },
+    {
+     "name": "RightModule_21",
+     "mount": "turret",
+     "horizontal": [
+      -152,
+      -122
+     ],
+     "vertical": [
+      -10,
+      15
+     ],
+     "shotCount": 1,
+     "targets": [
+      {
+       "type": "fpv",
+       "speed": [
+        2,
+        200
+       ]
+      },
+      {
+       "type": "shells",
+       "speed": [
+        70,
+        700
+       ]
+      }
+     ]
+    },
+    {
+     "name": "RightModule_20",
+     "mount": "turret",
+     "horizontal": [
+      -159,
+      -129
+     ],
+     "vertical": [
+      -10,
+      15
+     ],
+     "shotCount": 1,
+     "targets": [
+      {
+       "type": "fpv",
+       "speed": [
+        2,
+        200
+       ]
+      },
+      {
+       "type": "shells",
+       "speed": [
+        70,
+        700
        ]
       }
      ]

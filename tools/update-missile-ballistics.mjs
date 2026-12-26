@@ -1,5 +1,7 @@
 import fs from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import {
+  boostedBomb,
   missileCategory,
   motorStages,
   weaponLocales,
@@ -12,6 +14,25 @@ const repo = 'gszabi99/War-Thunder-Datamine';
 const path = 'aces.vromfs.bin_u/gamedata/weapons/rocketguns';
 const localePath = 'lang.vromfs.bin_u/lang/units_weaponry.csv';
 const groundPath = 'aces.vromfs.bin_u/gamedata/weapons/groundmodels_weapons';
+const bombPath = 'aces.vromfs.bin_u/gamedata/weapons/bombguns';
+const navalPath = 'aces.vromfs.bin_u/gamedata/weapons/navalmodels_weapons';
+/**
+ * The naval weapon files the ships and boats of the trees fire (lower case names): the folder also holds the
+ * launchers of ships that only the game's AI has. Null without the vehicle snapshot of this commit.
+ */
+export async function treeShipWeapons(commit, data = 'Data') {
+  const read = async (file) => JSON.parse(await fs.readFile(`${data}/${file}`, 'utf8'));
+  const index = await read('datamine/vehicles/index.json').catch(() => null);
+  if (index?.commit !== commit) return null;
+  const entries = new Map(index.entries.map((entry) => [entry.id, entry])), files = new Set();
+  for (const file of (await fs.readdir(data)).filter((name) => /^[a-z]+-(?:ship|boat)\.json$/.test(name)))
+    for (const { unit_id } of (await read(file)).vehicles) {
+      const entry = entries.get(unit_id);
+      if (!entry) continue;
+      for (const [, name] of (await fs.readFile(data + entry.detailUrl, 'utf8')).matchAll(/navalmodels_weapons\/([\w.-]+)\.blk"/gi)) files.add(`${name.toLowerCase()}.blkx`);
+    }
+  return files;
+}
 async function request(url, text = false) {
   for (let attempt = 0; ; attempt++) {
     try {
@@ -41,6 +62,15 @@ export async function updateMissileBallistics() {
     if (snapshot.commit !== sha) throw Error('地对空缓存与选定提交不一致');
   }
   const raw = `https://raw.githubusercontent.com/${repo}/${sha}/`;
+  // The nightly job has the weapon files of this commit already (update-datamine-ammunition.mjs).
+  const document = async (file) => {
+    const key = createHash('sha256').update(file).digest('hex').slice(0, 24);
+    try {
+      return JSON.parse(await fs.readFile(`Data/datamine/ammunition/${sha}/${key}.json`, 'utf8'));
+    } catch {
+      return request(raw + file);
+    }
+  };
   // Folders are listed through their git tree: the contents API stops at 1000 entries, which
   // groundmodels_weapons passed in 2.60.0.31.
   const folder = async (dir) => {
@@ -53,9 +83,12 @@ export async function updateMissileBallistics() {
     if (tree.truncated || !Array.isArray(tree.tree)) throw Error(`目录列表被截断: ${dir}`);
     return tree.tree.filter((f) => f.type === 'blob').map((f) => ({ name: f.path }));
   };
-  const [files, groundFiles, localeText, version] = await Promise.all([
+  const shipWeapons = await treeShipWeapons(sha);
+  const [files, groundFiles, bombFiles, navalFiles, localeText, version] = await Promise.all([
     folder(path),
     folder(groundPath),
+    folder(bombPath),
+    shipWeapons ? folder(navalPath).then((all) => all.filter((f) => shipWeapons.has(f.name))) : [],
     request(raw + localePath, true),
     request(raw + 'version', true),
   ]);
@@ -63,30 +96,34 @@ export async function updateMissileBallistics() {
   const missiles = [],
     skipped = [];
   let cursor = 0;
+  const airFiles = [...files.map((f) => ({ ...f, dir: path })), ...bombFiles.map((f) => ({ ...f, dir: bombPath }))];
   await Promise.all(
     Array.from({ length: 12 }, async () => {
-      while (cursor < files.length) {
-        const f = files[cursor++];
+      while (cursor < airFiles.length) {
+        const f = airFiles[cursor++];
         if (!f.name.endsWith('.blkx')) continue;
         // A pinned snapshot cache is optional for repeatable local audits.
-        const cached = process.env.MISSILE_CACHE ? `${process.env.MISSILE_CACHE}/${f.name}` : null;
+        const cached = process.env.MISSILE_CACHE && f.dir === path ? `${process.env.MISSILE_CACHE}/${f.name}` : null;
         const data = cached
           ? JSON.parse(await fs.readFile(cached, 'utf8'))
-          : await request(`${raw}${path}/${f.name}`);
+          : await document(`${f.dir}/${f.name}`);
         const r = data.rocket,
-          category = missileCategory(f.name, r);
+          category = f.dir === path || boostedBomb(r) ? missileCategory(f.name, r) : null;
         if (!category) continue;
         try {
           if (![r.mass, r.caliber, r.timeLife].every((n) => Number.isFinite(n) && n > 0))
             throw Error('缺少有效质量、口径或存活时间');
           const normalized = motorStages(r);
-          const id = r.bulletName ?? f.name.replace('.blkx', '');
+          // Bombs carry no bullet name: the variant without the player camera is the same store.
+          const id = r.bulletName ?? f.name.replace('.blkx', '').replace(f.dir === bombPath ? /_wo_mitl$/ : /$^/, '');
+          const names = weaponNames(locales, f.name, id);
+          if (f.dir === bombPath && !names.nameSource) continue; // not in the game yet
           missiles.push({
             category,
             id,
-            ...weaponNames(locales, f.name, id),
+            ...names,
             file: f.name,
-            source: `https://github.com/${repo}/blob/${sha}/${path}/${f.name}`,
+            source: `https://github.com/${repo}/blob/${sha}/${f.dir}/${f.name}`,
             ...(normalized.propulsionApproximation
               ? { propulsionApproximation: normalized.propulsionApproximation }
               : {}),
@@ -102,14 +139,15 @@ export async function updateMissileBallistics() {
     }),
   );
   cursor = 0;
+  const surfaceFiles = [...groundFiles.map((f) => ({ ...f, dir: groundPath })), ...navalFiles.map((f) => ({ ...f, dir: navalPath }))];
   await Promise.all(
     Array.from({ length: 12 }, async () => {
-      while (cursor < groundFiles.length) {
-        const f = groundFiles[cursor++];
+      while (cursor < surfaceFiles.length) {
+        const f = surfaceFiles[cursor++];
         if (!f.name.endsWith('.blkx')) continue;
-        const data = process.env.SAM_CACHE
+        const data = process.env.SAM_CACHE && f.dir === groundPath
           ? JSON.parse(await fs.readFile(`${process.env.SAM_CACHE}/${f.name}`, 'utf8'))
-          : await request(`${raw}${groundPath}/${f.name}`);
+          : await document(`${f.dir}/${f.name}`);
         for (const entry of groundMissileEntries(data)) {
           const r = entry.rocket;
           const id = entry.bulletName ?? f.name.replace('.blkx', '');
@@ -123,7 +161,7 @@ export async function updateMissileBallistics() {
               ...groundWeaponNames(locales, f.name, id),
               file: f.name,
               variant: entry.variant,
-              source: `https://github.com/${repo}/blob/${sha}/${groundPath}/${f.name}`,
+              source: `https://github.com/${repo}/blob/${sha}/${f.dir}/${f.name}`,
               ...(normalized.propulsionApproximation
                 ? { propulsionApproximation: normalized.propulsionApproximation }
                 : {}),

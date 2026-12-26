@@ -415,7 +415,7 @@
       "mod_count": 20,
       "total_research_rp": 293000,
       "total_purchase_sl": 433000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "ah_64e_china": {
       "vehicle": "AH-64E",
@@ -497,16 +497,33 @@
             {
               "mod_id": "MAW_system_heli_false_thermal_targets_large_dircm",
               "name": "MAWS/DIRCM",
-              "name_zh": "MAWS/DIRCM",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/heli_false_thermal_targets.png",
               "tier": 1,
+              "column": 1,
               "research_display": "15,000",
               "research_rp": 15000,
               "purchase_display": "22,000",
               "purchase_sl": 22000,
               "ge_display": "or 370",
               "ge_cost": 370,
-              "column": 1
+              "ammunition": [
+                {
+                  "weapon": "干扰弹",
+                  "belts": [
+                    {
+                      "name": "箔条",
+                      "rounds": [
+                        "26 毫米 干扰箔"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "stores": {
+                "options": [
+                  "综合红外对抗吊舱"
+                ]
+              }
             },
             {
               "mod_id": "heli_flak_jacket",
@@ -672,29 +689,46 @@
             {
               "mod_id": "atgm_spike_nlos",
               "name": "Spike NLOS",
-              "name_zh": "长钉 NLOS",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/atgm_heli_preset.png",
               "tier": 4,
+              "column": 2,
               "research_display": "49,000",
               "research_rp": 49000,
               "purchase_display": "72,000",
               "purchase_sl": 72000,
               "ge_display": "or 1,200",
               "ge_cost": 1200,
-              "column": 2,
               "stores": {
                 "options": [
                   "长钉 NLOS 空对地导弹"
+                ]
+              }
+            },
+            {
+              "mod_id": "atgm_spike_nlos_mitl",
+              "name": "Spike NLOS (MITL)",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/atgm_heli_preset.png",
+              "tier": 4,
+              "column": 3,
+              "research_display": null,
+              "research_rp": null,
+              "purchase_display": null,
+              "purchase_sl": null,
+              "ge_display": null,
+              "ge_cost": null,
+              "stores": {
+                "options": [
+                  "长钉 NLOS (MITL) 空对地导弹"
                 ]
               }
             }
           ]
         }
       ],
-      "mod_count": 16,
+      "mod_count": 17,
       "total_research_rp": 303000,
       "total_purchase_sl": 447000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "mi_35m_pakistan": {
       "vehicle": "Mi-35M",
@@ -1087,7 +1121,7 @@
       "mod_count": 18,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "oh_58d_china": {
       "vehicle": "OH-58D",
@@ -1385,7 +1419,7 @@
       "mod_count": 15,
       "total_research_rp": 293000,
       "total_purchase_sl": 431000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "sa_342l_china": {
       "vehicle": "SA.342L Gazelle",
@@ -1625,7 +1659,7 @@
       "mod_count": 11,
       "total_research_rp": 264000,
       "total_purchase_sl": 413000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "z_10": {
       "vehicle": "Z-10",
@@ -2000,7 +2034,7 @@
       "mod_count": 17,
       "total_research_rp": 304000,
       "total_purchase_sl": 450000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "z_10a": {
       "vehicle": "Z-10A",
@@ -2375,7 +2409,7 @@
       "mod_count": 17,
       "total_research_rp": 304000,
       "total_purchase_sl": 450000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "z_10me": {
       "vehicle": "Z-10ME",
@@ -2553,14 +2587,27 @@
               "purchase_sl": 15000,
               "ge_display": "or 290",
               "ge_cost": 290,
-              "column": 3
+              "column": 4,
+              "ammunition": [
+                {
+                  "weapon": "干扰弹",
+                  "belts": [
+                    {
+                      "name": "箔条",
+                      "rounds": [
+                        "26 毫米 干扰箔"
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "mod_id": "cn_hf7d",
               "name": "HF-7D",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/pilon_block_rocket.png",
               "tier": 1,
-              "column": 4,
+              "column": 5,
               "research_display": "10,000",
               "research_rp": 10000,
               "purchase_display": "15,000",
@@ -2691,11 +2738,30 @@
               }
             },
             {
+              "mod_id": "cn_cm_502kg_mitl",
+              "name": "CM-502KG (MITL)",
+              "name_zh": "CM-502KG (MITL)",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/atgm_heli_preset.png",
+              "tier": 3,
+              "research_display": "13,000",
+              "research_rp": 13000,
+              "purchase_display": "19,000",
+              "purchase_sl": 19000,
+              "ge_display": "or 400",
+              "ge_cost": 400,
+              "column": 3,
+              "stores": {
+                "options": [
+                  "CM-502KG (MITL) 空对地导弹"
+                ]
+              }
+            },
+            {
               "mod_id": "heli_night_vision_system",
               "name": "NVD",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/thermal_sight.png",
               "tier": 3,
-              "column": 3,
+              "column": 4,
               "research_display": "15,000",
               "research_rp": 15000,
               "purchase_display": "22,000",
@@ -2733,29 +2799,11 @@
               ]
             },
             {
-              "mod_id": "cn_ty_90",
-              "name": "TY-90",
-              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/air_to_air_missile.png",
-              "tier": 4,
-              "column": 3,
-              "research_display": "25,000",
-              "research_rp": 25000,
-              "purchase_display": "37,000",
-              "purchase_sl": 37000,
-              "ge_display": "or 730",
-              "ge_cost": 730,
-              "stores": {
-                "options": [
-                  "天燕-90 空对空导弹"
-                ]
-              }
-            },
-            {
               "mod_id": "cn_ba_11",
               "name": "BA-11A",
               "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/atgm_heli_preset.png",
               "tier": 4,
-              "column": 4,
+              "column": 3,
               "research_display": "25,000",
               "research_rp": 25000,
               "purchase_display": "37,000",
@@ -2767,14 +2815,32 @@
                   "蓝箭-11 空对地导弹"
                 ]
               }
+            },
+            {
+              "mod_id": "cn_ty_90",
+              "name": "TY-90",
+              "icon_url": "https://static.encyclopedia.warthunder.com/gui_skin/air_to_air_missile.png",
+              "tier": 4,
+              "column": 4,
+              "research_display": "25,000",
+              "research_rp": 25000,
+              "purchase_display": "37,000",
+              "purchase_sl": 37000,
+              "ge_display": "or 730",
+              "ge_cost": 730,
+              "stores": {
+                "options": [
+                  "天燕-90 空对空导弹"
+                ]
+              }
             }
           ]
         }
       ],
-      "mod_count": 19,
-      "total_research_rp": 303000,
-      "total_purchase_sl": 448000,
-      "game_version": "2.60.0.29"
+      "mod_count": 20,
+      "total_research_rp": 316000,
+      "total_purchase_sl": 467000,
+      "game_version": "2.63.0.9"
     },
     "z_11wa": {
       "vehicle": "Z-11WA",
@@ -3022,7 +3088,7 @@
       "mod_count": 12,
       "total_research_rp": 114300,
       "total_purchase_sl": 215000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "z_19": {
       "vehicle": "Z-19",
@@ -3301,7 +3367,7 @@
       "mod_count": 13,
       "total_research_rp": 297000,
       "total_purchase_sl": 436000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "z_19e": {
       "vehicle": "Z-19E",
@@ -3580,7 +3646,7 @@
       "mod_count": 13,
       "total_research_rp": 0,
       "total_purchase_sl": 0,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "z_9w": {
       "vehicle": "Z-9W",
@@ -3842,6 +3908,12 @@
                         "23 毫米 高爆破片燃烧弹",
                         "23 毫米 穿甲燃烧弹"
                       ]
+                    },
+                    {
+                      "name": "匿踪",
+                      "rounds": [
+                        "23 毫米 穿甲燃烧弹"
+                      ]
                     }
                   ]
                 }
@@ -3916,7 +3988,7 @@
       "mod_count": 15,
       "total_research_rp": 281000,
       "total_purchase_sl": 429000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     },
     "z_9wa": {
       "vehicle": "Z-9WA",
@@ -4204,6 +4276,12 @@
                         "23 毫米 高爆破片燃烧弹",
                         "23 毫米 穿甲燃烧弹"
                       ]
+                    },
+                    {
+                      "name": "匿踪",
+                      "rounds": [
+                        "23 毫米 穿甲燃烧弹"
+                      ]
                     }
                   ]
                 }
@@ -4309,7 +4387,7 @@
       "mod_count": 18,
       "total_research_rp": 299000,
       "total_purchase_sl": 440000,
-      "game_version": "2.60.0.29"
+      "game_version": "2.63.0.9"
     }
   }
 }
