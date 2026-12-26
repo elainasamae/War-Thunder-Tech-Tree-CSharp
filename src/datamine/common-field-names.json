@@ -1,0 +1,3797 @@
+{
+"armorQuality": [
+"装甲品质系数",
+"裝甲品質係數",
+"Armor quality factor"
+],
+"hydroShockArmorQuality": [
+"水中冲击波装甲品质系数",
+"水中衝擊波裝甲品質係數",
+"Armor quality factor against underwater shock waves"
+],
+"hydroShockDamageMult": [
+"水中冲击波伤害倍率",
+"水中衝擊波傷害倍率",
+"Damage multiplier of underwater shock waves"
+],
+"kineticProtectionEquivalentPerMeter": [
+"每米厚度动能防护等效参数（毫米）",
+"每公尺厚度動能防護等效參數（毫米）",
+"Kinetic protection equivalent per metre of thickness (mm)"
+],
+"splashPenetrationToArmorThreshold": [
+"溅射穿深与装甲厚度比阈值",
+"濺射穿深與裝甲厚度比閾值",
+"Threshold of splash penetration to armor thickness"
+],
+"kineticPenetrationToArmorThreshold": [
+"动能穿深与装甲厚度比阈值",
+"動能穿深與裝甲厚度比閾值",
+"Threshold of kinetic penetration to armor thickness"
+],
+"fireDamageMult": [
+"火灾伤害倍率",
+"火災傷害倍率",
+"Fire damage multiplier"
+],
+"collisionDamageMult": [
+"碰撞伤害倍率",
+"碰撞傷害倍率",
+"Collision damage multiplier"
+],
+"secondaryShatterDamageMult": [
+"次生破片伤害倍率",
+"次生破片傷害倍率",
+"Damage multiplier of secondary fragments"
+],
+"changeMass": [
+"质量变化（千克）",
+"質量變化（公斤）",
+"Mass change (kg)"
+],
+"penetration": [
+"穿深参数（毫米）",
+"穿深參數（毫米）",
+"Penetration parameter (mm)"
+],
+"shatterDamage.count": [
+"破片数量",
+"破片數量",
+"Number of fragments"
+],
+"count": [
+"数量",
+"數量",
+"Count"
+],
+"cumulativeFragmentsDamageRadius": [
+"聚能破片伤害半径",
+"聚能破片傷害半徑",
+"Damage radius of shaped-charge fragments"
+],
+"cumulativeFragmentsDamageAngle": [
+"聚能破片角度",
+"聚能破片角度",
+"Cone angle of shaped-charge fragments"
+],
+"cumulativeFragmentsAmount": [
+"聚能破片数量",
+"聚能破片數量",
+"Number of shaped-charge fragments"
+],
+"cumulativeFragmentsArmorPower": [
+"聚能破片穿甲参数",
+"聚能破片穿甲參數",
+"Armor-piercing parameter of shaped-charge fragments"
+],
+"cumulativeFragmentsHit": [
+"聚能破片伤害参数",
+"聚能破片傷害參數",
+"Damage parameter of shaped-charge fragments"
+],
+"armorFragmentsDamage": [
+"产生装甲碎片伤害",
+"產生裝甲碎片傷害",
+"Armor fragments cause damage"
+],
+"armorFragmentsDamageRadius": [
+"装甲碎片伤害半径",
+"裝甲碎片傷害半徑",
+"Damage radius of armor fragments"
+],
+"armorFragmentsDamageAngle": [
+"装甲碎片角度",
+"裝甲碎片角度",
+"Cone angle of armor fragments"
+],
+"armorFragmentsAmount": [
+"装甲碎片数量",
+"裝甲碎片數量",
+"Number of armor fragments"
+],
+"armorFragmentsArmorPower": [
+"装甲碎片穿甲参数",
+"裝甲碎片穿甲參數",
+"Armor-piercing parameter of armor fragments"
+],
+"armorFragmentsHit": [
+"装甲碎片伤害参数",
+"裝甲碎片傷害參數",
+"Damage parameter of armor fragments"
+],
+"cumulativeDeviationAngle": [
+"聚能射流偏转角",
+"聚能射流偏轉角",
+"Deviation angle of the shaped-charge jet"
+],
+"lanzOdermattBrinellHardnessNumber": [
+"Lanz-Odermatt 布氏硬度",
+"Lanz-Odermatt 布氏硬度",
+"Brinell hardness for Lanz-Odermatt"
+],
+"defaultPenetrationTable": [
+"使用默认穿深表",
+"使用預設穿深表",
+"Uses the default penetration table"
+],
+"rangeBand6": [
+"波段 6 探测距离（米）",
+"波段 6 探測距離（公尺）",
+"Detection range in band 6 (m)"
+],
+"distGateSearchRange": [
+"距离门搜索范围（米）",
+"距離門搜尋範圍（公尺）",
+"Search range of the range gate (m)"
+],
+"beamRider": [
+"驾束制导",
+"駕束導引",
+"Beam-riding guidance"
+],
+"isBeamRider": [
+"驾束制导",
+"駕束導引",
+"Beam-riding guidance"
+],
+"wired": [
+"有线制导",
+"有線導引",
+"Wire guidance"
+],
+"isHasLaserChannel": [
+"有激光制导通道",
+"有雷射導引通道",
+"Has a laser guidance channel"
+],
+"isHasTVChannel": [
+"有电视制导通道",
+"有電視導引通道",
+"Has a TV guidance channel"
+],
+"lockOnAfterLaunch": [
+"发射后锁定",
+"發射後鎖定",
+"Lock-on after launch"
+],
+"reconnectDatalink": [
+"可重新连接数据链",
+"可重新連接資料鏈",
+"Datalink can reconnect"
+],
+"hasTimeToHitTimer": [
+"有命中倒计时",
+"有命中倒數計時",
+"Shows time to hit"
+],
+"hasBallisticComputerAssist": [
+"有弹道计算机辅助",
+"有彈道電腦輔助",
+"Has ballistic computer assistance"
+],
+"launchSector": [
+"发射扇区角度",
+"發射扇區角度",
+"Launch sector angle"
+],
+"launchDistanceRange": [
+"发射距离范围（米）",
+"發射距離範圍（公尺）",
+"Launch distance range (m)"
+],
+"maxLaunchAngle": [
+"最大发射角",
+"最大發射角",
+"Maximum launch angle"
+],
+"controlRangeMax": [
+"最大控制距离（米）",
+"最大控制距離（公尺）",
+"Maximum control distance (m)"
+],
+"beaconBand": [
+"信标波段",
+"信標波段",
+"Beacon band"
+],
+"irBeaconBand": [
+"红外信标波段",
+"紅外線信標波段",
+"Infrared beacon band"
+],
+"positionError": [
+"定位误差",
+"定位誤差",
+"Position error"
+],
+"enableLoftWithoutLock": [
+"未锁定时启用高抛弹道",
+"未鎖定時啟用高拋彈道",
+"Lofts without a lock"
+],
+"limitAoa": [
+"限制攻角",
+"限制攻角",
+"Limits the angle of attack"
+],
+"aoaMax": [
+"最大攻角",
+"最大攻角",
+"Maximum angle of attack"
+],
+"useAbsoluteAltitude": [
+"使用绝对高度",
+"使用絕對高度",
+"Uses absolute altitude"
+],
+"omegaToAccelMult": [
+"角速度至加速度倍率",
+"角速度至加速度倍率",
+"Angular rate to acceleration multiplier"
+],
+"angleToAccelMult": [
+"角度至加速度倍率",
+"角度至加速度倍率",
+"Angle to acceleration multiplier"
+],
+"angleToAngularRate": [
+"角度至角速度倍率",
+"角度至角速度倍率",
+"Angle to angular rate multiplier"
+],
+"useFinsToOrientation": [
+"用舵面控制姿态",
+"用舵面控制姿態",
+"Attitude controlled by the fins"
+],
+"orientationTorque": [
+"姿态控制力矩",
+"姿態控制力矩",
+"Attitude control torque"
+],
+"cruiseVelocity": [
+"巡航速度",
+"巡航速度",
+"Cruise speed"
+],
+"cuiseVelocityDiffMax": [
+"巡航速度最大偏差",
+"巡航速度最大偏差",
+"Maximum deviation from cruise speed"
+],
+"massFlow": [
+"质量流量（千克/秒）",
+"質量流量（公斤/秒）",
+"Mass flow (kg/s)"
+],
+"isp": [
+"比冲（米/秒）",
+"比衝（公尺/秒）",
+"Specific impulse (m/s)"
+],
+"extPressureToThrustMult": [
+"外界气压至推力倍率",
+"外界氣壓至推力倍率",
+"Ambient pressure to thrust multiplier"
+],
+"thrustVectoringAngle1": [
+"第二阶段推力矢量角",
+"第二階段推力向量角",
+"Thrust vectoring angle in the second stage"
+],
+"armDistanceToTarget": [
+"引信解保的目标距离（米）",
+"引信解保的目標距離（公尺）",
+"Fuze arming distance to the target (m)"
+],
+"detectDeadUnits": [
+"探测已摧毁载具",
+"探測已摧毀載具",
+"Detects destroyed units"
+],
+"timeFuseDistanceOffset": [
+"定时引信距离偏移",
+"定時引信距離偏移",
+"Distance offset of the time fuze"
+],
+"separationTime": [
+"分离时间（秒）",
+"分離時間（秒）",
+"Separation time (s)"
+],
+"strikingPartsCnt": [
+"分离弹芯数量",
+"分離彈芯數量",
+"Number of separating penetrators"
+],
+"maxDeltaAngleVertical": [
+"最大垂直散布角",
+"最大垂直散布角",
+"Maximum vertical dispersion angle"
+],
+"speedDispersion": [
+"初速散布",
+"初速散布",
+"Muzzle velocity dispersion"
+],
+"velSpread": [
+"速度散布",
+"速度散布",
+"Velocity dispersion"
+],
+"shotFreq": [
+"射速参数（发/秒）",
+"射速參數（發/秒）",
+"Rate of fire parameter (rounds/s)"
+],
+"reloadTime": [
+"装填时间（秒）",
+"裝填時間（秒）",
+"Reload time (s)"
+],
+"allowHumanReload": [
+"允许人工装填",
+"允許人工裝填",
+"Manual reload allowed"
+],
+"isBulletBelt": [
+"弹链供弹",
+"彈鏈供彈",
+"Belt-fed"
+],
+"controlSensitivity": [
+"操纵灵敏度",
+"操縱靈敏度",
+"Control sensitivity"
+],
+"aimIntegralSensitivity": [
+"瞄准积分灵敏度",
+"瞄準積分靈敏度",
+"Integral sensitivity of aiming"
+],
+"aimIntegralSensitivityLimit": [
+"瞄准积分灵敏度上限",
+"瞄準積分靈敏度上限",
+"Limit of the integral sensitivity of aiming"
+],
+"autoAimTrackingSensitivity": [
+"自动瞄准跟踪灵敏度",
+"自動瞄準追蹤靈敏度",
+"Tracking sensitivity of automatic aiming"
+],
+"aimCorrectionVelMin": [
+"瞄准修正的最低速度",
+"瞄準修正的最低速度",
+"Minimum speed for aim correction"
+],
+"autoAimingFirstPerson": [
+"第一人称自动瞄准",
+"第一人稱自動瞄準",
+"Automatic aiming in first person"
+],
+"autoAimingInArcade": [
+"街机模式自动瞄准",
+"街機模式自動瞄準",
+"Automatic aiming in arcade battles"
+],
+"rollStabilizationAngle": [
+"滚转稳定角度",
+"滾轉穩定角度",
+"Roll stabilization angle"
+],
+"rollForDemonstration": [
+"展示滚转角",
+"展示滾轉角",
+"Roll angle for demonstration"
+],
+"effectiveDistance": [
+"有效距离（米）",
+"有效距離（公尺）",
+"Effective distance (m)"
+],
+"timeToLive": [
+"存活时间（秒）",
+"存活時間（秒）",
+"Time to live (s)"
+],
+"overallRadius": [
+"外形半径（米）",
+"外形半徑（公尺）",
+"Overall radius (m)"
+],
+"overallLength": [
+"全长（米）",
+"全長（公尺）",
+"Overall length (m)"
+],
+"finsAoa": [
+"尾翼攻角",
+"尾翼攻角",
+"Angle of attack of the fins"
+],
+"isDepthCharge": [
+"深水炸弹",
+"深水炸彈",
+"Depth charge"
+],
+"isMortar": [
+"迫击炮弹",
+"迫擊砲彈",
+"Mortar bomb"
+],
+"yield": [
+"核当量（千吨）",
+"核當量（千噸）",
+"Nuclear yield (kt)"
+],
+"isInstantWinOnExplode": [
+"爆炸后立即获胜",
+"爆炸後立即獲勝",
+"Instant win on explosion"
+],
+"nuclearExplosionFx": [
+"核爆特效",
+"核爆特效",
+"Nuclear explosion effect"
+],
+"createVolumetricCloud": [
+"生成体积烟云",
+"生成體積煙雲",
+"Creates a volumetric cloud"
+],
+"disableExplosionPatch": [
+"不显示爆炸贴花",
+"不顯示爆炸貼花",
+"No explosion decal"
+],
+"showAmmoPartInXray": [
+"透视图中显示弹药部件",
+"透視圖中顯示彈藥部件",
+"Shows the ammunition part in x-ray view"
+],
+"antiTankRocket": [
+"反坦克火箭弹",
+"反坦克火箭彈",
+"Anti-tank rocket"
+],
+"antiShipRocket": [
+"反舰火箭弹",
+"反艦火箭彈",
+"Anti-ship rocket"
+],
+"mesh_deployed": [
+"展开状态模型",
+"展開狀態模型",
+"Model when deployed"
+],
+"guiCustomIcon": [
+"自定义图标",
+"自訂圖示",
+"Custom icon"
+],
+"mountOffset": [
+"安装位置偏移",
+"安裝位置偏移",
+"Mount offset"
+],
+"sfxReloadBullet": [
+"装填音效",
+"裝填音效",
+"Reload sound effect"
+],
+"reload_sound": [
+"装填声音资源",
+"裝填聲音資源",
+"Reload sound resource"
+],
+"reload_sound_path": [
+"装填声音路径",
+"裝填聲音路徑",
+"Reload sound path"
+],
+"reload_sound_pathStudio": [
+"装填声音事件路径",
+"裝填聲音事件路徑",
+"Reload sound event path"
+],
+"shotFxType": [
+"发射特效类型",
+"發射特效類型",
+"Type of firing effect"
+],
+"startFx": [
+"发射特效",
+"發射特效",
+"Launch effect"
+],
+"startFxOffset": [
+"发射特效偏移",
+"發射特效偏移",
+"Launch effect offset"
+],
+"hitEffect": [
+"命中特效",
+"命中特效",
+"Hit effect"
+],
+"hazeFx": [
+"热扰流特效",
+"熱擾流特效",
+"Heat haze effect"
+],
+"pylonFx": [
+"挂架特效",
+"掛架特效",
+"Pylon effect"
+],
+"effectName": [
+"特效名称",
+"特效名稱",
+"Effect name"
+],
+"nodeName": [
+"模型节点名称",
+"模型節點名稱",
+"Name of the model node"
+],
+"gravityAcceleration": [
+"重力加速度",
+"重力加速度",
+"Gravitational acceleration"
+],
+"basicGravity": [
+"基础重力",
+"基礎重力",
+"Basic gravity"
+],
+"dynTensionCoefficient": [
+"动态张力系数",
+"動態張力係數",
+"Dynamic tension coefficient"
+],
+"baseTensionCoefficient": [
+"基础张力系数",
+"基礎張力係數",
+"Basic tension coefficient"
+],
+"wireThickness": [
+"导线粗细",
+"導線粗細",
+"Wire thickness"
+],
+"wireAmplitude": [
+"导线摆动幅度",
+"導線擺動幅度",
+"Swing amplitude of the wire"
+],
+"lifetimeAfterExplosion": [
+"爆炸后保留时间（秒）",
+"爆炸後保留時間（秒）",
+"Time kept after the explosion (s)"
+],
+"detachThreshold": [
+"脱离阈值",
+"脫離閾值",
+"Detachment threshold"
+],
+"launcherOffset": [
+"发射端偏移",
+"發射端偏移",
+"Offset at the launcher"
+],
+"star.parachuteDelay": [
+"开伞延迟（秒）",
+"開傘延遲（秒）",
+"Parachute delay (s)"
+],
+"star.startDelay": [
+"启动延迟（秒）",
+"啟動延遲（秒）",
+"Start delay (s)"
+],
+"star.workingTime": [
+"工作时间（秒）",
+"工作時間（秒）",
+"Working time (s)"
+],
+"star.fallingSpeed": [
+"下落速度",
+"下落速度",
+"Falling speed"
+],
+"star.openingTime": [
+"展开时间（秒）",
+"展開時間（秒）",
+"Opening time (s)"
+],
+"diveDepthRange": [
+"潜深范围（米）",
+"潛深範圍（公尺）",
+"Diving depth range (m)"
+],
+"passiveSonarDetectionRange": [
+"被动声呐探测距离（米）",
+"被動聲納探測距離（公尺）",
+"Passive sonar detection range (m)"
+],
+"activeSonarDetectionRange": [
+"主动声呐探测距离（米）",
+"主動聲納探測距離（公尺）",
+"Active sonar detection range (m)"
+],
+"maxWaterEntranceSpeed": [
+"最大入水速度",
+"最大入水速度",
+"Maximum water entry speed"
+],
+"ignoreWaves": [
+"忽略波浪",
+"忽略波浪",
+"Ignores waves"
+],
+"sonarSeeker.lockTime": [
+"锁定时间（秒）",
+"鎖定時間（秒）",
+"Lock time (s)"
+],
+"sensitivityMult": [
+"灵敏度倍率",
+"靈敏度倍率",
+"Sensitivity multiplier"
+],
+"horFov": [
+"水平视场角",
+"水平視場角",
+"Horizontal field of view"
+],
+"verFov": [
+"垂直视场角",
+"垂直視場角",
+"Vertical field of view"
+],
+"resolutionAngle": [
+"角度分辨率",
+"角度解析度",
+"Angular resolution"
+],
+"resolutionDistance": [
+"距离分辨率（米）",
+"距離解析度（公尺）",
+"Range resolution (m)"
+],
+"pulsePeriod": [
+"脉冲周期",
+"脈衝週期",
+"Pulse period"
+],
+"hasExpl": [
+"有爆炸效果",
+"有爆炸效果",
+"Has an explosion effect"
+],
+"hasDmg2": [
+"有第二阶段损伤模型",
+"有第二階段損傷模型",
+"Has a second-stage damage model"
+],
+"maxAngAccel#": [
+"最大角加速度基准值",
+"最大角加速度基準值",
+"Base value of the maximum angular acceleration"
+],
+"maxAngAccelV": [
+"最大角加速度对应速度",
+"最大角加速度對應速度",
+"Speed for the maximum angular acceleration"
+],
+"groundNormSmoothViscosity": [
+"地面法线平滑系数",
+"地面法線平滑係數",
+"Smoothing factor of the ground normal"
+],
+"minDistBetween": [
+"最小间距",
+"最小間距",
+"Minimum spacing"
+],
+"bladeAnimVar": [
+"推土铲动画变量",
+"推土鏟動畫變數",
+"Animation variable of the dozer blade"
+],
+"smokeScreenOffset": [
+"烟幕生成位置偏移",
+"煙幕生成位置偏移",
+"Offset of the smoke screen"
+],
+"smokeScreenDmPart": [
+"发烟装置所在部件",
+"發煙裝置所在部件",
+"Part that carries the smoke dischargers"
+],
+"smokeScreenFxType": [
+"烟幕特效类型",
+"煙幕特效類型",
+"Type of smoke screen effect"
+],
+"smokeVisibilityType#": [
+"烟幕遮蔽类型",
+"煙幕遮蔽類型",
+"Type of concealment by smoke"
+],
+"counterMeasures": [
+"对抗措施",
+"對抗措施",
+"Countermeasures"
+],
+"counterMeasure": [
+"对抗措施装置",
+"對抗措施裝置",
+"Countermeasure device"
+],
+"chainIK": [
+"联动骨骼",
+"聯動骨骼",
+"Bone linkage"
+],
+"chainIK.points": [
+"联动骨骼节点",
+"聯動骨骼節點",
+"Bone linkage nodes"
+],
+"points.point": [
+"联动骨骼节点",
+"聯動骨骼節點",
+"Bone linkage node"
+],
+"hatch_#": [
+"舱口",
+"艙口",
+"Hatch"
+],
+"dmgAngles": [
+"受击角度范围",
+"受擊角度範圍",
+"Range of hit angles"
+],
+"emitter": [
+"特效发射点",
+"特效發射點",
+"Effect emitter"
+],
+"layer": [
+"装甲层",
+"裝甲層",
+"Armor layer"
+],
+"titleLoc": [
+"标题文本键",
+"標題文字鍵",
+"Text key of the title"
+],
+"xrayTextThickness": [
+"透视图标注厚度",
+"透視圖標註厚度",
+"Thickness shown in x-ray view"
+],
+"overrideTitle": [
+"替换标题",
+"替換標題",
+"Replacement title"
+],
+"hideDescription": [
+"隐藏说明",
+"隱藏說明",
+"Hides the description"
+],
+"effect": [
+"效果设定",
+"效果設定",
+"Effect settings"
+],
+"remotelyGuidedWeaponsMax": [
+"遥控制导武器数量上限",
+"遙控導引武器數量上限",
+"Maximum number of remotely guided weapons"
+],
+"node": [
+"模型节点",
+"模型節點",
+"Model node"
+],
+"PhysSys.find": [
+"骨骼匹配规则",
+"骨骼匹配規則",
+"Bone matching rule"
+],
+"limitMin": [
+"活动范围下限",
+"活動範圍下限",
+"Lower limit of movement"
+],
+"limitMax": [
+"活动范围上限",
+"活動範圍上限",
+"Upper limit of movement"
+],
+"edge.from": [
+"连接起点",
+"連接起點",
+"Start of the connection"
+],
+"edge.to": [
+"连接终点",
+"連接終點",
+"End of the connection"
+],
+"cutDamage": [
+"断裂所需伤害",
+"斷裂所需傷害",
+"Damage needed to break"
+],
+"deviation": [
+"随机偏差",
+"隨機偏差",
+"Random deviation"
+],
+"part.rotation": [
+"旋转参数",
+"旋轉參數",
+"Rotation parameters"
+],
+"collisionNode": [
+"碰撞模型节点",
+"碰撞模型節點",
+"Collision model node"
+],
+"event": [
+"特效事件",
+"特效事件",
+"Effect event"
+],
+"aimModeAvailable": [
+"可用瞄准模式",
+"可用瞄準模式",
+"Available aiming modes"
+],
+"optics": [
+"光学瞄具样式",
+"光學瞄具樣式",
+"Optics style"
+],
+"sightSize": [
+"瞄具视野尺寸",
+"瞄具視野尺寸",
+"Size of the sight view"
+],
+"sightFov": [
+"瞄具视场角",
+"瞄具視場角",
+"Field of view of the sight"
+],
+"detectionHeight": [
+"探测点高度",
+"探測點高度",
+"Height of the detection point"
+],
+"backupManualLoading": [
+"备用人工装填",
+"備用人工裝填",
+"Backup manual loading"
+],
+"removeLoadedAmmo": [
+"装填时扣除弹架弹药",
+"裝填時扣除彈架彈藥",
+"Loaded ammunition is taken from the rack"
+],
+"shells": [
+"弹丸",
+"彈丸",
+"Projectiles"
+],
+"charges": [
+"发射药",
+"發射藥",
+"Propellant charges"
+],
+"set_tex": [
+"指定贴图",
+"指定貼圖",
+"Assigned texture"
+],
+"replace_tex": [
+"替换贴图",
+"替換貼圖",
+"Replacement texture"
+],
+"suspensionOffsets": [
+"悬挂位移偏移",
+"懸掛位移偏移",
+"Suspension travel offsets"
+],
+"defaultDampeningForce": [
+"默认阻尼力",
+"預設阻尼力",
+"Default damping force"
+],
+"animationMultiplier": [
+"动画倍率",
+"動畫倍率",
+"Animation multiplier"
+],
+"tracks.height": [
+"履带高度",
+"履帶高度",
+"Track height"
+],
+"tracksTensionK": [
+"履带张紧系数",
+"履帶張緊係數",
+"Track tension factor"
+],
+"trackFadeTime": [
+"履带印消退时间",
+"履帶印消退時間",
+"Fading time of track marks"
+],
+"trackStartOffset": [
+"履带起点偏移",
+"履帶起點偏移",
+"Start offset of the track"
+],
+"trackMaxHeight": [
+"履带最大高度",
+"履帶最大高度",
+"Maximum track height"
+],
+"trackMaxSinking": [
+"履带最大下陷量",
+"履帶最大下陷量",
+"Maximum track sinkage"
+],
+"trackConnector": [
+"有履带连接件",
+"有履帶連接件",
+"Has track connectors"
+],
+"trackPhysMat": [
+"履带物理材质",
+"履帶物理材質",
+"Physical material of the track"
+],
+"fricFrontal": [
+"纵向摩擦系数",
+"縱向摩擦係數",
+"Longitudinal friction coefficient"
+],
+"fricSideRot": [
+"转向侧滑摩擦系数",
+"轉向側滑摩擦係數",
+"Side slip friction coefficient when turning"
+],
+"steeringTau": [
+"转向响应时间常数",
+"轉向響應時間常數",
+"Time constant of the steering response"
+],
+"steeringSpd": [
+"转向速度",
+"轉向速度",
+"Steering speed"
+],
+"steeringNeutralSpd": [
+"转向回正速度",
+"轉向回正速度",
+"Return speed of the steering"
+],
+"steeringSensMult": [
+"转向灵敏度倍率",
+"轉向靈敏度倍率",
+"Steering sensitivity multiplier"
+],
+"steeringToMaxGearRatio": [
+"达到最大传动比的转向量",
+"達到最大傳動比的轉向量",
+"Steering input for the maximum gear ratio"
+],
+"steeringToEnableBrake": [
+"启用制动的转向量",
+"啟用制動的轉向量",
+"Steering input that applies the brake"
+],
+"steeringSideGearRatio": [
+"转向侧传动比",
+"轉向側傳動比",
+"Gear ratio of the steering side"
+],
+"neutralGearRatio": [
+"空挡传动比",
+"空擋傳動比",
+"Gear ratio in neutral"
+],
+"maxDisplacementOffsets": [
+"最大位移偏移",
+"最大位移偏移",
+"Maximum displacement offsets"
+],
+"hasSuspensionOnDriveGear": [
+"主动轮带悬挂",
+"主動輪帶懸掛",
+"Drive sprocket has suspension"
+],
+"brokenWheelSteeringDeflection": [
+"车轮损坏时的转向偏角",
+"車輪損壞時的轉向偏角",
+"Steering deflection with a broken wheel"
+],
+"engineInertialMass": [
+"发动机惯性质量",
+"發動機慣性質量",
+"Inertial mass of the engine"
+],
+"rpmTau": [
+"转速响应时间常数",
+"轉速響應時間常數",
+"Time constant of the engine speed response"
+],
+"ignoreSolidDimension": [
+"忽略实体尺寸",
+"忽略實體尺寸",
+"Ignores solid dimensions"
+],
+"fireProtectionHp": [
+"防火耐久值",
+"防火耐久值",
+"Fire protection hit points"
+],
+"detonatePortion": [
+"殉爆弹药比例",
+"殉爆彈藥比例",
+"Share of ammunition that detonates"
+],
+"completely": [
+"完全修复",
+"完全修復",
+"Full repair"
+],
+"modRequired": [
+"需要配件",
+"需要配件",
+"Required modification"
+],
+"damagedFireFx": [
+"受损时的起火特效",
+"受損時的起火特效",
+"Fire effect when damaged"
+],
+"thermalFireFx": [
+"热成像中的起火特效",
+"熱成像中的起火特效",
+"Fire effect in thermal view"
+],
+"backfireSound": [
+"回火声音",
+"回火聲音",
+"Backfire sound"
+],
+"device": [
+"操纵装置",
+"操縱裝置",
+"Control device"
+],
+"stopSignalLights": [
+"刹车灯",
+"煞車燈",
+"Brake lights"
+],
+"leftLightPos": [
+"左灯位置",
+"左燈位置",
+"Position of the left light"
+],
+"rightLightPos": [
+"右灯位置",
+"右燈位置",
+"Position of the right light"
+],
+"lightInfluenceSize": [
+"灯光影响范围",
+"燈光影響範圍",
+"Reach of the light"
+],
+"innerLightSize": [
+"灯芯尺寸",
+"燈芯尺寸",
+"Size of the inner light"
+],
+"stopSignalLights.color": [
+"灯光颜色",
+"燈光顏色",
+"Color of the light"
+],
+"maxColorBrightness": [
+"最大亮度",
+"最大亮度",
+"Maximum brightness"
+],
+"lightPatternSize": [
+"灯光纹理尺寸",
+"燈光紋理尺寸",
+"Size of the light pattern"
+],
+"innerLightBrightnessFalloff": [
+"灯芯亮度衰减",
+"燈芯亮度衰減",
+"Brightness falloff of the inner light"
+],
+"openedCockpit": [
+"开放式座舱",
+"開放式座艙",
+"Open cockpit"
+],
+"PhysSys.group": [
+"骨骼分组",
+"骨骼分組",
+"Bone group"
+],
+"barrelDP": [
+"炮管部件",
+"炮管部件",
+"Gun barrel part"
+],
+"breechDP": [
+"炮闩部件",
+"炮閂部件",
+"Breech part"
+],
+"flash": [
+"炮口焰特效点",
+"炮口焰特效點",
+"Muzzle flash point"
+],
+"accuracyAir": [
+"对空精度参数",
+"對空精度參數",
+"Accuracy parameter against aircraft"
+],
+"accuracyGnd": [
+"对地精度参数",
+"對地精度參數",
+"Accuracy parameter against ground targets"
+],
+"errMeasureVel": [
+"测速误差",
+"測速誤差",
+"Speed measuring error"
+],
+"errMeasureVelFast": [
+"高速目标测速误差",
+"高速目標測速誤差",
+"Speed measuring error for fast targets"
+],
+"errTargetting": [
+"瞄准误差",
+"瞄準誤差",
+"Aiming error"
+],
+"errTargettingOn100kmph": [
+"目标每 100 公里/时的瞄准误差",
+"目標每 100 公里/時的瞄準誤差",
+"Aiming error per 100 km/h of target speed"
+],
+"ChainfireTime": [
+"连续射击时间",
+"連續射擊時間",
+"Duration of continuous fire"
+],
+"DelayAfterShoot": [
+"射击后延迟",
+"射擊後延遲",
+"Delay after firing"
+],
+"AttackMaxRadius": [
+"最大攻击距离",
+"最大攻擊距離",
+"Maximum attack distance"
+],
+"salvoAmount": [
+"齐射数量",
+"齊射數量",
+"Number of rounds per salvo"
+],
+"targetPriority": [
+"目标优先级",
+"目標優先級",
+"Target priority"
+],
+"targetPriorityDefault": [
+"默认目标优先级",
+"預設目標優先級",
+"Default target priority"
+],
+"targetPriorityMin": [
+"最低目标优先级",
+"最低目標優先級",
+"Lowest target priority"
+],
+"fireConeAngle": [
+"射击锥角",
+"射擊錐角",
+"Firing cone angle"
+],
+"defaultYaw": [
+"默认方位角",
+"預設方位角",
+"Default yaw"
+],
+"defaultPitch": [
+"默认俯仰角",
+"預設俯仰角",
+"Default pitch"
+],
+"Weapon.trigger": [
+"触发组",
+"觸發組",
+"Trigger group"
+],
+"Weapon.slot": [
+"挂点槽位",
+"掛點槽位",
+"Weapon slot"
+],
+"Weapon.preset": [
+"预设文件",
+"預設檔案",
+"Preset file"
+],
+"turret.head": [
+"方位转动节点",
+"方位轉動節點",
+"Traverse node"
+],
+"turret.gun": [
+"俯仰转动节点",
+"俯仰轉動節點",
+"Elevation node"
+],
+"turret.barrel": [
+"炮管节点",
+"炮管節點",
+"Barrel node"
+],
+"limits.yaw": [
+"方位角范围",
+"方位角範圍",
+"Yaw range"
+],
+"limits.pitch": [
+"俯仰角范围",
+"俯仰角範圍",
+"Pitch range"
+],
+"rangefinderMounted": [
+"装有测距仪",
+"裝有測距儀",
+"Has a rangefinder"
+],
+"isLaser": [
+"激光测距",
+"雷射測距",
+"Laser rangefinder"
+],
+"rangefinderDmPart": [
+"测距仪所在部件",
+"測距儀所在部件",
+"Part that carries the rangefinder"
+],
+"distanceError": [
+"测距误差",
+"測距誤差",
+"Rangefinding error"
+],
+"distanceThresholdMin": [
+"测距误差分段下限",
+"測距誤差分段下限",
+"Lower distance threshold of the rangefinding error"
+],
+"distanceThresholdMax": [
+"测距误差分段上限",
+"測距誤差分段上限",
+"Upper distance threshold of the rangefinding error"
+],
+"distanceErrorRealistic": [
+"历史模式测距误差",
+"歷史模式測距誤差",
+"Rangefinding error in realistic battles"
+],
+"distanceThresholdMinRealistic": [
+"历史模式测距误差分段下限",
+"歷史模式測距誤差分段下限",
+"Lower distance threshold of the error in realistic battles"
+],
+"distanceThresholdMaxRealistic": [
+"历史模式测距误差分段上限",
+"歷史模式測距誤差分段上限",
+"Upper distance threshold of the error in realistic battles"
+],
+"timeMeasurementRange": [
+"测距耗时范围",
+"測距耗時範圍",
+"Range of the rangefinding time"
+],
+"sensor": [
+"传感器",
+"感測器",
+"Sensor"
+],
+"animation": [
+"动画",
+"動畫",
+"Animation"
+],
+"invertEnableLogic": [
+"反转启用条件",
+"反轉啟用條件",
+"Inverts the condition for use"
+],
+"radarCanLockTargetFromTPV": [
+"雷达可在第三人称锁定目标",
+"雷達可在第三人稱鎖定目標",
+"Radar can lock targets in third person"
+],
+"wreckedPartId": [
+"残骸部件编号",
+"殘骸部件編號",
+"Number of the wreck part"
+],
+"gearSinkRangeLR": [
+"左右起落架下沉量",
+"左右起落架下沉量",
+"Compression of the left and right landing gear"
+],
+"gearSinkRangeC": [
+"中间起落架下沉量",
+"中間起落架下沉量",
+"Compression of the center landing gear"
+],
+"damagePartsToCollisionObjectsMapBlk": [
+"损伤部件与碰撞体对应表",
+"損傷部件與碰撞體對應表",
+"Table of damage parts and collision objects"
+],
+"damagePartsToHudPartsMapBlk": [
+"损伤部件与界面部件对应表",
+"損傷部件與介面部件對應表",
+"Table of damage parts and interface parts"
+],
+"damagePartsToCollisionPointsMapBlk": [
+"损伤部件与碰撞点对应表",
+"損傷部件與碰撞點對應表",
+"Table of damage parts and collision points"
+],
+"damagePartsExcludeFromHoleBlk": [
+"不产生弹孔的部件表",
+"不產生彈孔的部件表",
+"Table of parts without bullet holes"
+],
+"damagePartsDependencyMapBlk": [
+"损伤部件关联表",
+"損傷部件關聯表",
+"Table of dependent damage parts"
+],
+"segmentlength": [
+"分段长度",
+"分段長度",
+"Segment length"
+],
+"turbulence.maxPower": [
+"最大强度",
+"最大強度",
+"Maximum strength"
+],
+"initialRadius": [
+"初始半径",
+"初始半徑",
+"Initial radius"
+],
+"radiusSpeed": [
+"半径扩大速度",
+"半徑擴大速度",
+"Expansion speed of the radius"
+],
+"finCut": [
+"垂尾可断裂",
+"垂尾可斷裂",
+"Fin can break off"
+],
+"attach.pilot#": [
+"飞行员模型",
+"飛行員模型",
+"Pilot model"
+],
+"devices.bank": [
+"坡度表范围",
+"坡度表範圍",
+"Range of the bank indicator"
+],
+"devices.turn": [
+"转弯仪范围",
+"轉彎儀範圍",
+"Range of the turn indicator"
+],
+"altitude_koef": [
+"高度表换算系数",
+"高度表換算係數",
+"Conversion factor of the altimeter"
+],
+"devices.water_temperature": [
+"水温表范围",
+"水溫表範圍",
+"Range of the water temperature gauge"
+],
+"devices.flaps": [
+"襟翼指示范围",
+"襟翼指示範圍",
+"Range of the flap indicator"
+],
+"devices.gears": [
+"起落架指示范围",
+"起落架指示範圍",
+"Range of the landing gear indicator"
+],
+"headNode": [
+"头部节点",
+"頭部節點",
+"Head node"
+],
+"pelvisNode": [
+"骨盆节点",
+"骨盆節點",
+"Pelvis node"
+],
+"pelvisTargetNode": [
+"骨盆目标节点",
+"骨盆目標節點",
+"Target node of the pelvis"
+],
+"ikNode": [
+"肢体联动节点",
+"肢體聯動節點",
+"Limb linkage node"
+],
+"engineExtinguishFireSpeed": [
+"发动机灭火速度",
+"發動機滅火速度",
+"Speed of extinguishing an engine fire"
+],
+"engineExtinguishFireSpeedChance": [
+"发动机灭火概率",
+"發動機滅火機率",
+"Chance of extinguishing an engine fire"
+],
+"fireDamagePowerRel": [
+"火焰伤害比例",
+"火焰傷害比例",
+"Fire damage ratio"
+],
+"harmonizationSuffix": [
+"替换外观后缀",
+"替換外觀後綴",
+"Suffix of the replacement appearance"
+],
+"AileronPowerLoss": [
+"副翼效能损失",
+"副翼效能損失",
+"Loss of aileron effectiveness"
+],
+"RudderPowerLoss": [
+"方向舵效能损失",
+"方向舵效能損失",
+"Loss of rudder effectiveness"
+],
+"ElevatorPowerLoss": [
+"升降舵效能损失",
+"升降舵效能損失",
+"Loss of elevator effectiveness"
+],
+"GearActuatorSpeed": [
+"起落架收放速度",
+"起落架收放速度",
+"Landing gear extension speed"
+],
+"CockpitDoorSpeedOpen": [
+"座舱盖打开速度",
+"座艙蓋開啟速度",
+"Canopy opening speed"
+],
+"CockpitDoorSpeedClose": [
+"座舱盖关闭速度",
+"座艙蓋關閉速度",
+"Canopy closing speed"
+],
+"CockpitDoorBlockSpeed": [
+"座舱盖锁定速度",
+"座艙蓋鎖定速度",
+"Canopy locking speed"
+],
+"AirBrakeSpeed": [
+"减速板收放速度",
+"減速板收放速度",
+"Air brake extension speed"
+],
+"dvFlapsIn": [
+"襟翼收起速度",
+"襟翼收起速度",
+"Flap retraction speed"
+],
+"dvFlapsOut": [
+"襟翼放下速度",
+"襟翼放下速度",
+"Flap extension speed"
+],
+"InvertElevator": [
+"升降舵反向",
+"升降舵反向",
+"Inverted elevator"
+],
+"VSlats": [
+"缝翼动作速度",
+"缝翼動作速度",
+"Slat movement speed"
+],
+"ArcadeHelpersSensitivity": [
+"街机辅助灵敏度",
+"街機輔助靈敏度",
+"Sensitivity of the arcade assistance"
+],
+"hasAileronTrimGroundControl": [
+"副翼配平可地面调整",
+"副翼配平可地面調整",
+"Aileron trim adjustable on the ground"
+],
+"hasElevatorTrimGroundControl": [
+"升降舵配平可地面调整",
+"升降舵配平可地面調整",
+"Elevator trim adjustable on the ground"
+],
+"hasRudderTrimGroundControl": [
+"方向舵配平可地面调整",
+"方向舵配平可地面調整",
+"Rudder trim adjustable on the ground"
+],
+"hasLockGearControl": [
+"有起落架锁定操纵",
+"有起落架鎖定操縱",
+"Has a landing gear lock control"
+],
+"AfterCritParabAngle": [
+"临界迎角后抛物段角度",
+"臨界迎角後拋物段角度",
+"Angle of the parabolic section beyond the critical angle of attack"
+],
+"AfterCritDeclineCoeff": [
+"临界迎角后下降系数",
+"臨界迎角後下降係數",
+"Decline factor beyond the critical angle of attack"
+],
+"ClAfterCritHigh": [
+"失速后正升力系数",
+"失速後正升力係數",
+"Positive lift coefficient after the stall"
+],
+"ClAfterCritLow": [
+"失速后负升力系数",
+"失速後負升力係數",
+"Negative lift coefficient after the stall"
+],
+"MachFactor": [
+"马赫数影响方式",
+"馬赫數影響方式",
+"Kind of Mach number influence"
+],
+"MachCrit#": [
+"临界马赫数",
+"臨界馬赫數",
+"Critical Mach number"
+],
+"MachMax#": [
+"最大影响马赫数",
+"最大影響馬赫數",
+"Mach number of the greatest influence"
+],
+"MultMachMax#": [
+"最大马赫数处的倍率",
+"最大馬赫數處的倍率",
+"Multiplier at the maximum Mach number"
+],
+"MultLineCoeff#": [
+"线性变化系数",
+"線性變化係數",
+"Linear change factor"
+],
+"MultLimit#": [
+"倍率极限",
+"倍率極限",
+"Limit of the multiplier"
+],
+"DownwashType": [
+"下洗计算方式",
+"下洗計算方式",
+"Method of calculating downwash"
+],
+"DownwashCoeff": [
+"下洗系数",
+"下洗係數",
+"Downwash coefficient"
+],
+"ThrottleBoost": [
+"节气门增压系数",
+"節氣門增壓係數",
+"Throttle boost factor"
+],
+"AfterburnerBoost": [
+"加力增益系数",
+"加力增益係數",
+"Afterburner boost factor"
+],
+"AfterburnerBoostMul#": [
+"加力增益倍率",
+"加力增益倍率",
+"Afterburner boost multiplier"
+],
+"CarbueretorType": [
+"化油器类型",
+"化油器類型",
+"Carburetor type"
+],
+"IsAutonomous": [
+"可独立运转",
+"可獨立運轉",
+"Runs independently"
+],
+"MaxThrMult": [
+"最大油门倍率",
+"最大油門倍率",
+"Maximum throttle multiplier"
+],
+"MinThrMult": [
+"最小油门倍率",
+"最小油門倍率",
+"Minimum throttle multiplier"
+],
+"RPMAmplitude#": [
+"转速波动幅度",
+"轉速波動幅度",
+"Amplitude of engine speed fluctuations"
+],
+"ConsumptionOmegaMax": [
+"最大转速耗油系数",
+"最大轉速耗油係數",
+"Fuel consumption factor at maximum engine speed"
+],
+"TurbineTimeConstant": [
+"涡轮响应时间常数",
+"渦輪響應時間常數",
+"Time constant of the turbine response"
+],
+"ThrustMax#": [
+"最大推力",
+"最大推力",
+"Maximum thrust"
+],
+"UseTime": [
+"使用时间",
+"使用時間",
+"Time of use"
+],
+"FireExtinguisher.Power": [
+"灭火能力",
+"滅火能力",
+"Extinguishing power"
+],
+"Automatic": [
+"自动启用",
+"自動啟用",
+"Automatic use"
+],
+"IsControllable": [
+"可手动控制",
+"可手動控制",
+"Can be controlled by hand"
+],
+"NitroConsumption": [
+"氧化亚氮消耗量",
+"氧化亞氮消耗量",
+"Nitrous oxide consumption"
+],
+"hasMagnetoControl": [
+"可控制磁电机",
+"可控制磁電機",
+"Has magneto control"
+],
+"OilBoilingTemperature": [
+"滑油沸点",
+"滑油沸點",
+"Boiling point of the oil"
+],
+"OilThermostatInertia": [
+"滑油温控惯性",
+"滑油溫控慣性",
+"Inertia of the oil thermostat"
+],
+"OilThermostatSetPoint": [
+"滑油温控设定温度",
+"滑油溫控設定溫度",
+"Set temperature of the oil thermostat"
+],
+"OilRadiatorEffectPower": [
+"滑油散热器作用指数",
+"滑油散熱器作用指數",
+"Exponent of the oil radiator effect"
+],
+"OilMinRadiatorThermalConductionCoeff": [
+"滑油散热器最小导热系数",
+"滑油散熱器最小導熱係數",
+"Lowest thermal conductivity of the oil radiator"
+],
+"OilMinThermostatThermalConductionCoeff": [
+"滑油温控阀最小导热系数",
+"滑油溫控閥最小導熱係數",
+"Lowest thermal conductivity of the oil thermostat"
+],
+"WaterTemperatureInertia": [
+"水温惯性",
+"水溫慣性",
+"Water temperature inertia"
+],
+"OilTemperatureInertia": [
+"油温惯性",
+"油溫慣性",
+"Oil temperature inertia"
+],
+"HalfHealthWaterTemperatureToleranceDecrease": [
+"半损时水温耐受降低值",
+"半損時水溫耐受降低值",
+"Lower water temperature tolerance at half health"
+],
+"HalfHealthOilTemperatureToleranceDecrease": [
+"半损时油温耐受降低值",
+"半損時油溫耐受降低值",
+"Lower oil temperature tolerance at half health"
+],
+"RPM": [
+"转速",
+"轉速",
+"Engine speed"
+],
+"RPM#": [
+"转速",
+"轉速",
+"Engine speed"
+],
+"WaterTemperature": [
+"水温",
+"水溫",
+"Water temperature"
+],
+"ATA#": [
+"进气压力",
+"進氣壓力",
+"Manifold pressure"
+],
+"ExactAltitudes": [
+"使用精确高度",
+"使用精確高度",
+"Uses exact altitudes"
+],
+"Altitude#": [
+"增压器临界高度",
+"增壓器臨界高度",
+"Critical altitude of the supercharger"
+],
+"Compressor.Power#": [
+"临界高度功率",
+"臨界高度功率",
+"Power at critical altitude"
+],
+"AfterburnerManifoldPressure": [
+"加力进气压力",
+"加力進氣壓力",
+"Manifold pressure with afterburner"
+],
+"SpeedManifoldMultiplier": [
+"速度冲压系数",
+"速度衝壓係數",
+"Ram pressure factor"
+],
+"AllowAutoTurboCharger": [
+"涡轮增压自动控制",
+"渦輪增壓自動控制",
+"Automatic turbocharger control"
+],
+"TurboChargerRPMMin": [
+"涡轮增压器最低转速",
+"渦輪增壓器最低轉速",
+"Minimum turbocharger speed"
+],
+"TurboChargerRPMMax": [
+"涡轮增压器最高转速",
+"渦輪增壓器最高轉速",
+"Maximum turbocharger speed"
+],
+"TurboChargerRPMMaxAllowed": [
+"涡轮增压器允许最高转速",
+"渦輪增壓器允許最高轉速",
+"Highest permitted turbocharger speed"
+],
+"TurboChargerTimeConst": [
+"涡轮增压器时间常数",
+"渦輪增壓器時間常數",
+"Time constant of the turbocharger"
+],
+"AltitudeConstRPM#": [
+"恒定转速临界高度",
+"恆定轉速臨界高度",
+"Critical altitude at constant engine speed"
+],
+"PowerConstRPM#": [
+"恒定转速功率",
+"恆定轉速功率",
+"Power at constant engine speed"
+],
+"PowerConstRPMCurvature#": [
+"恒定转速功率曲线曲率",
+"恆定轉速功率曲線曲率",
+"Curvature of the power curve at constant engine speed"
+],
+"Ceiling#": [
+"增压升限",
+"增壓升限",
+"Supercharger ceiling"
+],
+"PowerAtCeiling#": [
+"升限处功率",
+"升限處功率",
+"Power at the ceiling"
+],
+"Position": [
+"位置",
+"位置",
+"Position"
+],
+"Direction": [
+"方向",
+"方向",
+"Direction"
+],
+"FuelSystemNum": [
+"所用燃油系统编号",
+"所用燃油系統編號",
+"Number of the fuel system used"
+],
+"FuelAccumulatorCapacity#": [
+"蓄油器容量",
+"蓄油器容量",
+"Capacity of the fuel accumulator"
+],
+"MaxNitro": [
+"最大氧化亚氮携带量",
+"最大氧化亞氮攜帶量",
+"Maximum nitrous oxide load"
+],
+"SeparateFuelTanks": [
+"分开计算各油箱",
+"分開計算各油箱",
+"Counts each fuel tank separately"
+],
+"SinkFactor": [
+"下沉系数",
+"下沉係數",
+"Sink factor"
+],
+"WaterFriction": [
+"水面摩擦",
+"水面摩擦",
+"Water friction"
+],
+"UseCenterOfGravity": [
+"按重心计算",
+"按重心計算",
+"Calculates from the center of gravity"
+],
+"HasWheels": [
+"有机轮",
+"有機輪",
+"Has wheels"
+],
+"Gear.Height": [
+"起落架高度",
+"起落架高度",
+"Landing gear height"
+],
+"Gear.Pitch": [
+"停放俯仰角",
+"停放俯仰角",
+"Pitch when parked"
+],
+"FullBrakeSlidingFrictionMult": [
+"全刹车滑动摩擦倍率",
+"全煞車滑動摩擦倍率",
+"Sliding friction multiplier at full brake"
+],
+"BayDoorSpeed": [
+"弹舱门开合速度",
+"彈艙門開合速度",
+"Bay door speed"
+],
+"IgnoreErrors": [
+"忽略错误",
+"忽略錯誤",
+"Ignores errors"
+],
+"dvAileronTrim": [
+"副翼配平调整速度",
+"副翼配平調整速度",
+"Aileron trim speed"
+],
+"dvElevatorTrim": [
+"升降舵配平调整速度",
+"升降舵配平調整速度",
+"Elevator trim speed"
+],
+"dvRudderTrim": [
+"方向舵配平调整速度",
+"方向舵配平調整速度",
+"Rudder trim speed"
+],
+"canTakeoffWithoutFlaps": [
+"可不用襟翼起飞",
+"可不用襟翼起飛",
+"Can take off without flaps"
+],
+"CombinedCl": [
+"合并计算升力系数",
+"合併計算升力係數",
+"Calculates lift coefficients together"
+],
+"timeToFire": [
+"起火时间",
+"起火時間",
+"Time to catch fire"
+],
+"timeToSmoke": [
+"冒烟时间",
+"冒煙時間",
+"Time to smoke"
+],
+"tailStartOffset": [
+"尾流起点偏移",
+"尾流起點偏移",
+"Start offset of the wake"
+],
+"mulReaction": [
+"水动力反作用倍率",
+"水動力反作用倍率",
+"Multiplier of the hydrodynamic reaction"
+],
+"bodyArea": [
+"舰体面积",
+"艦體面積",
+"Hull area"
+],
+"sideSplashSpeedMult": [
+"侧面水花速度倍率",
+"側面水花速度倍率",
+"Speed multiplier of the side splash"
+],
+"sideSplashUpDirMult": [
+"侧面水花上扬倍率",
+"側面水花上揚倍率",
+"Upward multiplier of the side splash"
+],
+"sideSplashSpawnRate": [
+"侧面水花生成速率",
+"側面水花生成速率",
+"Spawn rate of the side splash"
+],
+"sideSplashNormalMult": [
+"侧面水花法向倍率",
+"側面水花法向倍率",
+"Normal multiplier of the side splash"
+],
+"bowSplashSpeedMult": [
+"舰首水花速度倍率",
+"艦首水花速度倍率",
+"Speed multiplier of the bow splash"
+],
+"bowSplashUpDirMult": [
+"舰首水花上扬倍率",
+"艦首水花上揚倍率",
+"Upward multiplier of the bow splash"
+],
+"bowSplashSpawnRate": [
+"舰首水花生成速率",
+"艦首水花生成速率",
+"Spawn rate of the bow splash"
+],
+"bowSplashNormalMult": [
+"舰首水花法向倍率",
+"艦首水花法向倍率",
+"Normal multiplier of the bow splash"
+],
+"sizeToRepair": [
+"破口尺寸与修复参数",
+"破口尺寸與修復參數",
+"Breach size and repair parameters"
+],
+"waterMassVel": [
+"进水速度参数",
+"進水速度參數",
+"Flooding speed parameter"
+],
+"waterMassMult": [
+"进水量倍率",
+"進水量倍率",
+"Flooding multiplier"
+],
+"additionalWaterDeathThreshold": [
+"沉没进水量阈值",
+"沉沒進水量閾值",
+"Flooding threshold for sinking"
+],
+"additionalWaterShouldDiePercent": [
+"沉没进水比例",
+"沉沒進水比例",
+"Flooding share for sinking"
+],
+"criticalHeelingAnglePercent": [
+"临界横倾角比例",
+"臨界橫傾角比例",
+"Critical heel angle share"
+],
+"maxCriticalHeelingTime": [
+"临界横倾最长时间",
+"臨界橫傾最長時間",
+"Maximum time at critical heel"
+],
+"criticalTrimmingAnglePercent": [
+"临界纵倾角比例",
+"臨界縱傾角比例",
+"Critical trim angle share"
+],
+"maxCriticalTrimmingTime": [
+"临界纵倾最长时间",
+"臨界縱傾最長時間",
+"Maximum time at critical trim"
+],
+"fHitCritical": [
+"记为致命命中",
+"記為致命命中",
+"Counts as a critical hit"
+],
+"tankRearmOnCaptureZone": [
+"可在占领区补给",
+"可在佔領區補給",
+"Can rearm on a capture zone"
+],
+"explosionSmoke": [
+"爆炸烟雾",
+"爆炸煙霧",
+"Explosion smoke"
+],
+"ballisticsTable": [
+"弹道表",
+"彈道表",
+"Ballistics table"
+],
+"useUnderwaterExplosionTables": [
+"使用水下爆炸数据表",
+"使用水下爆炸資料表",
+"Uses the underwater explosion tables"
+],
+"cumulativeDamage": [
+"聚能射流毁伤参数",
+"聚能射流毀傷參數",
+"Damage parameter of the shaped-charge jet"
+],
+"CyMachMult": [
+"升力系数马赫修正",
+"升力係數馬赫修正",
+"Mach correction of the lift coefficient"
+],
+"CyMachMult#": [
+"升力系数马赫修正点",
+"升力係數馬赫修正點",
+"Point of the Mach correction of the lift coefficient"
+],
+"ThrustByMachThrottle2D#": [
+"不同马赫数与油门的推力",
+"不同馬赫數與油門的推力",
+"Thrust by Mach number and throttle"
+],
+"MaxThrottleByAirflow#": [
+"进气量对应的最大油门",
+"進氣量對應的最大油門",
+"Maximum throttle by airflow"
+],
+"timeToHitToAltitude#": [
+"剩余命中时间对应高度",
+"剩餘命中時間對應高度",
+"Altitude by remaining time to hit"
+],
+"timeToHitToGain#": [
+"剩余命中时间对应增益",
+"剩餘命中時間對應增益",
+"Gain by remaining time to hit"
+],
+"timeToGain#": [
+"时间对应增益",
+"時間對應增益",
+"Gain by time"
+],
+"timeTableCorrection": [
+"时间表修正",
+"時間表修正",
+"Correction of the time table"
+],
+"testProperties": [
+"测试参数",
+"測試參數",
+"Test parameters"
+],
+"groundVehiclesAsTarget": [
+"可锁定地面载具",
+"可鎖定地面載具",
+"Can lock ground vehicles"
+],
+"aircraftAsTarget": [
+"可锁定飞机",
+"可鎖定飛機",
+"Can lock aircraft"
+],
+"groundClutter": [
+"受地面杂波影响",
+"受地面雜波影響",
+"Affected by ground clutter"
+],
+"massLost": [
+"燃烧消耗质量（千克）",
+"燃燒消耗質量（千克）",
+"Mass burnt (kg)"
+],
+"tracePattern": [
+"命中采样图案",
+"命中取樣圖案",
+"Hit sampling pattern"
+],
+"tracePattern.caliber": [
+"采样口径参数",
+"取樣口徑參數",
+"Sampling caliber parameter"
+],
+"rollStabilization": [
+"滚转稳定",
+"滾轉穩定",
+"Roll stabilization"
+],
+"rollStabilizationDelay": [
+"滚转稳定延迟（秒）",
+"滾轉穩定延遲（秒）",
+"Delay of the roll stabilization (s)"
+],
+"propulsion#": [
+"推进阶段",
+"推進階段",
+"Propulsion stage"
+],
+"disableTOFInHud": [
+"平视显示器不显示飞行时间",
+"抬頭顯示器不顯示飛行時間",
+"No time of flight on the HUD"
+],
+"indicateOnHud": [
+"在平视显示器上提示",
+"在抬頭顯示器上提示",
+"Indicated on the HUD"
+],
+"dropSpeedRange": [
+"投放速度范围",
+"投放速度範圍",
+"Range of drop speeds"
+],
+"dropHeightRange": [
+"投放高度范围",
+"投放高度範圍",
+"Range of drop heights"
+],
+"dropAngleRange": [
+"投放角度范围",
+"投放角度範圍",
+"Range of drop angles"
+],
+"lockTimeOut": [
+"丢锁超时（秒）",
+"丟鎖超時（秒）",
+"Timeout after losing the lock (s)"
+],
+"timeGainControl": [
+"时间增益控制",
+"時間增益控制",
+"Time gain control"
+],
+"operatedDist": [
+"可操控距离（米）",
+"可操控距離（米）",
+"Distance over which it can be controlled (m)"
+],
+"operated": [
+"可操控",
+"可操控",
+"Can be controlled"
+],
+"targetRadiusMin": [
+"目标最小半径",
+"目標最小半徑",
+"Minimum target radius"
+],
+"distToLive": [
+"最大航程（米）",
+"最大航程（米）",
+"Maximum running distance (m)"
+],
+"maxSpeedInWater": [
+"水中最大航速",
+"水中最大航速",
+"Maximum speed in water"
+],
+"diveDepth": [
+"航行深度（米）",
+"航行深度（米）",
+"Running depth (m)"
+],
+"startPropulsionDelay": [
+"推进启动延迟（秒）",
+"推進啟動延遲（秒）",
+"Delay before propulsion starts (s)"
+],
+"detonationRadius": [
+"引爆半径（米）",
+"引爆半徑（米）",
+"Detonation radius (m)"
+],
+"detonationDepth": [
+"引爆深度（米）",
+"引爆深度（米）",
+"Detonation depth (m)"
+],
+"autoaimEnabled": [
+"启用自动瞄准",
+"啟用自動瞄準",
+"Automatic aiming enabled"
+],
+"autoAiming": [
+"自动瞄准",
+"自動瞄準",
+"Automatic aiming"
+],
+"autoAimingMaxAngle": [
+"自动瞄准最大角度",
+"自動瞄準最大角度",
+"Maximum angle of automatic aiming"
+],
+"autoLeveling": [
+"自动调平",
+"自動調平",
+"Automatic leveling"
+],
+"propellerEffect": [
+"螺旋桨特效",
+"螺旋槳特效",
+"Propeller effect"
+],
+"altDiff": [
+"高度差",
+"高度差",
+"Altitude difference"
+],
+"prop": [
+"比例系数",
+"比例係數",
+"Proportional gain"
+],
+"intg": [
+"积分系数",
+"積分係數",
+"Integral gain"
+],
+"intgLim": [
+"积分限幅",
+"積分限幅",
+"Integral limit"
+],
+"diff": [
+"微分系数",
+"微分係數",
+"Derivative gain"
+],
+"semiActive": [
+"半主动雷达",
+"半主動雷達",
+"Semi-active radar"
+],
+"radarSeeker.active": [
+"主动雷达",
+"主動雷達",
+"Active radar"
+],
+"useTargetId": [
+"使用目标识别编号",
+"使用目標識別編號",
+"Uses the target identification number"
+],
+"altitudeHoldEnabled": [
+"启用定高飞行",
+"啟用定高飛行",
+"Altitude hold enabled"
+],
+"altitudeDiffToClimb": [
+"高度差对应爬升量",
+"高度差對應爬升量",
+"Climb by altitude difference"
+],
+"climbDiffToAccelMult": [
+"爬升偏差转加速度系数",
+"爬升偏差轉加速度係數",
+"Climb deviation to acceleration factor"
+],
+"altitudeHoldAngleLimith": [
+"定高飞行角度限制",
+"定高飛行角度限制",
+"Angle limit in altitude hold"
+],
+"altitudeHoldTargetElevation": [
+"定高飞行目标俯仰角",
+"定高飛行目標俯仰角",
+"Target elevation in altitude hold"
+],
+"altitudeHoldTargetOmegaMax": [
+"定高飞行最大角速度",
+"定高飛行最大角速度",
+"Maximum angular rate in altitude hold"
+],
+"courseErrorAngleToAccelMult": [
+"航向误差转加速度系数",
+"航向誤差轉加速度係數",
+"Course error to acceleration factor"
+],
+"courseErrorFinalAngleCorrection": [
+"末段航向误差修正",
+"末段航向誤差修正",
+"Course error correction in the final phase"
+],
+"acquisitionTime": [
+"捕获时间（秒）",
+"捕獲時間（秒）",
+"Acquisition time (s)"
+],
+"mass_lbs": [
+"质量（磅）",
+"質量（磅）",
+"Mass (lb)"
+],
+"splash": [
+"溅射伤害",
+"濺射傷害",
+"Splash damage"
+],
+"innerRadius": [
+"内圈半径（米）",
+"內圈半徑（米）",
+"Inner radius (m)"
+],
+"outerRadius": [
+"外圈半径（米）",
+"外圈半徑（米）",
+"Outer radius (m)"
+],
+"brakeTime": [
+"减速时间段（秒）",
+"減速時間段（秒）",
+"Braking period (s)"
+],
+"brakeCxK": [
+"减速阻力系数",
+"減速阻力係數",
+"Drag factor while braking"
+],
+"brakeArm": [
+"减速力臂",
+"減速力臂",
+"Lever arm while braking"
+],
+"destructionFireFx": [
+"摧毁起火特效",
+"摧毀起火特效",
+"Fire effect when destroyed"
+],
+"destructionExplosionFx": [
+"摧毁爆炸特效",
+"摧毀爆炸特效",
+"Explosion effect when destroyed"
+],
+"rangeSurface": [
+"对地面目标作用距离（米）",
+"對地面目標作用距離（米）",
+"Range against surface targets (m)"
+],
+"opticSightFov": [
+"光学瞄具视场角",
+"光學瞄具視場角",
+"Field of view of the optical sight"
+],
+"bombType": [
+"炸弹类型",
+"炸彈類型",
+"Bomb type"
+],
+"launchAngleMax": [
+"最大发射角",
+"最大發射角",
+"Maximum launch angle"
+],
+"useTrippleClickLockInTpv": [
+"第三人称三击锁定",
+"第三人稱三擊鎖定",
+"Triple-click lock in third person"
+],
+"applyExtraDifficultyParameters": [
+"应用额外难度参数",
+"應用額外難度參數",
+"Applies additional difficulty parameters"
+],
+"boundaryTrack": [
+"边缘跟踪",
+"邊緣追蹤",
+"Edge tracking"
+],
+"penetrationBySpeed": [
+"按速度计算穿甲",
+"按速度計算穿甲",
+"Penetration calculated by speed"
+],
+"gunnerFilterMaxDistMult": [
+"炮手筛选最大距离倍率",
+"炮手篩選最大距離倍率",
+"Distance multiplier for the gunner's target filter"
+],
+"gunnerOpticsName": [
+"炮手瞄具样式",
+"炮手瞄具樣式",
+"Gunner's sight style"
+],
+"dopplerSpeedGateSearchRange": [
+"多普勒速度门搜索范围",
+"多普勒速度門搜尋範圍",
+"Search range of the Doppler speed gate"
+],
+"rateLimit": [
+"变化率限制",
+"變化率限制",
+"Rate limit"
+],
+"limitTimeOut": [
+"限制超时",
+"限制超時",
+"Limit timeout"
+],
+"CyK": [
+"升力系数参数",
+"升力係數參數",
+"Lift coefficient parameter"
+],
+"CyMaxAoA": [
+"最大升力迎角",
+"最大升力迎角",
+"Angle of attack of maximum lift"
+],
+"canChangeFuseMode": [
+"可切换引信模式",
+"可切換引信模式",
+"Fuze mode can be changed"
+],
+"hasUnitsOnlyMode": [
+"有仅对单位触发模式",
+"有僅對單位觸發模式",
+"Has a mode that reacts only to units"
+],
+"lifeTime": [
+"存活时间（秒）",
+"存活時間（秒）",
+"Time to live (s)"
+],
+"mandatoryDesignationSources": [
+"必须有外部指示",
+"必須有外部指示",
+"Needs external designation"
+],
+"signature": [
+"自身特征",
+"自身特徵",
+"Signature"
+],
+"rocketEngineBand": [
+"发动机红外波段",
+"發動機紅外波段",
+"Infrared band of the motor"
+],
+"groundFxScale": [
+"地面特效缩放",
+"地面特效縮放",
+"Scale of the ground effect"
+],
+"wireGuidanceEffects": [
+"导线特效",
+"導線特效",
+"Wire effects"
+],
+"wireColor": [
+"导线颜色",
+"導線顏色",
+"Wire color"
+],
+"rocketOffset": [
+"导弹端偏移",
+"導彈端偏移",
+"Offset at the missile"
+],
+"permanentlyActivated": [
+"始终启用",
+"始終啟用",
+"Always active"
+],
+"guaranteedRange": [
+"保证射程（米）",
+"保證射程（米）",
+"Guaranteed range (m)"
+],
+"traceColor": [
+"曳光颜色",
+"曳光顏色",
+"Tracer color"
+],
+"arcadeProp": [
+"街机参数",
+"街機參數",
+"Arcade parameters"
+],
+"designationError": [
+"指示误差",
+"指示誤差",
+"Designation error"
+],
+"penetratorModelName": [
+"弹芯模型",
+"彈芯模型",
+"Penetrator model"
+],
+"allowOffsetAim": [
+"允许偏移瞄准",
+"允許偏移瞄準",
+"Offset aiming allowed"
+],
+"explosionOffset": [
+"爆炸点偏移",
+"爆炸點偏移",
+"Offset of the explosion point"
+],
+"maxLateralAcceleration": [
+"最大横向加速度",
+"最大橫向加速度",
+"Maximum lateral acceleration"
+],
+"maxAxisValues": [
+"最大操纵轴数值",
+"最大操縱軸數值",
+"Maximum control axis values"
+],
+"fpvModeSettings": [
+"弹体视角设置",
+"彈體視角設定",
+"Settings of the missile camera"
+],
+"hasNightVision": [
+"有夜视",
+"有夜視",
+"Has night vision"
+],
+"hasFPVMode": [
+"有弹体视角",
+"有彈體視角",
+"Has a missile camera"
+],
+"horLimit": [
+"水平角范围",
+"水平角範圍",
+"Horizontal angle limits"
+],
+"verLimit": [
+"垂直角范围",
+"垂直角範圍",
+"Vertical angle limits"
+],
+"zoomMinMax": [
+"最小与最大倍率",
+"最小與最大倍率",
+"Minimum and maximum zoom"
+],
+"fireDamage": [
+"火焰伤害",
+"火焰傷害",
+"Fire damage"
+],
+"fireDamage.velocityMult": [
+"速度倍率",
+"速度倍率",
+"Speed multiplier"
+],
+"maxFlightTime": [
+"最长飞行时间",
+"最長飛行時間",
+"Maximum flight time"
+],
+"maxFlightDistance": [
+"最大飞行距离",
+"最大飛行距離",
+"Maximum flight distance"
+],
+"maxRise": [
+"最大上升高度",
+"最大上升高度",
+"Maximum climb"
+],
+"fxType": [
+"特效类型",
+"特效類型",
+"Effect type"
+],
+"burnFxType": [
+"燃烧特效类型",
+"燃燒特效類型",
+"Type of burning effect"
+],
+"burnFxSize": [
+"燃烧特效尺寸",
+"燃燒特效尺寸",
+"Size of the burning effect"
+],
+"scorchMarginSize": [
+"灼痕边缘尺寸",
+"灼痕邊緣尺寸",
+"Margin of the scorch mark"
+],
+"scorchStrength": [
+"灼痕强度",
+"灼痕強度",
+"Strength of the scorch mark"
+],
+"scorchDuration": [
+"灼痕持续时间",
+"灼痕持續時間",
+"Duration of the scorch mark"
+],
+"emitterCount": [
+"发射点数量",
+"發射點數量",
+"Number of emitters"
+],
+"emitterDispersion": [
+"发射点散布",
+"發射點散佈",
+"Spread of the emitters"
+],
+"aimSensitivity": [
+"瞄准灵敏度",
+"瞄準靈敏度",
+"Aiming sensitivity"
+],
+"useDelayExplosion": [
+"延迟爆炸",
+"延遲爆炸",
+"Delayed explosion"
+],
+"startTimeMin": [
+"最早启动时间",
+"最早啟動時間",
+"Earliest start time"
+],
+"Weapon.emitter": [
+"弹丸发射点",
+"彈丸發射點",
+"Projectile emitter"
+],
+"arcadePowerMult": [
+"街机模式功率倍率",
+"街機模式功率倍率",
+"Power multiplier in arcade battles"
+],
+"weapon_presets.preset": [
+"武器预设列表",
+"武器預設清單",
+"List of weapon presets"
+],
+"ikGunner": [
+"乘员人物模型设置",
+"乘員人物模型設定",
+"Settings of the crew figures"
+],
+"ikPilot": [
+"飞行员人物模型设置",
+"飛行員人物模型設定",
+"Settings of the pilot figure"
+],
+"ikPilotMaxUpdateDistance": [
+"飞行员动作最大更新距离（米）",
+"飛行員動作最大更新距離（公尺）",
+"Maximum distance for pilot movements (m)"
+],
+"ikPilotMaxRenderDistance": [
+"飞行员模型最大显示距离（米）",
+"飛行員模型最大顯示距離（公尺）",
+"Maximum distance at which the pilot is shown (m)"
+],
+"AllowStrongControlsRestrictions": [
+"允许大幅限制操纵",
+"允許大幅限制操縱",
+"Strong restriction of the controls allowed"
+],
+"CockpitOpenedDoorBreakSpeed": [
+"座舱盖打开时的损坏速度",
+"座艙蓋打開時的損壞速度",
+"Speed at which an open canopy breaks off"
+],
+"ArcadeMaxRollCoeff": [
+"街机模式最大滚转系数",
+"街機模式最大滾轉係數",
+"Maximum roll factor in arcade battles"
+],
+"ArcadeYawModificators": [
+"街机模式偏航修正",
+"街機模式偏航修正",
+"Yaw modifiers in arcade battles"
+],
+"ArcadePitchModificators": [
+"街机模式俯仰修正",
+"街機模式俯仰修正",
+"Pitch modifiers in arcade battles"
+],
+"ArcadeRollCorrectionMultiplier": [
+"街机模式滚转修正倍率",
+"街機模式滾轉修正倍率",
+"Roll correction multiplier in arcade battles"
+],
+"AllowModsToChangeLongidutialBalance": [
+"允许改装件改变纵向配平",
+"允許改裝件改變縱向配平",
+"Modifications may change the longitudinal balance"
+],
+"BombLauncherSpeed": [
+"投弹装置动作速度",
+"投彈裝置動作速度",
+"Speed of the bomb release mechanism"
+],
+"RollLeveling": [
+"自动改平滚转",
+"自動改平滾轉",
+"Automatic roll leveling"
+],
+"ElevatorMaxDv": [
+"升降舵最大偏转速度",
+"升降舵最大偏轉速度",
+"Maximum deflection speed of the elevator"
+],
+"AileronMaxDv": [
+"副翼最大偏转速度",
+"副翼最大偏轉速度",
+"Maximum deflection speed of the ailerons"
+],
+"RudderMaxDv": [
+"方向舵最大偏转速度",
+"方向舵最大偏轉速度",
+"Maximum deflection speed of the rudder"
+],
+"maxChuteSpeed": [
+"减速伞最大使用速度",
+"減速傘最大使用速度",
+"Maximum speed for the drag chute"
+],
+"minChuteSpeed": [
+"减速伞最小使用速度",
+"減速傘最小使用速度",
+"Minimum speed for the drag chute"
+],
+"chuteRipSpeed": [
+"减速伞撕裂速度",
+"減速傘撕裂速度",
+"Speed at which the drag chute tears off"
+],
+"VneControl": [
+"操纵极限速度",
+"操縱極限速度",
+"Speed limit for the controls"
+],
+"VneCockpitDoor": [
+"座舱盖极限速度",
+"座艙蓋極限速度",
+"Speed limit for the canopy"
+],
+"FlapsToSlats": [
+"襟翼与缝翼联动",
+"襟翼與縫翼連動",
+"Coupling of flaps and slats"
+],
+"WingWaveMassRel": [
+"机翼振动质量比",
+"機翼振動質量比",
+"Mass ratio of the wing oscillation"
+],
+"WingSpringDampJointMult": [
+"机翼弹性与阻尼倍率",
+"機翼彈性與阻尼倍率",
+"Spring and damping multipliers of the wing"
+],
+"SweepWingActuatorSpeed": [
+"变后掠翼动作速度",
+"變後掠翼動作速度",
+"Speed of the variable-sweep wing"
+],
+"WingActuatorSpeed": [
+"机翼动作速度",
+"機翼動作速度",
+"Speed of the wing drive"
+],
+"FlapsAngle": [
+"襟翼角度",
+"襟翼角度",
+"Flap angle"
+],
+"SlatsRelAoa": [
+"缝翼展开的相对迎角",
+"縫翼展開的相對迎角",
+"Relative angle of attack for the slats"
+],
+"useBotForAi": [
+"AI 使用机器人程序操控",
+"AI 使用機器人程式操控",
+"AI is controlled by a bot"
+],
+"shipCover.cover": [
+"舰体遮蔽部件",
+"艦體遮蔽部件",
+"Covering parts of the hull"
+],
+"shipSinkingFx.emit": [
+"沉没特效发射点",
+"沉沒特效發射點",
+"Emitters of the sinking effect"
+],
+"advancedInstructor": [
+"使用高级飞行教官",
+"使用高級飛行教官",
+"Uses the advanced instructor"
+],
+"disableExhaustFxIfContrailIsActive": [
+"有尾迹时关闭排气特效",
+"有尾跡時關閉排氣特效",
+"No exhaust effect while there is a contrail"
+],
+"standardExhaustFxType": [
+"常规排气特效类型",
+"常規排氣特效類型",
+"Type of the normal exhaust effect"
+],
+"afterburnerExhaustFxType": [
+"加力排气特效类型",
+"加力排氣特效類型",
+"Type of the afterburner exhaust effect"
+],
+"startExhaustFxType": [
+"启动排气特效类型",
+"啟動排氣特效類型",
+"Type of the exhaust effect at engine start"
+],
+"SpawnSpeed": [
+"空中出生速度",
+"空中出生速度",
+"Speed at an air spawn"
+],
+"flapsLimByMach": [
+"按马赫数限制襟翼",
+"按馬赫數限制襟翼",
+"Flap limit by Mach number"
+],
+"flapsLimByIas": [
+"按表速限制襟翼",
+"按錶速限制襟翼",
+"Flap limit by indicated airspeed"
+],
+"damagePartsToAvionicsPartsMap.avionics": [
+"损伤部件与航电设备对应表",
+"損傷部件與航電設備對應表",
+"Table of damage parts and avionics"
+],
+"damagePartsDependencyMap.dp": [
+"损伤部件关联表",
+"損傷部件關聯表",
+"Table of dependent damage parts"
+],
+"deadCoverCountToDelayedSinking": [
+"触发延迟沉没的毁坏遮蔽部件数",
+"觸發延遲沉沒的毀壞遮蔽部件數",
+"Destroyed covering parts that start a delayed sinking"
+],
+"delayedSinkingBreachesFreq": [
+"延迟沉没时破口出现频率",
+"延遲沉沒時破口出現頻率",
+"Breach frequency during a delayed sinking"
+],
+"delayedSinkingBreachesSize": [
+"延迟沉没时破口尺寸",
+"延遲沉沒時破口尺寸",
+"Breach size during a delayed sinking"
+],
+"propSplashEffects": [
+"螺旋桨水花特效",
+"螺旋槳水花特效",
+"Splash effects of the propeller"
+],
+"autopilotImpl": [
+"自动驾驶方式",
+"自動駕駛方式",
+"Kind of autopilot"
+],
+"enableAutopilot": [
+"启用自动驾驶",
+"啟用自動駕駛",
+"Autopilot enabled"
+],
+"fullAutopilotIndSpeedTransition": [
+"完全自动驾驶的表速切换范围",
+"完全自動駕駛的錶速切換範圍",
+"Indicated airspeed range where the full autopilot switches"
+],
+"fullAutopilotVtolTransition": [
+"完全自动驾驶的垂直起降切换范围",
+"完全自動駕駛的垂直起降切換範圍",
+"VTOL range where the full autopilot switches"
+],
+"fullAutopilotManeuverabilityModeTransition": [
+"完全自动驾驶的机动模式切换范围",
+"完全自動駕駛的機動模式切換範圍",
+"Range where the full autopilot changes its maneuver mode"
+],
+"boilerOverpressureStartFx": [
+"锅炉超压特效",
+"鍋爐超壓特效",
+"Boiler overpressure effect"
+],
+"advancedMouseAim": [
+"高级鼠标瞄准",
+"進階滑鼠瞄準",
+"Advanced mouse aim"
+],
+"MouseAim.PreciseRotStopDetection": [
+"鼠标瞄准时精确判断转动停止",
+"滑鼠瞄準時精確判斷轉動停止",
+"Precise detection of the end of a turn with mouse aim"
+],
+"viewDistKInSight": [
+"瞄准镜内可视距离倍率",
+"瞄準鏡內可視距離倍率",
+"View distance multiplier in the sight"
+],
+"haveAnchor": [
+"有船锚",
+"有船錨",
+"Has an anchor"
+],
+"anchorPos": [
+"船锚位置",
+"船錨位置",
+"Position of the anchor"
+],
+"tpsCameraOffset": [
+"第三人称镜头偏移",
+"第三人稱鏡頭偏移",
+"Offset of the third-person camera"
+],
+"tpsCameraTargetOffsetAtZoom": [
+"放大时第三人称镜头目标偏移",
+"放大時第三人稱鏡頭目標偏移",
+"Target offset of the third-person camera when zoomed"
+],
+"hasAimingPointsMemory": [
+"可记忆瞄准点",
+"可記憶瞄準點",
+"Can store aiming points"
+],
+"hasPointOfInterestMemory": [
+"可记忆关注点",
+"可記憶關注點",
+"Can store points of interest"
+],
+"havePointOfInterestDesignator": [
+"可指定关注点",
+"可指定關注點",
+"Can designate a point of interest"
+],
+"RudderSens": [
+"方向舵灵敏度",
+"方向舵靈敏度",
+"Rudder sensitivity"
+],
+"ElevatorSens": [
+"升降舵灵敏度",
+"升降舵靈敏度",
+"Elevator sensitivity"
+],
+"AileronSens": [
+"副翼灵敏度",
+"副翼靈敏度",
+"Aileron sensitivity"
+],
+"RudderSensMultipler#": [
+"方向舵灵敏度倍率",
+"方向舵靈敏度倍率",
+"Rudder sensitivity multiplier"
+],
+"ElevatorSensMultipler#": [
+"升降舵灵敏度倍率",
+"升降舵靈敏度倍率",
+"Elevator sensitivity multiplier"
+],
+"AileronSensMultipler#": [
+"副翼灵敏度倍率",
+"副翼靈敏度倍率",
+"Aileron sensitivity multiplier"
+],
+"ArcadeRudderSensMultiplier": [
+"街机模式方向舵灵敏度倍率",
+"街機模式方向舵靈敏度倍率",
+"Rudder sensitivity multiplier in arcade battles"
+],
+"ArcadeElevatorSensMultiplier": [
+"街机模式升降舵灵敏度倍率",
+"街機模式升降舵靈敏度倍率",
+"Elevator sensitivity multiplier in arcade battles"
+],
+"ArcadeAileronSensMultiplier": [
+"街机模式副翼灵敏度倍率",
+"街機模式副翼靈敏度倍率",
+"Aileron sensitivity multiplier in arcade battles"
+],
+"AileronAngles": [
+"副翼偏转角范围",
+"副翼偏轉角範圍",
+"Deflection angles of the ailerons"
+],
+"ElevatorAngles": [
+"升降舵偏转角范围",
+"升降舵偏轉角範圍",
+"Deflection angles of the elevator"
+],
+"RudderAngles": [
+"方向舵偏转角范围",
+"方向舵偏轉角範圍",
+"Deflection angles of the rudder"
+],
+"Elevon": [
+"有升降副翼",
+"有升降副翼",
+"Has elevons"
+],
+"ElevonPitchAngleSens": [
+"升降副翼俯仰灵敏度",
+"升降副翼俯仰靈敏度",
+"Pitch sensitivity of the elevons"
+],
+"ElevonPitchAngleMultiplier": [
+"升降副翼俯仰角倍率",
+"升降副翼俯仰角倍率",
+"Pitch angle multiplier of the elevons"
+],
+"RudderInterceptor": [
+"有方向舵扰流片",
+"有方向舵擾流片",
+"Has a rudder spoiler"
+],
+"InterceptorType": [
+"扰流片类型",
+"擾流片類型",
+"Type of spoiler"
+],
+"wingVapors.wingVapor": [
+"机翼水汽特效",
+"機翼水氣特效",
+"Vapor effect at the wings"
+],
+"lerxVapors.lerxVapor": [
+"边条翼水汽特效",
+"邊條翼水氣特效",
+"Vapor effect at the leading-edge extensions"
+],
+"supportsCombinedPriSecTriggers": [
+"支持主副武器同时射击",
+"支援主副武器同時射擊",
+"Primary and secondary weapons can fire together"
+],
+"StabWidth": [
+"平尾翼展",
+"平尾翼展",
+"Span of the horizontal stabilizer"
+],
+"FinHeight": [
+"垂尾高度",
+"垂尾高度",
+"Height of the fin"
+],
+"WingAngle": [
+"机翼安装角",
+"機翼安裝角",
+"Incidence of the wing"
+],
+"StabAngle": [
+"平尾安装角",
+"平尾安裝角",
+"Incidence of the horizontal stabilizer"
+],
+"KeelAngle": [
+"垂尾安装角",
+"垂尾安裝角",
+"Mounting angle of the fin"
+],
+"jetEnginePowerFullScale": [
+"喷气发动机功率按满刻度显示",
+"噴射發動機功率按滿刻度顯示",
+"Jet engine power shown on the full scale"
+],
+"haveCCRPForGun": [
+"机炮连续计算投放点",
+"機炮連續計算投放點",
+"Continuously computed release point (cannons)"
+],
+"haveCCRPForRocket": [
+"火箭弹连续计算投放点",
+"火箭彈連續計算投放點",
+"Continuously computed release point (rockets)"
+],
+"haveCCIPForTurret": [
+"炮塔连续计算命中点",
+"砲塔連續計算命中點",
+"Continuous impact-point calculation for the turret"
+],
+"haveCCRPForTurret": [
+"炮塔连续计算投放点",
+"砲塔連續計算投放點",
+"Continuously computed release point (turret)"
+],
+"haveOpticTurret": [
+"有光学瞄准转塔",
+"有光學瞄準轉塔",
+"Has an optical turret"
+],
+"hasOpticTurret": [
+"有光学瞄准转塔",
+"有光學瞄準轉塔",
+"Has an optical turret"
+],
+"isBwOpticSight": [
+"光学瞄具为黑白画面",
+"光學瞄具為黑白畫面",
+"Optical sight shows black and white"
+],
+"BuoyancySpeed": [
+"浮力变化速度",
+"浮力變化速度",
+"Speed of buoyancy changes"
+],
+"DisableRendinstCollision": [
+"不与场景物体碰撞",
+"不與場景物體碰撞",
+"No collision with scenery objects"
+],
+"AirbrakeLimMinByMach": [
+"按马赫数限制减速板（下限）",
+"按馬赫數限制減速板（下限）",
+"Air brake limit by Mach number (lower)"
+],
+"AirbrakeLimMaxByMach": [
+"按马赫数限制减速板（上限）",
+"按馬赫數限制減速板（上限）",
+"Air brake limit by Mach number (upper)"
+],
+"Aircraft.gunnersCount": [
+"炮手人数",
+"砲手人數",
+"Number of gunners"
+],
+"isCapableOfAttackTurn": [
+"可做攻击转弯",
+"可做攻擊轉彎",
+"Can fly attack turns"
+],
+"radarAnimations.anim": [
+"雷达动画",
+"雷達動畫",
+"Radar animations"
+],
+"radarAnimVar": [
+"雷达动画变量",
+"雷達動畫變數",
+"Animation variable of the radar"
+],
+"radarAnimPitchVar": [
+"雷达俯仰动画变量",
+"雷達俯仰動畫變數",
+"Pitch animation variable of the radar"
+],
+"radarDeployTime": [
+"雷达展开时间（秒）",
+"雷達展開時間（秒）",
+"Deployment time of the radar (s)"
+],
+"radarAntenaSpeed": [
+"雷达天线转速",
+"雷達天線轉速",
+"Rotation speed of the radar antenna"
+],
+"radarCScope": [
+"有 C 型雷达显示器",
+"有 C 型雷達顯示器",
+"Has a radar C-scope"
+],
+"ArcadeLimitWepMultiplier": [
+"街机模式紧急动力限制倍率",
+"街機模式緊急動力限制倍率",
+"WEP limit multiplier in arcade battles"
+],
+"ignoreArcadeWep": [
+"街机模式忽略紧急动力",
+"街機模式忽略緊急動力",
+"WEP ignored in arcade battles"
+],
+"xray_viewer_data.armorArrayHull": [
+"透视图中的车体装甲组",
+"透視圖中的車體裝甲組",
+"Hull armor arrays in x-ray view"
+],
+"xray_viewer_data.armorArrayHullFront": [
+"透视图中的车体正面装甲组",
+"透視圖中的車體正面裝甲組",
+"Front hull armor arrays in x-ray view"
+],
+"customImage": [
+"自定义图片",
+"自訂圖片",
+"Custom image"
+],
+"customClassIco": [
+"自定义类别图标",
+"自訂類別圖示",
+"Custom class icon"
+],
+"customTooltipImage": [
+"自定义提示图片",
+"自訂提示圖片",
+"Custom tooltip image"
+],
+"helmetDesignatorZone#": [
+"头盔指示器的活动区域",
+"頭盔指示器的活動區域",
+"Zone of the helmet designator"
+],
+"canTakeoffWithoutGear": [
+"可不用起落架起飞",
+"可不用起落架起飛",
+"Can take off without landing gear"
+],
+"needTpsNightVision": [
+"第三人称视角需要夜视",
+"第三人稱視角需要夜視",
+"Needs night vision in third person"
+],
+"noEffectsDist": [
+"不显示特效的距离",
+"不顯示特效的距離",
+"Distance without effects"
+],
+"optics.driverReticule": [
+"驾驶员瞄具样式",
+"駕駛員瞄具樣式",
+"Style of the driver's optics"
+],
+"arcadeHP": [
+"街机模式耐久值",
+"街機模式耐久值",
+"Hit points in arcade battles"
+],
+"arcadeTurnPowerMult": [
+"街机模式转向功率倍率",
+"街機模式轉向功率倍率",
+"Turning power multiplier in arcade battles"
+],
+"trackEffects.top": [
+"履带上部有特效",
+"履帶上部有特效",
+"Effects on the upper track"
+],
+"dynCollisionGeom": [
+"使用动态碰撞模型",
+"使用動態碰撞模型",
+"Uses a dynamic collision model"
+],
+"CollisionObjectsContinuousCollisionMoveMin": [
+"连续碰撞检测的最小位移",
+"連續碰撞檢測的最小位移",
+"Minimum movement for continuous collision checks"
+],
+"CollisionDamageImpulseMult": [
+"碰撞冲量伤害倍率",
+"碰撞衝量傷害倍率",
+"Damage multiplier of the collision impulse"
+],
+"collisionMaterialName": [
+"碰撞材质名称",
+"碰撞材質名稱",
+"Name of the collision material"
+],
+"instructorCritMult": [
+"飞行教官临界值倍率",
+"飛行教官臨界值倍率",
+"Critical value multiplier of the instructor"
+],
+"instructorOverloadMult": [
+"飞行教官过载倍率",
+"飛行教官過載倍率",
+"G-load multiplier of the instructor"
+],
+"sensors.fireDirecting": [
+"火控传感器",
+"火控感測器",
+"Fire control sensors"
+],
+"drownGFactor": [
+"沉没重力系数",
+"沉沒重力係數",
+"Gravity factor while sinking"
+],
+"drownRollSpeed": [
+"沉没横滚速度",
+"沉沒橫滾速度",
+"Roll speed while sinking"
+],
+"drowningCheckHeightMultiplier": [
+"淹没判定高度倍率",
+"淹沒判定高度倍率",
+"Height multiplier for the drowning check"
+],
+"waterBreakerAnimVar": [
+"防浪板动画变量",
+"防浪板動畫變數",
+"Animation variable of the trim vane"
+],
+"waterBreakerToggleTime": [
+"防浪板收放时间（秒）",
+"防浪板收放時間（秒）",
+"Time to raise or lower the trim vane (s)"
+],
+"perfectRangefinder": [
+"测距无误差",
+"測距無誤差",
+"Rangefinder without error"
+],
+"battleHideNodes.n": [
+"战斗中隐藏的模型节点",
+"戰鬥中隱藏的模型節點",
+"Model nodes hidden in battle"
+],
+"damageableByGun": [
+"可被火炮损伤",
+"可被火砲損傷",
+"Can be damaged by guns"
+],
+"extinguisherNum": [
+"灭火器数量",
+"滅火器數量",
+"Number of fire extinguishers"
+],
+"weapon": [
+"武器",
+"武器",
+"Weapon"
+],
+"MinimalSpeed": [
+"最小速度",
+"最小速度",
+"Minimum speed"
+],
+"MaxSpeedFlaps": [
+"放襟翼时最大速度",
+"放襟翼時最大速度",
+"Maximum speed with flaps"
+],
+"MinSpeedFlaps": [
+"放襟翼时最小速度",
+"放襟翼時最小速度",
+"Minimum speed with flaps"
+],
+"bayDoorTextureCtrl": [
+"弹舱门贴图控制",
+"彈艙門貼圖控制",
+"Texture control of the bay doors"
+],
+"bayDoorSpeedCoef": [
+"弹舱门速度系数",
+"彈艙門速度係數",
+"Speed factor of the bay doors"
+],
+"hasMissileCommandLine": [
+"有导弹指令线",
+"有飛彈指令線",
+"Has a missile command line"
+],
+"aimPointOffset": [
+"瞄准点偏移",
+"瞄準點偏移",
+"Offset of the aiming point"
+],
+"killIfFlipped": [
+"翻覆即摧毁",
+"翻覆即摧毀",
+"Destroyed when overturned"
+],
+"killAllParts": [
+"摧毁全部部件",
+"摧毀全部部件",
+"Destroys all parts"
+],
+"explodeSpeed": [
+"引发爆炸的速度",
+"引發爆炸的速度",
+"Speed that causes an explosion"
+],
+"useOldExplosion": [
+"使用旧版爆炸",
+"使用舊版爆炸",
+"Uses the old explosion"
+],
+"explosion.expl": [
+"爆炸设置",
+"爆炸設定",
+"Explosion settings"
+],
+"createAirfield": [
+"生成机场",
+"生成機場",
+"Creates an airfield"
+],
+"hasHmdGunControl": [
+"可用头盔显示器控制机炮",
+"可用頭盔顯示器控制機炮",
+"Gun can be aimed with the helmet display"
+],
+"tireTrackType": [
+"轮胎印类型",
+"輪胎印類型",
+"Type of tire tracks"
+],
+"hideDefaultWeaponPresetInGui": [
+"界面中隐藏默认武器预设",
+"介面中隱藏預設武器預設",
+"Default weapon preset hidden in the interface"
+],
+"simplifiedJoyAileronMult": [
+"简化操纵副翼倍率",
+"簡化操縱副翼倍率",
+"Aileron multiplier with simplified controls"
+],
+"simplifiedJoyElevatorMult": [
+"简化操纵升降舵倍率",
+"簡化操縱升降舵倍率",
+"Elevator multiplier with simplified controls"
+],
+"rearmTimeOnField": [
+"机场补弹时间（秒）",
+"機場補彈時間（秒）",
+"Rearming time on the airfield (s)"
+],
+"gearSinkRange2C": [
+"第二中间起落架下沉量",
+"第二中間起落架下沉量",
+"Compression of the second center landing gear"
+],
+"maxAnglesForFire": [
+"可射击的最大角度",
+"可射擊的最大角度",
+"Maximum angles for firing"
+],
+"ilsHasRadarHud": [
+"平显有雷达画面",
+"平顯有雷達畫面",
+"HUD shows the radar"
+],
+"engineFxMap#": [
+"发动机特效对应编号",
+"發動機特效對應編號",
+"Number of the engine effect"
+],
+"engineFx": [
+"发动机特效",
+"發動機特效",
+"Engine effect"
+],
+"additionalEcsTemplate": [
+"附加实体模板",
+"附加實體範本",
+"Additional entity template"
+],
+"digForwardOffset": [
+"推土位置前移量",
+"推土位置前移量",
+"Forward offset when digging"
+],
+"sensorTargetTurretTrack": [
+"炮塔跟踪传感器目标",
+"砲塔追蹤感測器目標",
+"Turret follows the sensor's target"
+],
+"mustHaveCockpit": [
+"必须有座舱",
+"必須有座艙",
+"Must have a cockpit"
+],
+"disableAerobaticsSmoke": [
+"关闭特技烟雾",
+"關閉特技煙霧",
+"No aerobatics smoke"
+],
+"hasSniperView": [
+"有狙击视角",
+"有狙擊視角",
+"Has a sniper view"
+],
+"hangar_undercarriage_model_name": [
+"机库中的起落架模型",
+"機庫中的起落架模型",
+"Landing gear model in the hangar"
+],
+"gForceTolerationMult": [
+"过载耐受倍率",
+"過載耐受倍率",
+"G-force tolerance multiplier"
+],
+"smokeScreenPlaneMinAlt": [
+"飞机施放烟幕的最低高度",
+"飛機施放煙幕的最低高度",
+"Lowest altitude for a smoke screen from the aircraft"
+],
+"smokeScreenPlaneMaxAlt": [
+"飞机施放烟幕的最高高度",
+"飛機施放煙幕的最高高度",
+"Highest altitude for a smoke screen from the aircraft"
+],
+"forceFastPhysForAI": [
+"AI 使用简化物理计算",
+"AI 使用簡化物理計算",
+"AI uses simplified physics"
+],
+"radarCrossSectionAspectMultFront": [
+"正面雷达截面积倍率",
+"正面雷達截面積倍率",
+"Radar cross-section multiplier (front)"
+],
+"radarCrossSectionAspectMultSide": [
+"侧面雷达截面积倍率",
+"側面雷達截面積倍率",
+"Radar cross-section multiplier (side)"
+],
+"radarCrossSectionAspectMultRear": [
+"后方雷达截面积倍率",
+"後方雷達截面積倍率",
+"Radar cross-section multiplier (rear)"
+],
+"airWeaponCircleOffset": [
+"空中武器准圈偏移",
+"空中武器準圈偏移",
+"Offset of the aiming circle for air weapons"
+],
+"bombingDelay": [
+"投弹延迟（秒）",
+"投彈延遲（秒）",
+"Bomb release delay (s)"
+],
+"flapsIsAirbrakes": [
+"襟翼兼作减速板",
+"襟翼兼作減速板",
+"Flaps serve as air brakes"
+],
+"allowAnimCharInHangar": [
+"机库中显示动态人物",
+"機庫中顯示動態人物",
+"Animated figures shown in the hangar"
+],
+"isDynamicObstacle": [
+"是动态障碍物",
+"是動態障礙物",
+"Moving obstacle"
+],
+"isConstantlyWinchable": [
+"可随时用绞盘拖动",
+"可隨時用絞盤拖動",
+"Can always be winched"
+],
+"engineHeatSourceSize": [
+"发动机热源尺寸",
+"發動機熱源尺寸",
+"Size of the engine's heat source"
+],
+"radiatorHeatSourceSize": [
+"散热器热源尺寸",
+"散熱器熱源尺寸",
+"Size of the radiator's heat source"
+],
+"isMetricHmd": [
+"头盔显示器使用公制单位",
+"頭盔顯示器使用公制單位",
+"Helmet display uses metric units"
+],
+"isMetricIls": [
+"平显使用公制单位",
+"平顯使用公制單位",
+"HUD uses metric units"
+],
+"weaponRetractVar": [
+"武器收放动画变量",
+"武器收放動畫變數",
+"Animation variable of the weapon's extension"
+],
+"hookParentNode": [
+"尾钩所在节点",
+"尾鉤所在節點",
+"Node that carries the arrestor hook"
+],
+"isSubmarine": [
+"是潜艇",
+"是潛艇",
+"Submarine"
+],
+"haveActiveSonar": [
+"有主动声呐",
+"有主動聲納",
+"Has active sonar"
+],
+"submergedDepth": [
+"潜没深度（米）",
+"潛沒深度（公尺）",
+"Submerged depth (m)"
+],
+"periscopeDepth": [
+"潜望镜深度（米）",
+"潛望鏡深度（公尺）",
+"Periscope depth (m)"
+],
+"cruiseDepth": [
+"巡航深度（米）",
+"巡航深度（公尺）",
+"Cruising depth (m)"
+],
+"torpedoLaunchMaxDepth": [
+"鱼雷最大发射深度（米）",
+"魚雷最大發射深度（公尺）",
+"Maximum depth for launching torpedoes (m)"
+],
+"safeUnderwaterTime": [
+"水下安全时间（秒）",
+"水下安全時間（秒）",
+"Safe time under water (s)"
+],
+"maxSubmarineControlDepth": [
+"最大可操控深度（米）",
+"最大可操控深度（公尺）",
+"Maximum controllable depth (m)"
+],
+"implosionFx": [
+"内爆特效",
+"內爆特效",
+"Implosion effect"
+],
+"ballastFx": [
+"压载水特效",
+"壓載水特效",
+"Ballast water effect"
+],
+"underwaterExhaust": [
+"水下排气",
+"水下排氣",
+"Exhaust under water"
+],
+"collisionUnitFx": [
+"撞击载具的特效",
+"撞擊載具的特效",
+"Effect of hitting a vehicle"
+],
+"collisionUnitScrapeFx": [
+"刮擦载具的特效",
+"刮擦載具的特效",
+"Effect of scraping a vehicle"
+],
+"collisionGroundScrapeFx": [
+"刮擦海底的特效",
+"刮擦海底的特效",
+"Effect of scraping the ground"
+],
+"mineSetMaxDepth": [
+"布雷最大深度（米）",
+"佈雷最大深度（公尺）",
+"Maximum depth for laying mines (m)"
+],
+"supportPlanes.plane": [
+"支援载具",
+"支援載具",
+"Support vehicles"
+],
+"enginesInfraRedBrightnessMult": [
+"发动机红外亮度倍率",
+"發動機紅外亮度倍率",
+"Infrared brightness multiplier of the engines"
+],
+"mfdCamFontScale": [
+"多功能显示器文字比例",
+"多功能顯示器文字比例",
+"Text scale of the multifunction display"
+],
+"mfdCamLineScale": [
+"多功能显示器线条比例",
+"多功能顯示器線條比例",
+"Line scale of the multifunction display"
+],
+"waterJetFx": [
+"喷水推进特效",
+"噴水推進特效",
+"Water jet effect"
+],
+"@ils": [
+"平显画面：#",
+"平顯畫面：#",
+"HUD layout: #"
+],
+"@hmd": [
+"头盔显示器画面：#",
+"頭盔顯示器畫面：#",
+"Helmet display layout: #"
+],
+"@mfdCam": [
+"多功能显示器瞄准画面：#",
+"多功能顯示器瞄準畫面：#",
+"Targeting view on the multifunction display: #"
+]
+}

@@ -1,12 +1,13 @@
 import { pageIndex, gotoCataloguePage } from '../shared/desktop-review';
 import { compactDisclosure, labelRows } from '../shared/tablet';
 import { chineseSite, localizedSiteHref, siteLanguageTag, uiText } from '../shared/site-language';
-import { StrictMode, useEffect, useMemo, useState } from 'react';
+import { Fragment, StrictMode, useEffect, useMemo, useState } from 'react';
 import { renderSite } from '../shared/render-site';
 import { ArrowLeft, Copy, Download, ExternalLink, Search, X } from 'lucide-react';
 import { SiteHeader } from '../shared/SiteHeader';
 import { useVehicleNames, VehicleNamesProvider } from '../shared/vehicle-display-names';
-import { fieldGroups, fieldLabel, findEntry, manInTheLoop, flattenFields, numberValue, resolveBlock, searchEntries, singleTypePacks, weaponCount, weaponUses, type AmmoEntry, type AmmoIndex } from './core';
+import { fieldGroups, fieldLabel, findEntry, manInTheLoop, flattenFields, numberValue, rawText, resolveBlock, searchEntries, singleTypePacks, weaponCount, weaponUses, type AmmoEntry, type AmmoIndex } from './core';
+import { loadOwnFieldNames } from './own-field-names';
 import './styles.css';
 import { typeLabel, valueLabel, eraLabel, setOfficialTypeNames } from './translations';
 import { catalogues, readDataset, entryName, summary } from './catalogues';
@@ -32,8 +33,21 @@ function displayedType(type: string) {
 }
 // Groups of up to 8 fields, and every group of a short file, start open.
 const SHORT_GROUP = 8, SHORT_FILE = 60;
+// The places after which a long name or value may go on in the next line: between its words, never inside one.
+const PARTS = /[a-z](?=[A-Z])|[A-Z](?=[A-Z][a-z])|[_/\\](?=\w)|\.(?=[A-Za-z_])|,(?=["[{\d-])|\s(?=\S)/g;
+/** Text of the game's files for a narrow column; a closing quote stays with the characters before it. */
+function breakable(text: string) {
+  if (text.length < 16) return text;
+  return text.replace(PARTS, '$&\0').split('\0').map((part, index) => {
+    const [, word, end, space] = part.match(/^([^]*?)([^\s"]{0,3}"[\]},:]*)?(\s*)$/)!;
+    return <Fragment key={index}>{index > 0 && <wbr />}{word}{end && <span>{end}</span>}{space}</Fragment>;
+  });
+}
 // Long lists scroll in a small box of their own.
-const rawValue = (text: string) => text.length > 300 ? <code className="long" tabIndex={0}>{text}</code> : <code>{text}</code>;
+function rawValue(value: unknown) {
+  const text = rawText(value), rows = text.split('\n').length;
+  return rows > 14 ? <code className="lines long" tabIndex={0}>{breakable(text)}</code> : <code className={rows > 1 ? 'lines' : undefined}>{breakable(text)}</code>;
+}
 /** The fields of a file: plain values first, then one group for every first part of a path. */
 function FieldTable({ raw }: { raw: unknown }) {
   const [search, setSearch] = useState('');
@@ -54,8 +68,8 @@ function FieldTable({ raw }: { raw: unknown }) {
     <div className="datamine-field-scroll"><table className="datamine-fields"><thead><tr><th>{uiText("参数 / 原始字段")}</th><th>{uiText("数值 / 原始值")}</th></tr></thead>
       {shown.map(({ key, fields }) => <tbody key={key}>
         {groups.length > 1 && <tr className="datamine-group"><th colSpan={2} scope="rowgroup"><button type="button" aria-expanded={isOpen(key)} onClick={() => setOpen({ ...open, [key]: !isOpen(key) })}>
-          {(!key || fieldLabel(key)) && <b>{uiText(key ? fieldLabel(key) : '基本参数')}</b>}{key && <code>{key}</code>}<small>{needle ? `${fields.length} / ${sizes.get(key)}` : uiText(`${fields.length} 个字段`)}</small></button></th></tr>}
-        {isOpen(key) && fields.map(field => <tr key={field.path}><td>{uiText(fieldLabel(field.path) && <strong>{uiText(fieldLabel(field.path))}</strong>)}<code>{uiText(field.path)}</code></td><td>{uiText(valueLabel(field.path, field.value) && <strong>{uiText(valueLabel(field.path, field.value))}</strong>)}{rawValue(JSON.stringify(field.value))}</td></tr>)}
+          {(!key || fieldLabel(key)) && <b>{uiText(key ? fieldLabel(key) : '基本参数')}</b>}{key && <code>{breakable(key)}</code>}<small>{needle ? `${fields.length} / ${sizes.get(key)}` : uiText(`${fields.length} 个字段`)}</small></button></th></tr>}
+        {isOpen(key) && fields.map(field => <tr key={field.path}><td>{uiText(fieldLabel(field.path) && <strong>{uiText(fieldLabel(field.path))}</strong>)}<code>{breakable(uiText(field.path))}</code></td><td>{uiText(valueLabel(field.path, field.value) && <strong>{uiText(valueLabel(field.path, field.value))}</strong>)}{rawValue(field.value)}</td></tr>)}
       </tbody>)}</table>{!shown.length && <p className="datamine-empty">{uiText("没有匹配的字段。")}</p>}</div>
   </div>;
 }
@@ -205,4 +219,4 @@ function AmmunitionPage() {
     </main>
   </div>;
 }
-renderSite(<StrictMode><VehicleNamesProvider><AmmunitionPage /></VehicleNamesProvider></StrictMode>);
+void loadOwnFieldNames().then(() => renderSite(<StrictMode><VehicleNamesProvider><AmmunitionPage /></VehicleNamesProvider></StrictMode>));

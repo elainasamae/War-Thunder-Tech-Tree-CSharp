@@ -6,6 +6,7 @@ import { readBattlePerformanceFromDetail, readBattleTeamsFromDetail } from '../r
 import { readBattleTimelineFromDetail } from '../replays/timeline';
 import { readReplayTracks } from '../replays/replay-tracks';
 import { createReplayStore } from './replay-store';
+import { fetchReplayTables } from './game-tables';
 import { cetDay } from '../shared/cet-day';
 
 /**
@@ -22,6 +23,12 @@ const usageFile = process.env.REPLAY_WORKER_USAGE_FILE || '/var/lib/wt-replay-wo
 const MAX_ACTIVE = 6;
 const DEADLINE_MS = 120000;
 if (token.length < 32) throw new Error('REPLAY_WORKER_TOKEN must be set (at least 32 characters)');
+
+// The game tables of the website's release (nations, classes and names of new vehicles, missile launchers).
+const refreshTables = () => fetchReplayTables(process.env.SITE_ORIGIN || 'https://wtwiki.pw')
+  .then((files) => console.log(`game tables: ${files.join(', ') || 'none read, the built-in ones stay'}`));
+void refreshTables();
+setInterval(() => void refreshTables(), 6 * 3600000).unref();
 
 // Downloaded bytes per CET day (the site's day, user 2026-11-07), kept for two weeks.
 const day = () => cetDay();

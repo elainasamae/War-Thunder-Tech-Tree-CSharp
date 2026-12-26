@@ -49,7 +49,9 @@ test('downloads use the manifest folder, validate SHA-1 and reuse verified cache
   const fetcher=async(url,options)=>{
     if(url.endsWith('/get_yup.php')){metadata++;assert.equal(options.body,'proj=warthunder');return new Response(fixture());}
     if(url.endsWith('/cdn_conf.php'))return Response.json({status:'OK',project:'warthunder',tag:'production',seeds:[{url:'http://test.cdn.gaijin.net/content/',https:1}]});
-    assert.equal(url,'https://test.cdn.gaijin.net/content/warthunder/2.61.0.17/'+ 'a'.repeat(40)+'/'+base.join('/'));if (options?.headers?.Range === 'bytes=0-0') return new Response(pack.subarray(0,1), {status:206});
+    assert.equal(url,'https://test.cdn.gaijin.net/content/warthunder/2.61.0.17/'+ 'a'.repeat(40)+'/'+base.join('/'));
+    // The seed ranking asks for one byte first; that is not a download of the pack.
+    if(options?.headers?.Range==='bytes=0-0')return new Response('D',{status:206});
     downloads++;return new Response(pack);
   };
   try{

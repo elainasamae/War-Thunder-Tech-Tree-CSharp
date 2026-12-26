@@ -236,12 +236,30 @@
 .market-table th:nth-child(2) {
   text-align: left;
 }
-.market-table th.sorted::after {
-  content: ' ▼';
-  color: var(--accent);
+/* The arrow hangs beside the label and takes no room, so sorting never breaks a heading onto another line. */
+.market-table th > span {
+  display: inline-block;
+  position: relative;
 }
-.market-table th.sorted.asc::after {
-  content: ' ▲';
+.market-table th.sorted > span::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: 7px;
+  height: 5px;
+  margin: -2.5px 2px 0;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.market-table th.sorted.asc > span::after {
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+@media (min-width: 1101px) {
+  .market-table th.sorted > span::after {
+    right: auto;
+    left: 100%;
+  }
 }
 .market-table th.market-star-col,
 .market-table th.market-spark-col {

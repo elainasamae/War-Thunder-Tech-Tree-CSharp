@@ -10,7 +10,10 @@ body { margin: 0; }
 :root[data-theme='dark'] .home-page.green-up { --home-up: #4cc98a; --home-down: #ff7a70; }
 .home-page .up { color: var(--home-up); }
 .home-page .down { color: var(--home-down); }
-.home-main { max-width: 1480px; margin: 0 auto; padding: 24px 30px 90px; font-variant-numeric: tabular-nums; }
+.home-main { max-width: 1480px; margin: 0 auto; padding: 24px 30px 90px; }
+/* Figures of one width in the lists, not in names: they widen the hyphen in "T-80U-E1". */
+.home-tile > :not(h2) { font-variant-numeric: tabular-nums; }
+.home-tile li span { font-variant-numeric: normal; }
 .home-main ul, .home-main ol { margin: 0; padding: 0; list-style: none; }
 .home-main a { color: inherit; text-decoration: none; }
 .home-main a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 10px; }
@@ -40,12 +43,13 @@ body { margin: 0; }
 .home-index-chart line { stroke: var(--line); }
 .home-index-chart text { fill: var(--muted); font-size: 11.5px; }
 
-.home-gainers ul { display: flex; flex-direction: column; flex: 1; margin-top: 4px; }
-.home-gainers li { flex: 1; display: grid; }
+/* The widest change sets the last column of every row. */
+.home-gainers ul { display: grid; grid-template-columns: 42px minmax(0, 1fr) 62px minmax(82px, max-content); grid-auto-rows: minmax(42px, 1fr); flex: 1; column-gap: 11px; margin-top: 4px; }
+.home-gainers li, .home-gainers li a { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; }
 .home-gainers li + li { border-top: 1px solid var(--line); }
-.home-gainers li a { display: grid; grid-template-columns: 42px minmax(0, 1fr) 62px 82px; align-items: center; gap: 11px; min-height: 42px; }
+.home-gainers li a { align-items: center; }
 .home-gainers li a:hover span, .home-vehicles li a:hover span { color: var(--accent); }
-.home-gainers img { width: 42px; height: 27px; border-radius: 6px; object-fit: cover; }
+.home-gainers img { width: 42px; height: 27px; border-radius: 6px; object-fit: cover; background: #8a8a92; }
 .home-gainers span { overflow: hidden; font-size: 13.5px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
 .home-spark { display: block; width: 62px; height: 20px; }
 .home-gainers b { font-size: 13.5px; font-weight: 650; text-align: right; }
@@ -54,6 +58,9 @@ body { margin: 0; }
 .home-main .home-nations { margin-top: 10px; }
 .home-nations a, .home-branches a { display: grid; place-items: center; place-content: center; gap: 6px; height: 100%; min-height: 48px; padding: 6px 2px; border-radius: 12px; background: var(--raise); }
 .home-nations a:hover, .home-branches a:hover { box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--accent); }
+/* The nation that the branches below lead to; the first one for the fleets that this nation has not. */
+.home-nations a[aria-current], .home-nations:has(+ .home-branches [data-other]:is(:hover, :focus-visible)) li:first-child a { background: var(--accent-soft); box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--accent); }
+.home-nations:has(+ .home-branches [data-other]:is(:hover, :focus-visible)) a[aria-current] { background: var(--raise); box-shadow: none; color: inherit; }
 .home-nations img { width: 34px; height: 23px; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12)); }
 .home-nations span { max-width: 100%; font-size: 12px; font-weight: 500; line-height: 1.25; text-align: center; overflow-wrap: anywhere; hyphens: auto; }
 .home-branches { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
@@ -79,9 +86,10 @@ body { margin: 0; }
 .home-vehicles b { min-width: 44px; font-weight: 600; text-align: right; }
 .home-vehicles .first b { color: var(--accent); }
 
-/* Seven tools: one row where they fit, else two with the last one twice as wide. */
-.home-tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
-.home-tools a:last-child { grid-column: span 2; }
+/* Seven tools: one row where they fit, else four and three that fill their rows. */
+.home-tools { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.home-tools a { grid-column: span 3; }
+.home-tools a:nth-child(n + 5) { grid-column: span 4; }
 .home-tools a { min-width: 0; padding: 16px; border-radius: 16px; background: var(--tile); }
 .home-tools a:hover { background: var(--surface-hover); }
 .home-tools svg { display: block; color: var(--accent); }
@@ -90,16 +98,24 @@ body { margin: 0; }
 
 @media (min-width: 1700px) {
   .home-tools { grid-template-columns: repeat(7, minmax(0, 1fr)); }
-  .home-tools a:last-child { grid-column: auto; }
+  .home-tools a:nth-child(n) { grid-column: auto; }
 }
 /* Short texts fit earlier. */
-@media (min-width: 1440px) {
+@media (min-width: 1280px) {
   .home-tools:is(:lang(zh), :lang(ja), :lang(ko), :lang(en)) { grid-template-columns: repeat(7, minmax(0, 1fr)); }
-  .home-tools:is(:lang(zh), :lang(ja), :lang(ko), :lang(en)) a:last-child { grid-column: auto; }
+  .home-tools:is(:lang(zh), :lang(ja), :lang(ko), :lang(en)) a:nth-child(n) { grid-column: auto; }
+}
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .home-tools:is(:lang(zh), :lang(ja), :lang(ko), :lang(en)) { gap: 10px; }
+  .home-tools:is(:lang(zh), :lang(ja), :lang(ko), :lang(en)) a { padding: 14px 13px; }
+}
+/* Eight tools with the paint workshop, on the Simplified Chinese page only: two rows of four, one row on wide screens. */
+@media (min-width: 761px) {
+  .home-tools:lang(zh-CN) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .home-tools:lang(zh-CN) a:nth-child(n) { grid-column: auto; }
 }
 @media (min-width: 1280px) {
-  :root[data-sidebar='collapsed'] .home-tools:is(:lang(zh), :lang(ja), :lang(ko), :lang(en)) { grid-template-columns: repeat(7, minmax(0, 1fr)); }
-  :root[data-sidebar='collapsed'] .home-tools:is(:lang(zh), :lang(ja), :lang(ko), :lang(en)) a:last-child { grid-column: auto; }
+  .home-tools:lang(zh-CN) { grid-template-columns: repeat(8, minmax(0, 1fr)); }
 }
 /* No round assistant button in the corner beside the sidebar. */
 @media (min-width: 1280px) {
@@ -108,6 +124,26 @@ body { margin: 0; }
 @media (max-width: 1439px) {
   .home-main { padding-inline: 22px; }
 }
+/* Wide windows: the page fills them (user, 2026-12-24). The board takes the height that is left, and on large
+   screens with room for it everything is drawn a little larger. */
+@media (min-width: 1280px) {
+  .home-page { --home-zoom: 1; }
+  .home-main { zoom: var(--home-zoom); display: flex; flex-direction: column; min-height: calc(100dvh / var(--home-zoom)); max-width: 2600px; padding-bottom: 30px; }
+  .home-board { flex: 1 0 auto; grid-template-rows: minmax(auto, 1fr) minmax(auto, 1.13fr); max-height: calc(max(626px, 50vw) / var(--home-zoom)); }
+  .home-index-chart { position: relative; }
+  .home-index-chart svg { position: absolute; inset: 0; }
+}
+@media (min-width: 1700px) {
+  .home-nations img { width: 42px; height: 28px; }
+  .home-nations span { font-size: 13px; }
+  .home-winrates li, .home-vehicles li a { font-size: 14px; }
+  .home-vehicles small { font-size: 13px; }
+}
+@media (min-width: 1900px) and (min-height: 930px) { .home-page { --home-zoom: 1.08; } }
+@media (min-width: 2300px) and (min-height: 1050px) { .home-page { --home-zoom: 1.2; } }
+@media (min-width: 3000px) and (min-height: 1310px) { .home-page { --home-zoom: 1.5; } }
+@media (min-width: 3600px) and (min-height: 1570px) { .home-page { --home-zoom: 1.8; } }
+/* end of wide windows */
 @media (max-width: 1100px) {
   .home-market, .home-gainers { grid-column: span 12; }
   .home-tree { grid-column: span 12; min-height: 250px; }
@@ -125,7 +161,7 @@ body { margin: 0; }
   .home-winrates, .home-vehicles { min-height: 0; }
   .home-index strong { font-size: 34px; }
   .home-index p { flex: 0 0 100%; margin: 2px 0 0; font-size: 13px; }
-  .home-gainers li a { grid-template-columns: 42px minmax(0, 1fr) 80px; min-height: 48px; }
+  .home-gainers ul { grid-template-columns: 42px minmax(0, 1fr) minmax(80px, max-content); grid-auto-rows: minmax(48px, 1fr); }
   .home-gainers i { display: none; }
   .home-gainers li:nth-child(n + 4) { display: none; }
   .home-nations a { min-height: 60px; }
@@ -134,7 +170,7 @@ body { margin: 0; }
   .home-winrates ol { grid-auto-rows: 28px; }
   .home-tools { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 12px; border-radius: 16px; background: var(--tile); overflow: hidden; }
   .home-tools a { display: grid; grid-template-columns: 36px minmax(0, 1fr) 18px; column-gap: 13px; align-items: center; padding: 11px 14px; border-radius: 0; background: none; }
-  .home-tools a:last-child { grid-column: auto; }
+  .home-tools a:nth-child(n) { grid-column: auto; }
   .home-tools a + a { border-top: 1px solid var(--line); }
   .home-tools svg { grid-row: 1 / 3; box-sizing: border-box; width: 36px; height: 36px; padding: 8px; border-radius: 10px; background: var(--raise); }
   .home-tools b { margin: 0; font-size: 15.5px; }

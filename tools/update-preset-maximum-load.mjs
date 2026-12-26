@@ -33,6 +33,9 @@ export async function presetLoads(model, context) {
   const slots = weaponSlotDefinitions(model), lines = new Map();
   let heaviest = null;
   for (const preset of list(model.weapon_presets?.preset)) {
+    // Presets without an entry in the economy file (wpcost weapons) are not offered to players: Do 17 E-1 with
+    // 10 × SC50 and 1 × SC250.
+    if (context.offered && !context.offered.has(preset.name)) continue;
     const document = await context.read(`aces.vromfs.bin_u/${preset.blk.toLowerCase().replace(/\.blkx?$/, '')}.blkx`);
     if (!document || typeof document !== 'object') throw Error(`Missing weapon preset ${preset.blk}`);
     const weapons = expandWeapons(document.Weapon, slots).map(withExtension);
@@ -86,14 +89,22 @@ export function applyLoads(vehicle, { heaviest, lines }) {
   return filled;
 }
 
+/** The presets each aircraft offers, from the economy file: Map(unit → Set of preset names). */
+async function offeredPresets(source) {
+  const costs = await source.json('char.vromfs.bin_u/config/wpcost.blkx');
+  return new Map(Object.entries(costs).filter(([, unit]) => unit?.weapons).map(([id, unit]) => [id, new Set(Object.keys(unit.weapons))]));
+}
+
 export async function main(only = new Set()) {
   const file = 'Data/aircraft-loadouts.json';
-  const data = JSON.parse(await readFile(file, 'utf8'));
   const index = JSON.parse(await readFile('Data/datamine/vehicles/index.json', 'utf8'));
   const commit = process.env.DATAMINE_COMMIT || index.commit;
   if (!/^[0-9a-f]{40}$/.test(commit ?? '') || commit !== index.commit) throw Error('Preset loads need the vehicle index of the requested datamine commit');
   const source = sourceReader(commit);
   const context = { read: source.json, locales: weaponLocales(await source.text('lang.vromfs.bin_u/lang/units_weaponry.csv')) };
+  // Only the preset names of the large economy file are kept, before the loadout table is read (server memory).
+  const offered = await offeredPresets(source);
+  const data = JSON.parse(await readFile(file, 'utf8'));
   const entries = new Map(index.entries.filter((entry) => entry.group === 'aircraft').map((entry) => [entry.id, entry]));
   const wanted = Object.keys(data.vehicles).filter((id) => entries.has(id) && (!only.size || only.has(id))
     && (!data.vehicles[id].maximum_load || data.vehicles[id].maximum_load_source === SOURCE));
@@ -103,7 +114,7 @@ export async function main(only = new Set()) {
     while (cursor < wanted.length) {
       const id = wanted[cursor++], vehicle = data.vehicles[id];
       try {
-        const loads = await presetLoads(JSON.parse(await readFile('Data' + entries.get(id).detailUrl, 'utf8')), context);
+        const loads = await presetLoads(JSON.parse(await readFile('Data' + entries.get(id).detailUrl, 'utf8')), { ...context, offered: offered.get(id) });
         report.lines += applyLoads(vehicle, loads);
         report.lines_without_weight += (vehicle.weapons ?? []).filter((weapon) => weapon.weight == null).length;
         if (loads.heaviest) report.maximum++;

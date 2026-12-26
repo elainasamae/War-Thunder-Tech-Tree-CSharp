@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { searchEntries, resolveBlock, fieldLabel, type AmmoIndex } from '../src/datamine/core';
+import { searchEntries, resolveBlock, fieldLabel, rawText, type AmmoIndex } from '../src/datamine/core';
 import { summary, entryName } from '../src/datamine/catalogues';
 import { valueLabel, typeLabel, eraLabel, eraSearchNames } from '../src/datamine/translations';
 // @ts-expect-error Native ESM importer.
@@ -72,4 +72,15 @@ test('vehicle and ERA field explanations translate known values without replacin
   for (const word of ['Relikt', 'Relict', '化石', 'Kontakt-1']) assert.ok(eraSearchNames(word === 'Kontakt-1' ? 'ERA_K_I' : 'ERA_Relict').includes(word), word);
   assert.equal(valueLabel('armorClass', 'unrecognized_material'), '');
   assert.equal(typeLabel('typeDestroyer'), '驱逐舰');
+});
+
+test('common fields of the vehicle files have Chinese names, and long lists one entry a line', () => {
+  for (const [path, name] of [['hasDmg2', '有第二阶段损伤模型'], ['bladeAnimVar', '推土铲动画变量'], ['tracePattern', '命中采样图案'], ['tracePattern.caliber', '采样口径参数'],
+    ['hitpower', '各距离伤害参数'], ['damage', '伤害参数'], ['ballisticsTable.velocity500m', '500 米处弹速'], ['smokeVisibilityType2', '烟幕遮蔽类型'], ['PhysSys.constraints.edge.from', '连接起点'],
+    ['chainIK.points', '联动骨骼节点'], ['counterMeasures.counterMeasure', '对抗措施装置'], ['cutting.emtr_break_wing1_l_to', '机翼断裂特效终点']])
+    assert.equal(fieldLabel(path), name, path);
+  assert.equal(rawText([1, 2, 3]), '[1,2,3]');
+  const list = [{ name: 'pak_forest_fourcolor', nameLocId: 'skin/pak_forest_fourcolor' }, { name: 'second' }];
+  assert.equal(rawText(list), '[\n  {\n    "name": "pak_forest_fourcolor",\n    "nameLocId": "skin/pak_forest_fourcolor"\n  },\n  {"name":"second"}\n]');
+  assert.deepEqual(JSON.parse(rawText(list)), list);
 });

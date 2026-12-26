@@ -16,7 +16,6 @@ import { installSiteNames, nameText, type SiteNames } from './site-names';
 import { installTraditionalNames } from './traditional-names';
 
 export { siteLocales, type SiteLanguage } from './site-locales';
-export const vehicleNameLanguageKey = 'wt-vehicle-name-language';
 
 export function resolveSiteLanguage(languages: readonly string[]): SiteLanguage {
   for (const language of languages) {
@@ -104,30 +103,8 @@ export function localizedName(name: { zh: string; en: string }) {
   return local ? local.text(text) : text;
 }
 
-export function chineseVehicleNames() {
-  // Pages in other languages show their own names, whatever was chosen on the Chinese ones.
-  if (!chineseSite) return false;
-  try {
-    const preference = window.localStorage.getItem(vehicleNameLanguageKey);
-    if (preference === 'en' || preference === 'zh') return preference === 'zh';
-    if (JSON.parse(window.localStorage.getItem('wt-settings') ?? '{}')?.chinese === false) {
-      window.localStorage.setItem(vehicleNameLanguageKey, 'en');
-      return false;
-    }
-  } catch {
-    // Without a separate preference, vehicle names follow the site language.
-  }
-  return chineseSite;
-}
-
-export function saveVehicleNameLanguage(chinese: boolean) {
-  try {
-    window.localStorage.setItem(vehicleNameLanguageKey, chinese ? 'zh' : 'en');
-  } catch {
-    // Other views on this page still receive the explicit name change.
-  }
-  window.dispatchEvent(new CustomEvent('wt-name-language', { detail: chinese }));
-}
+/** Vehicle names follow the language of the page; there is no choice of their own any more (user, 2026-12-24). */
+export const chineseVehicleNames = () => chineseSite;
 
 export function saveLanguagePreference(language: SiteLanguage) {
   const url = new URL(window.location.href);
@@ -261,10 +238,14 @@ function announceTexts(stage: 'names' | 'all') {
   window.dispatchEvent(new Event('wt-site-texts'));
 }
 
-/** The home page's few texts are a file of their own (src/home/build-messages.mjs), so that it shows at once. */
-async function prepareHome(loadAll: () => Promise<Record<string, string>>) {
-  const own = await import('../home/messages.json')
-    .then((file) => (file.default as Record<string, Record<string, string>>)[siteLanguage]).catch(() => undefined);
+/** The few texts of the home page, and of the pages without vehicle names (build-page-messages.mjs), are files of their
+ *  own (src/home/build-messages.mjs), so that such a page shows at once. */
+async function prepareOwnTexts(path: string, loadAll: () => Promise<Record<string, string>>) {
+  const files = import.meta.glob<{ default: Record<string, string> }>('./page-texts/*.json');
+  const page = files[`./page-texts/${path.replaceAll('/', '')}.${siteLanguage}.json`];
+  if (path !== '/' && !page) return false;
+  const own = await (page ? page().then((file) => file.default) : import('../home/messages.json')
+    .then((file) => (file.default as Record<string, Record<string, string>>)[siteLanguage])).catch(() => undefined);
   if (!own) return false;
   document.documentElement.dataset.siteTexts = 'own';
   useMessages(own);
@@ -298,7 +279,7 @@ export async function prepareSiteLanguage() {
     const messageFiles = import.meta.glob<{ default: Record<string, string> }>('./site-messages.*.json');
     // Every language has every string (tests/site-languages.test.ts), so the English file is not needed beside the own one.
     const load = async () => (await messageFiles[`./site-messages.${siteLanguage}.json`]!()).default;
-    if (path !== '/' || !(await prepareHome(load))) {
+    if (!(await prepareOwnTexts(path, load))) {
       const [own, table] = await Promise.all([load(), pageNames?.table]);
       names = table ?? null;
       useMessages(own);

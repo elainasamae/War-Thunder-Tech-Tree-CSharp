@@ -220,7 +220,6 @@ export const SURFACE_DEFAULTS: Conditions = {
   distance: 10000,
   targetCourse: 90,
 };
-export const COLORS = ['#4c6ef5', '#ec6d43', '#15a6a1', '#a15be0'];
 export function missileName(m: Missile, chinese = true) {
   if (chinese && m.nameZh) return m.nameZh;
   return m.name

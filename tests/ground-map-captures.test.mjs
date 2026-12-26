@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { resolveGroundCaptures } from '../tools/ground-map-captures.mjs';
+import { areaBox, resolveGroundCaptures } from '../tools/ground-map-captures.mjs';
 
 const fixture = JSON.parse(fs.readFileSync(new URL('./fixtures/ground-map-spawns/american-desert.json', import.meta.url)));
 const documents = () => structuredClone(fixture.documents);
@@ -152,4 +152,21 @@ test('late timers and action waits cannot expose future objectives as initial po
   const late = resolveGroundCaptures(docs, 'arcade', '_Dom');
   assert.equal(late.complete, false);
   assert.deepEqual(late.unresolvedCaptures, ['later:delayed event']);
+});
+
+test('the battle area is the one the triggers put on the map, not one that is only named after the difficulty', () => {
+  // Finland: a realistic battle without its own zones falls back to the arcade area; the template also holds
+  // fake_battlearea, which nothing uses.
+  const box = (x, z, w, h = w) => ({ type: 'Box', tm: [[0, 0, w], [0, 100, 0], [-h, 0, 0], [x, 0, z]] });
+  const docs = simple({ zone: area(1, 2), fake_battlearea: box(1109.8, 1069.8, 1469.7), dom_battle_area_arcade: box(1036.2, 1054.4, 1700, 1600), kill: area(0, 0, 150) }, {
+    init: trigger({ missionMarkAsCaptureZone: capture('zone'), varSetString: { var: 'battle_area_name', value: 'dom_battle_area' }, triggerEnable: { target: 'fallback' } }),
+    fallback: trigger({ varAddString: { var: 'battle_area_name', value: '_arcade' }, triggerEnable: { target: ['show', 'kill'] } }, { is_enabled: false }),
+    show: trigger({ missionBattleArea: { ground: true, mapArea: true, area: '@battle_area_name' } }, { is_enabled: false, conditions: { objectExists: { type: 'area', target: '@battle_area_name' } } }),
+    kill: trigger({ missionBattleArea: { ground: true, mapArea: false, killArea: true, area: 'kill' } }, { is_enabled: false }),
+  });
+  const { battleArea } = resolveGroundCaptures(docs, 'realistic', '_Dom');
+  assert.equal(battleArea.name, 'dom_battle_area_arcade');
+  // Turned by 90°: the sides change places, the grid stays upright. A cylinder spans twice its radius.
+  assert.deepEqual(areaBox(battleArea.area), { x: 1036.2, z: 1054.4, w: 1600, h: 1700, angle: 0 });
+  assert.deepEqual(areaBox(area(5, 6, 150)), { x: 5, z: 6, w: 300, h: 300, angle: 0 });
 });

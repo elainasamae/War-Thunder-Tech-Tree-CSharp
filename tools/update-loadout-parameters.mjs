@@ -1,19 +1,27 @@
-// Fill missing per-projectile facts for game-backed loadout rows. Match exact
-// WeaponSlot/preset references. A display name alone never identifies a weapon.
-// A shared card can only show facts verified across all its mount variants.
+// Per-projectile facts of the loadout rows from the game files, as the game's own weapon card derives them
+// (gui scripts/weaponry/weaponryinfo.nut). They always win over the Wiki's card, whose values stayed as they
+// were when the page was read (R-73 40 G, now 60; R-60 10 km, now 16). Rows with a slot grid match by exact
+// WeaponSlot/preset references; the preset rows of older aircraft by the store's exact game name among that
+// aircraft's own presets. A shared card can only show facts verified across all its mount variants.
 import {readFile,writeFile,rename} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {sourceReader,resolveWeapon} from './update-custom-loadouts.mjs';
+import {sourceReader,resolveWeapon,weaponPath} from './update-custom-loadouts.mjs';
 import {projectileBlocks} from './datamine-ammunition.mjs';
 import {manInTheLoop} from './update-loadout-man-in-the-loop.mjs';
 import {weaponLocales} from './missile-catalog.mjs';
 import {releaseLimitsForWeapon} from './loadout-release-limits.mjs';
 import {seekerIrccm} from './update-ground-missile-irccm.mjs';
+import {groundSeekerRanges} from './loadout-seeker-ranges.mjs';
+import {seekerBands} from './update-loadout-seeker-bands.mjs';
 
 const list=v=>v==null?[]:Array.isArray(v)?v:[v];
 const positive=n=>typeof n==='number'&&Number.isFinite(n)&&n>0;
 const number=n=>String(Number(n.toFixed(6)));
+// BLK JSON gives a repeated scalar as an array; the game reads the first ("timeLife": [750, 200]).
+const first=v=>Array.isArray(v)?v[0]:v;
+const SCALARS=['mass','caliber','explosiveMass','timeLife','machMax','maxSpeed','endSpeed','rangeMax','loadFactorMax','operatedDist','fuseDelay','fuseDelayDist','explodeTreshold'];
+const scalar=p=>SCALARS.some(k=>Array.isArray(p[k]))?{...p,...Object.fromEntries(SCALARS.filter(k=>k in p).map(k=>[k,first(p[k])]))}:p;
 const json=async p=>JSON.parse(await readFile(p,'utf8'));
 const repository='gszabi99/War-Thunder-Datamine';
 const sourceUrl=(commit,file)=>`https://github.com/${repository}/blob/${commit}/${file}`;
@@ -52,6 +60,7 @@ export function projectileGuidance(p={}) {
 }
 
 export function projectileParameters(p={},explosives={},locales=new Map()) {
+  p=scalar(p);
   const rows=[];
   const add=(label,value)=>rows.push({label,value});
   if(positive(p.mass))add('Projectile Mass',number(p.mass)+' kg');
@@ -69,7 +78,7 @@ export function projectileParameters(p={},explosives={},locales=new Map()) {
   if(g.inertialNavigation===true&&(g.inertialNavigationDriftSpeed===0||g.inertialGuidance?.inertialNavigationDriftSpeed===0))add('卫星导航',true);
   if(g.lockOnAfterLaunch===true)add('发射后锁定',true);
   // The client weaponryinfo.nut maps timeLife to timeGuidance for guided projectiles.
-  if(guidanceNames[p.guidanceType]&&positive(p.timeLife))add('Missile guidance time',number(p.timeLife)+' s');
+  if((guidanceNames[p.guidanceType]||p.operated===true)&&positive(p.timeLife))add('Missile guidance time',number(p.timeLife)+' s');
   // A laser seeker capture limit is NOT maximum glide or launch range.
   if(p.guidanceType==='laser'&&positive(g.laserSeeker?.rangeMax))
     add('激光导引头捕获距离',number(g.laserSeeker.rangeMax/1000)+' km');
@@ -79,6 +88,7 @@ export function projectileParameters(p={},explosives={},locales=new Map()) {
 // Only include explicitly configured arming limits. The fuse radius and launch
 // envelope are not arming distances; neither is the aircraft's release limit.
 export function flightParameters(p,beaconBand) {
+  p=scalar(p);
   const rows=[];
   const add=(label,value)=>rows.push({label,value});
   const km=(label,value)=>{if(positive(value))add(label,number(value/1000)+' km');};
@@ -89,7 +99,11 @@ export function flightParameters(p,beaconBand) {
     if(positive(f?.timeOut))add('近炸引信解保时间',number(f.timeOut)+' s');
     if(positive(f?.armDistance))add('近炸引信解保距离',number(f.armDistance)+' m');
   }
+  // The card shows the Mach limit, else maxSpeed; endSpeed (2000 m/s on most rockets) is only a clamp
+  // of the flight model, which the card falls back to.
+  const speed=positive(p.maxSpeed)?p.maxSpeed:p.endSpeed;
   if(positive(p.machMax))add('Maximum speed',number(p.machMax)+' M');
+  else if(positive(speed))add('Maximum speed',Math.round(speed).toLocaleString('en-US')+' m/s');
   if(!p.guidanceType&&!p.operated)return rows;
   if(positive(p.loadFactorMax))add('Maximum overload',number(p.loadFactorMax)+' G');
   if(p.bulletType==='aam'||p.operated||p.guidance)km('Launch range',p.rangeMax);
@@ -99,7 +113,7 @@ export function flightParameters(p,beaconBand) {
   if(!s&&positive(beaconBand)&&bands.length)add('IRCCM',bands.some(b=>b!==beaconBand));
   if(s&&s.targetSignatureType!=='optic') {
     if(p.bulletType==='aam'&&!s.groundVehiclesAsTarget&&positive(s.rangeBand0)){
-      add('Aspect',positive(s.rangeBand1)?'全向':'尾向');
+      add('Aspect',s.rangeBand1>=1000?'All-aspects':'Rear-aspect');
       km('Lock range in rear-aspect',s.rangeBand0);
       km('Lock range in all-aspect',s.rangeBand1);
     }
@@ -108,15 +122,35 @@ export function flightParameters(p,beaconBand) {
     if(p.bulletType==='aam'&&positive(s.lockAngleMax))add('最大锁定角',number(s.lockAngleMax)+'°');
     if(p.bulletType==='aam'&&positive(s.fov))add('导引头视场角',number(s.fov)+'°');
   }
+  // Seekers against ground targets (update-loadout-seeker-ranges.mjs marks these rows as well).
+  const ground=groundSeekerRanges(p);
+  km('Lock range',ground?.lock_m);
+  km('Moving target lock range',ground?.moving_m);
   const radar=g.radarSeeker;
-  if(radar&&p.bulletType==='aam'){
+  if(radar&&p.guidanceType==='radar'){
+    // Look-down: a Doppler filter, or a seeker that ground clutter does not disturb.
+    const doppler=first(radar.dopplerSpeed),clutter=radar.groundClutter??true;
+    if(doppler!=null&&(!clutter||doppler.presents))
+      add('Shoot down',!clutter||(radar.receiver?.antenna?.sideLobesSensitivity??0)<-26?'All-aspects':'Front-aspect');
     km('Lock range',radar.receiver?.range??radar.distance?.maxValue);
-    if(Number.isInteger(radar.band)&&radar.band>=0&&radar.band<16)add('Band','ABCDEFGHIJKLMNOP'[radar.band]);
+    const bands=seekerBands(p);
+    if(bands)add('Band',bands);
   }
   if(p.bulletType==='aam'){
     const angles=JSON.stringify(p).matchAll(/"thrustVectoringAngle":([-+.\deE]+)/g);
     add('Thrust vectoring',Array.from(angles,m=>Number(m[1])).some(n=>n>0));
   }
+  return rows;
+}
+
+/** Facts only some cards show (fuse of armour-piercing stores, control range): refreshed where the Wiki's card has them. */
+export function wikiOnlyParameters(p) {
+  p=scalar(p);
+  const rows=[];
+  if(positive(p.fuseDelay))rows.push({label:'Fuze Delay',value:number(p.fuseDelay)+' s'});
+  else if(positive(p.fuseDelayDist))rows.push({label:'Fuze Delay',value:number(p.fuseDelayDist)+' m'});
+  if(typeof p.explodeTreshold==='number')rows.push({label:'Fuze Sensitivity',value:Number(p.explodeTreshold.toFixed(2))+' mm'});
+  if(positive(p.operatedDist))rows.push({label:'Firing range',value:number(p.operatedDist/1000)+' km'});
   return rows;
 }
 
@@ -126,7 +160,7 @@ function sharedFacts(sets) {
 
 /** Different files may represent ejection/default variants. Require exact
  * projectile identity and keep every definition for field-by-field comparison. */
-export async function rowProjectile(model,row,read) {
+export async function rowProjectile(model,row,read,locales=new Map()) {
   const refs=row.game_options;
   if(!Array.isArray(refs)||!refs.length)return null;
   const slots=list(model.WeaponSlots?.WeaponSlot);
@@ -152,8 +186,10 @@ export async function rowProjectile(model,row,read) {
   }
   const variants=new Map(resolved);
   const [file,projectile]=resolved[0];
-  if(variants.size>1&&(!projectile.bulletName||resolved.some(([,p])=>
-    p.bulletName!==projectile.bulletName||p.bulletType!==projectile.bulletType)))return null;
+  // Bombs carry no bullet name: rack variants ("…_default") are one store when the game names them alike.
+  const identity=(f,p)=>p.bulletName??storeName(f,locales);
+  if(variants.size>1&&(!identity(file,projectile)||resolved.some(([f,p])=>
+    identity(f,p)!==identity(file,projectile)||p.bulletType!==projectile.bulletType)))return null;
   return {file,projectile,variants};
 }
 
@@ -215,40 +251,52 @@ async function equipmentFacts(model,row,read) {
   return parameters.length?{parameters,files:[...files],scope:'equipment'}:null;
 }
 
-// Older fixed loadouts have no slot grid. Only accept a missile explicitly
-// listed on this aircraft, with an exact locale label, count and unique file.
-export function fixedMissile(model,row,locales) {
-  if(row.game_options?.length||!row.preset_names?.length)return null;
-  const match=/^(?:(\d+) × )?(.+ missiles?)$/i.exec(row.name);
-  if(!match)return null;
-  const files=new Set();
-  for(const preset of list(model.weapon_presets?.preset)){
-    for(const w of list(preset.weaponConfig?.Weapon)){
-      if(!/^gamedata\/weapons\/rocketguns\/[\w.-]+\.blk$/i.test(w.blk))continue;
-      const key=w.blk.toLowerCase().split('/').pop().slice(0,-4);
-      if(locales.get('weapons/'+key)?.en!==match[2])continue;
-      const counts=list(w.tier).map(t=>t.amountPerTier??w.amountPerTier);
-      if(!counts.length||!counts.every(n=>Number.isInteger(n)&&n>0))continue;
-      if(counts.reduce((n,t)=>n+t,0)===Number(match[1]??1))files.add(w.blk);
-    }
-  }
-  return files.size===1?[...files][0]:null;
+const stemOf=file=>file.toLowerCase().split('/').pop().replace(/\.blkx?$/,'');
+/** The game's English name of a store file; a "_default" rack without a name of its own has the store's. */
+function storeName(file,locales) {
+  const id=stemOf(file);
+  return [id,id.replace(/_default.*$/,'')].map(k=>locales.get('weapons/'+k)?.en??locales.get('weapons/'+k+'/short')?.en).find(Boolean);
 }
 
-export async function loadoutFacts(model,row,read,explosives,locales,beaconBand) {
-  let result=await rowProjectile(model,row,read);
-  if(!row.game_options?.length){
-    const blk=fixedMissile(model,row,locales);
-    if(!blk)return null;
-    const {document,path}=await resolveWeapon({blk},read);
-    if(!document.rocketGun||!document.rocket?.bulletName)return null;
-    result={variants:new Map([[path,document.rocket]])};
+/** The projectile stores of an aircraft's ready-made presets: file → projectile. Guns, tanks and pods are left out. */
+export async function presetStores(model,read) {
+  const stores=new Map();
+  for(const preset of list(model.weapon_presets?.preset)){
+    const document=preset.blk?await read(weaponPath(preset.blk)):null;
+    for(const w of [...list(document?.Weapon),...list(preset.weaponConfig?.Weapon)]){
+      if(!w?.blk||w.dummy||/countermeasure|dummy_weapon/i.test(w.blk))continue;
+      if(/cannon|machine|fuel tanks|countermeasures/i.test(w.trigger??''))continue;
+      // One preset names its bomb without the extension; a file the snapshot lacks is left out.
+      const resolved=await resolveWeapon(/\.blkx?$/i.test(w.blk)?w:{...w,blk:w.blk+'.blk'},read).catch(e=>{if(/^HTTP 404/.test(e.message))return null;throw e;});
+      if(!resolved||!['bombGun','rocketGun','torpedoGun'].some(k=>resolved.document[k]))continue;
+      const projectiles=projectileBlocks(resolved.document);
+      if(projectiles.length===1)stores.set(resolved.path,projectiles[0].projectile);
+    }
   }
+  return stores;
+}
+
+/** Older aircraft have no slot grid: the stores of their own presets that carry the row's exact game name. */
+export function fixedStores(stores,row,locales) {
+  if(row.game_options?.length||!row.preset_names?.length)return null;
+  const name=row.name.replace(/^\d+ × /,'').trim();
+  const found=[...stores].filter(([file])=>['weapons/'+stemOf(file),'weapons/'+stemOf(file)+'/short'].some(k=>locales.get(k)?.en===name));
+  return found.length?new Map(found):null;
+}
+
+/** `stores`: presetStores() of the aircraft, needed for rows without slot references. */
+export async function loadoutFacts(model,row,read,explosives,locales=new Map(),beaconBand,stores) {
+  let result;
+  if(!row.game_options?.length){
+    const found=stores&&fixedStores(stores,row,locales);
+    if(!found)return null;
+    result={variants:found};
+  } else result=await rowProjectile(model,row,read,locales);
   if(!result)return equipmentFacts(model,row,read);
   const variants=[...result.variants.values()];
   const core=sharedFacts(variants.map(p=>projectileParameters(p,explosives,locales)));
   const extra=sharedFacts(variants.map(p=>flightParameters(p,beaconBand)));
-  return {parameters:[...core,...extra],supplement:extra,files:[...result.variants.keys()],scope:'per_projectile',man_in_the_loop:variants.every(p=>manInTheLoop(p))};
+  return {parameters:[...core,...extra],wikiOnly:sharedFacts(variants.map(wikiOnlyParameters)),files:[...result.variants.keys()],scope:'per_projectile',man_in_the_loop:variants.every(p=>manInTheLoop(p))};
 }
 
 export function applyParameters(row,parameters,source) {
@@ -326,11 +374,11 @@ export async function main({dataDirectory='Data',fallbackDirectory=process.env.M
   await Promise.all(Array.from({length:6},async()=>{for(;;){
     const item=queue.shift();if(!item)return;const [id,vehicle]=item;
     for(const row of vehicle.weapons??[])delete row.battle_zone_damage;
-    for(const row of vehicle.weapons??[])if(!row.game_options?.length&&row.game_parameter_source)applyParameters(row,[],{});
-    const rows=(vehicle.weapons??[]).filter(w=>w.game_options?.length||(w.preset_names?.length&&/ missiles?$/i.test(w.name)));
+    const rows=(vehicle.weapons??[]).filter(w=>w.game_options?.length||w.preset_names?.length);
     if(!rows.length)continue;
     const entry=entries.get(id);if(!entry)throw Error('Missing game vehicle '+id);
     const model=await local(entry.detailUrl);
+    const stores=rows.some(w=>!w.game_options?.length)?await presetStores(model,read):null;
     let changed=0;
     let hasDamage=false;
     for(const row of rows) {
@@ -341,14 +389,10 @@ export async function main({dataDirectory='Data',fallbackDirectory=process.env.M
         if(Object.keys(limits).length){row.release_limit_by_slot=limits;report.release_limits++;}
         else delete row.release_limit_by_slot;
       }
-      const result=await loadoutFacts(model,row,read,explosives,locales,beaconBand);
+      const result=await loadoutFacts(model,row,read,explosives,locales,beaconBand,stores);
       if(!result){applyParameters(row,[],{});report.unsupported.push({unit_id:id,name:row.name});continue;}
       const {files,scope,man_in_the_loop}=result;
-      // Preserve populated card values for supplementary fields across refreshes.
-      const oldGenerated=row.game_parameter_source?.parameters??[];
-      const manual=(row.parameters??[]).filter(p=>!oldGenerated.some(g=>g.label===p.label&&g.value===p.value));
-      const parameters=result.parameters.filter(p=>!result.supplement?.includes(p)||
-        !manual.some(q=>q.label===p.label&&q.value!=null&&q.value!==''));
+      const parameters=[...result.parameters,...(result.wikiOnly??[]).filter(p=>row.parameters?.some(q=>q.label===p.label))];
       const file=files[0];
       const n=applyParameters(row,parameters,{commit,file,...(files.length>1?{files}:{}),source:sourceUrl(commit,file),
         ...(scope==='per_projectile'?{explosives_source:sourceUrl(commit,explosivesFile),man_in_the_loop}:{}),scope});

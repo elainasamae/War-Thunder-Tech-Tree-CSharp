@@ -348,6 +348,10 @@ h2 {
   margin: 13px 0 0;
 }
 .input-error {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 13px;
   color: light-dark(#bc493d, hsl(6 43% 72%));
   font-size: 14px;
 }

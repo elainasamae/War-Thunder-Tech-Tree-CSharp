@@ -3,7 +3,7 @@ import { searchKey } from '../shared/search-key';
 import { useEffect, useMemo, useState, type ComponentProps, type ReactNode } from 'react';
 import { Search } from 'lucide-react';
 import { AirReplay } from './AirReplay';
-import { airMapFrame, airMapListRating, airMissionLabels, airModeNames as modes, airRatingFor, brLabel, findAirBattleMap, runwayLines, type AirBattleMap, type AirRatings, type MissionLayout } from './airReplayMap';
+import { airMapFrame, airMapListRating, airMissionLabels, airModeNames as modes, airRatingFor, brLabel, defaultAirMission, findAirBattleMap, runwayLines, type AirBattleMap, type AirRatings, type MissionLayout } from './airReplayMap';
 import { MapView, type Layers } from './MapView';
 import { MapListItem } from './MapListItem';
 import { AirMapObjects, missionLayoutBands, bombingBaseSummary, layoutMarkers, limitBombingBases, rankBr, teamAirfields } from './AirMapObjects';
@@ -63,8 +63,7 @@ export function AirBattleMaps({ replay, ratings, form, mapId, onSelect, mission:
   const waiting = !!url && layouts === undefined;
   const missionLabels = useMemo(()=>selected ? airMissionLabels(selected,layouts,dataLanguage,uiText) : [],[selected,layouts]);
   const mission = onBattle ? replay?.tracks.mission?.toLowerCase() : selected?.missions.includes(requested) ? requested
-    : selected?.missions.find(id=>id.endsWith('_bfd_norespawn') && layouts?.[id]?.markers.length)
-      ?? selected?.missions.find(id=>layouts?.[id]?.markers.length) ?? selected?.missions[0];
+    : selected && defaultAirMission(selected.missions,layouts);
   const layout = mission ? layouts?.[mission] : undefined;
   const rank = onBattle ? replay?.tracks.roomRank : undefined;
   const recordedFields = onBattle ? replay?.tracks.airfields : undefined;

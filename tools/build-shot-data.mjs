@@ -58,14 +58,15 @@ const readDocument = async (url) => documents.get(url) ?? documents.set(url, JSO
 // Bullet types of each simulated family (a belt is simulated by its most armour-piercing round).
 const FAMILY_BULLETS = {
   apfsds: /apds_fs/, apds: /^apds(?!_fs)/, apcr: /apcr|hvap/, ap: /^ap(?:_|c|bc|cbc)?(?:_|$)|^apc|^apbc|^apcbc|ball/, aphe: /aphe|^sap/,
-  heat: /heat|atgm(?!_he|_vt)/, hesh: /hesh/, he: /^he|frag|atgm_he|atgm_vt|ahead|shrapnel|^mp/,
+  heat: /heat|atgm(?!_he|_vt)/, hesh: /hesh/, he: /^he|frag|atgm_he|atgm_vt|ahead|shrapnel|^mp|^ac_shell/,
 };
 /** The datamine bullet of one wiki round: same name, else same mass and muzzle velocity, of the round's family. */
 function bulletEntry(files, shell, family) {
   const candidates = [...new Set(files.flatMap((file) => bulletsByFile.get(file) ?? []))];
   const mass = kilograms(shell.projectile_mass), speed = number(shell.muzzle_velocity);
   const fits = (e) => !FAMILY_BULLETS[family] || FAMILY_BULLETS[family].test(e.type ?? '');
-  const close = (e) => (!mass || Math.abs(e.mass - mass) / mass < 0.02) && (!speed || Math.abs(e.speed - speed) / speed < 0.02);
+  // A rocket leaves its launcher at speed 0: the index states no velocity to compare.
+  const close = (e) => (!mass || Math.abs(e.mass - mass) / mass < 0.02) && (!speed || !e.speed || Math.abs(e.speed - speed) / speed < 0.02);
   return candidates.find((e) => e.nameEn === shell.name && close(e) && fits(e)) ?? candidates.find((e) => e.nameEn === shell.name && fits(e))
     ?? candidates.find((e) => (e.nameEn ?? '').startsWith(shell.name + ' ') && close(e) && fits(e)) ?? candidates.find((e) => close(e) && fits(e))
     // Belts list their rounds' mass and velocity loosely: any round of the family on this gun.
@@ -116,9 +117,12 @@ function gameBullet(raw) {
   }
   return out;
 }
+/** The stock weapon list, then those of the modifications that change it (BMP-1: 9M113 instead of 9M14). */
+const weaponLists = (document) => [document, ...Object.values(document?.modifications ?? {}).map((mod) => mod?.effects)]
+  .map((layer) => layer?.commonWeapons).filter(Boolean);
 /** Main weapon files of a vehicle, as the ammunition index names them. */
-const weaponFiles = (document) => [].concat(document?.commonWeapons?.Weapon ?? []).filter((w) => w?.blk)
-  .map((w) => `aces.vromfs.bin_u/${w.blk.toLowerCase()}x`);
+const weaponFiles = (document) => [...new Set(weaponLists(document).flatMap((weapons) => [].concat(weapons.Weapon ?? [])).filter((w) => w?.blk)
+  .map((w) => `aces.vromfs.bin_u/${w.blk.toLowerCase()}x`))];
 /** Every weapon file of a vehicle: its guns and the launchers of its weapon slots (missiles, rockets). */
 function allWeaponFiles(document) {
   const files = new Set();
@@ -129,7 +133,7 @@ function allWeaponFiles(document) {
         if (key === 'blk' && typeof item === 'string' && /weapons\//i.test(item)) files.add(`aces.vromfs.bin_u/${item.toLowerCase()}x`);
         else walk(item);
   };
-  walk(document?.commonWeapons);
+  weaponLists(document).forEach(walk);
   walk(document?.WeaponPilons);
   return [...files];
 }

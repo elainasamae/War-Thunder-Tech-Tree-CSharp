@@ -49,6 +49,11 @@ test('a second run replaces its own values, and removes what the game no longer 
   assert.deepEqual(vehicle, wiki('2 × 500 lb bomb'));
 });
 
+test('a preset the economy file does not offer is no maximum (Do 17 E-1: 10 × SC50 + SC250)', async () => {
+  const loads = await presetLoads(model('none', 'lb500x2', 'mixed'), { ...context, offered: new Set(['none', 'lb500x2']) });
+  assert.deepEqual([loads.heaviest.id, loads.heaviest.mass_kg], ['lb500x2', 485.2]);
+});
+
 test('an unknown weight stops the aircraft: a maximum of the known presets could be too low', async () => {
   await assert.rejects(presetLoads(model('lb500x2', 'odd'), context), /odd: weight unknown/);
 });

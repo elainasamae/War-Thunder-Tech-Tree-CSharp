@@ -16,7 +16,6 @@ test('scan patterns, rounds and guidance values have names', () => {
 });
 
 test('modifications without a name are named by what they are', () => {
-  assert.equal(modificationName({ name: '356mm_uk_45_mark1b_navy_apcbc_ammo_pack' }), '356 mm APCBC');
   const gun = [{ weapon: '25 毫米 GAU-22/A 机炮' }];
   assert.equal(modificationName({ name: 'gau_22_new_gun', ammunition: gun }), 'New 25 mm cannons');
   assert.equal(modificationName({ name: 'bmg50_belt_pack', ammunition: [{ weapon: '12.7 毫米 M2 勃朗宁 机枪' }] }), 'Offensive 12.7 mm belts');

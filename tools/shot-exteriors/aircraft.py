@@ -1,4 +1,5 @@
-"""Prepare the VII+ aircraft exterior job and publish its packed model catalogue."""
+"""Prepare the aircraft exterior job (VII+ for the garage, --rank 1 for the paint workshop) and publish its packed
+model catalogue."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
@@ -11,16 +12,16 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def prepare(work, game, reader):
+def prepare(work, game, reader, rank=7, trees=ROOT / "Data"):
     units, items, extras = {}, [], set()
     configs = work / "config"
     subprocess.run([reader, "extract", "--out", configs, "--blk", "json", "--filter",
                     "gamedata/flightmodels/", game / "aces.vromfs.bin"], check=True)
     for kind in ["aviation", "helicopter"]:
-        for path in sorted((ROOT / "Data").glob("*-" + kind + ".json")):
+        for path in sorted(trees.glob("*-" + kind + ".json")):
             tree = json.loads(path.read_bytes())
             for vehicle in tree["vehicles"]:
-                if vehicle["rank_number"] < 7:
+                if vehicle["rank_number"] < rank:
                     continue
                 uid = vehicle["unit_id"]
                 cfg = json.loads((configs / "gamedata/flightmodels" / (uid + ".blk.json")).read_bytes())
@@ -41,12 +42,12 @@ def prepare(work, game, reader):
     with ThreadPoolExecutor(6) as pool:
         for prefix in ["content", "patch/content"]:
             folder = game / prefix / "base/res"
-            files = list((folder / "aircrafts").glob("*.grp")) + list(folder.glob("heliaircrafts*.grp"))
+            files = list((folder / "aircrafts").glob("*.grp")) + list(folder.glob("heliaircrafts*.grp")) + list(folder.glob("aces.grp"))
             for found in pool.map(inspect, files):
                 packs.update(found)
     if wanted != packs.keys():
         raise ValueError(f"Missing exterior models: {sorted(wanted - packs.keys())}")
-    (work / "job.json").write_text(json.dumps(dict(aircraft=True, units=units, packs=packs, extras=sorted(extras))))
+    (work / "job.json").write_text(json.dumps(dict(aircraft=True, paint=rank < 7, units=units, packs=packs, extras=sorted(extras))))
     (work / "items.json").write_text(json.dumps(items, ensure_ascii=False), encoding="utf8")
 
 
@@ -87,12 +88,14 @@ if __name__ == "__main__":
     job.add_argument("work", type=Path)
     job.add_argument("game", type=Path)
     job.add_argument("reader", type=Path)
+    job.add_argument("--rank", type=int, default=7)
+    job.add_argument("--trees", type=Path, default=ROOT / "Data")
     output = steps.add_parser("publish")
     output.add_argument("work", type=Path)
     output.add_argument("output", type=Path)
     args = parser.parse_args()
     if args.action == "prepare":
         args.work.mkdir(parents=True, exist_ok=True)
-        prepare(args.work, args.game, args.reader)
+        prepare(args.work, args.game, args.reader, args.rank, args.trees)
     else:
         publish(args.work, args.output)

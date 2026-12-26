@@ -445,7 +445,7 @@ export async function drawTreeImage(request: TreeImageRequest, source: TreeSourc
   }
   c.fillStyle = t.secondary;
   c.font = `400 13px ${UI}`;
-  const site = 'WTWIKI 战争雷霆中文工具站 · wtwiki.pw/tree/';
+  const site = 'WTWIKI 战争雷霆中文工具站 · wtwikiapp.com/tree/';
   c.fillText(site, width - PAD - c.measureText(site).width, top + 76);
   return { canvas, selected: picked.length, width: canvas.width, height: canvas.height };
 }

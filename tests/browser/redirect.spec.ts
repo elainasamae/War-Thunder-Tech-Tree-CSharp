@@ -13,7 +13,7 @@ test('legacy static pages redirect before account requests and preserve the full
     const response = await route.fetch({ url: baseURL + url.pathname + url.search });
     await route.fulfill({ response });
   });
-  await page.route('https://wtwiki.pw/**', (route) =>
+  await page.route('https://wtwikiapp.com/**', (route) =>
     route.fulfill({
       contentType: 'text/html; charset=utf-8',
       body: '<h1>服务器入口</h1>',
@@ -30,7 +30,7 @@ test('legacy static pages redirect before account requests and preserve the full
     '/missiles/3d/',
   ]) {
     await page.goto('https://wt.goceu.chatgpt.site' + path, { waitUntil: 'commit' });
-    await expect(page).toHaveURL('https://wtwiki.pw' + path);
+    await expect(page).toHaveURL('https://wtwikiapp.com' + path);
     await expect(page.getByRole('heading', { name: '服务器入口' })).toBeVisible();
   }
   expect(accountRequests).toEqual([]);

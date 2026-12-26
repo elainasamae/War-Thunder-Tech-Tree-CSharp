@@ -1,6 +1,8 @@
 import { chineseSite, siteLanguage, uiText } from '../shared/site-language';
 import { Cost, GoldenEagles, PurchasePrice, SilverSale } from './storePrices';
 import { modSale } from './sales';
+import { bestText, bestValue } from './bestState';
+import { canResearch } from './planner';
 import { hasAircraftFlightPerformance } from './specificationSource';
 import {
   Check,
@@ -81,7 +83,7 @@ function text(value: Json | undefined): string {
 function numeric(value: Json | undefined) {
   return typeof value === 'number' ? value : 0;
 }
-function modeValue(value: Json, mode: Mode) {
+function modeValue(value: Json, mode: Mode, field?: string) {
   const record = object(value);
   if (!Object.keys(record).length) return text(value);
   const key = performanceMode(mode);
@@ -92,13 +94,16 @@ function modeValue(value: Json, mode: Mode) {
   const range = object(current);
   let result: string;
   if ('minimum' in range)
+    // A range per mode goes from stock to upgraded; one without modes (gun elevation) is a real range.
     result =
-      range.minimum === range.maximum
-        ? text(range.minimum)
-        : `${text(range.minimum)} – ${text(range.maximum)}`;
-  else if ('basic' in range) result = `${text(range.basic)} / ${text(range.aces)}`;
+      current !== value
+        ? text(bestValue({ minimum: range.minimum, maximum: range.maximum }, field) as Json)
+        : range.minimum === range.maximum
+          ? text(range.minimum)
+          : `${text(range.minimum)} – ${text(range.maximum)}`;
+  else if ('basic' in range) result = text(range.aces);
   else result = text(current);
-  return `${result} ${record.unit ?? ''}`.trim() + (fallback ? '（历史模式数值）' : '');
+  return `${result} ${record.unit ?? ''}`.trim() + (fallback ? '（历史模式数值）' : key === 'ab' && record.ab_estimated ? bestText('estimate') : '');
 }
 function Rows({ rows }: { rows: [string, ReactNode][] }) {
   return (
@@ -153,7 +158,7 @@ function AircraftSpecifications({
   const positions = Array.isArray(data.flap_speed_positions)
     ? data.flap_speed_positions.map((p) => flapPositions[text(p)] ?? text(p)).join(' / ')
     : '';
-  const value = (key: string) => (data[key] == null ? null : units(modeValue(data[key], mode)));
+  const value = (key: string) => (data[key] == null ? null : units(modeValue(data[key], mode, key)));
   const rows = (entries: [string, string | null][]) =>
     entries.filter((entry): entry is [string, string] => entry[1] != null);
   const flaps = object(data.flaps);
@@ -162,6 +167,7 @@ function AircraftSpecifications({
   return (
     <>
       {hasAircraftFlightPerformance(data) ? (<>
+      <p className="detail-note">{uiText(`当前为${modeLabel(mode)}模式。`)}{sentenceGap}{bestText('note')}</p>
       <h3>{uiText("飞行性能")}</h3>
       <Rows
         rows={rows([
@@ -267,7 +273,7 @@ function NavalSpecifications({
   const name = (item: JsonObject) => text(chinese && item.name_zh ? item.name_zh : item.name);
   return (
     <>
-      <p className="detail-note">{uiText(`当前为${modeLabel(mode)}模式。`)}{sentenceGap}{uiText("区间值为未改装到满改装，装填时间为基础乘员 / 王牌乘员。")}</p>
+      <p className="detail-note">{uiText(`当前为${modeLabel(mode)}模式。`)}{sentenceGap}{bestText('note')}</p>
       <h3>{uiText("基本参数")}</h3>
       <Rows
         rows={[
@@ -286,7 +292,7 @@ function NavalSpecifications({
           <Rows
             rows={items(data.armour).map((zone): [string, string] => [
               armourParts[text(zone.part)] ?? text(zone.part),
-              text(zone.value).replace('(steel)', '（钢）').replace('(wood)', '（木）'),
+              text(zone.value).replace('(steel)', '（钢）').replace('(wood)', '（木）').replace('(armor)', '（装甲钢）').replace('(aluminum)', '（铝合金）'),
             ])}
           />
         </>
@@ -307,7 +313,7 @@ function NavalSpecifications({
                       ? null
                       : `备弹 ${formatNumber(numeric(gun.ammunition))} 发`,
                     'basic' in reload
-                      ? `装填 ${text(reload.basic)} / ${text(reload.aces)} ${text(reload.unit)}`
+                      ? `${bestText('reloadShort')} ${text(reload.aces)} ${text(reload.unit)}`
                       : null,
                     gun.fire_rate == null
                       ? null
@@ -394,8 +400,8 @@ function Specifications({ data, mode }: { data: JsonObject; mode: Mode }) {
   );
   return (
     <>
-      <p className="detail-note">{uiText(`当前为${modeLabel(mode)}模式。`)}{sentenceGap}{uiText("区间值随改装与乘员熟练度变化。")}</p>
-      <Rows rows={basics.map(([key, value]) => [labels[key] || key, modeValue(value, mode)])} />
+      <p className="detail-note">{uiText(`当前为${modeLabel(mode)}模式。`)}{sentenceGap}{bestText('note')}</p>
+      <Rows rows={basics.map(([key, value]) => [key === 'reload' ? bestText('reload') : labels[key] || key, modeValue(value, mode, key)])} />
       {data.protection != null && (
         <>
           <h3>{uiText("防护")}</h3>
@@ -1903,7 +1909,7 @@ export default function VehicleDetails({
               </a>
             ))}
           </div>
-          {vehicle.tree_section === 'researchable' && (
+          {canResearch(vehicle) && (
             <button className="primary-button" onClick={onPlan}>
               <Route size={16} />{uiText("选择最快研发路径")}</button>
           )}

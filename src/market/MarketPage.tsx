@@ -1,5 +1,9 @@
 import { withoutMark } from '../shared/vehicle-display-names';
 import { marketKey } from '../shared/desktop-review';
+import { chartCeiling } from './chart-ceiling';
+import { chartRange, type Candle, type Point } from './chart-range';
+import { closeItem, followItem, itemInAddress, openItem, revealLinked } from './item-history';
+import { percentText } from './percent-text';
 import { columnLabel, revealMarketDetail } from '../shared/tablet';
 import { uiText } from '../shared/site-language';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -7,6 +11,7 @@ import {
   AreaSeries,
   createChart,
   CrosshairMode,
+  type AutoscaleInfo,
   type IChartApi,
   type Time,
 } from 'lightweight-charts';
@@ -39,9 +44,6 @@ type Item = {
   country: string | null;
   vehicleType: string | null;
 };
-// The server returns its price buckets as candles; the page only draws each bucket's closing price.
-type Candle = { time: number; close: number | null };
-type Point = { time: number; price: number | null };
 type Detail = {
   item: {
     id: number;
@@ -131,7 +133,7 @@ const price = (v: number | null | undefined) =>
     ? '--'
     : v.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const pct = (v: number | null | undefined) =>
-  v === null || v === undefined || !isFinite(v) ? '--' : `${v > 0 ? '+' : ''}${v.toFixed(2)}%`;
+  v === null || v === undefined || !isFinite(v) ? '--' : `${v > 0 ? '+' : ''}${percentText(v)}%`;
 const arrow = (v: number | null | undefined) =>
   v === null || v === undefined || !isFinite(v)
     ? '--'
@@ -164,10 +166,10 @@ const safeColor = (color: string | null) =>
   color && /^[0-9a-f]{3,8}$/i.test(color) ? `#${color}` : undefined;
 
 /** The item's picture (shrunk by the server), underlined in its rarity colour; empty if there is none. */
-function Thumb({ id, color, big }: { id: number; color: string | null; big?: boolean }) {
+function Thumb({ id, color, type, big }: { id: number; color: string | null; type: string | null; big?: boolean }) {
   const [failed, setFailed] = useState(false);
   return (
-    <span className={`market-thumb${big ? ' big' : ''}`} style={{ borderColor: safeColor(color) }}>
+    <span className={`market-thumb${big ? ' big' : ''}${type === 'decal' ? ' decal' : ''}`} style={{ borderColor: safeColor(color) }}>
       {!failed && (
         <img
           src={`/api/market/icon?id=${id}`}
@@ -181,7 +183,8 @@ function Thumb({ id, color, big }: { id: number; color: string | null; big?: boo
   );
 }
 
-function Spark({ values }: { values: (number | null)[] }) {
+/** A small line of prices, coloured like the change beside it. */
+function Spark({ values, change }: { values: (number | null)[]; change: number | null }) {
   const points = values.flatMap((v, i) => (v === null ? [] : [[i, v] as const]));
   if (points.length < 2) return <svg className="market-spark" width="96" height="28" />;
   const n = values.length - 1;
@@ -199,12 +202,21 @@ function Spark({ values }: { values: (number | null)[] }) {
     .join('');
   return (
     <svg
-      className={`market-spark ${dir(points[points.length - 1][1] - points[0][1])}`}
+      className={`market-spark ${dir(change)}`}
       width="96"
       height="28"
+      viewBox="0 0 96 28"
+      preserveAspectRatio="none"
       aria-hidden="true"
     >
-      <path d={d} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      <path
+        d={d}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+        vectorEffect="non-scaling-stroke"
+      />
     </svg>
   );
 }
@@ -221,11 +233,17 @@ function chartOptions(el: HTMLElement, priceFormat: (p: number) => string) {
       attributionLogo: false,
     },
     grid: { vertLines: { color: line }, horzLines: { color: line } },
-    rightPriceScale: { borderColor: line },
-    timeScale: { borderColor: line, timeVisible: true, secondsVisible: false },
+    // Neither the lowest price nor the first time is cut by the edge.
+    rightPriceScale: { borderColor: line, entireTextOnly: true },
+    timeScale: { borderColor: line, timeVisible: true, secondsVisible: false, fixLeftEdge: true },
     crosshair: { mode: CrosshairMode.Normal },
     localization: { locale: 'zh-CN', priceFormatter: priceFormat },
   };
+}
+/** Shows the points from `first` to `last`, with room behind the last one for half a time label (the edge would cut it). */
+function showBars(chart: IChartApi, el: HTMLElement, first: number, last: number) {
+  const plot = Math.max(120, el.clientWidth - 62), count = last - first + 1;
+  chart.timeScale().setVisibleLogicalRange({ from: first - 0.5, to: last + 0.5 + (count * 18) / (plot - 18) });
 }
 /** Keeps a chart as wide as its box; returns the clean-up. */
 function follow(chart: IChartApi, el: HTMLElement) {
@@ -275,7 +293,7 @@ function IndexChart({ runs, colors }: { runs: Run[]; colors: string }) {
     // The last weeks, whatever the width; older ones by dragging or zooming out.
     chart.timeScale().applyOptions({ minBarSpacing: 0.05 });
     const end = at(runs[runs.length - 1].ts) as number;
-    chart.timeScale().setVisibleRange({ from: Math.max(at(runs[0].ts) as number, end - INDEX_DAYS * 86400) as Time, to: end as Time });
+    showBars(chart, el, Math.max(0, runs.findIndex((r) => (at(r.ts) as number) >= end - INDEX_DAYS * 86400)), runs.length - 1);
     return follow(chart, el);
   }, [runs, colors]);
   return <div className="market-index-chart" ref={box} />;
@@ -290,10 +308,20 @@ const stamp = (ts: number) =>
     minute: '2-digit',
   });
 
-/** The lowest sell price over the chosen range, coloured by its rise or fall since the range began. */
-function PriceChart({ points, colors }: { points: Point[]; colors: string }) {
+/** The lowest sell price over the chosen range, coloured by its rise or fall since the range began. `change` is
+ *  the list's own figure for the last point. */
+function PriceChart({
+  points,
+  first,
+  change: latest,
+  colors,
+}: {
+  points: Point[];
+  first: number | null;
+  change?: number | null;
+  colors: string;
+}) {
   const box = useRef<HTMLDivElement>(null);
-  const first = points.find((p) => p.price !== null)?.price ?? null;
   const last = [...points].reverse().find((p) => p.price !== null) ?? null;
   const [hover, setHover] = useState<Point | null>(null);
   useEffect(() => {
@@ -309,7 +337,19 @@ function PriceChart({ points, colors }: { points: Point[]; colors: string }) {
       bottomColor: `${color}00`,
       lineWidth: 2,
       priceLineVisible: false,
+      // The price stands in large type above; its tag would cover the scale.
+      lastValueVisible: false,
     });
+    const ceiling = chartCeiling(points.flatMap((p) => (p.price === null ? [] : [p.price])));
+    if (ceiling !== null) {
+      series.applyOptions({
+        autoscaleInfoProvider: (original: () => AutoscaleInfo | null) => {
+          const info = original();
+          if (info?.priceRange) info.priceRange.maxValue = Math.min(info.priceRange.maxValue, ceiling);
+          return info;
+        },
+      });
+    }
     series.setData(
       points.map((p) =>
         p.price === null ? { time: at(p.time) } : { time: at(p.time), value: p.price },
@@ -319,11 +359,33 @@ function PriceChart({ points, colors }: { points: Point[]; colors: string }) {
     chart.subscribeCrosshairMove((e) =>
       setHover(e.time ? (byTime.get(e.time as number) ?? null) : null),
     );
-    chart.timeScale().fitContent();
-    return follow(chart, el);
+    showBars(chart, el, 0, points.length - 1);
+    // The peak above the scale is named where it leaves the chart.
+    const tag = document.createElement('span');
+    if (ceiling !== null) {
+      const peak = points.reduce((a, b) => ((b.price ?? 0) > (a.price ?? 0) ? b : a));
+      tag.className = 'market-peak';
+      tag.textContent = `↑ ${price(peak.price)}`;
+      el.append(tag);
+      const place = () => {
+        const x = chart.timeScale().timeToCoordinate(at(peak.time));
+        tag.hidden = x === null;
+        tag.style.left = `${Math.max(4, Math.min((x ?? 0) + 7, chart.timeScale().width() - tag.offsetWidth - 4))}px`;
+      };
+      chart.timeScale().subscribeVisibleLogicalRangeChange(place);
+      chart.timeScale().subscribeSizeChange(place);
+      place();
+    }
+    const stop = follow(chart, el);
+    return () => { tag.remove(); stop(); };
   }, [points, colors]);
   const shown = hover ?? last;
-  const change = shown?.price != null && first ? ((shown.price - first) / first) * 100 : null;
+  const change =
+    shown === last && latest != null
+      ? latest
+      : shown?.price != null && first
+        ? ((shown.price - first) / first) * 100
+        : null;
   return (
     <>
       <p className="market-legend">
@@ -361,9 +423,7 @@ export default function MarketPage() {
   const [page, setPage] = useState(0);
   const [fav, setFav] = useState(() => new Set(stored<number[]>('fav', [])));
   const [greenUp, setGreenUp] = useState(() => stored('green-up', false));
-  const [selected, setSelected] = useState<number | null>(
-    () => Number(new URLSearchParams(location.search).get('item')) || null,
-  );
+  const [selected, setSelected] = useState(itemInAddress);
   const [range, setRange] = useState(() => stored('range', 7));
   const [kind, setKind] = useState(() => stored('kind', 'all'));
   const [branch, setBranch] = useState(() => stored('branch', 'all'));
@@ -403,11 +463,20 @@ export default function MarketPage() {
       .then((r) => (r.ok ? r.json() : null))
       .then((d: Detail | null) => setDetail(d))
       .catch(() => {});
-    const url = new URL(location.href);
-    url.searchParams.set('item', String(selected));
-    history.replaceState(null, '', url);
     return () => controller.abort();
   }, [selected, bucket, overview?.status.lastRun]);
+  useEffect(() => followItem(setSelected), []);
+  useEffect(() => {
+    if (selected === null) return;
+    // Esc belongs to the search box, a menu or the assistant while one of them is in use.
+    const close = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || e.defaultPrevented) return;
+      const at = e.target as Element;
+      if (at === document.body || (at.closest('main') && !at.closest('input, select'))) closeItem();
+    };
+    addEventListener('keydown', close);
+    return () => removeEventListener('keydown', close);
+  }, [selected]);
   useEffect(() => store('period', period), [period]);
   useEffect(() => store('range', range), [range]);
   useEffect(() => store('green-up', greenUp), [greenUp]);
@@ -423,46 +492,68 @@ export default function MarketPage() {
       return next;
     });
 
-  // Filters narrow one after another; each offers only what the ones before it leave.
-  const { kinds, branches, showBranches, countries, filtered } = useMemo(() => {
-    const all = items ?? [];
-    const kinds = countBy(all, kindOf);
-    const ofKind = kind === 'all' ? all : all.filter((it) => kindOf(it) === kind);
-    const branches = countBy(ofKind, branchOf);
-    const showBranches = kind !== 'all' && branches.size > 1;
-    const ofBranch =
-      !showBranches || branch === 'all' ? ofKind : ofKind.filter((it) => branchOf(it) === branch);
-    const countries = countBy(ofBranch, (it) => it.country);
-    const filtered = country === 'all' ? ofBranch : ofBranch.filter((it) => it.country === country);
-    return { kinds, branches, showBranches, countries, filtered };
-  }, [items, kind, branch, country]);
-  const rows = useMemo(() => {
+  const matching = useMemo(() => {
     const q = marketKey(search);
-    let list = filtered
-      .filter(
-        (it) =>
-          (!q || marketKey(it.name).includes(q) || marketKey(it.searchNames).includes(q) || marketKey(it.hash).includes(q)) &&
-          (tab !== 'fav' || fav.has(it.id)),
-      )
-      .map((it) => {
-        const change = it[period];
-        return {
-          ...it,
-          change,
-          changeAmount:
-            change === null || it.price === null ? null : it.price - it.price / (1 + change / 100),
-        };
-      });
+    return (items ?? []).filter(
+      (it) =>
+        (!q || marketKey(it.name).includes(q) || marketKey(it.searchNames).includes(q) || marketKey(it.hash).includes(q)) &&
+        (tab !== 'fav' || fav.has(it.id)) &&
+        (tab !== 'gainers' || (it[period] ?? 0) > 0) &&
+        (tab !== 'losers' || (it[period] ?? 0) < 0),
+    );
+  }, [items, search, tab, fav, period]);
+  // Every choice says how many items the list would hold with it, the search and the other filters staying as they
+  // are. The choices themselves, and the room for their counts, come from the whole list: the rows of buttons do not
+  // move while typing.
+  const { offered, counts, showBranches, filtered } = useMemo(() => {
+    const all = items ?? [];
+    const inKind = (it: Item) => kind === 'all' || kindOf(it) === kind;
+    const inCountry = (it: Item) => country === 'all' || it.country === country;
+    const branches = countBy(all.filter(inKind), branchOf);
+    const showBranches = kind !== 'all' && branches.size > 1;
+    const inBranch = (it: Item) => !showBranches || branch === 'all' || branchOf(it) === branch;
+    const ofCountry = matching.filter(inCountry);
+    const ofKind = matching.filter((it) => inKind(it) && inBranch(it));
+    return {
+      offered: {
+        kinds: countBy(all, kindOf),
+        branches,
+        countries: countBy(all.filter((it) => inKind(it) && inBranch(it)), (it) => it.country),
+      },
+      counts: {
+        all: ofCountry.length,
+        kinds: countBy(ofCountry, kindOf),
+        branches: countBy(ofCountry.filter(inKind), branchOf),
+        countries: countBy(ofKind, (it) => it.country),
+      },
+      showBranches,
+      filtered: ofKind.filter(inCountry),
+    };
+  }, [items, matching, kind, branch, country]);
+  const kinds = [
+    { id: 'all', label: '全部', count: counts.all, most: items?.length },
+    ...[...KINDS, { id: 'other', label: '其他', types: [] }].map((k) => ({
+      id: k.id,
+      label: k.label,
+      count: counts.kinds.get(k.id) ?? 0,
+      most: offered.kinds.get(k.id),
+    })),
+  ].filter((k) => k.id === 'all' || offered.kinds.has(k.id));
+  const lost = kinds.reduce((sum, k) => sum + String(k.most ?? k.count).length - String(k.count).length, 0);
+  const rows = useMemo(() => {
+    const list = filtered.map((it) => {
+      const change = it[period];
+      return {
+        ...it,
+        change,
+        changeAmount:
+          change === null || it.price === null ? null : it.price - it.price / (1 + change / 100),
+      };
+    });
     let { key, dir: order } = sort;
-    if (tab === 'gainers') {
+    if (tab === 'gainers' || tab === 'losers') {
       key = 'change';
-      order = -1;
-      list = list.filter((it) => (it.change ?? 0) > 0);
-    }
-    if (tab === 'losers') {
-      key = 'change';
-      order = 1;
-      list = list.filter((it) => (it.change ?? 0) < 0);
+      order = tab === 'gainers' ? -1 : 1;
     }
     return list.sort((a, b) => {
       const av = a[key];
@@ -476,20 +567,23 @@ export default function MarketPage() {
           : (av as number) - (bv as number)) * order
       );
     });
-  }, [filtered, search, tab, fav, period, sort]);
+  }, [filtered, tab, period, sort]);
   const pages = Math.max(1, Math.ceil(rows.length / PAGE));
   const shown = rows.slice(
     Math.min(page, pages - 1) * PAGE,
     (Math.min(page, pages - 1) + 1) * PAGE,
   );
   const current = items?.find((it) => it.id === selected) ?? null;
-  const points = useMemo<Point[]>(() => {
-    if (!detail) return [];
+  const ready = !!current && detail?.item.id === selected;
+  useEffect(() => {
+    if (ready) revealLinked();
+  }, [ready]);
+  const quoted = current?.price ?? null;
+  const change = range === 1 ? current?.change24 : range === 7 ? current?.change7d : null;
+  const trend = useMemo(() => {
     const from = range ? Date.now() / 1000 - range * 86400 : 0;
-    return detail.candles
-      .filter((c) => c.time >= from)
-      .map((c) => ({ time: c.time, price: c.close }));
-  }, [detail, range]);
+    return chartRange(detail?.candles ?? [], from, { price: quoted, change });
+  }, [detail, range, quoted, change]);
 
   const runs = overview?.index ?? [];
   const latest = runs[runs.length - 1];
@@ -517,7 +611,7 @@ export default function MarketPage() {
         if (tab !== 'fav') setTab('all');
       }}
     >
-      {uiText(label)}
+      <span>{uiText(label)}</span>
     </th>
   );
 
@@ -617,30 +711,23 @@ export default function MarketPage() {
             <div className="market-filters">
               <div className="market-filter-row">
                 <div className="market-kinds" role="group" aria-label={uiText("商品类型")}>
-                  {[
-                    { id: 'all', label: '全部', count: items?.length ?? 0 },
-                    ...[...KINDS, { id: 'other', label: '其他', types: [] }].map((k) => ({
-                      id: k.id,
-                      label: k.label,
-                      count: kinds.get(k.id) ?? 0,
-                    })),
-                  ]
-                    .filter((k) => k.id === 'all' || k.count)
-                    .map((k) => (
-                      <button
-                        key={k.id}
-                        type="button"
-                        aria-pressed={kind === k.id}
-                        onClick={() => {
-                          setKind(k.id);
-                          setBranch('all');
-                          setPage(0);
-                        }}
-                      >
-                        {uiText(k.label)}
-                        {items && <small>{k.count}</small>}
-                      </button>
-                    ))}
+                  {kinds.map((k) => (
+                    <button
+                      key={k.id}
+                      type="button"
+                      aria-pressed={kind === k.id}
+                      onClick={() => {
+                        setKind(k.id);
+                        setBranch('all');
+                        setPage(0);
+                      }}
+                    >
+                      {uiText(k.label)}
+                      {items && <small>{k.count}</small>}
+                    </button>
+                  ))}
+                  {/* What the counts lose in width while typing, so that the rows below stay where they are. */}
+                  <i aria-hidden="true" style={{ width: `${lost}ch` }} />
                 </div>
                 <select
                   value={country}
@@ -652,10 +739,10 @@ export default function MarketPage() {
                 >
                   <option value="all">{uiText("全部国家")}</option>
                   {Object.entries(COUNTRIES)
-                    .filter(([code]) => countries.has(code) || code === country)
+                    .filter(([code]) => offered.countries.has(code) || code === country)
                     .map(([code, name]) => (
                       <option key={code} value={code}>
-                        {uiText(name)}（{countries.get(code) ?? 0}）
+                        {uiText(name)}（{counts.countries.get(code) ?? 0}）
                       </option>
                     ))}
                 </select>
@@ -664,7 +751,7 @@ export default function MarketPage() {
                 <div className="market-kinds" role="group" aria-label={uiText("载具类型")}>
                   {[
                     ['all', '全部'] as [string, string],
-                    ...BRANCHES.filter(([id]) => branches.has(id)),
+                    ...BRANCHES.filter(([id]) => offered.branches.has(id)),
                   ].map(([id, label]) => (
                     <button
                       key={id}
@@ -676,7 +763,7 @@ export default function MarketPage() {
                       }}
                     >
                       {uiText(label)}
-                      {id !== 'all' && <small>{branches.get(id)}</small>}
+                      {id !== 'all' && <small>{counts.branches.get(id) ?? 0}</small>}
                     </button>
                   ))}
                 </div>
@@ -705,7 +792,7 @@ export default function MarketPage() {
                       <tr
                         key={it.id}
                         className={selected === it.id ? 'selected' : ''}
-                        onClick={() => { setSelected(it.id); requestAnimationFrame(revealMarketDetail); }}
+                        onClick={() => { openItem(it.id); setSelected(it.id); requestAnimationFrame(revealMarketDetail); }}
                       >
                         <td>
                           <button
@@ -721,7 +808,7 @@ export default function MarketPage() {
                           </button>
                         </td>
                         <td className="market-name" title={withoutMark(uiText(it.name))}>
-                          <Thumb id={it.id} color={it.color} />
+                          <Thumb id={it.id} color={it.color} type={it.type} />
                           {uiText(it.name)}
                         </td>
                         <td className={cls}>
@@ -743,7 +830,7 @@ export default function MarketPage() {
                         <td>{it.depth}</td>
                         <td>{it.buyDepth}</td>
                         <td>
-                          <Spark values={period === 'change7d' ? it.spark7 : it.spark} />
+                          <Spark values={period === 'change7d' ? it.spark7 : it.spark} change={it[period]} />
                         </td>
                       </tr>
                     );
@@ -784,14 +871,14 @@ export default function MarketPage() {
             )}
           </section>
           <aside className="market-detail" aria-label={uiText("商品详情")}>
-            {!current || !detail ? (
+            {!current || detail?.item.id !== selected ? (
               <p className="market-status">
-                {uiText(selected && !detail ? '正在加载价格走势…' : '点击任意商品查看价格走势')}
+                {uiText(selected && detail?.item.id !== selected ? '正在加载价格走势…' : '点击任意商品查看价格走势')}
               </p>
             ) : (
               <>
                 <div className="market-detail-head">
-                  <Thumb id={current.id} color={current.color} big />
+                  <Thumb id={current.id} color={current.color} type={current.type} big />
                   <div>
                     <h2>{uiText(current.name)}</h2>
                     <a
@@ -800,14 +887,17 @@ export default function MarketPage() {
                       rel="noopener noreferrer"
                     >{uiText("在官方市场打开 ↗")}</a>
                   </div>
-                  <button
-                    type="button"
-                    className={`market-star big${fav.has(current.id) ? ' on' : ''}`}
-                    onClick={() => toggleFav(current.id)}
-                    aria-label={uiText("自选")}
-                  >
-                    {uiText(fav.has(current.id) ? '★' : '☆')}
-                  </button>
+                  <div className="market-detail-tools">
+                    <button type="button" className="market-close" onClick={closeItem} aria-label={uiText("关闭")}>×</button>
+                    <button
+                      type="button"
+                      className={`market-star big${fav.has(current.id) ? ' on' : ''}`}
+                      onClick={() => toggleFav(current.id)}
+                      aria-label={uiText("自选")}
+                    >
+                      {uiText(fav.has(current.id) ? '★' : '☆')}
+                    </button>
+                  </div>
                 </div>
                 <p className="market-detail-price">
                   <strong className={dir(current.change24)}>
@@ -854,7 +944,7 @@ export default function MarketPage() {
                     </button>
                   ))}
                 </div>
-                <PriceChart key={`${detail.item.id}-${range}`} points={points} colors={colors} />
+                <PriceChart key={`${detail.item.id}-${range}`} {...trend} change={change} colors={colors} />
                 <p className="market-note">
                   {uiText(detail.ticks < 2
                     ? '数据点还很少，需要多抓取几轮才会有走势。'

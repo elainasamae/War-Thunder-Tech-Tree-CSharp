@@ -89,16 +89,16 @@ function designation(id) {
   const stem = id.replace(/^(?:\d+(?:_\d+)?(?:mm|cal)|\d+_\d+)_/i, '') || id;
   return stem.split('_').map(part => /\d/.test(part) || part.length <= 4 ? part.toUpperCase() : part).join(' ');
 }
-const dirs = [['', 'aircraft'], ['groundmodels_weapons', 'ground'], ['navalmodels_weapons', 'naval'], ['rocketguns', 'rocket'], ['bombguns', 'bomb'], ['torpedoes', 'torpedo']];
+const dirs = [['', 'aircraft'], ['groundmodels_weapons', 'ground'], ['navalmodels_weapons', 'naval'], ['rocketguns', 'rocket'], ['bombguns', 'bomb'], ['torpedoes', 'torpedo'], ['mines', 'naval']];
 // The contents API lists at most 1000 entries (groundmodels_weapons passed that in 2.60.0.31), so each
 // folder is listed through its git tree, found in its parent's listing.
 const lists = await Promise.all(dirs.map(async ([dir, group]) => {
   const path = `${prefix}${dir ? '/' + dir : ''}`;
   const parent = path.slice(0, path.lastIndexOf('/')), name = path.split('/').at(-1);
-  const siblings = await cached(`https://api.github.com/repos/${repo}/contents/${parent}?ref=${commit}`, `parent-${group}.json`);
+  const siblings = await cached(`https://api.github.com/repos/${repo}/contents/${parent}?ref=${commit}`, `parent-${dir === 'mines' ? dir : group}.json`);
   const folder = Array.isArray(siblings) && siblings.find(f => f.name === name && f.type === 'dir');
   if (!folder) throw Error(`找不到目录: ${path}`);
-  const tree = await cached(`https://api.github.com/repos/${repo}/git/trees/${folder.sha}`, `tree-${group}.json`);
+  const tree = await cached(`https://api.github.com/repos/${repo}/git/trees/${folder.sha}`, `tree-${dir === 'mines' ? dir : group}.json`);
   if (tree.truncated || !Array.isArray(tree.tree)) throw Error(`目录列表被截断: ${path}`);
   return tree.tree.filter(f => f.type === 'blob' && f.path.endsWith('.blkx'))
     .map(f => ({ type: 'file', name: f.path, path: `${path}/${f.path}`, sha: f.sha, size: f.size, group }));
@@ -134,15 +134,21 @@ const entries = [...merged.values()].map(uses => {
   const { path, raw, projectile, i, key, file, stem, weapon } = uses[0];
   const originalName = raw.bulletName ?? projectile.bulletName;
   const bulletName = typeof originalName === 'string' ? originalName : undefined;
-  const type = projectileType(raw.bulletType ?? projectile.bulletType, file.group === 'bomb' ? 'bomb' : file.group === 'torpedo' ? 'torpedo' : 'unknown');
+  // Naval mines are bomb blocks that state their kind as bombType and have no calibre.
+  const mine = file.path.includes('/weapons/mines/');
+  const type = projectileType(raw.bulletType ?? projectile.bulletType, mine ? 'he_bomb' : file.group === 'bomb' ? 'bomb' : file.group === 'torpedo' ? 'torpedo' : 'unknown');
   for (const part of type.split(' / ')) { const official = typeName(part)?.zh; if (official) typeNames[part] = official; }
   const variantName = path.filter(part => typeof part === 'string' && !['bullet', 'rocket', 'bomb', 'torpedo'].includes(part)).at(-1);
-  const official = bulletName ? shellName(bulletName) : undefined;
+  // Some missiles reuse the bullet name of another one (the Exocet is "swd_rb15f"): the weapon file's own name counts.
+  const letters = text => (text ?? '').toLowerCase().replace(/ (?:air-to-air|air-to-ground|anti-ship) missiles?$| missiles?$/, '').replace(/[^a-z0-9]/g, '');
+  const named = bulletName ? shellName(bulletName) : undefined;
+  const borrowed = file.group === 'rocket' && (projectile.guidanceType || projectile.guidance) && weapon?.en && named?.en && !letters(weapon.en).startsWith(letters(named.en));
+  const official = borrowed ? weapon : named;
   const officialType = type.split(' / ').map(part => typeName(part)).find(Boolean);
   const weaponName = chinese(weapon?.zh || weapon?.en || weaponFallback(stem));
   // Belt bullets carry no own name; their official type name ("M20 穿甲燃烧曳光弹") identifies them.
   // Bombs, torpedoes and most rockets are named by their own weapon file.
-  const ownWeapon = (['bomb', 'torpedo', 'rocket'].includes(file.group) || /rocket|atgm|sam|aam|agm|missile/.test(type)) && weapon ? weapon : undefined;
+  const ownWeapon = (mine || ['bomb', 'torpedo', 'rocket'].includes(file.group) || /rocket|atgm|sam|aam|agm|missile/.test(type)) && weapon ? weapon : undefined;
   // Generic official names ("榴弹", "烟雾弹") need the caliber to tell shells apart.
   // Chinese names get the caliber unless they already state a size, so one family reads alike.
   const sized = name => /\p{Script=Han}/u.test(name) && !/毫米|英寸|磅|千克|公斤/.test(name) ? caliberText(projectile.caliber) + name : name;

@@ -38,20 +38,28 @@ test('unknown or malformed components are not silently dropped or guessed', () =
     assert.equal(official(name), null, name);
 });
 
-test('reviewed previous Chinese names take priority without changing the input', () => {
+test('the present game name replaces an older one; reviewed names stay where the game has none', () => {
+  const renamed = '4 × AGM-65D air-to-ground missile', reviewed = '1 × Mystery missile';
+  const result = generateLoadoutNames(data({ name: renamed }, { name: reviewed }), csv, { [renamed]: '4 × AGM-65D 旧译名', [reviewed]: '1 × 人工中文' });
+  assert.equal(result.names[renamed], '4 × AGM-65D 小牛 空对地导弹');
+  assert.equal(result.names[reviewed], '1 × 人工中文');
+  // A hand-written alias gives way as soon as the game names the weapon.
+  assert.equal(createLoadoutTranslator(csv + '\nbol;Countermeasures (BOL);干扰弹 (BOL)')('2 × Countermeasures (BOL)'), '2 × 干扰弹 (BOL)');
+});
+
+test('names are generated without changing the input', () => {
   const name = '1 × AGM-65D air-to-ground missile';
   const input = data({ name, name_zh: '1 × 游戏中文', weight: '211 kg', available_slots: [1, 3], release_speed: 1.5, game_options: [{ slot: 1, option: 'agm' }] });
   input.vehicles.test.presets = [{ name: 'Custom', items: [{ count: 3 }] }];
   const before = structuredClone(input);
   const result = generateLoadoutNames(input, csv, { [name]: '1 × AGM-65D 人工中文' });
-  assert.equal(result.names[name], '1 × AGM-65D 人工中文');
-  assert.deepEqual(result.counts, { previous: 1, restored: 0, embedded: 0, game: 0, untranslated: 0 });
+  assert.deepEqual(result.counts, { previous: 0, restored: 0, embedded: 0, game: 1, untranslated: 0 });
   assert.deepEqual(input, before);
 });
 
 test('reliable Chinese embedded in game grids is published for exact loadDetail lookup', () => {
-  const name = '1 × AGM-65D air-to-ground missile';
-  const weapon = { name, name_zh: '1 × AGM-65D 小牛 空对地导弹' };
+  const name = '1 × Mystery missile';
+  const weapon = { name, name_zh: '1 × 神秘导弹' };
   const result = generateLoadoutNames(data(weapon), csv, { [name]: name });
   const resolved = { ...weapon, name_zh: result.names[weapon.name] ?? weapon.name };
   assert.equal(resolved.name_zh, weapon.name_zh);
@@ -78,8 +86,9 @@ test('conflicting embedded Chinese uses an unambiguous game translation instead 
   const name = '1 × AGM-65D air-to-ground missile';
   const result = generateLoadoutNames(data({ name, name_zh: '译名甲' }, { name, name_zh: '译名乙' }), csv);
   assert.equal(result.names[name], '1 × AGM-65D 小牛 空对地导弹');
-  assert.deepEqual(result.conflictingEmbedded, [name]);
   assert.equal(result.counts.game, 1);
+  const unnamed = '1 × Mystery missile';
+  assert.deepEqual(generateLoadoutNames(data({ name: unnamed, name_zh: '译名甲' }, { name: unnamed, name_zh: '译名乙' }), csv).conflictingEmbedded, [unnamed]);
 });
 
 test('invalid source names and malformed locale headers fail rather than publishing corrupt data', () => {

@@ -1,9 +1,10 @@
+import { percentText } from '../market/percent-text';
 import { localizedSiteHref, uiText } from '../shared/site-language';
 import { SITE_TIME_ZONE } from '../shared/cet-day';
 import { replayCountries } from '../replays/countries';
 import { Tank } from '../tree/TankIcon';
 import { Anchor, ChartLine, GitBranch, Helicopter, Medal, Plane, Ship, TrendingUp, Trophy, type LucideIcon } from 'lucide-react';
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 
 // The home page's live tiles: market index, top gainers, tree by nation, win rates by nation and by vehicle. Each tile is an
 // entrance on its own: while its data loads, or when it cannot be read, it says what the page behind it does.
@@ -173,7 +174,7 @@ export function GainersTile() {
                 <img src={`/api/market/icon?id=${item.id}`} alt="" loading="lazy" decoding="async" />
                 <span>{uiText(item.name)}</span>
                 <i className="up"><Spark values={item.spark} /></i>
-                <b className="up">{uiText(`+${item.change24!.toFixed(2)}%`)}</b>
+                <b className="up">{uiText(`+${percentText(item.change24!)}%`)}</b>
               </a>
             </li>
           ))}
@@ -188,13 +189,47 @@ const branches = [
   ['ship', '蓝水舰队', Ship], ['boat', '近海舰队', Anchor],
 ] as const;
 
+/** These nations have no fleets: their two naval icons go to the first nation that has. */
+const WITHOUT_FLEET = ['china', 'sweden', 'israel'];
+const [FIRST_NATION] = Object.keys(replayCountries);
+/** The nation last seen in the tree, from the tree page's own settings (src/tree/App.tsx); before any visit the first of the card. */
+const lastNation = () => {
+  try {
+    const { country } = JSON.parse(localStorage.getItem('wt-settings') || '{}');
+    if (Object.hasOwn(replayCountries, country)) return country as string;
+  } catch {
+    /* Private browsing can disable storage. */
+  }
+  return FIRST_NATION;
+};
+/** The tree does not store the nation of a link, only later choices there; one picked on this card counts as seen. */
+const rememberNation = (country: string, type: string) => {
+  try {
+    const settings = JSON.parse(localStorage.getItem('wt-settings') || '{}');
+    localStorage.setItem('wt-settings', JSON.stringify({ mode: 'rb', ...settings, country, type }));
+  } catch {
+    /* Private browsing can disable storage. */
+  }
+};
+/** Back from the tree this page can come out of the browser's memory with the old nation. */
+const onReturn = (again: () => void) => {
+  window.addEventListener('pageshow', again);
+  window.addEventListener('storage', again);
+  return () => {
+    window.removeEventListener('pageshow', again);
+    window.removeEventListener('storage', again);
+  };
+};
+
 export function TreeTile() {
+  const nation = useSyncExternalStore(onReturn, lastNation);
   return (
     <Tile name="tree" href="/tree/" title="科技树" icon={GitBranch} description="战雷科技树、研发路线与研发点计算">
       <ul className="home-nations">
         {Object.entries(replayCountries).map(([code, country]) => (
           <li key={code}>
-            <a href={localizedSiteHref(`/tree/?country=${code}&type=ground`)}>
+            <a aria-current={code === nation || undefined} href={localizedSiteHref(`/tree/?country=${code}&type=ground`)}
+              onClick={() => rememberNation(code, 'ground')}>
               <img src={country.flag} alt="" />
               <span>{uiText(country.name)}</span>
             </a>
@@ -202,11 +237,17 @@ export function TreeTile() {
         ))}
       </ul>
       <ul className="home-branches">
-        {branches.map(([type, label, Icon]) => (
-          <li key={type}>
-            <a href={localizedSiteHref(`/tree/?country=usa&type=${type}`)} aria-label={uiText(label)} title={uiText(label)}><Icon size={19} aria-hidden="true" /></a>
-          </li>
-        ))}
+        {branches.map(([type, label, Icon]) => {
+          const naval = type === 'ship' || type === 'boat';
+          const country = naval && WITHOUT_FLEET.includes(nation) ? FIRST_NATION : nation;
+          const name = `${uiText(replayCountries[country].name)} · ${uiText(label)}`;
+          return (
+            <li key={type}>
+              <a href={localizedSiteHref(`/tree/?country=${country}&type=${type}`)} aria-label={name} title={name}
+                data-other={country !== nation || undefined} onClick={() => rememberNation(country, type)}><Icon size={19} aria-hidden="true" /></a>
+            </li>
+          );
+        })}
       </ul>
     </Tile>
   );

@@ -7,7 +7,7 @@ import fs from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { parseCsv } from './missile-catalog.mjs';
 import { resolveGroundSpawns } from './ground-map-spawns.mjs';
-import { resolveGroundCaptures } from './ground-map-captures.mjs';
+import { areaBox, resolveGroundCaptures } from './ground-map-captures.mjs';
 
 const snapshot = JSON.parse(await fs.readFile('Data/datamine/ammunition/index.json', 'utf8'));
 const repo = 'gszabi99/War-Thunder-Datamine', commit = snapshot.commit;
@@ -110,22 +110,12 @@ function parseAreas(entries, missionMode) {
     const briefing = name.startsWith('briefing_');
     const kind = kindOf(briefing ? name.slice(9) : name);
     if (!kind) continue;
-    const [ax, , az, pos] = area.tm;
+    const [ax, , , pos] = area.tm;
     // Gameplay spawns are sets of numbered slots; one marker per slot group is enough.
     const item = { name: briefing ? name.slice(9) : name, tag: tagOf(name, importTag), team: teamOf(name), x: round(pos[0]), z: round(pos[2]) };
     const areaMode = modeOf(item.name);
     item.foreign = !!(areaMode && missionMode && areaMode !== missionMode);
-    if (kind === 'area') {
-      // A box turned by 90° steps is the same box with its sides swapped; keep the angle within
-      // ±45° so the grid's rows run top-down and its columns left-right like in the game.
-      // A Box spans its unit cube (scale = side); a Cylinder or Sphere has unit radius (scale = radius),
-      // so it spans twice its scale.
-      const round_ = /^(cylinder|sphere)$/i.test(area.type ?? '') ? 2 : 1;
-      let angle = (Math.atan2(ax[2], ax[0]) * 180) / Math.PI, w = length(ax) * round_, h = length(az) * round_;
-      while (angle > 45) { angle -= 90; [w, h] = [h, w]; }
-      while (angle <= -45) { angle += 90; [w, h] = [h, w]; }
-      Object.assign(item, { w: round(w), h: round(h), angle: round(angle, 2) });
-    }
+    if (kind === 'area') Object.assign(item, areaBox(area));
     if (kind === 'capture') {
       item.r = round(length(ax));
       // Briefing markers are Points whose scale is only the icon size, not the zone radius.
@@ -261,6 +251,7 @@ async function collectAreas(data, folder, tag = 'any', seen = new Set(), flags =
 const missionFiles = new Map();
 const spawnAudit = [];
 const captureAudit = [];
+const areaByName = [];
 const missions = (await pool(files, 8, async (path) => {
   const data = await cached(`${rawBase}${missionsRoot}/${path}`, `mission-${path}`);
   missionFiles.set(path.replace(/\.blkx$/, ''), data);
@@ -286,6 +277,11 @@ const missions = (await pool(files, 8, async (path) => {
     const captures = resolveGroundCaptures(collected.documents, difficulty, settings.postfix ?? modeKey.replace(/^missions\//, ''));
     captureAudit.push({ mission: path, difficulty, ...captures, before: result.captures });
     result.captures = captures.complete ? captures.captures : [];
+    // The battle area is the one the mission's triggers put on the map: a realistic battle without its own
+    // zones plays on the arcade area, whatever other areas are named like. Without one (the template
+    // names an area the mission does not have) the area found by name stays.
+    if (captures.battleArea?.area?.tm) result.area = areaBox(captures.battleArea.area);
+    else areaByName.push(`${path}:${difficulty}`);
   }
   if (!Object.keys(variants).length) return undefined;
   return {
@@ -410,4 +406,4 @@ await fs.writeFile('Data/maps/ground.json', JSON.stringify({
   source: { repository: snapshot.repository ?? repo, commit, version: snapshot.version, sourceDate: snapshot.sourceDate },
   maps,
 }));
-console.log(`${maps.length} ground locations, ${missions.length} missions, ${maps.filter((m) => m.image).length} with tactical map images`);
+console.log(`${maps.length} ground locations, ${missions.length} missions, ${maps.filter((m) => m.image).length} with tactical map images; ${areaByName.length} battle areas by name`);

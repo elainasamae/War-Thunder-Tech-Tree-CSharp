@@ -1,5 +1,5 @@
 // The game's own in-flight models of missiles and rockets for the /models/ shot animation
-// (Data/shot/rounds/: index.json maps a bullet key of attackers.json to a .glb).
+// (Data/shot/rounds/: index.json maps a bullet key of attackers.json to a .glb; user 2026-12-16).
 //
 // Incremental: only bullet keys that have no model yet, and were not already tried with this YUP
 // version, are looked up, so most runs download nothing. Packs come from Gaijin's official launcher

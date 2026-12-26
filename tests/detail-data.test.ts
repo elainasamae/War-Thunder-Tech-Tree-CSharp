@@ -63,7 +63,7 @@ test('failed or incompatible manifests and unavailable shards fall back to exist
   }
 });
 
-test('generated F-15E and helicopter data preserve every weapon, hardpoint and cached or official icon', () => {
+test('generated F-15E and helicopter data preserve every weapon and hardpoint with cached PNGs', () => {
   const manifest = JSON.parse(readFileSync('Data/vehicle-details/index.json', 'utf8'));
   const original = JSON.parse(readFileSync('Data/aircraft-loadouts.json', 'utf8'));
   const icons = JSON.parse(readFileSync('Data/weapon-icons/cache/index.json', 'utf8')).icons;
@@ -76,11 +76,6 @@ test('generated F-15E and helicopter data preserve every weapon, hardpoint and c
     }
     assert.deepEqual(shard, expected, id);
     for (const weapon of shard.weapons as JsonObject[]) {
-      if (String(weapon.icon_url).startsWith('https://')) {
-        assert.match(String(weapon.icon_url), /^https:\/\/static\.encyclopedia\.warthunder\.com\/gui_skin\/[\w-]+\.png$/);
-        assert.equal(icons[String(weapon.icon_url)], undefined);
-        continue;
-      }
       assert.match(String(weapon.icon_url), /^\/weapon-icons\//);
       const png = readFileSync(`Data${weapon.icon_url}`);
       assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');

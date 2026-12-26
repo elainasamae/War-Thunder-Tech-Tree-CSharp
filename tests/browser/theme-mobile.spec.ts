@@ -206,7 +206,9 @@ test('phone tree details, modification selection and long press work without shi
   const page = await context.newPage();
   await offline(page);
   await page.goto('/tree/');
+  await page.locator('.mt-search').tap();
   await page.getByRole('textbox', { name: '搜索载具', exact: true }).fill('us_m2a4');
+  // One tap is enough although the search panel closes with it.
   const info = page.getByRole('button', { name: '查看 M2A4 详情', exact: true });
   await info.tap();
   await expect(page.getByRole('dialog')).toBeVisible();

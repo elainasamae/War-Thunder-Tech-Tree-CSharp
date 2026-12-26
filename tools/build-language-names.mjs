@@ -52,9 +52,12 @@ const LOOKALIKE = { А: 'A', В: 'B', Е: 'E', К: 'K', М: 'M', Н: 'H', О: 'O
 const simple = (text) => text.toUpperCase().replace(/[АВЕКМНОРСТХУ]/g, (letter) => LOOKALIKE[letter]).replace(/[\s.,\-–‐/"“”'’*]/g, '');
 const designations = (text) => (text.replace(/\([^()]*\)/g, ' ').match(/\p{Script=Latin}[\p{Script=Latin}.]*[-‐]?\d+[\p{Script=Latin}\d]*/gu) ?? [])
   .filter((token) => !/^(?:No|Nr|N|Mk|Mark|Mod|Typ|Type|Tipo|Site|Pr|Class|Modell?|mm|L)[.-]?\d/i.test(token)).map(simple);
-export function sameDesignation(english, text) {
-  const whole = simple(text), source = simple(english);
-  return designations(english).every((token) => whole.includes(token)) || designations(text).every((token) => source.includes(token));
+// Polish spells Soviet designations its own way: Jak-9 (Yak-9), KW-1 (KV-1), Ił-2 (IL-2), Mi-8AMTSz (Mi-8AMTSh), Strieła (Strela).
+const polish = (text) => text.replace(/Ł/g, 'L').replace(/W/g, 'V').replace(/J(?=[AE])/g, 'Y').replace(/SZ/g, 'SH').replace(/IE/g, 'E');
+export function sameDesignation(english, text, code) {
+  const fold = code === 'pl' ? (value) => polish(simple(value)) : simple, tokens = (value) => designations(value).map((token) => (code === 'pl' ? polish(token) : token));
+  const whole = fold(text), source = fold(english);
+  return tokens(english).every((token) => whole.includes(token)) || tokens(text).every((token) => source.includes(token));
 }
 
 // "AIM-9J Sidewinder", "Kh-31P anti-radiation": the site's short forms of "… air-to-air missile(s)".
@@ -109,7 +112,8 @@ export function build({ units, tables, vehicleIds, english, texts, messages }) {
     if (mode(row.en) && CODES.every((code) => mode(row[code]))) add(byEnglish, mode(row.en).toLowerCase(), key, Object.fromEntries(Object.entries(row).map(([code, text]) => [code, mode(text) ?? text])), rank);
     add(byEnglish, splitSign(row.en)[1].toLowerCase(), key, row, rank); if (han.test(row.zh)) add(byChinese, splitSign(row.zh)[1], key, row, rank);
   } });
-  const units_ = new Map([...units].map(([key, row]) => [key.toLowerCase(), row]));
+  // Ids that differ only in case (fw-190a-5, fw-190A-5) keep their own row.
+  const units_ = new Map([...[...units].map(([key, row]) => [key.toLowerCase(), row]), ...units]);
   const pick = (list, code) => {
     if (!list) return undefined;
     const best = Math.min(...list.map((x) => x.rank * 2 + plain(x.key))), rows = list.filter((x) => x.rank * 2 + plain(x.key) === best);
@@ -125,7 +129,7 @@ export function build({ units, tables, vehicleIds, english, texts, messages }) {
       if (!row || !now) continue;
       const text = splitSign(now)[0] + splitSign(row[code])[1];
       // Another script than the language's own is a gap in the game's table.
-      if (text !== now && ownScript(code, text) && sameDesignation(now, text)) vehicles[id] = text;
+      if (text !== now && ownScript(code, text) && sameDesignation(now, text, code)) vehicles[id] = text;
     }
     // Two vehicles that only the English names tell apart (Fw 190 A-5, Fw 190 A-5/U12) keep that difference.
     const shared = new Map();
@@ -161,13 +165,13 @@ export function build({ units, tables, vehicleIds, english, texts, messages }) {
       if (code !== 'ru' && designationOnly(bare)) return;
       // The Russian column leaves a few Soviet indices in Latin letters (9M120 beside 9М120-1).
       if (code === 'ru' && /^9M\d+[MF]?\d*$/.test(bare)) { names[bare] = bare.replace(/M/g, 'М').replace(/F/g, 'Ф'); return; }
-      if (official && official !== bare && ownScript(code, official) && (chinese || sameDesignation(bare, official))) { names[bare] = official; return; }
+      if (official && official !== bare && ownScript(code, official) && (chinese || sameDesignation(bare, official, code))) { names[bare] = official; return; }
       const form = chinese || splitEnglish(bare) ? undefined : kindName(code, bare);
       // Left in English by the game: "20 mm T31 cannon" by its parts, as the page puts it together.
       if (official) { if (form) names[bare] = form; else if (!chinese) splitEnglish(bare)?.forEach(take); return; }
       if (code !== 'en' && !chinese) for (const ending of MISSILE) {
         const full = pick(byEnglish.get((bare + ending).toLowerCase()), code);
-        if (!full || !ownScript(code, full) || !sameDesignation(bare, full)) continue;
+        if (!full || !ownScript(code, full) || !sameDesignation(bare, full, code)) continue;
         // A kind in the short form ("anti-radiation", "guided") needs the whole name; a mere designation loses the kind.
         const short = / (?:anti-|guided|multipurpose|cruise|light)/.test(bare) ? full : KIND[code] ? full.replace(KIND[code], '') : bare;
         if (short !== bare) names[bare] = short;

@@ -1,6 +1,6 @@
 // Splits each aircraft's countermeasure dispensers into large- and small-calibre cartridges, from the
 // launchers in its flight model (countermeasure_large_* launchers fire the large cartridges).
-// Built in: carried in every preset of a weapon slot. Optional: only in some presets (pods, pylons).
+// Built in: in the fixed weapon slots, with every modification researched. Optional: pods and rails on pylons.
 import fs from 'node:fs/promises';
 
 const list = (x) => (x == null ? [] : Array.isArray(x) ? x : [x]);
@@ -14,20 +14,38 @@ function sum(weapons) {
   }
   return out;
 }
+const total = (counts) => counts.large + counts.small;
+/**
+ * The weapons a fully upgraded aircraft always carries. Its fixed weapon slots (no pylon number, named by
+ * commonWeapons: { slot, preset }) hold one preset, and a modification such as "countermeasures" replaces
+ * the stock preset by a fuller one (Buccaneer S.2B: ltc_common 30 → ltc_external_common 90 cartridges).
+ */
+export function fixedWeapons(model) {
+  const sets = [model, ...Object.values(model.modifications ?? {}).map((mod) => mod?.effects ?? {})].map((layer) => list(layer.commonWeapons?.Weapon));
+  // Weapons listed directly: a modification repeats the whole list with its additions.
+  const direct = sets.map((weapons) => weapons.filter((weapon) => weapon.blk));
+  const weapons = [...direct.reduce((best, set) => (total(sum(set)) > total(sum(best)) ? set : best))];
+  for (const [i, slot] of list(model.WeaponSlots?.WeaponSlot).entries()) {
+    if (slot.tier != null) continue;
+    const index = slot.index ?? i;
+    const used = new Set(sets.flat().filter((weapon) => weapon.slot === index).map((weapon) => weapon.preset));
+    const presets = list(slot.WeaponPreset);
+    const named = presets.filter((preset) => used.has(preset.name));
+    const best = (named.length ? named : presets).reduce((a, b) => (a && total(sum(a.Weapon)) >= total(sum(b.Weapon)) ? a : b), null);
+    weapons.push(...list(best?.Weapon));
+  }
+  return weapons;
+}
+/** Built in: carried by every fully upgraded aircraft. Optional: the most each pylon can add (pods, rails). */
 export function countermeasures(model) {
-  const builtin = sum(model.commonWeapons?.Weapon),
+  const builtin = sum(fixedWeapons(model)),
     optional = { large: 0, small: 0 };
   for (const slot of list(model.WeaponSlots?.WeaponSlot)) {
+    if (slot.tier == null) continue;
     const presets = list(slot.WeaponPreset).map((preset) => sum(preset.Weapon));
-    if (!presets.length) continue;
-    for (const kind of ['large', 'small']) {
-      const counts = presets.map((preset) => preset[kind]);
-      const always = list(slot.WeaponPreset).length === 1 ? counts[0] : Math.min(...counts);
-      builtin[kind] += always;
-      optional[kind] += Math.max(...counts) - always;
-    }
+    for (const kind of ['large', 'small']) optional[kind] += Math.max(0, ...presets.map((preset) => preset[kind]));
   }
-  return builtin.large + builtin.small + optional.large + optional.small ? { builtin, optional } : null;
+  return total(builtin) + total(optional) ? { builtin, optional } : null;
 }
 
 if (process.argv[1]?.endsWith('update-countermeasure-calibers.mjs')) {

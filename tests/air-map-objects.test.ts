@@ -7,7 +7,7 @@ import { AirGroundUnits, replayAirfield } from '../src/replays/air-ground-units'
 import { AirMapObjects, missionLayoutBands, bombingBaseSummary, groundRepresentatives, layoutMarkers, limitBombingBases, replayMarkers } from '../src/maps/AirMapObjects';
 import { targetSize } from '../src/maps/AirTargetSymbols';
 import type { AirBattleMap, MissionLayout } from '../src/maps/airReplayMap';
-import { airMapListRating, airMissionLabels, airRatingFor, runwayLines } from '../src/maps/airReplayMap';
+import { airMapListRating, airMissionLabels, airRatingFor, defaultAirMission, runwayLines } from '../src/maps/airReplayMap';
 
 test('all air mission options have distinct localized labels and preserve their mission order', () => {
   const {maps}: {maps:AirBattleMap[]} = JSON.parse(readFileSync('Data/maps/air-replay.json','utf8'));
@@ -297,4 +297,17 @@ test('neutral airports are independent of both quotas and named player fields pr
   const markers=layoutMarkers(layout);
   for(const team of [1,2]) assert.deepEqual(markers.filter(p=>p.team===team).map(p=>p.x),[1,2]);
   assert.equal(markers.filter(p=>p.team===0).length,3);
+});
+
+test('a map opens with a realistic operation, the battles its battle ratings in the list come from', () => {
+  const layout = (mode: string, replayTitle: string, kind = 'field') => ({ mode, replayTitle, markers: [[kind, 1, 0, 0]] }) as unknown as MissionLayout;
+  const layouts = {
+    ad: layout('arcade', '[Air Domination] Afghanistan', 'zone'), i2m: layout('enduring_confrontation', '[Enduring Confrontation] Afghanistan'),
+    alt: layout('historical', '[Alternate History] Afghanistan'), op: layout('historical', '[Operation] Afghanistan'),
+  };
+  assert.equal(defaultAirMission(['ad', 'i2m', 'alt', 'op'], layouts), 'op');
+  assert.equal(defaultAirMission(['ad', 'i2m', 'alt'], layouts), 'alt');
+  assert.equal(defaultAirMission(['ad', 'i2m'], layouts), 'i2m');
+  assert.equal(defaultAirMission(['ad'], layouts), 'ad');
+  assert.equal(defaultAirMission(['first', 'second'], null), 'first');
 });

@@ -1,8 +1,9 @@
 // Vehicle names on the tree cards have two lines, and the details button takes the corner of the second one. The few
 // names that do not fit get data-fit (workbench-theme.css): 1 a little smaller, 2 smaller and broken inside words, 3 smaller still,
-// 4 cut with an ellipsis. A name whose second line would be one character or a piece of a word (嘎斯-AAA/德什 | 卡) is broken
+// 4 cut with an ellipsis, whole the smallest, for a designation in one piece. A name whose second line would be one character or a piece of a word (嘎斯-AAA/德什 | 卡) is broken
 // earlier, at a better place: --first is the width of its first line then (the float before the name takes the rest), so
-// the text itself stays as React wrote it. No framework: the live tree page loads this file as a script of its own.
+// the text itself stays as React wrote it. A designation with hyphens (米-8AMTSh, P-51D-20-NA) is not broken at all: the
+// name gets smaller until the designation fits on a line. No framework: the live tree page loads this file as a script of its own.
 const NAME = '.vehicle-card .vehicle-name';
 const tooLong = (name: HTMLElement) => name.scrollHeight > name.clientHeight + 2;
 
@@ -17,6 +18,27 @@ function wordStarts(text: string): Set<number> | null {
 const kana = /[\u3041-\u30ff]/, scriptOf = (character: string) => (han.test(character) ? 'han' : kana.test(character) ? 'kana' : letter.test(character) ? 'letter' : '');
 const NUMERAL = /[〇一二三四五六七八九十百]/, MARK = /^[〇一二三四五六七八九十百]+[型式号號]/, // 一式战|二型
   TOGETHER = /^(?:歼击|殲擊|坦歼|坦殲)/; // words the browsers do not know: 四号|歼击坦克
+/** A hyphen between two words (普梯洛夫-加福德, Putilov-Garford), not inside a designation (米-8, Ho-Ri, ZSU-23-4). */
+const twoWords = (text: string, at: number) =>
+  (han.test(text[at - 2] ?? '') && han.test(text[at] ?? '')) || (/(?:^|[^\p{L}\p{N}])\p{L}{4,}-$/u.test(text.slice(0, at)) && /^\p{L}{4,}(?![\p{L}\p{N}-])/u.test(text.slice(at)));
+/** Whether a line that ends before `at` tears a designation with hyphens apart: 米-|8AMTSh, P-51D-|20-NA, 米-8AMTS|h, M-6|2. */
+export function cutsModel(text: string, at: number): boolean {
+  const kind = (character = '') => (character === '-' ? '-' : han.test(character) || kana.test(character) ? 'han' : /[\p{L}\p{N}.]/u.test(character) ? 'letter' : '');
+  const prefix = /^[^\P{L}\p{Script=Latin}\p{Script=Cyrillic}]{1,3}-/u; // 米|格-15
+  const joined = (i: number) => {
+    const before = kind(text[i - 1]), after = kind(text[i]);
+    if (!before || !after) return false;
+    if (before === '-') return !twoWords(text, i);
+    if (after === '-') return !twoWords(text, i + 1);
+    return before === 'letter' ? after === 'letter' : after === 'han' && prefix.test(text.slice(i)) && !twoWords(text, i + prefix.exec(text.slice(i))![0].length);
+  };
+  if (!joined(at)) return false;
+  let from = at - 1, to = at + 1;
+  while (joined(from)) from--;
+  while (joined(to)) to++;
+  return text.slice(from, to).includes('-');
+}
+
 /** Places where a second line can start, with how bad they are: 0 between two parts of a name … 5 inside a word or a number. */
 export function nameBreaks(text: string): Map<number, number> {
   const breaks = new Map<number, number>(), words = wordStarts(text);
@@ -26,10 +48,11 @@ export function nameBreaks(text: string): Map<number, number> {
     if (before === ' ' || /[（(“]/.test(after)) breaks.set(i, 0);
     else if (before === '/') breaks.set(i, /\d/.test(after) && /\d/.test(text[i - 2] ?? '') ? 4 : 0);
     else if (/[·、）)”]/.test(before)) { if (letter.test(after)) breaks.set(i, 0); }
-    else if (before === '-') breaks.set(i, han.test(after) || han.test(text[i - 2] ?? '') ? 1 : 5);
+    else if (before === '-') breaks.set(i, twoWords(text, i) ? 1 : 5);
     else if (han.test(before) && han.test(after)) breaks.set(i, MARK.test(text.slice(i)) && !NUMERAL.test(before) ? 0 : TOGETHER.test(before + after) ? 5 : !words ? 3 : words.has(i) ? 2.5 : 5); // names from other languages have no sure words
     else if (before === '.' && /\d/.test(after) && !/\d/.test(text[i - 2] ?? '')) breaks.set(i, 1); // Sd.Kfz.|251/10
     else if (scriptOf(before) && scriptOf(after) && scriptOf(before) !== scriptOf(after)) breaks.set(i, 1);
+    if ((breaks.get(i) ?? 5) < 5 && cutsModel(text, i)) breaks.set(i, 5); // 米|格-15
   }
   return breaks;
 }
@@ -111,6 +134,35 @@ function balance(names: HTMLElement[]) {
   }
 }
 
+const tornModel = (name: HTMLElement) => {
+  if (name.childNodes.length !== 1 || name.firstChild!.nodeType !== Node.TEXT_NODE || name.dataset.fit === '4') return false;
+  const text = (name.firstChild as Text).data, start = secondLine(name);
+  return start < text.length && cutsModel(text, start);
+};
+/** Names whose designation is torn apart: smaller, step by step, until it is whole. One too long even then breaks after a hyphen. */
+function keepModels(names: HTMLElement[]) {
+  let open = names.filter(tornModel);
+  const former = new Map(open.map((name) => [name, name.dataset.fit])), atHyphen = new Map<HTMLElement, string | undefined>();
+  const remember = (name: HTMLElement) => {
+    if (!atHyphen.has(name) && !tooLong(name) && (name.firstChild as Text).data[secondLine(name) - 1] === '-') atHyphen.set(name, name.dataset.fit);
+  };
+  open.forEach(remember);
+  for (const step of ['1', '2', '3', 'whole']) {
+    const tried = open.filter((name) => (name.dataset.fit ?? '') < step); // digits come before letters
+    for (const name of tried) { setFirst(name); name.dataset.fit = step; }
+    balance(tried);
+    const whole = new Set(tried.filter((name) => !tooLong(name) && !tornModel(name)));
+    open = open.filter((name) => !whole.has(name));
+    open.forEach(remember);
+  }
+  for (const name of open) {
+    const step = atHyphen.has(name) ? atHyphen.get(name) : former.get(name);
+    setFirst(name);
+    if (step) name.dataset.fit = step; else delete name.dataset.fit;
+  }
+  balance(open);
+}
+
 export function fitNames(names: Iterable<HTMLElement>) {
   const all = [...names].filter((name) => name.isConnected);
   for (const name of all) { delete name.dataset.fit; if (name.style.length) setFirst(name); }
@@ -120,6 +172,7 @@ export function fitNames(names: Iterable<HTMLElement>) {
     for (const name of left) name.dataset.fit = step;
   }
   balance(all);
+  keepModels(all);
 }
 
 export function installNameFit() {

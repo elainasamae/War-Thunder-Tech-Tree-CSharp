@@ -1,0 +1,14 @@
+write-kubeconfig-mode: "0600"
+selinux: true
+flannel-backend: host-gw
+node-ip: 10.146.0.2
+advertise-address: 10.146.0.2
+cluster-cidr: 10.42.0.0/16
+service-cidr: 10.43.0.0/16
+disable:
+  - traefik
+  - servicelb
+  - local-storage
+kube-proxy-arg:
+  - "nodeport-addresses=127.0.0.0/8"
+secrets-encryption: true

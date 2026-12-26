@@ -31,7 +31,8 @@ export function kindIcon(fullName) {
   if (/\b(tow|atgm|anti-tank|hellfire|ataka|shturm|vikhr|spike|hot|kornet|mokopa|ingwe)\b/.test(name)) return n <= 2 ? 'atgm_type2_x2' : n <= 4 ? 'atgm_type1_x4' : 'atgm_type1_x8';
   if (/missile/.test(name)) return 'missile_air_to_uni';
   if (/rocket/.test(name)) return 'nar_ap_large';
-  if (/bomb|d\.t\. no/.test(name) && !/guided|laser|glide|cluster|napalm|incendiary/.test(name)) {
+  // "50 kg Type 61C": the French bomb of the H-34 (bombguns/fr_50kg_type_61c), named by weight and type only.
+  if (/bomb|d\.t\. no|^[\d.]+ kg type \d+\w*$/.test(name) && !/guided|laser|glide|cluster|napalm|incendiary/.test(name)) {
     const mass = bombMass(name);
     if (mass == null) return 'bombs_middle';
     return mass <= 113 ? 'bombs_small' : mass <= 340 ? 'bombs_middle' : mass <= 500 ? 'bombs_large' : mass <= 1000 ? 'bombs_heavy_middle' : 'bombs_heavy';

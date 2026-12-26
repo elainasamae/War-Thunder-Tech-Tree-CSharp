@@ -83,7 +83,8 @@ export function LanguagePicker() {
       ref={root}
       className="site-language-control"
       onBlur={(event) => {
-        if (open && !root.current?.contains(event.relatedTarget as Node | null)) setOpen(false);
+        // Without a target the window itself lost the focus (another program, a screenshot tool): the list stays.
+        if (open && event.relatedTarget && !root.current?.contains(event.relatedTarget as Node)) setOpen(false);
       }}
     >
       <button

@@ -6,7 +6,7 @@ import { MapView } from './MapView';
 import { AirfieldIcon, AirMapTints, AirRunway, CarrierIcon, airTeamColors, moduleIcons } from './AirMapSymbols';
 import { MapListItem, TextGroups } from './MapListItem';
 import { airListRating, type AirRatings } from './airReplayMap';
-import { BATTLE_RATINGS, formatBr, rowLabel } from './model';
+import { battleRatings, formatBr, rowLabel } from './model';
 import {
   CCRP_EFFECTS, CCRP_LABELS, ROW_LABELS, airArea, airCell, airGridLines, runwayLength,
   type AirSimAirfield, type AirSimData,
@@ -36,11 +36,17 @@ export function AirMaps({ data, ratings }: { data: AirSimData; ratings?: AirRati
   const params = new URLSearchParams(location.search);
   const [mapId, setMapId] = useState(() => (data.maps.some((m) => m.id === params.get('map')) ? params.get('map')! : data.maps[0]?.id ?? ''));
   const map = data.maps.find((m) => m.id === mapId) ?? data.maps[0];
-  // The room's battle rating picks the airfield layout and the module HP.
-  const [br, setBr] = useState(() => {
+  const listRatings = useMemo(() => new Map(data.maps.map(m => [m.id, ratings
+    ? airListRating(ratings, 'enduring_confrontation', ['[Enduring Confrontation] '+m.name.en])
+    : undefined])), [data.maps, ratings]);
+  // The room's battle rating picks the airfield layout and the module HP: the chosen one, else the map's highest.
+  const steps = useMemo(() => battleRatings(data.maxBr), [data.maxBr]);
+  const [picked, setPicked] = useState(() => {
     const wanted = Number(params.get('br'));
-    return BATTLE_RATINGS.find((value) => Math.abs(value - wanted) < 0.05) ?? BATTLE_RATINGS.at(-1)!;
+    return steps.find((value) => Math.abs(value - wanted) < 0.05);
   });
+  const highest = Number(listRatings.get(map?.id ?? '')?.label.match(/\d+\.\d/g)?.at(-1) ?? Infinity);
+  const br = picked ?? [...steps].reverse().find((value) => value <= highest + 0.05) ?? steps.at(-1)!;
   const within = (value: number, min: number, max: number | null) => value >= min - 0.05 && (max === null || value <= max + 0.05);
   const tier = map?.tiers.find((t) => within(br, t.min, t.max)) ?? map?.tiers.at(-1);
   const hp = data.airfieldHp?.find((row) => within(br, row.minBr, row.maxBr));
@@ -53,14 +59,12 @@ export function AirMaps({ data, ratings }: { data: AirSimData; ratings?: AirRati
     for (const key of ['mission', 'd', 'replay', 'player', 'tier']) url.searchParams.delete(key);
     url.searchParams.set('type', 'air');
     url.searchParams.set('map', map.id);
-    url.searchParams.set('br', formatBr(br));
+    if (picked === undefined) url.searchParams.delete('br');
+    else url.searchParams.set('br', formatBr(picked));
     history.replaceState(null, '', url);
-  }, [map, br]);
+  }, [map, picked]);
 
   const area = useMemo(() => (map ? airArea(map) : undefined), [map]);
-  const listRatings = useMemo(() => new Map(data.maps.map(m => [m.id, ratings
-    ? airListRating(ratings, 'enduring_confrontation', ['[Enduring Confrontation] '+m.name.en])
-    : undefined])), [data.maps, ratings]);
   if (!map || !area) return <div role="status" className="maps-empty">{uiText("没有全真空战地图数据")}</div>;
   const term = searchKey(query);
   const visible = data.maps.filter((m) => !term || [m.name.zh, m.name.en, m.id].some((name) => searchKey(name).includes(term)));
@@ -150,8 +154,8 @@ export function AirMaps({ data, ratings }: { data: AirSimData; ratings?: AirRati
       <section className="maps-stage" aria-label={uiText("战术地图")}>
         <div className="maps-toolbar">
           <span className="air-mode">{uiText("无间断作战 · 机场每局随机刷新，图中为大概位置")}</span>
-          <label className="air-br">{uiText("对局权重")}<select aria-label={uiText("对局权重")} value={formatBr(br)} onChange={(e) => setBr(Number(e.target.value))}>
-              {BATTLE_RATINGS.map((value) => <option key={value} value={formatBr(value)}>{uiText(formatBr(value))}</option>)}
+          <label className="air-br">{uiText("对局权重")}<select aria-label={uiText("对局权重")} value={formatBr(br)} onChange={(e) => setPicked(steps.find((value) => formatBr(value) === e.target.value))}>
+              {steps.map((value) => <option key={value} value={formatBr(value)}>{uiText(formatBr(value))}</option>)}
             </select>
           </label>
         </div>

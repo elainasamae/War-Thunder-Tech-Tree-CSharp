@@ -13,8 +13,9 @@
 // vehicle whose belt has the same rounds, else from the official pages (official-ammunition-tables.mjs);
 // without one it shows none, never the lower value of its other rounds. These are the formulas of the
 // shot simulator (src/shot/game.ts), checked against the stat cards; tests compare the two.
-// Replaces the ground entries of Data/vehicle-ammunition.json. Ships and boats keep their wiki entries
-// (every armament with its shells); the ones the wiki has no page for get theirs here the same way.
+// Replaces the ground entries of Data/vehicle-ammunition.json. Ships and boats are built the same way (their
+// wiki entries are kept only without GAME_FIRST=1), with the torpedoes, depth charges, mines, mortars and
+// rocket launchers of their ready-made presets as special weapons: the unit file itself does not name those.
 // Runs in the nightly datamine update after update-new-vehicles-wiki.mjs (SITE_DATA):
 //   node tools/update-ground-ammunition.mjs [unit_id ...]
 import fs from 'node:fs/promises';
@@ -30,6 +31,70 @@ const REPO = 'gszabi99/War-Thunder-Datamine';
 export const DISTANCES = [10, 100, 500, 1000, 1500, 2000];
 export const ANGLES = [0, 30, 60];
 const list = (value) => (value == null ? [] : Array.isArray(value) ? value : [value]);
+// A repeated scalar is an array in the BLK JSON; the game reads the first.
+const first = (value) => (Array.isArray(value) ? value[0] : value);
+const weaponFile = (blk) => `aces.vromfs.bin_u/${blk.toLowerCase().replace(/\.blk$/, '.blkx')}`;
+/** Whether a weapon file (or one of its ammunition blocks) holds a projectile. */
+const armed = (block) => !!(block?.bullet || block?.rocket || block?.torpedo || block?.bomb);
+/** The weapons of a unit file's list, each once with its mounts and rounds; placeholders and smoke launchers left out. */
+export function mountedWeapons(list_) {
+  const weapons = [];
+  for (const w of list(list_)) {
+    if (!w?.blk || w.dummy || /dummy_weapon/i.test(w.blk) || w.triggerGroup === 'smoke') continue;
+    const file = weaponFile(w.blk), bullets = first(w.bullets) ?? 0;
+    const same = weapons.find((x) => x.file === file && x.triggerGroup === w.triggerGroup);
+    if (same) {
+      same.count++;
+      same.bullets += bullets;
+    } else weapons.push({ file, triggerGroup: w.triggerGroup, count: 1, bullets });
+  }
+  return weapons;
+}
+/**
+ * The weapons with every modification researched: a modification may bring its own weapon list (BMP-1P: 9M113
+ * for 9M14; LAV-AD: Hydra 70). The game lets it be switched off again, so the weapon it replaces stays: after the
+ * better one, before an armament the player chooses (`optional`: a boat's Bofors for its 152 mm gun).
+ * `upgrades`: [{ optional, weapons: mountedWeapons(…) }]. The second of such a pair names the first in `beside`.
+ */
+export function researchedWeapons(stock, upgrades) {
+  const same = (a) => (b) => a.file === b.file && a.triggerGroup === b.triggerGroup;
+  const result = stock.map((weapon) => ({ ...weapon }));
+  for (const { optional, weapons } of upgrades)
+    for (const weapon of weapons) {
+      const known = result.find(same(weapon));
+      if (known) {
+        known.bullets = Math.max(known.bullets, weapon.bullets);
+        continue;
+      }
+      const replaced = result.findIndex((old) => old.triggerGroup === weapon.triggerGroup && !weapons.some(same(old)));
+      const added = { ...weapon };
+      if (replaced < 0) { result.push(added); continue; }
+      if (optional) added.beside = result[replaced].file;
+      else result[replaced].beside = added.file;
+      result.splice(replaced + (optional ? 1 : 0), 0, added);
+    }
+  return result;
+}
+/**
+ * The stores of a ship's ready-made presets (torpedoes, depth charges, mines, mortars, rocket launchers), each
+ * once with its mounts and rounds in the preset that carries most of it. `presets`: the presets' weapon lists.
+ */
+export function presetWeapons(presets, fixed = []) {
+  const known = new Set(fixed), found = new Map();
+  for (const weapons of presets) {
+    const own = new Map();
+    for (const w of list(weapons)) {
+      if (!w?.blk || w.dummy || /dummy_weapon|srboc/i.test(w.blk) || w.triggerGroup === 'smoke') continue;
+      const file = weaponFile(w.blk);
+      if (known.has(file)) continue;
+      const entry = own.get(file) ?? own.set(file, { file, triggerGroup: w.triggerGroup, count: 0, bullets: 0 }).get(file);
+      entry.count++;
+      entry.bullets += first(w.bullets) ?? 0;
+    }
+    for (const [file, entry] of own) if (!(found.get(file)?.bullets >= entry.bullets)) found.set(file, entry);
+  }
+  return [...found.values()];
+}
 
 // ---- The game's tables and the stat-card formulas ----
 /** Tables come as { p0: [x, y], … }, { mod1: [x, y], mod3: [[x, y], [x, y]] } or { pt: [[x, y], …] }. */
@@ -211,9 +276,11 @@ export async function main(only = new Set(), { readPage = page, pageLimit = 120 
   const commit = process.env.DATAMINE_COMMIT || vehiclesIndex.commit;
   if (vehiclesIndex.commit !== commit || ammoIndex.commit !== commit) throw Error(`snapshot mismatch: vehicles ${vehiclesIndex.commit}, ammunition ${ammoIndex.commit}, wanted ${commit}`);
   const cache = `artifacts/ground-ammunition/${commit}`;
-  await fs.mkdir(cache, { recursive: true });
-  async function raw(path, text = false) {
-    const file = `${cache}/${path.replace(/[\\/]/g, '__')}`;
+  // Ship presets go where build-weapon-usage.mjs looks for them, so each is downloaded once.
+  const presetCache = `artifacts/datamine-expanded/cache/${commit}/presets`;
+  await Promise.all([cache, presetCache].map((folder) => fs.mkdir(folder, { recursive: true })));
+  async function raw(path, text = false, folder = cache) {
+    const file = `${folder}/${path.replace(/[\\/]/g, '__')}`;
     try {
       const contents = await fs.readFile(file, 'utf8');
       return text ? contents : JSON.parse(contents);
@@ -221,6 +288,7 @@ export async function main(only = new Set(), { readPage = page, pageLimit = 120 
     for (let attempt = 0; ; attempt++) {
       try {
         const response = await fetch(`https://raw.githubusercontent.com/${REPO}/${commit}/${path}`, { headers: { 'User-Agent': 'WTWIKI-ground-ammunition' }, signal: AbortSignal.timeout(120000) });
+        if (response.status === 404 && folder === presetCache) return null;
         if (!response.ok) throw Error(`HTTP ${response.status}: ${path}`);
         const contents = await response.text();
         await fs.writeFile(file, contents);
@@ -305,12 +373,31 @@ export async function main(only = new Set(), { readPage = page, pageLimit = 120 
   const stats = { vehicles: 0, weapons: 0, rounds: 0, wikiTables: 0, pages: 0, fromPages: 0, unread: [], unfit: new Set(), noTable: new Set() };
   const BANDS = 'ABCDEFGHIJKLMNOP';
   /** One bullet (or a launcher's missile) as a round of the tab. */
-  function roundOf(raw, extra = {}) {
+  const explosiveRows = (b) => {
+    const explosive = locale(`explosiveType/${b.ex[0]}`), tnt = tntOf(b, tables);
+    return [{ label: 'Explosive Type', value: explosive?.en ?? b.ex[0] }, { label: 'Explosive Mass', value: massText(b.ex[1]) },
+      ...(Math.abs(tnt - b.ex[1]) > 1e-9 ? [{ label: 'TNT equivalent', value: massText(tnt) }] : [])];
+  };
+  /** A torpedo, depth charge or mine: neither muzzle velocity nor penetration; the figures of the game's card. */
+  function storeRound(p, name, torpedo, extra) {
+    const b = bulletParams(p), characteristics = [];
+    if (torpedo) {
+      if (b.c) characteristics.push({ label: 'Caliber', value: `${trim(b.c, 1)} mm` });
+      const speed = first(p.maxSpeedInWater), range = first(p.distToLive);
+      if (speed > 0) characteristics.push({ label: 'Maximum speed', value: `${Math.round(speed * 3.6)} km/h` });
+      if (range > 0) characteristics.push({ label: 'Firing range', value: lengthText(range) });
+    }
+    if (b.ex) characteristics.push(...explosiveRows(b));
+    stats.rounds++;
+    return { name: name.en, name_zh: name.zh || name.en, type: 'HE', projectile_mass: massText(first(b.m)), muzzle_velocity: null,
+      characteristics, fragmentation_penetration_mm: null, penetration_profiles: [], ...extra };
+  }
+  function roundOf(raw, extra = {}, weaponName) {
     const b = bulletParams(raw);
     const r = raw.rocket ? { ...raw, ...raw.rocket } : raw;
     const bulletName = typeof raw.bulletName === 'string' ? raw.bulletName : undefined;
     const name = locale(bulletName && `${bulletName}/name`, bulletName, bulletName && `weapons/${bulletName}`)
-      ?? { en: bulletName ?? b.bt, zh: bulletName ?? b.bt };
+      ?? weaponName ?? { en: bulletName ?? b.bt, zh: bulletName ?? b.bt };
     const type = locale(`${b.bt}/name/short`)?.en ?? b.bt.toUpperCase();
     const characteristics = [];
     if (b.c) characteristics.push({ label: 'Caliber', value: `${trim(b.c, 1)} mm` });
@@ -344,18 +431,13 @@ export async function main(only = new Set(), { readPage = page, pageLimit = 120 
       // Wire-guided missiles state how far the wire reaches.
       const range = !r.guidanceType && r.operated ? r.operatedDist ?? r.maxDistance : r.rangeMax ?? r.maxDistance;
       if (range) characteristics.push({ label: !r.guidanceType && r.operated ? 'Firing range' : 'Launch range', value: lengthText(range) });
-      if (r.loadFactorMax) characteristics.push({ label: 'Maximum overload', value: `${Math.round(r.loadFactorMax)} G` });
+      if (first(r.machMax)) characteristics.push({ label: 'Maximum speed', value: `${trim(first(r.machMax), 2)} M` });
+      if (r.loadFactorMax) characteristics.push({ label: 'Maximum overload', value: `${trim(first(r.loadFactorMax), 1)} G` });
       if (r.timeLife) characteristics.push({ label: 'Missile guidance time', value: `${trim(r.timeLife, 1)} s` });
       const irccm = seekerIrccm(r);
       if (irccm !== null) characteristics.push({ label: 'IRCCM', value: irccm });
     }
-    if (b.ex) {
-      const explosive = locale(`explosiveType/${b.ex[0]}`);
-      characteristics.push({ label: 'Explosive Type', value: explosive?.en ?? b.ex[0] });
-      characteristics.push({ label: 'Explosive Mass', value: massText(b.ex[1]) });
-      const tnt = tntOf(b, tables);
-      if (Math.abs(tnt - b.ex[1]) > 1e-9) characteristics.push({ label: 'TNT equivalent', value: massText(tnt) });
-    }
+    if (b.ex) characteristics.push(...explosiveRows(b));
     let profiles = penetrationProfiles(b, tables), source;
     // The files give no formula for sub-calibre cores, and no drag coefficient for some shells (the
     // stat card then uses one the files do not state): the official table of the same round when
@@ -517,44 +599,41 @@ export async function main(only = new Set(), { readPage = page, pageLimit = 120 
     const doc = await read('Data' + entry.detailUrl);
     // The vehicle file lists its modifications; wpcost adds the free ammunition items (NATO_APDS_FS …).
     const mods = new Set([...Object.keys(doc.modifications ?? {}), ...Object.keys(wpcost[id]?.modifications ?? {})]);
-    // Each weapon once, with how many of it the vehicle has.
-    const weapons = [];
-    for (const w of list(doc.commonWeapons?.Weapon)) {
-      if (!w?.blk || w.dummy || /dummy_weapon/i.test(w.blk) || w.triggerGroup === 'smoke') continue;
-      const file = `aces.vromfs.bin_u/${w.blk.toLowerCase().replace(/\.blk$/, '.blkx')}`;
-      const url = weaponDocs.get(file);
-      if (!url) continue;
-      const same = weapons.find((x) => x.file === file && x.triggerGroup === w.triggerGroup);
-      if (same) {
-        same.count++;
-        same.bullets += w.bullets ?? 0;
-        continue;
-      }
-      weapons.push({ file, url, triggerGroup: w.triggerGroup, count: 1, bullets: w.bullets ?? 0 });
+    // Each weapon once, with how many of it the vehicle has, those of its modifications included.
+    const upgrades = Object.entries(doc.modifications ?? {}).filter(([, mod]) => mod?.effects?.commonWeapons)
+      .map(([mod, { effects }]) => ({ optional: modDefinitions[mod]?.deactivationIsAllowed === true, weapons: mountedWeapons(effects.commonWeapons.Weapon) }));
+    const weapons = researchedWeapons(mountedWeapons(doc.commonWeapons?.Weapon), upgrades)
+      .filter(({ file }) => weaponDocs.has(file)).map((weapon) => ({ ...weapon, url: weaponDocs.get(weapon.file) }));
+    if (naval) {
+      const presets = await Promise.all(list(doc.weapon_presets?.preset).filter((preset) => preset?.blk).map((preset) => raw(weaponFile(preset.blk), false, presetCache)));
+      for (const weapon of presetWeapons(presets.map((preset) => preset?.Weapon), weapons.map((w) => w.file)))
+        if (weaponDocs.has(weapon.file)) weapons.push({ ...weapon, url: weaponDocs.get(weapon.file), special: true });
     }
     const previous = ammunition.vehicles[id];
     const out = [], rounds = [];
+    let before; // the weapon file of the last entry of `out`
     for (const weapon of weapons) {
       const document = await documentOf(weapon.url);
       // The default ammunition, then the ammunition modifications of this vehicle (in the weapon file's
       // order). Launchers (rocketGun) carry their missile as `rocket` instead of `bullet`.
-      const projectiles = (block) => list(block.bullet ?? block.rocket ?? block.torpedo);
+      const projectiles = (block) => list(block.bullet ?? block.rocket ?? block.torpedo ?? block.bomb);
       const sets = [];
-      if ((document.bullet || document.rocket || document.torpedo) && !document.notUseDefaultBulletInGui) sets.push({ key: null, bullets: projectiles(document) });
+      if (armed(document) && !document.notUseDefaultBulletInGui) sets.push({ key: null, bullets: projectiles(document) });
       const wanted = new Set([...mods].map((mod) => modDefinitions[mod]?.effects?.additiveBulletMod ?? mod));
       for (const [key, value] of Object.entries(document))
-        if (wanted.has(key) && value && typeof value === 'object' && !Array.isArray(value) && (value.bullet || value.rocket || value.torpedo)) sets.push({ key, bullets: projectiles(value) });
+        if (wanted.has(key) && value && typeof value === 'object' && !Array.isArray(value) && armed(value)) sets.push({ key, bullets: projectiles(value) });
       // A weapon whose default ammunition the game does not list, and no other: it fires the default
       // (ships' light anti-aircraft guns).
-      if (!sets.length && (document.bullet || document.rocket || document.torpedo)) sets.push({ key: null, bullets: projectiles(document) });
+      if (!sets.length && armed(document)) sets.push({ key: null, bullets: projectiles(document) });
       if (!sets.length) continue;
       const stem = weapon.file.split('/').at(-1).replace(/\.blkx$/, '');
       const name = locale(`weapons/${stem}`) ?? { en: stem, zh: stem };
       const index = out.length;
+      const store = document.torpedoGun || document.bombGun;
       // Automatic weapons (a magazine or belt, several shots a second) load belts, even of one round
       // type; guns and launchers load single rounds.
       const launcher = sets.some((set) => set.bullets.some((b) => b?.rocket || b?.guidanceType || b?.operated || b?.endSpeed !== undefined));
-      const belts = !launcher && ((document.bulletsCartridge > 0 && document.shotFreq >= 1) || sets.some((set) => set.bullets.length > 1));
+      const belts = !launcher && !store && ((document.bulletsCartridge > 0 && document.shotFreq >= 1) || sets.some((set) => set.bullets.length > 1));
       let added = 0;
       for (const set of sets) {
         const bullets = set.bullets.filter((b) => b && typeof b === 'object' && (b.bulletType || b.rocket || (b.mass && b.explosiveMass)));
@@ -564,9 +643,10 @@ export async function main(only = new Set(), { readPage = page, pageLimit = 120 
         // The weapon's own default belt is "Default".
         const first = bullets[0].bulletName;
         const own = set.key ? locale(`${set.key}/name`) ?? (belts ? beltKind(set.key) : undefined) : undefined;
-        if (belts) rounds.push(beltOf(bullets, own ?? (set.key ? locale(`${first}/name`, first) ?? { en: first, zh: first } : { en: 'Default', zh: '默认' }), previous, { id, weapon: name.en }, { weapon_index: index }));
+        if (store) rounds.push(storeRound(bullets[0], name, !!document.torpedoGun, { weapon_index: index }));
+        else if (belts) rounds.push(beltOf(bullets, own ?? (set.key ? locale(`${first}/name`, first) ?? { en: first, zh: first } : { en: 'Default', zh: '默认' }), previous, { id, weapon: name.en }, { weapon_index: index }));
         else {
-          const round = roundOf(bullets[0], { weapon_index: index }), bullet = bulletParams(bullets[0]);
+          const round = roundOf(bullets[0], { weapon_index: index }, weapon.special ? name : undefined), bullet = bulletParams(bullets[0]);
           rounds.push(round);
           if (!round.penetration_profiles.length && subCalibre(bullet))
             open.push({ round, id, weapon: name.en, name: round.name, type: round.type, key: `shell ${signature([round])}`, computed: [], missing: true, bullet });
@@ -574,7 +654,15 @@ export async function main(only = new Set(), { readPage = page, pageLimit = 120 
         added++;
       }
       if (!added) continue;
-      const role = naval ? NAVAL_ROLES[weapon.triggerGroup] ?? 'additional' : index === 0 ? 'main' : ROLES[weapon.triggerGroup] ?? 'secondary';
+      // The two weapons of an exchange: one entry when only their mount or stowage differs, else the same role.
+      const pair = weapon.beside && weapon.beside === before ? out.at(-1) : undefined;
+      const shown = (at) => JSON.stringify(rounds.filter((round) => round.weapon_index === at).map(({ weapon_index: _, ...round }) => round));
+      if (pair?.name === name.en && shown(index) === shown(index - 1)) {
+        rounds.splice(-added);
+        continue;
+      }
+      before = weapon.file;
+      const role = pair ? pair.role : weapon.special || store ? 'special' : naval ? NAVAL_ROLES[weapon.triggerGroup] ?? 'additional' : index === 0 ? 'main' : ROLES[weapon.triggerGroup] ?? 'secondary';
       out.push({ name: name.en, name_zh: name.zh || name.en, role, count: weapon.count, ammunition: weapon.bullets || null });
       stats.weapons++;
     }

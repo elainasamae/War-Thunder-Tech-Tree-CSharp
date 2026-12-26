@@ -1,3 +1,4 @@
+import { MISSILE_LIMIT, flightSlots } from '../src/missiles/comparison.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -92,4 +93,14 @@ test('the lock state changes over the flight: inertial and datalink, then the se
   const phoenix = simulate(data.missiles.find((m) => m.id === 'us_aim_54c')!, { ...DEFAULTS, launchAltitude: 5000, targetAltitude: 5000, targetCourse: 90, distance: 6000 });
   assert.equal(phoenix.outcome, 'lockLost');
   assert.equal(phoenix.lockPhases.at(-1)!.label, '脱锁');
+});
+
+test('a missile keeps its colour while others are added and removed', () => {
+  assert.equal(MISSILE_LIMIT, 10);
+  const first = flightSlots({}, ['a', 'b', 'c']);
+  assert.deepEqual(first, { a: 0, b: 1, c: 2 });
+  const removed = flightSlots(first, ['a', 'c']);
+  assert.deepEqual(removed, { a: 0, c: 2 });
+  assert.deepEqual(flightSlots(removed, ['a', 'c', 'd', 'e']), { a: 0, c: 2, d: 1, e: 3 });
+  assert.deepEqual(flightSlots(first, ['x', 'constructor']), { x: 0, constructor: 1 });
 });

@@ -1,6 +1,6 @@
 # WTWIKI 备份
 
-34（`worker.example.invalid`）在 `/srv/model-data/wtwiki-backups/` 保存 WTWIKI 的每日功能备份。备份包含当前发布的网站程序、账户等业务服务程序、回放处理程序及其服务配置模板。
+34（`34.84.135.50`）在 `/srv/model-data/wtwiki-backups/` 保存 WTWIKI 的每日功能备份。备份包含当前发布的网站程序、账户等业务服务程序、回放处理程序及其服务配置模板。
 
 | 内容 | 34 上的目录 | 保留方式 |
 | --- | --- | --- |

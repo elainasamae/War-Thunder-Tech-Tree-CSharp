@@ -18,22 +18,22 @@ async function chooseLanguage(page: Page, code: string, buttonName?: string) {
 test('public pages are discoverable without JavaScript and use distinct canonical URLs', async ({ browser, request }) => {
   const robots = await request.get('/robots.txt');
   expect(robots.status()).toBe(200);
-  expect(await robots.text()).toContain('Sitemap: https://wtwiki.pw/sitemap.xml');
+  expect(await robots.text()).toContain('Sitemap: https://wtwikiapp.com/sitemap.xml');
   const sitemap = await request.get('/sitemap.xml');
   expect(sitemap.status()).toBe(200);
   const xml = await sitemap.text();
   expect(xml.match(/<loc>/g)).toHaveLength(Object.keys(publicPages).length * siteLocales.length);
   for (const path of Object.keys(publicPages)) {
-    for (const locale of siteLocales) expect(xml).toContain(`<loc>https://wtwiki.pw${locale.prefix}${path}</loc>`);
+    for (const locale of siteLocales) expect(xml).toContain(`<loc>https://wtwikiapp.com${locale.prefix}${path}</loc>`);
   }
-  expect(xml).not.toContain('https://wtwiki.pw/account/');
+  expect(xml).not.toContain('https://wtwikiapp.com/account/');
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   const titles = new Set<string>();
   for (const path of ['/', '/tree/', '/replays/', '/player/', '/winrates/', '/missiles/', '/missiles/3d/', '/blacklist/', '/account/', '/gamedata/']) {
     const response = await page.goto('http://127.0.0.1:4173' + path);
     expect(response?.status()).toBe(200);
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://wtwiki.pw' + path);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://wtwikiapp.com' + path);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', path === '/account/' ? 'noindex, follow' : 'index, follow, max-image-preview:large');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     // Each page lists its own tools: the built page keeps exactly the links its source page has,
@@ -60,16 +60,16 @@ test('public tools have English search metadata and reciprocal alternate URLs', 
   await Promise.all(Object.entries(publicPages).map(async ([path, meta]) => {
     const [english, chinese] = await Promise.all([request.get('/en' + path), request.get(path)]);
     expect(english.ok() && chinese.ok()).toBe(true);
-    expect(await english.text()).toContain(`<link rel="canonical" href="https://wtwiki.pw/en${path}"`);
-    expect(await english.text()).toContain(`hreflang="zh-CN" href="https://wtwiki.pw${path}"`);
+    expect(await english.text()).toContain(`<link rel="canonical" href="https://wtwikiapp.com/en${path}"`);
+    expect(await english.text()).toContain(`hreflang="zh-CN" href="https://wtwikiapp.com${path}"`);
     expect(await english.text()).toContain(`<h1>${meta.heading}</h1>`);
-    expect(await chinese.text()).toContain(`hreflang="en" href="https://wtwiki.pw/en${path}"`);
+    expect(await chinese.text()).toContain(`hreflang="en" href="https://wtwikiapp.com/en${path}"`);
   }));
 });
 
 test('the English battle map has its own searchable address and opens the map in English', async ({ baseURL, browser, request }) => {
-  const englishUrl = 'https://wtwiki.pw/en/map/';
-  const chineseUrl = 'https://wtwiki.pw/map/';
+  const englishUrl = 'https://wtwikiapp.com/en/map/';
+  const chineseUrl = 'https://wtwikiapp.com/map/';
   const title = 'War Thunder Ground & Air Maps and Battle Replays | WTWIKI';
   const [english, chinese] = await Promise.all([request.get('/en/map/'), request.get('/map/')]);
   expect(english.ok() && chinese.ok()).toBe(true);
@@ -97,9 +97,9 @@ test('every site language has its own address with its own page text', async ({ 
     expect(response.ok()).toBe(true);
     const html = await response.text();
     expect(html).toContain(`<html lang="${locale.tag}">`);
-    expect(html).toContain(`<link rel="canonical" href="https://wtwiki.pw${locale.prefix}/tree/"`);
+    expect(html).toContain(`<link rel="canonical" href="https://wtwikiapp.com${locale.prefix}/tree/"`);
     expect(html).toContain(`<meta property="og:locale" content="${locale.og}" />`);
-    expect(html).toContain('hreflang="zh-CN" href="https://wtwiki.pw/tree/"');
+    expect(html).toContain('hreflang="zh-CN" href="https://wtwikiapp.com/tree/"');
   }
   const context = await browser.newContext({ baseURL, locale: 'zh-CN' });
   try {
@@ -107,7 +107,7 @@ test('every site language has its own address with its own page text', async ({ 
     await page.goto('/ru/tree/', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
     await chooseLanguage(page, 'de', 'Язык сайта: Русский');
-    await expect(page).toHaveURL(/\/de\/tree\/$/);
+    await expect(page).toHaveURL(/\/de\/tree\/(\?|$)/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'de');
   } finally {
     await context.close();
@@ -131,7 +131,7 @@ test('automatic language sends a visitor to their language address before the pa
   try {
     const page = await crawler.newPage();
     await page.goto('/tree/');
-    await expect(page).toHaveURL(/\/tree\/$/);
+    await expect(page).toHaveURL(/\/tree\/(\?|$)/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
   } finally {
     await crawler.close();

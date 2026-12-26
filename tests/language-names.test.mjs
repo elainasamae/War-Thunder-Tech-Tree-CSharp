@@ -10,6 +10,18 @@ test('a translation that names another weapon is refused', () => {
   assert.equal(sameDesignation('Kh-25MP missile', 'Управляемая ракета Х-25МП'), true);
   assert.equal(sameDesignation('IS-2 No.321', 'IS-2 n.º 321'), true);
 });
+test('Polish spellings of Soviet designations are the same weapon, in Polish only', () => {
+  for (const [english, polish] of [['Yak-9T', 'Jak-9T'], ['KV-1 (L-11)', 'KW-1 (Ł-11)'], ['IL-28Sh', 'Ił-28Sz'], ['Mi-8AMTSh-VN', 'Mi-8AMTSz-WN'], ['Yer-2 (M-105)', 'Jer-2 M-105'], ['Strela-10M2', 'Strieła-10M2']]) {
+    assert.equal(sameDesignation(english, polish, 'pl'), true, polish);
+  }
+  assert.equal(sameDesignation('Yak-9T', 'Jak-9T', 'de'), false);
+  assert.equal(sameDesignation('Yak-9T', 'Jak-9P', 'pl'), false);
+  assert.equal(sameDesignation('AH-129D', 'AW129D', 'pl'), false);
+});
+test('ids that differ only in case keep their own names', () => {
+  const units = new Map([['fw-190a-5_shop', row('Fw 190 A-5/U12', { ru: 'Фв 190 А-5/U12' })], ['fw-190A-5_shop', row('Fw 190 A-5', { ru: 'Фв 190 А-5' })]]);
+  assert.equal(make([], { units, vehicleIds: ['fw-190a-5'], english: { 'fw-190a-5': 'Fw 190 A-5/U12' } }).ru.vehicles['fw-190a-5'], 'Фв 190 А-5/U12');
+});
 test('names come from the game table, in the script of the language', () => {
   const result = make([['weapons/a', row('100 kg bomb', { zh: '100 千克炸弹', de: '100 kg Bombe', ru: '100-кг бомба' })], ['weapons/b', row('T-10M gun', { de: 'Т-10М Kanone' })], ['r_73', row('R-73', { ru: 'Р-73' })]], { texts: ['100 kg bomb', '100 千克炸弹', 'T-10M gun', 'R-73'] });
   assert.equal(result.de.names['100 kg bomb'], '100 kg Bombe');

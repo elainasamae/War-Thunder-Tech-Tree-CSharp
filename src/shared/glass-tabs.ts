@@ -4,6 +4,8 @@
 // 「可以改成滑动而不是跳动吗」). At rest nothing differs from the plain stylesheet: the glass is ::before/::after of the
 // control and exists only while data-glide is set (workbench-theme.css). No backdrop blur: screenshot tools draw blurred
 // elements empty. No framework: the live pages load this file as a script of its own.
+// The marked field can also be dragged (user, 2026-12-24: 「可以做成可以拖动的吗」): it follows the pointer, and letting go
+// clicks the button it is over, so the page notices no difference.
 const CONTROLS = '.maps-segment,.maps-tabs,.view-tabs,.ballistic-views,.shot-views,.winrate-views,.market-tabs,.market-periods,.account-tabs,.mode-tabs,.branch-tabs';
 const MARKED = ':is([aria-pressed=true],[aria-current],[aria-selected=true],.active,.selected)';
 const DURATION = 560, FRAMES = 40, RADIUS = 8;
@@ -12,6 +14,8 @@ type Edge = { left: number; right: number };
 type Step = Edge & { done: number; glass: number };
 type Before = { marked: number; from: Edge; places: number[]; widths: number[]; width: number; named: number; code?: { left: number; top: number } };
 const running = new WeakMap<HTMLElement, { animations: Animation[]; to: Edge; full: number }>();
+/** Where a dragged mark was let go, until it slides on from there. */
+const held = new WeakMap<HTMLElement, Edge>();
 
 const buttonsOf = (control: HTMLElement) => [...control.children] as HTMLElement[];
 const markedOf = (control: HTMLElement) => buttonsOf(control).findIndex((child) => child.matches(MARKED));
@@ -54,6 +58,7 @@ function look(control: HTMLElement): Before | undefined {
     from = { left, right: left + (now.to.right - now.to.left) * a };
     named = Math.min(1, opacityOf(buttons[marked]) / now.full);
   }
+  from = held.get(control) ?? from;
   const code = codeOf(buttons[marked])?.getBoundingClientRect(), box = buttons[marked].getBoundingClientRect();
   return { marked, from, named, code: code && { left: code.left - box.left, top: code.top - box.top }, places: buttons.map((button) => edgesOf(control, button).left), widths: buttons.map((button) => button.offsetWidth), width: control.getBoundingClientRect().width };
 }
@@ -64,13 +69,25 @@ function closed(button: HTMLElement) {
   button.style.removeProperty('--glide-name-top');
 }
 
+/** Shows the mark at these edges, as high as this button. */
+function mark(control: HTMLElement, { left, right }: Edge, button: HTMLElement) {
+  const outer = control.getBoundingClientRect(), box = button.getBoundingClientRect();
+  for (const [name, value] of [['x', left], ['y', box.top - outer.top - control.clientTop], ['w', right - left], ['h', box.height]] as const) control.style.setProperty(`--glide-${name}`, `${value}px`);
+  control.dataset.glide = '';
+}
+/** Back to the plain stylesheet: the marked button shows its own background again. */
+function rest(control: HTMLElement) {
+  delete control.dataset.glide;
+  for (const name of ['x', 'y', 'w', 'h']) control.style.removeProperty(`--glide-${name}`);
+}
+
 function run(control: HTMLElement, before: Before, target: HTMLElement) {
   running.get(control)?.animations.forEach((animation) => animation.cancel());
+  held.delete(control);
   for (const button of buttonsOf(control)) closed(button);
   const to = edgesOf(control, target), box = target.getBoundingClientRect(), outer = control.getBoundingClientRect(), width = to.right - to.left;
-  if (!width || !box.height) return;
-  for (const [name, value] of [['x', to.left], ['y', box.top - outer.top - control.clientTop], ['w', width], ['h', box.height]] as const) control.style.setProperty(`--glide-${name}`, `${value}px`);
-  control.dataset.glide = '';
+  if (!width || !box.height) { rest(control); return; }
+  mark(control, to, target);
   const way = glide(before.from, to), animations: Animation[] = [];
   const play = (element: HTMLElement, frames: (step: Step) => Keyframe, pseudoElement?: string) => animations.push(element.animate(way.map(frames), { duration: DURATION, pseudoElement }));
   const shape = ({ left, right }: Edge) => `translateX(${left - to.left}px) scaleX(${(right - left) / width})`;
@@ -108,8 +125,7 @@ function run(control: HTMLElement, before: Before, target: HTMLElement) {
   void Promise.allSettled(animations.map((animation) => animation.finished)).then(() => {
     if (running.get(control) !== state) return;
     running.delete(control);
-    delete control.dataset.glide;
-    for (const name of ['x', 'y', 'w', 'h']) control.style.removeProperty(`--glide-${name}`);
+    rest(control);
     if (old) closed(old);
   });
 }
@@ -153,14 +169,99 @@ function runBeside({ control, places, width }: Beside) {
   });
 }
 
+/** Edges of the mark with its middle at `middle`: as wide as the buttons there, in between something in between. */
+export function dragged(places: Edge[], middle: number): Edge {
+  const middles = places.map(({ left, right }) => (left + right) / 2), next = middles.findIndex((x) => x >= middle);
+  const b = next < 0 ? places.length - 1 : next, a = Math.max(0, b - 1), part = b === a ? 0 : Math.min(1, Math.max(0, (middle - middles[a]) / (middles[b] - middles[a])));
+  const width = (index: number) => places[index].right - places[index].left, half = (width(a) + (width(b) - width(a)) * part) / 2;
+  const at = Math.min(Math.max(middle, places[0].left + half), places.at(-1)!.right - half);
+  return { left: at - half, right: at + half };
+}
+
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** The mark is pressed: from the first real movement sideways on it follows the pointer. */
+function press(down: PointerEvent) {
+  const control = down.isPrimary && down.button === 0 && down.target instanceof Element ? down.target.closest<HTMLElement>(CONTROLS) : null;
+  if (!control) return;
+  const buttons = buttonsOf(control), button = buttons[markedOf(control)], touch = down.pointerType === 'touch';
+  if (!button?.contains(down.target as Element)) return;
+  const free = buttons.filter((other) => !other.matches(':disabled,[aria-disabled=true]'));
+  // Not where the buttons stand on several lines; a row that is wider than the screen scrolls under the finger instead.
+  if (free.length < 2 || new Set(buttons.map((other) => Math.round(other.getBoundingClientRect().top))).size > 1) return;
+  if (touch && control.scrollWidth > control.clientWidth + 1) return;
+  let drag: { places: Edge[]; start: number; edge: Edge; aim: HTMLElement } | undefined;
+
+  const begin = () => {
+    // Caught on the way: go on from there.
+    const from = look(control)!.from;
+    running.get(control)?.animations.forEach((animation) => animation.cancel());
+    running.delete(control);
+    buttons.forEach(closed);
+    try { button.setPointerCapture(down.pointerId); } catch { /* the pointer is gone already */ }
+    control.dataset.glideHeld = '';
+    drag = { places: buttons.map((other) => edgesOf(control, other)), start: (from.left + from.right) / 2, edge: from, aim: button };
+    return drag;
+  };
+  const move = (event: PointerEvent) => {
+    if (event.pointerId !== down.pointerId) return;
+    const way = event.clientX - down.clientX;
+    if (!drag && Math.abs(way) < (touch ? 8 : 4)) return;
+    const { places, start } = drag ?? begin(), middle = (place: Edge) => (place.left + place.right) / 2;
+    const stops = free.map((other) => ({ other, at: middle(places[buttons.indexOf(other)]) }));
+    const at = Math.min(Math.max(start + way, stops[0].at), stops.at(-1)!.at);
+    const aim = stops.reduce((best, stop) => (Math.abs(stop.at - at) < Math.abs(best.at - at) ? stop : best)).other;
+    Object.assign(drag!, { edge: dragged(places, at), aim });
+    for (const other of buttons) other.toggleAttribute('data-glide-aim', other === aim);
+    mark(control, drag!.edge, button);
+  };
+  const finish = (event: PointerEvent) => {
+    if (event.pointerId !== down.pointerId) return;
+    window.removeEventListener('pointermove', move);
+    window.removeEventListener('pointerup', finish);
+    window.removeEventListener('pointercancel', finish);
+    if (!drag) return;
+    const { edge, aim } = drag;
+    delete control.dataset.glideHeld;
+    for (const other of buttons) other.removeAttribute('data-glide-aim');
+    // The browser's own click after the drag is for the button that was pressed.
+    const swallow = (click: MouseEvent) => { if (click.isTrusted) { click.stopPropagation(); click.preventDefault(); } };
+    window.addEventListener('click', swallow, true);
+    setTimeout(() => window.removeEventListener('click', swallow, true), 60);
+    const chosen = event.type === 'pointerup' && aim !== button;
+    if (calm()) {
+      rest(control);
+      if (chosen) aim.click();
+      return;
+    }
+    held.set(control, edge);
+    const back = () => {
+      if (!held.has(control) || !control.isConnected) return;
+      const before = look(control);
+      if (before) run(control, before, buttonsOf(control)[before.marked]);
+      else rest(control);
+    };
+    if (!chosen) { back(); return; }
+    aim.click();
+    // The page did not take it.
+    setTimeout(back, 1500);
+  };
+  window.addEventListener('pointermove', move);
+  window.addEventListener('pointerup', finish);
+  window.addEventListener('pointercancel', finish);
+}
+
 export function installGlassTabs() {
   const page = document.documentElement;
   if (page.dataset.glassTabs !== undefined || typeof page.animate !== 'function') return;
   page.dataset.glassTabs = '';
+  document.addEventListener('pointerdown', press, true);
+  // Links would be dragged as links.
+  document.addEventListener('dragstart', (event) => { if (event.target instanceof Element && event.target.closest(CONTROLS)) event.preventDefault(); }, true);
   // Before the page's own handlers: the places as they are now.
   document.addEventListener('click', (event) => {
     const control = event.target instanceof Element ? event.target.closest<HTMLElement>(CONTROLS) : null;
-    if (!control || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!control || calm()) return;
     const before = look(control), beside = lookBeside(control);
     if (!before) return;
     // Some pages (/models/) build the control anew: then the glass goes on in the one that took its place.

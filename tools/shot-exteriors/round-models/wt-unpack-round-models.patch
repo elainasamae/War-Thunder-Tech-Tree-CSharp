@@ -1,0 +1,20 @@
+--- /e/wt-exteriors-m003do5y.ld1/track-fix-20261128/exporter/src/vehicle.rs	2026-11-28 08:00:20.984882900 +0100
++++ src/vehicle.rs	2026-12-16 04:30:41.857370700 +0100
+@@ -233,6 +233,7 @@
+             .into_iter()
+             .find_map(|n| self.index.get(&n).map(|p| (n, PathBuf::from(&**p))))
+         else {
++            eprintln!("missing texture {tex}");
+             return Ok(None);
+         };
+         if !self.packs.contains_key(&path) {
+--- /e/wt-exteriors-m003do5y.ld1/track-fix-20261128/exporter/src/gltf.rs	2026-11-28 04:03:34.357926400 +0100
++++ src/gltf.rs	2026-12-16 04:46:08.883605100 +0100
+@@ -70,6 +70,7 @@
+             "attributes":attributes,
+             "indices": base + 3,
+             "material": m.material,
++            "extras": {"node": m.node},
+         }));
+     }
+ 

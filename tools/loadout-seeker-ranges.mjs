@@ -16,6 +16,33 @@ export function groundSeekerRanges(projectile) {
   return lock == null && moving == null ? null : { lock_m: lock, moving_m: moving, signature };
 }
 
+/**
+ * The projectiles of a loadout row by the exact weapon files update-loadout-parameters.mjs recorded, or null.
+ * Names are only the fallback: "Spike NLOS" is no name of the ammunition index, its file is.
+ */
+export function exactProjectiles(index, load) {
+  const urls = new Map();
+  for (const entry of index.entries) {
+    if (entry.file) urls.set(entry.file.toLowerCase(), [entry.detailUrl, entry.path]);
+    for (const use of entry.usedBy ?? [])
+      if (use.file) urls.set(use.file.toLowerCase(), [entry.detailUrl.replace(/[^/]+$/, `${use.id.replace(/-\d+$/, '')}.json`), use.path]);
+  }
+  return async (row) => {
+    const source = row.game_parameter_source;
+    if (source?.scope !== 'per_projectile' || source.commit !== index.commit) return null;
+    const found = [];
+    for (const file of source.files ?? [source.file]) {
+      const [url, path] = urls.get(file?.toLowerCase()) ?? [];
+      if (!url) return null;
+      let projectile = await load(url);
+      for (const key of path) projectile = projectile?.[key];
+      if (!projectile) return null;
+      found.push({ file, projectile: projectile.rocket ?? projectile });
+    }
+    return found.length ? found : null;
+  };
+}
+
 export function seekerNameKey(name) {
   return String(name ?? '').normalize('NFKC').replaceAll('М', 'M')
     .replace(/^Conformal fuel tank\s*/i, '')

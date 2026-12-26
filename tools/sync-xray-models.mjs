@@ -1,4 +1,5 @@
-// X-ray models for the /models/ page. Every tank pack holds `<model>_xray`, the detailed mesh the game's x-ray view draws, with one
+// The game's x-ray models of the internal parts for the /models/ page (user 2026-12-16: 「细化一下车辆的内构，
+// 最好和游戏中一致」). Every tank pack holds `<model>_xray`, the detailed mesh the game's x-ray view draws, with one
 // node per damage-model part (`gunner_xray` for `gunner_dm`). This step exports it per target vehicle and keeps
 // the internal parts as a small .glb (positions and indices only; each node named after its `*_dm` part):
 // Data/shot/xray/<id>-<hash>.glb and Data/shot/xray/index.json { id: file }. The page draws these meshes in
@@ -28,7 +29,7 @@ const OUT = 'Data/shot/xray';
 const MASTERS = ['https://yupmaster.gaijinent.com', 'https://yupmaster-proxy-01.gaijin.net', 'https://yupmaster-proxy-02.gaijin.net'];
 const GRP = /^(?:patch\/)?content\/base\/res\/(?:[^/]+\/)?[^/]+\.grp$/;
 // Outside parts the page draws from the vehicle's own exterior and armour meshes. The barrel and the external
-// fuel drums stay: the game's x-ray view draws them as modules.
+// fuel drums stay: the game's x-ray view draws them as modules (user 2026-12-17).
 const OUTSIDE = /^(?:ex_(?!fuel_tank)|emtr_|bone_|root$)|(?:^|_)era_|antenna|track|wheel|suspension|decor/;
 // Bumped when the exported part set changes, so every vehicle is exported again once.
 const EXPORT_TAG = 'x3';

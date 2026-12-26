@@ -6,14 +6,13 @@ import { createPortal } from 'react-dom';
 interface Props {
   anchor: HTMLButtonElement | null;
   label: string;
-  count: number;
   zoom: number;
   cardWidth: number;
   onClose: () => void;
   children: ReactNode;
 }
 
-export default function GroupPopover({ anchor, label, count, zoom, cardWidth, onClose, children }: Props) {
+export default function GroupPopover({ anchor, label, zoom, cardWidth, onClose, children }: Props) {
   const panel = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState({ left: 0, top: 0 });
   const width = cardWidth * zoom + 28;
@@ -82,7 +81,7 @@ export default function GroupPopover({ anchor, label, count, zoom, cardWidth, on
       style={{ ...position, width }}
     >
       <header>
-        <span className="wt-vehicle-name">{uiText(label)} · {count}{uiText(" 辆")}</span>
+        <span className="wt-vehicle-name">{uiText(label)}</span>
         <button aria-label={uiText("关闭载具组")} onClick={onClose}>
           <X size={14} />
         </button>

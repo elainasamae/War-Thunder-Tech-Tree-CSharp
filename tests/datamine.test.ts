@@ -106,7 +106,7 @@ test('field explanations read the owner and the number of a name where it says t
   assert.equal(fieldLabel('Engine0.Main.Power'), '功率参数');
   assert.equal(fieldLabel('proximityFuse.power'), '功率');
   assert.equal(fieldLabel('Engine0'), '发动机 1');
-  assert.equal(fieldLabel('hasExpl'), '');
+  assert.equal(fieldLabel('customUpdateDiv'), '');
 });
 test('the same gun from several files is one row; a pack named after its shell carries the shell type name', () => {
   const use = (file: string, belt: string, path: (string | number)[], group = 'ground') => ({ id: `${file}${path}`, weapon: 'M256', group, belt, file, path });

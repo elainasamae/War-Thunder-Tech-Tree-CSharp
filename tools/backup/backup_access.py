@@ -6,7 +6,7 @@ def source_command(request):
     return ['ssh', '-T', '-F', '/dev/null', '-o', 'BatchMode=yes', '-o', 'IdentitiesOnly=yes',
             '-o', 'StrictHostKeyChecking=yes', '-o', 'UserKnownHostsFile=/etc/wtwiki-backup/known_hosts',
             '-o', 'ConnectTimeout=15', '-o', 'ServerAliveInterval=30', '-o', 'ServerAliveCountMax=4',
-            '-i', '/etc/wtwiki-backup/source_ed25519', 'root@site.example.invalid', request]
+            '-i', '/etc/wtwiki-backup/source_ed25519', 'root@wtwiki.pw', request]
 
 
 def control(request):
@@ -14,4 +14,4 @@ def control(request):
             '-o', 'StrictHostKeyChecking=yes', '-o', 'ConnectTimeout=15',
             '-o', 'ServerAliveInterval=30', '-o', 'ServerAliveCountMax=4',
             '-i', str(Path.home()/'.ssh/wtwiki_daily_34_ed25519'),
-            'root@worker.example.invalid', 'wtwiki-daily ' + request]
+            'root@34.84.135.50', 'wtwiki-daily ' + request]

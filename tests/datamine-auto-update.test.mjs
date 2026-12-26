@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { SCRIPTS, SITE_DATA, buildSiteData, installSiteData, runStep, runIsolatedStep } from '../tools/datamine-auto-update.mjs';
+import { SCRIPTS, SITE_DATA, buildSiteData, installSiteData, runStep, runIsolatedStep, updateDelay, wholeModelSet } from '../tools/datamine-auto-update.mjs';
 
 const sha = 'a'.repeat(40);
 const json = (file) => JSON.parse(readFileSync(file, 'utf8'));
@@ -46,12 +46,6 @@ test('the checks of every site data step accept the published data', () => {
   for (const step of SITE_DATA)
     for (const file of step.outputs) {
       // The historical fixture predates automatic official texture acquisition.
-      if (['shot/rounds/index.json', 'shot/xray/index.json'].includes(file) && !existsSync('Data/' + file)) {
-        // Generated model packs live outside the source checkout.
-        assert.equal(step.measure({}, file), 0);
-        assert.equal(step.measure({ sample: 'sample.glb' }, file), 1);
-        continue;
-      }
       if (file === 'maps/images.json' && !existsSync(`Data/${file}`)) {
         assert.equal(step.measure({ images: {} }, file), 0);
         continue;
@@ -117,7 +111,7 @@ test('site data steps run on copies of the live files and later steps keep earli
     await assert.rejects(buildSiteData(work, live, sha, steps), /SITE_DATA_FAILED break.mjs/);
     assert.equal(json(join(work, 'Data/shot/z.json')).datamine, 'b'.repeat(40));
     const built = await buildSiteData(work, live, sha, steps.filter(step => step.script !== 'break.mjs'));
-    assert.deepEqual(built, { files: ['y.json', 'shot/z.json'], assets: ['icons'], skipped: [] });
+    assert.deepEqual(built, { files: ['y.json', 'shot/z.json'], assets: ['icons'], skipped: [], kept: [] });
     assert.deepEqual(Object.keys(json(join(work, 'Data/y.json')).vehicles), ['a', 'b', 'extra']);
     assert.deepEqual(json(join(live, 'y.json')).vehicles, { a: {}, b: {} });
   } finally {
@@ -241,4 +235,41 @@ test('a failed rollback retains its disk copy instead of destroying the original
     assert.equal(backups.length, 1);
     assert.deepEqual(json(join(work, backups[0], '0')), { vehicles: { original: {} } });
   } finally { rmSync(work, { recursive: true, force: true }); }
+});
+
+test('hot patches are rebuilt at most every few hours, a new game update at once', () => {
+  const at = Date.parse('2026-12-24T12:00:00Z'), hour = 3600000;
+  const manifest = { version: '2.63.0.32', published_at: '2026-12-24T11:00:00Z' };
+  assert.equal(updateDelay(manifest, '2.63.0.41', at, 3), 2 * hour);
+  assert.equal(updateDelay(manifest, '2.63.0.41', at + 2 * hour, 3), 0);
+  assert.equal(updateDelay(manifest, '2.65.0.3', at, 3), 0);
+  assert.equal(updateDelay(null, '2.63.0.41', at, 3), 0);
+  assert.equal(updateDelay({ version: '2.63.0.32' }, '2.63.0.41', at, 3), 0);
+});
+
+test('the map step learns that it has to keep the pictures while the launcher lags behind', async () => {
+  const source = "import fs from 'node:fs'; fs.writeFileSync('Data/x.json', JSON.stringify({ commit: process.env.DATAMINE_COMMIT, keep: process.env.MAP_IMAGES_KEEP ?? '', vehicles: { a: {} } })); console.log('ok');";
+  for (const keepMapImages of [true, false]) {
+    const work = workFolder({}, { 'x.mjs': source }), current = mkdtempSync(join(tmpdir(), 'wt-auto-current-'));
+    try {
+      write(join(current, 'x.json'), { commit: 'old', vehicles: { a: {} } });
+      await buildSiteData(work, current, sha, [{ script: 'x.mjs', outputs: ['x.json'] }], { keepMapImages });
+      assert.equal(json(join(work, 'Data/x.json')).keep, keepMapImages ? '1' : '');
+    } finally { rmSync(work, { recursive: true, force: true }); rmSync(current, { recursive: true, force: true }); }
+  }
+});
+
+test('a run that changes one file of the shot simulator publishes the whole model set', () => {
+  const data = mkdtempSync(join(tmpdir(), 'wt-model-set-'));
+  try {
+    for (const file of ['shot/targets.json', 'shot/attackers.json', 'shot/damage-model.json', 'shot/rounds/index.json']) {
+      mkdirSync(dirname(join(data, file)), { recursive: true });
+      writeFileSync(join(data, file), '{}');
+    }
+    const files = wholeModelSet(new Set(['maps/ground.json', 'shot/rounds/index.json']), data);
+    assert.deepEqual(files, ['maps/ground.json', 'shot/rounds/index.json', 'shot/targets.json', 'shot/attackers.json', 'shot/damage-model.json']);
+    assert.deepEqual(wholeModelSet(new Set(['maps/ground.json']), data), ['maps/ground.json']);
+  } finally {
+    rmSync(data, { recursive: true, force: true });
+  }
 });

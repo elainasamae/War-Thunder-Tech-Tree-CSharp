@@ -2,7 +2,8 @@
 //   missile-carriers.json: { version, commit, missiles: { <missile file>: [unit_id] },
 //                            nations: { <unit_id>: <country code> }, countryNames: { <country code>: <Chinese name> } }
 // Built from the datamine ammunition index (missile file → index entries) and weapon-usage.json
-// (index entry → vehicles), so it follows the same snapshot. Only aircraft with a radar record matter to the page,
+// (index entry → vehicles), so it follows the same snapshot. A catalogue record also stands for the rail, ejection
+// and "default" files of the same missile (`files`), whose aircraft count for it. Only aircraft with a radar record matter to the page,
 // but every user is kept: a surface-to-air missile simply has no aircraft among them.
 // The nation (from the tech-tree files next to weapon-usage.json) tells apart aircraft that share a name, such as
 // the same jet in two trees; their names only differ by the game's flag glyph, which a native dropdown cannot draw.
@@ -13,18 +14,23 @@ const index = JSON.parse(fs.readFileSync(indexFile, 'utf8'));
 const usage = JSON.parse(fs.readFileSync(usageFile, 'utf8'));
 const data = path.dirname(usageFile);
 const readJson = (file) => { try { return JSON.parse(fs.readFileSync(path.join(data, file), 'utf8')); } catch { return null; } };
-const files = new Set();
+const files = new Map();
 for (const catalog of catalogs.length ? catalogs : ['Data/air-to-air-ballistics.json', 'Data/air-to-ground-ballistics.json', 'Data/surface-to-air-ballistics.json'])
-  for (const missile of JSON.parse(fs.readFileSync(catalog, 'utf8')).missiles ?? []) files.add(missile.file);
-const missiles = {};
-for (const file of files) {
-  const ids = new Set();
-  for (const entry of index.entries) {
-    if (entry.file.endsWith('/' + file)) ids.add(entry.id);
-    for (const use of entry.usedBy ?? []) if (use.file.endsWith('/' + file)) { ids.add(entry.id); ids.add(use.id); }
+  for (const missile of JSON.parse(fs.readFileSync(catalog, 'utf8')).missiles ?? []) {
+    const own = files.get(missile.file) ?? files.set(missile.file, new Set()).get(missile.file);
+    for (const file of [missile.file, ...(missile.files ?? [])]) own.add(file.toLowerCase());
   }
+// Weapon file name → its index entries. Files with the same projectile share one entry.
+const entries = new Map();
+for (const entry of index.entries)
+  for (const { file } of entry.usedBy?.length ? entry.usedBy : [entry]) {
+    const name = file.split('/').at(-1).toLowerCase();
+    (entries.get(name) ?? entries.set(name, new Set()).get(name)).add(entry.id);
+  }
+const missiles = {};
+for (const [file, variants] of files) {
   const vehicles = new Set();
-  for (const id of ids) for (const vehicle of usage.weapons?.[id]?.vehicles ?? []) vehicles.add(vehicle);
+  for (const variant of variants) for (const id of entries.get(variant) ?? []) for (const vehicle of usage.weapons?.[id]?.vehicles ?? []) vehicles.add(vehicle);
   missiles[file] = [...vehicles].sort();
 }
 const aircraft = new Set((readJson('aircraft-radars.json')?.aircraft ?? []).map((a) => a.id));

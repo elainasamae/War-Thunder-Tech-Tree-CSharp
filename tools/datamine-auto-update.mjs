@@ -5,9 +5,12 @@
 // the site keeps the old data. The site's other datamine data (SITE_DATA: ballistics, radars, APS,
 // loadout overlays, maps, shot simulator…) is rebuilt from the same pinned snapshot too.
 // Any failed step prevents the entire release. Game facts override official Wiki fallback values.
+// The launcher's version is needed only for the map pictures: while it lags behind the game's hot patches
+// everything else goes on and the maps keep the pictures they have (MAP_IMAGES_KEEP).
 //   node datamine-auto-update.mjs            check and publish
 //   DRY_RUN=1 node datamine-auto-update.mjs  build and check, but do not publish
-//   FORCE=1                                  also when the game version did not change
+//   FORCE=1                                  also when the game version did not change or was published just now
+//   UPDATE_MIN_HOURS=3                       hours between two rebuilds within one game update
 //   SKIP_SITE_DATA=1                         only /gamedata/, no SITE_DATA steps
 //   SITE_DATA_ONLY=1                         only SITE_DATA, from the snapshot the site already has
 //   SITE_DATA_STEPS=x.mjs,y.mjs              with SITE_DATA_ONLY: just these steps
@@ -31,6 +34,15 @@ const KINDS = ['ammunition', 'vehicles', 'era'];
 // A new snapshot must keep at least this share of the records and files of the current one.
 const MIN_SHARE = 0.9;
 const log = (...args) => console.log(new Date().toISOString(), ...args);
+// The game patches its data up to nine times a day and a rebuild takes the server about half an hour.
+const MIN_HOURS = Number(process.env.UPDATE_MIN_HOURS ?? 3);
+/** Milliseconds until the next rebuild may start; a new game update (2.63 → 2.65) starts at once. */
+export function updateDelay(manifest, version, now = Date.now(), hours = MIN_HOURS) {
+  const major = (value) => String(value).split('.').slice(0, 2).join('.');
+  const last = Date.parse(manifest?.published_at ?? '');
+  if (!Number.isFinite(last) || major(manifest.version) !== major(version)) return 0;
+  return Math.max(0, last + hours * 3600000 - now);
+}
 
 const has = (key) => (d) => Object.values(d.vehicles).filter((v) => v[key]).length;
 /**
@@ -38,8 +50,7 @@ const has = (key) => (d) => Object.values(d.vehicles).filter((v) => v[key]).leng
  * in the release. Each step runs in the work folder on copies of the live files and must keep
  * MIN_SHARE of what `measure` counts there (default: the main collection), and a file that names
  * its commit must name the new one. Not here: refreshing the wiki data (specifications, the loadout
- * and ammunition tables themselves), the replay tables built into the JS bundles, and what needs the
- * game geometry (shot geometry). Map textures use the version-pinned official launcher manifest.
+ * and ammunition tables themselves) and what needs the game geometry (shot geometry). Map textures use the version-pinned official launcher manifest.
  * The trees are the wiki's, kept in step with the game by
  * the first step (new and moved vehicles, prices; vehicle-names-zh.json gains missing names and replaces English placeholders);
  * the second gives the vehicles it added their wiki details.
@@ -50,6 +61,9 @@ export const SITE_DATA = [
     measure: (d) => Object.keys(d.vehicles ?? d.countries ?? {}).length },
   // The game's basic vehicle roles, including light/medium tanks and accurate aircraft/ship classes.
   { script: 'update-vehicle-classes.mjs', outputs: [...TREE_FILES] },
+  // The class symbols of new vehicle classes (submarines, 2.63) from the wiki.
+  { script: 'update-class-icons.mjs', outputs: ['vehicle-class-icons/manifest.json'], assets: ['vehicle-class-icons'], optional: true,
+    measure: (d) => Object.keys(d.assets ?? {}).length },
   // The aircraft's ground battle ratings (TRB, TSB) of the game, for every tree aircraft.
   { script: 'update-aircraft-ground-ratings.mjs', outputs: ['aircraft-ground-battle-ratings.json'] },
   // The wiki details of the vehicles that step added (once their wiki pages exist).
@@ -64,6 +78,8 @@ export const SITE_DATA = [
   { script: 'update-auxiliary-equipment.mjs', outputs: ['vehicle-auxiliary-equipment.json'] },
   // Specifications of the vehicles without a wiki page (reads their thermal sights from the step above).
   { script: 'update-missing-specifications.mjs', outputs: ['vehicle-specifications.json'] },
+  // Aircraft figures of the game's own statcard and of the flight model, over the wiki's.
+  { script: 'update-aircraft-specifications.mjs', outputs: ['vehicle-specifications.json'] },
   { script: 'update-vehicle-aps.mjs', args: ['Data', 'Data/vehicle-aps.json'], outputs: ['vehicle-aps.json'] },
   { script: 'update-air-to-air-ballistics.mjs', outputs: ['air-to-air-ballistics.json', 'air-to-ground-ballistics.json', 'surface-to-air-ballistics.json'] },
   { script: 'update-aircraft-radars.mjs', outputs: ['aircraft-radars.json', 'aircraft-radar-details.json'],
@@ -109,8 +125,16 @@ export const SITE_DATA = [
   { script: 'update-ground-missile-irccm.mjs', outputs: ['vehicle-ammunition.json'],
     measure: (d) => Object.values(d.vehicles).flatMap((v) => v.ammunition ?? []).filter((r) => r.irccm_source).length },
   { script: 'update-loadout-names.mjs', outputs: ['loadout-names-zh.json'] },
+  // The game's names of the modifications in every page language (after update-modifications.mjs).
+  { script: 'build-mod-names.mjs', outputs: ['zh', 'zh-TW', ...NAME_LANGUAGES].map((code) => `mod-names-${code}.json`), optional: true,
+    measure: (d) => Object.keys(d.mods ?? {}).length + Object.keys(d.terms ?? {}).length },
   // Keyed by the ammunition index ids of this snapshot, so it is rebuilt with every update.
   { script: 'build-weapon-usage.mjs', outputs: ['weapon-usage.json'], measure: (d) => Object.keys(d.weapons ?? {}).length },
+  // The overload limits of command-guided and beam-riding missiles, which the wiki does not give.
+  { script: 'build-missile-overload.mjs', outputs: ['missile-overload.json'], measure: (d) => Object.keys(d.rounds ?? {}).length },
+  // Vehicle classes, nations, weapon and mission names and missile launchers of the replay, player and win-rate code.
+  { script: 'update-replay-tables.mjs', outputs: ['replay-tables.json', 'replay-weapons.json'],
+    measure: (d) => Object.keys(d.classes ?? d.names ?? {}).length },
   // The game's Traditional Chinese names of the vehicles and weapons for the pages in that language. A failure keeps the
   // live table; a name it lacks shows in Simplified Chinese.
   { script: 'build-traditional-names.mjs', outputs: ['names-zh-TW.json'], optional: true, measure: (d) => Object.keys(d.names ?? {}).length },
@@ -127,11 +151,11 @@ export const SITE_DATA = [
       'shot/rollback-20261111/damage-model.json', 'shot/rollback-20261111/geometry/index.json'],
     assets: ['shot/geometry', 'shot/mesh', 'shot/rollback-20261111/geometry', 'shot/rollback-20261111/mesh', 'shot/rollback-20261111/datamine'],
     measure: (d) => (d.ricochet ? Object.keys(d.ricochet).length : size(d)) },
-  // The game's own in-flight models of new rounds (missiles, rockets, gun shells) for /models/;
+  // The game's own in-flight models of new rounds (missiles, rockets, gun shells) for /models/ (user 2026-12-16);
   // incremental, and a failure keeps the live index.
   { script: 'sync-round-models.mjs', outputs: ['shot/rounds/index.json'], assets: ['shot/rounds'],
     measure: (d) => Object.keys(d).length },
-  // The game's x-ray meshes of the internal parts for /models/; new or changed packs only.
+  // The game's x-ray meshes of the internal parts for /models/ (user 2026-12-16); new or changed packs only.
   { script: 'sync-xray-models.mjs', outputs: ['shot/xray/index.json'], assets: ['shot/xray'], optional: true,
     measure: (d) => Object.keys(d).length },
 ];
@@ -197,10 +221,20 @@ export async function runIsolatedStep(work, step, sha, env) {
 }
 
 /**
+ * The model store (publish-models.py) takes a whole set. When a run changes one of the simulator's files, the others go
+ * into the release with it, as they were seeded; without attackers.json the set cannot be published.
+ */
+export function wholeModelSet(files, data) {
+  if (![...files].some((file) => file.startsWith('shot/'))) return [...files];
+  const set = SITE_DATA.flatMap((step) => step.outputs).filter((file) => file.startsWith('shot/') && existsSync(path.join(data, file)));
+  return [...new Set([...files, ...set])];
+}
+
+/**
  * Runs SITE_DATA on copies of the live release's data (`current`) in the work folder, where the
  * new snapshot already is. Returns the outputs and asset folders of the steps that passed.
  */
-export async function buildSiteData(work, current, sha, steps = SITE_DATA) {
+export async function buildSiteData(work, current, sha, steps = SITE_DATA, { keepMapImages = false } = {}) {
   const data = path.join(work, 'Data');
   if (existsSync(path.join(current, 'shot/.wtwiki-model-set')) && steps.some(step => step.outputs.some(file => file.startsWith('shot/'))))
     await run('/usr/bin/python3', ['-I', '/usr/local/libexec/wtwiki-models/publish-models.py', 'seed', current, data]);
@@ -215,6 +249,7 @@ export async function buildSiteData(work, current, sha, steps = SITE_DATA) {
     MAP_CANVAS_MODULE: process.env.MAP_CANVAS_MODULE || path.join(TOOLS, '../node_modules/@napi-rs/canvas/index.js'),
     MAP_TEXTURE_CACHE: process.env.MAP_TEXTURE_CACHE || path.join(WORK, 'map-textures'),
     SHOT_MODEL_CACHE: process.env.SHOT_MODEL_CACHE || path.join(WORK, 'shot-models') };
+  if (keepMapImages) env.MAP_IMAGES_KEEP = '1';
   const files = new Set(), assets = new Set(), skipped = [];
   for (const step of steps) {
     log(`starting ${step.script}`);
@@ -234,7 +269,10 @@ export async function buildSiteData(work, current, sha, steps = SITE_DATA) {
       log(`${step.script} failed; the live ${step.outputs.join(', ')} stay and the update goes on`);
     } else throw Error(`SITE_DATA_FAILED ${step.script}; the entire release remains unpublished`);
   }
-  return { files: [...files], assets: [...assets], skipped };
+  const modelSet = existsSync(path.join(current, 'shot/.wtwiki-model-set'));
+  const all = modelSet ? wholeModelSet(files, data) : [...files];
+  // What only completes the set is the live release's own; its game version may be older (writeSyncManifest).
+  return { files: all, assets: [...assets], skipped, kept: all.filter((file) => !files.has(file)) };
 }
 
 /**
@@ -344,7 +382,7 @@ async function workFolder(sha) {
  * changed it, with an atomic switch of `current`.
  */
 async function publish(current, label, fill) {
-  // Named by the CET day (the site's day).
+  // Named by the CET day (the site's day, user 2026-11-07).
   const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' })
     .formatToParts(new Date()).filter((p) => p.type !== 'literal').map((p) => p.value).join('');
   let name = `${day}-${label}`;
@@ -385,16 +423,16 @@ async function publish(current, label, fill) {
 }
 
 // Both endpoints can change independently during a game rollout. Compare them
-// before allocating build space; the map step still verifies the pack it uses.
+// before the build; the map step still verifies the pack it uses.
 export async function matchingMapTextureSource(version, fetcher = fetch) {
   const launcher = await getOfficialGameVersion({ fetcher });
   if (launcher !== version) {
-    log(`waiting for matching versions: game data ${version}, launcher ${launcher}`);
+    log(`map pictures wait for matching versions: game data ${version}, launcher ${launcher}`);
     return null;
   }
   const source = await probeMapTexturePack({ fetcher });
   if (source.version !== version) {
-    log(`waiting for matching versions: game data ${version}, map manifest ${source.version}`);
+    log(`map pictures wait for matching versions: game data ${version}, map manifest ${source.version}`);
     return null;
   }
   return source;
@@ -408,13 +446,12 @@ async function siteDataOnly(current, old) {
   const only = process.env.SITE_DATA_STEPS?.split(',').map((s) => s.trim()).filter(Boolean);
   const steps = only ? SITE_DATA.filter((s) => only.includes(s.script)) : SITE_DATA;
   if (only && steps.length !== only.length) throw Error(`UNKNOWN_STEP ${only.filter((s) => !SITE_DATA.some((d) => d.script === s)).join(',')}`);
-  if (steps.some(step => ['build-ground-map-images.mjs', 'sync-shot-models.mjs'].includes(step.script)) && !await matchingMapTextureSource(version))
-    return 'WAITING_FOR_MAP_VERSION';
+  const keepMapImages = steps.some(step => step.script === 'build-ground-map-images.mjs') && !await matchingMapTextureSource(version);
   const work = await workFolder(sha);
   // The steps only read the snapshot.
   await fs.mkdir(path.join(work, 'Data'), { recursive: true });
   await fs.symlink(path.join(current, 'datamine'), path.join(work, 'Data/datamine'));
-  const site = await buildSiteData(work, current, sha, steps);
+  const site = await buildSiteData(work, current, sha, steps, { keepMapImages });
   if (process.env.DRY_RUN) {
     log(`dry run: site data ${site.files.join(', ') || 'unchanged'}, not published (${work})`);
     return 'DRY_RUN';
@@ -427,7 +464,7 @@ async function siteDataOnly(current, old) {
   if (only) throw Error('Partial site builds are diagnostic only; use DRY_RUN=1 or publish the full dataset');
   const name = await publish(current, `site-data-${version}`, async (partial) => {
     await installSiteData(work, partial, site);
-    await writeSyncManifest(partial, { commit: sha, version, files: site.files, steps: steps.map(s => s.script) });
+    await writeSyncManifest(partial, { commit: sha, version, files: site.files, steps: steps.map(s => s.script), kept: site.kept });
   });
   await fs.rm(work, { recursive: true, force: true });
   log(`published ${name}: site data ${site.files.join(', ')} from datamine ${version} (${sha.slice(0, 8)})`);
@@ -456,18 +493,22 @@ export async function main() {
       const work = await workFolder(sha);
       await fs.mkdir(path.join(work, 'Data'), { recursive: true });
       await fs.symlink(path.join(current, 'datamine'), path.join(work, 'Data/datamine'));
-      const steps = SITE_DATA.filter(step => ['update-ground-maps.mjs', 'update-air-sim-maps.mjs', 'build-ground-map-images.mjs'].includes(step.script));
+      // After a time without the launcher's version the models of new vehicles are due as well.
+      const steps = SITE_DATA.filter(step => ['update-ground-maps.mjs', 'update-air-sim-maps.mjs', 'build-ground-map-images.mjs',
+        ...(images?.source?.kept ? ['sync-shot-models.mjs', 'sync-round-models.mjs', 'sync-xray-models.mjs'] : [])].includes(step.script));
       const site = await buildSiteData(work, current, sha, steps);
-      if (site.skipped.length) throw Error(`MAP_IMAGES_FAILED ${site.skipped.join(', ')}; nothing published`);
+      if (site.skipped.includes('build-ground-map-images.mjs')) throw Error(`MAP_IMAGES_FAILED ${site.skipped.join(', ')}; nothing published`);
       if (process.env.DRY_RUN) return 'DRY_RUN';
       const name = await publish(current, `map-textures-${version}`, async partial => {
         await installSiteData(work, partial, site);
         await writeSyncManifest(partial, { commit: sha, version,
           files: [...new Set([...Object.keys(manifest.outputs), ...site.files])],
-          steps: [...new Set([...manifest.steps, ...steps.map(step => step.script)])] });
+          steps: [...new Set([...manifest.steps, ...steps.map(step => step.script)])],
+          // Still older after a run in which their step was skipped again.
+          kept: [...new Set([...site.kept, ...(manifest.kept ?? []).filter(file => !site.files.includes(file))])] });
       });
       await fs.rm(work, { recursive: true, force: true });
-      log(`published ${name}: official map textures changed`);
+      log(`published ${name}: official map textures${images?.source?.kept ? ' and vehicle models' : ''} changed`);
       return 'PUBLISHED';
     }
     log(`up to date: site ${old.ammunition.version} (${old.ammunition.commit.slice(0, 8)}), datamine ${version} (${sha.slice(0, 8)})`);
@@ -475,7 +516,13 @@ export async function main() {
   }
   if (KINDS.every(kind => old[kind].commit === sha)) return siteDataOnly(current, old);
   if (process.env.SKIP_SITE_DATA) throw Error('SKIP_SITE_DATA cannot publish a mixed game-data version');
-  if (!await matchingMapTextureSource(version)) return 'WAITING_FOR_MAP_VERSION';
+  const delay = process.env.FORCE ? 0 : updateDelay(manifest, version);
+  if (delay) {
+    log(`new datamine ${version} (${sha.slice(0, 8)}); the last rebuild is recent, next one in ${Math.ceil(delay / 60000)} min`);
+    return 'WAITING_FOR_INTERVAL';
+  }
+  const keepMapImages = !await matchingMapTextureSource(version);
+  if (keepMapImages) log('the maps keep their pictures until the launcher has this version');
   log(`new datamine ${version} (${sha.slice(0, 8)}); site has ${old.ammunition.version}`);
 
   const work = await workFolder(sha);
@@ -499,7 +546,7 @@ export async function main() {
     if (missing.length) throw Error(`${kind}: ${missing.length} referenced files missing, e.g. ${missing[0]}`);
     log(`${kind}: ${index.entries.length} records, ${index.fileCount} files (was ${old[kind].entries.length}, ${old[kind].fileCount})`);
   }
-  const site = process.env.SKIP_SITE_DATA ? { files: [], assets: [] } : await buildSiteData(work, current, sha);
+  const site = process.env.SKIP_SITE_DATA ? { files: [], assets: [], kept: [] } : await buildSiteData(work, current, sha, SITE_DATA, { keepMapImages });
   if (process.env.DRY_RUN) {
     log(`dry run: checks passed, site data ${site.files.join(', ') || 'unchanged'}, not published (${work})`);
     return 'DRY_RUN';
@@ -518,7 +565,7 @@ export async function main() {
         if (/^[0-9a-f]{40}$/.test(entry) && entry !== sha && entry !== old[kind].commit) await fs.rm(`${dir}/${entry}`, { recursive: true, force: true });
     }
     await installSiteData(work, partial, site);
-    await writeSyncManifest(partial, { commit: sha, version, files: [...site.files, ...KINDS.map(kind => `datamine/${kind}/index.json`)], steps: SITE_DATA.map(s => s.script) });
+    await writeSyncManifest(partial, { commit: sha, version, files: [...site.files, ...KINDS.map(kind => `datamine/${kind}/index.json`)], steps: SITE_DATA.map(s => s.script), kept: site.kept });
   });
   await fs.rm(work, { recursive: true, force: true });
   log(`published ${name}: datamine ${version} (${sha.slice(0, 8)}), site data: ${site.files.join(', ') || 'unchanged'}`);

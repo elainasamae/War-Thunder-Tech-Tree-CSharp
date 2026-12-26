@@ -1,8 +1,8 @@
 {
-  "commit": "277035c4005078f5d142ec6717e416bbb2300fd4",
+  "commit": "b25b9c9d0532a8ebd95bdc891fac4b81439c524c",
   "sources": [
-    "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/277035c4005078f5d142ec6717e416bbb2300fd4/lang.vromfs.bin_u/lang/missions_locations.csv",
-    "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/277035c4005078f5d142ec6717e416bbb2300fd4/lang.vromfs.bin_u/lang/missions_versus.csv"
+    "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/b25b9c9d0532a8ebd95bdc891fac4b81439c524c/lang.vromfs.bin_u/lang/missions_locations.csv",
+    "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/b25b9c9d0532a8ebd95bdc891fac4b81439c524c/lang.vromfs.bin_u/lang/missions_versus.csv"
   ],
   "labels": {
     "[┚ operation] fiji": "【┚ 军事行动】斐济",
@@ -25,6 +25,8 @@
     "[conquest] fiji": "【海域争夺】斐济",
     "[convoy] second battle of el alamein (1942)": "【护送行动】第二次阿拉曼战役（1942 年）",
     "[convoy] volokolamsk (1942)": "【护送行动】沃洛科拉姆斯克（1942 年）",
+    "[counterattack] al-massa": "【战区反击】马萨",
+    "[counterattack] granitograd": "【战区反击】花岗岩格勒",
     "[domination] al-massa": "【战区控制】马萨",
     "[domination] granitograd": "【战区控制】花岗岩格勒",
     "[event] attack on port moresby": "【军事行动】进攻莫尔兹比港",
@@ -45,10 +47,12 @@
     "[event] tractor factory": "【军事行动】斯大林格勒拖拉机厂",
     "[event] tug of war": "【竞技场】波兰 • 巧取豪夺",
     "[event] weapons test": "【军事行动】不列颠 • 秘密武器试验",
+    "[event] wings over the fleet": "【军事行动】舰队之翼",
     "[ffa / race] stalingrad": "【死亡竞速赛】斯大林格勒",
     "[ffa] stalingrad": "【死亡竞赛】斯大林格勒",
     "[funny shooting range] mountain gorge": "【欢乐靶场】雅鲁藏布大峡谷",
     "[ground strike] fiery arc": "【对地攻击】库尔斯克 • 炽烈之径",
+    "[infantry confrontation] european valley": "【步兵对抗】东欧",
     "[military exercise] preparation for landing on hokkaido": "【架空历史】登陆北海道演习",
     "[operation] bastogne": "【军事行动】巴斯托涅",
     "[operation] battle at malta": "【军事行动】马耳他之战",
@@ -190,6 +194,7 @@
     "cargo port": "货运港口",
     "caribbean islands": "加勒比群岛",
     "carpathians": "喀尔巴阡山",
+    "christmas cologne": "圣诞科隆",
     "city": "大都会",
     "coast of france": "法国海岸",
     "coral islands": "珊瑚岛",
@@ -275,6 +280,7 @@
     "north holland": "北荷兰省",
     "north port": "极北海港",
     "north sea": "北海",
+    "northern islands": "北域群岛",
     "norway": "挪威",
     "norway islands": "挪威群岛",
     "novorossiysk": "新罗西斯克",

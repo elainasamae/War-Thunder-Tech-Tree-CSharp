@@ -43,7 +43,7 @@ fn main() -> Result<()> {
                 let nodes = &v.nodes;
                 v.meshes.retain(|m| !hidden.iter().any(|n| n.as_str() == Some(nodes[m.node].name.as_str())));
             }
-            if aircraft {
+            if aircraft || nodes_only {
                 let nodes: Vec<_> = v.nodes.iter().map(|n| (&n.name, n.parent)).collect();
                 let parts: Vec<_> = v.meshes.iter().map(|m| (m.node, m.material, m.positions.len(), m.indices.len())).collect();
                 fs::write(dir.join("node-map.json"), serde_json::to_vec(&(nodes, parts))?)?;

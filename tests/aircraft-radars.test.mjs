@@ -1,6 +1,21 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseRadar, parseLocalization, parseEsm } from '../tools/aircraft-radars.mjs';
+import { isOpticalTracker, parseRadar, parseLocalization, parseEsm } from '../tools/aircraft-radars.mjs';
+test('infrared and television trackers are no radars, a radar with an infrared channel is one', () => {
+  const sensor = (...kinds) => ({ type: 'radar', transivers: Object.fromEntries(kinds.map((kind, i) => ['t' + i, { range: 10000, targetSignatureType: kind }])) });
+  assert.equal(isOpticalTracker(sensor('infraRed')), true);
+  assert.equal(isOpticalTracker(sensor('optic')), true);
+  assert.equal(isOpticalTracker(sensor(undefined, 'infraRed')), false);
+  // Radar-intercept receivers (ESM) have a card of their own.
+  assert.equal(isOpticalTracker(sensor('radarIntercept')), false);
+  assert.equal(isOpticalTracker({}), false);
+});
+test('raid assessment mode counts its own targets (AN/APG-63 PSP)', () => {
+  const radar = parseRadar({ type: 'radar', name: 'AN/APG-63 PSP', transivers: { pd: { range: 150000 } }, signals: { search: {} }, scanPatterns: { ram: {} },
+    fsms: { ram: { transitions: { init: { actions: { setModeName: { name: 'PD RAM' }, setTransiver: { transiver: 'pd' }, setSignal: { signal: 'search' } } },
+      addTarget: { actions: { updateTargetOfInterest: { limit: 4 } } } } } } });
+  assert.equal(radar.trackingTargetsMax, 4);
+});
 test('passive radar intercept uses receiver distances and only selected search patterns', () => {
   const common = { targetSignatureType: 'radarIntercept', active: false, receiver: {range: 100000, rangeMax: 250000} };
   const sensor = {type: 'radar', transivers: { common }, scopeRangeSets: { search: { range1: 200000 } },

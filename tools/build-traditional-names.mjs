@@ -107,7 +107,7 @@ export function build({ units, weapons, vehicleNames, others = {}, trees = {}, t
 
   /** The site's own form of an ordinary word; the game's of a name, and so of a round if it is in Chinese at all. */
   const formOf = (zh, tw, round = false) => (ordinary(zh) && Object.hasOwn(messages, zh) && !(round && han.test(tw)) ? messages[zh] : tw);
-  const names = new Map(), vehicles = {}, byKey = new Map(units.map((row) => [row.key.toLowerCase(), row]));
+  const names = new Map(), vehicles = {}, byKey = new Map([...units.map((row) => [row.key.toLowerCase(), row]), ...units.map((row) => [row.key, row])]);
   const put = (zh, tw) => { if (zh !== tw && han.test(zh) && !KEEP.has(zh) && !names.has(zh)) names.set(zh, tw); };
   // Vehicles: the game's name in the tree first, then its other forms (scoreboard, full and short names).
   // The last form (_2) of tanks and ships is their class, shared by hundreds: one wrong row (Ikv 73: 中型坦克 → 自行火炮) must

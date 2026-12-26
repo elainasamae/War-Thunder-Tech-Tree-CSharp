@@ -114,8 +114,9 @@ export interface MapRatings {
 }
 /** Fewer battles than this give no reliable range; the map then counts as unknown. */
 export const MIN_RATING_SAMPLES = 5;
-/** Battle ratings the game uses: 1.0, 1.3, 1.7 … 14.0. */
-export const BATTLE_RATINGS = Array.from({ length: 40 }, (_, i) => Math.round((Math.floor(i / 3) + 1 + [0, 0.3, 0.7][i % 3]) * 10) / 10);
+/** Battle ratings up to the game's highest one (air-sim.json has it from wpcost.blkx): 1.0, 1.3, 1.7 … 15.3. */
+export const battleRatings = (max = 15.3) => Array.from({ length: Math.round((max - 1) * 3) + 1 }, (_, rank) => Math.round((rank / 3 + 1) * 10) / 10);
+export const BATTLE_RATINGS = battleRatings();
 
 export function mapRating(ratings: MapRatings | null, map: GroundMap, difficulty: Difficulty): RatingStat | undefined {
   if (!ratings) return undefined;

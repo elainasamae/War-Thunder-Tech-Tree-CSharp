@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import net from 'node:net';
 import { once } from 'node:events';
-import { createRoutedFetch, createRateLimitStore } from './routed-fetch.mjs';
+import { createRoutedFetch, createRateLimitStore, keepDirectoryOwner } from './routed-fetch.mjs';
 import { mkdtempSync, readFileSync, readdirSync, rmdirSync, unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -352,6 +352,15 @@ test('restart store errors retain in-process protection; callback errors never c
  assert.equal((await throwing.fetch('https://warthunder.com/a')).status,429);assert.equal(throwing.counters.fallback,0);
 });
 
+
+test('a state file written by root goes to the owner of its directory',()=>{
+ const done=[];
+ const system=uid=>({getuid:()=>uid,statSync:path=>(assert.equal(path,'/state'),{uid:989,gid:988}),chownSync:(...args)=>done.push(args)});
+ keepDirectoryOwner('/state/limits.tmp','/state',system(989));
+ assert.deepEqual(done,[]);
+ keepDirectoryOwner('/state/limits.tmp','/state',system(0));
+ assert.deepEqual(done,[['/state/limits.tmp',989,988]]);
+});
 
 test('preload wiring persists cooldown and restores it in a fresh offline process',t=>{
  const {filePath}=cooldownFixture(t);

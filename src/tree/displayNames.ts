@@ -67,7 +67,7 @@ export function modificationName(mod: Modification): string {
     if (gun[2] === 'belt_pack') return turret ? `Turret ${caliber} mm belts` : `Offensive ${caliber} mm belts`;
     return `New ${caliber} mm ${cannon ? 'cannons' : 'MGs'}${turret ? ' (turret)' : ''}`;
   }
-  const shell = /^(\d+)mm_.*?_?(APCBC|APDS_FS|APDS|HEAT_FS|HESH|SAPHEI|SAP|ATGM|AHEAD|HE_AB|HE_DF|HEI|HE|AP|AA|AAVT|special_common)(?:_|$)/i.exec(name);
+  const shell = /^(\d+)mm_.*?_?(APDS_FS|APDS|HEAT_FS|HESH|SAPHEI|SAP|ATGM|AHEAD|HE_AB|HE_DF|HEI|HE|AP|AA|AAVT|special_common)(?:_|$)/i.exec(name);
   if (shell && /_ammo_pack$/i.test(name)) return `${shell[1]} mm ${/radio_fu[sz]e/i.test(name) ? 'HE-VT' : shell[2].toLowerCase() === 'special_common' ? 'SAP' : shell[2].toUpperCase().replace('_', '-')}`;
   if (/_tow_2a?_ammo_pack$/i.test(name)) return /2a_/i.test(name) ? 'TOW-2A' : 'TOW-2B';
   return name;
@@ -108,8 +108,8 @@ const kinds: readonly [string, string][] = [['air-to-air missiles?', '空空导�
   ['targeting pods?', '瞄准吊舱'], ['gun pods?', '机炮吊舱'], ['machine guns?', '机枪'], ['cannons?', '机炮'], ['shells?', '炮弹']];
 /** A weapon the data has only in English, for the Chinese pages: "4 × GB6A cluster missile" → "4 × GB6A 集束弹头导弹". */
 export function chineseWeapon(name: string): string {
-  if (name.includes(' + ')) return name.split(' + ').map(chineseWeapon).join(' + ');
   if (/\p{Script=Han}/u.test(name)) return name;
+  if (name.includes(' + ')) return name.split(' + ').map(chineseWeapon).join(' + ');
   const kind = kinds.find(([words]) => new RegExp(` ${words}$`, 'i').test(name));
   const text = kind ? name.replace(new RegExp(` ${kind[0]}$`, 'i'), ` ${kind[1]}`) : name;
   return text.replace(/(^|× )([\d.,/]+) mm /, '$1$2 毫米 ').replace(/(^|× )([\d.,]+) kg /, '$1$2 千克 ');

@@ -98,3 +98,50 @@ test('no sliding when the system asks for reduced motion', async ({ page }) => {
   await page.waitForTimeout(300);
   expect((await seen(page)).mark).toEqual([]);
 });
+
+/** Presses the marked button, moves to the middle of another one and lets go. */
+async function drag(page: Page, control: string, to: number, back = false) {
+  const marked = page.locator(`${control} > :is([aria-pressed=true],.active)`).first(), a = (await marked.boundingBox())!, z = (await page.locator(`${control} > button`).nth(to).boundingBox())!;
+  const y = a.y + a.height / 2, x = a.x + a.width / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(z.x + z.width / 2, y, { steps: 8 });
+  await expect(page.locator(control)).toHaveAttribute('data-glide-held', '');
+  if (back) await page.mouse.move(x + 3, y, { steps: 8 });
+  await page.mouse.up();
+}
+
+test('the mark can be dragged to another branch or battle mode', async ({ page }) => {
+  await page.goto('/tree/?country=usa&type=ground');
+  const control = page.locator('.branch-tabs'), buttons = control.locator('button');
+  await expect(buttons).toHaveCount(5);
+  await drag(page, '.branch-tabs', 2);
+  await expect(buttons.nth(2)).toHaveAttribute('aria-pressed', 'true');
+  await expect(control).not.toHaveAttribute('data-glide', /.*/, { timeout: 5000 });
+  expect((await control.getAttribute('style')) || '').toBe('');
+  await expect(page.locator('[data-glide-held],[data-glide-aim]')).toHaveCount(0);
+  await drag(page, '.mode-tabs', 0);
+  await expect(page.locator('.mode-tabs button').first()).toHaveAttribute('aria-pressed', 'true');
+  // Put back where it was: nothing changes, and a click works as before.
+  await drag(page, '.branch-tabs', 4, true);
+  await expect(control).not.toHaveAttribute('data-glide', /.*/, { timeout: 5000 });
+  await expect(buttons.nth(2)).toHaveAttribute('aria-pressed', 'true');
+  await buttons.nth(0).click();
+  await expect(buttons.nth(0)).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('a branch the nation does not have cannot be chosen by dragging', async ({ page }) => {
+  await page.goto('/tree/?country=china&type=ground');
+  const buttons = page.locator('.branch-tabs button');
+  await expect(buttons.nth(4)).toBeDisabled();
+  await drag(page, '.branch-tabs', 4);
+  await expect(buttons.nth(2)).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('vehicle names follow the language of the page, whatever was chosen before', async ({ page }) => {
+  await page.goto('/tree/?country=usa&type=ground');
+  await page.evaluate(() => localStorage.setItem('wt-vehicle-name-language', 'en'));
+  await page.goto('/tree/?country=germany&type=ground');
+  await expect(page.locator('.vehicle-card .vehicle-name', { hasText: '三号坦克' }).first()).toBeVisible();
+  await expect(page.getByRole('button', { name: /中文名称|English names/ })).toHaveCount(0);
+});

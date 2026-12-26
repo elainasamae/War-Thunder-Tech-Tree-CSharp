@@ -115,3 +115,4 @@
   .uid-record .uid-record-date { margin-top: 6px; float: right }
   .uid-record::after { content: ''; display: block; clear: both }
 }
+

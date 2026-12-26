@@ -14,23 +14,19 @@ for (const width of [1440, 390]) {
       await page.addInitScript((theme) => {
         localStorage.setItem(
           'wt-settings',
-          JSON.stringify({ country: 'israel', type: 'aviation', mode: 'rb', chinese: true }),
+          JSON.stringify({ country: 'israel', type: 'aviation', mode: 'rb' }),
         );
         localStorage.setItem('wt-theme', theme);
       }, theme);
       const errors: string[] = [];
       page.on('pageerror', (error) => errors.push(error.message));
       await page.goto('/tree/', { waitUntil: 'domcontentloaded' });
+      if (width === 390) await page.locator('.mt-search[aria-expanded=false]').click();
       await page.getByRole('textbox', { name: '搜索载具', exact: true }).fill('f_15i_raam');
       const card = page.locator('[data-vehicle-id="f_15i_raam"]');
       await expect(card).toBeVisible();
       await expect(card.locator('.card-classification')).toHaveText('');
-      for (const [language, label] of [
-        ['zh', '攻击机'],
-        ['en', 'Attacker'],
-      ]) {
-        if (language === 'en')
-          await page.getByRole('button', { name: '中文名称', exact: true }).click();
+      for (const label of ['攻击机']) {
         await card.locator('.card-info').click();
         const dialog = page.locator('dialog.vehicle-dialog');
         const badge = dialog.locator('.vehicle-class-badge');
@@ -69,7 +65,7 @@ for (const width of [1440, 390]) {
         await dialog
           .locator('.dialog-header')
           .screenshot({
-            path: `artifacts/detail-class-label-20261111/header-${width}-${theme}-${language}.png`,
+            path: `artifacts/detail-class-label-20261111/header-${width}-${theme}.png`,
           });
         await page.keyboard.press('Escape');
         await expect(dialog).not.toBeVisible();

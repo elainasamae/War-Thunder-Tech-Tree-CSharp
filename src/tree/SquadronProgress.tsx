@@ -35,7 +35,7 @@ export default function SquadronProgress({
       style={{ '--progress': `${total > 0 ? (value / total) * 100 : 0}%` } as CSSProperties}
     >
       <div className="squadron-progress-labels" aria-hidden="true">
-        <span>0</span>
+        <span>{uiText(formatNumber(value))}</span>
         <span>{uiText(formatNumber(total))}</span>
       </div>
       <div className="squadron-progress-track" aria-hidden="true" />

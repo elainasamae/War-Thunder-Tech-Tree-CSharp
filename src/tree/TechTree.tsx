@@ -1,10 +1,11 @@
 import { uiText } from '../shared/site-language';
 import { PremiumCost, Was } from './storePrices';
 import { saleNote, shortNumber, tooWide, vehicleSale, type Sale } from './sales';
-import { ChevronDown, ChevronRight, Folder, Info } from 'lucide-react';
+import { Check, ChevronDown, ChevronRight, Folder, Info } from 'lucide-react';
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { buildLayout, pageCards, type CardLayout } from './layout';
 import GroupPopover from './GroupPopover';
+import { countText } from './count-text';
 import { formatNumber, vehicleName } from './data';
 import { battleRatingLabel } from './battleRatings';
 import { unlockRequirement } from './planner';
@@ -36,7 +37,7 @@ function CardCosts({ vehicle }: { vehicle: Vehicle }) {
     );
   };
   return (
-    <div className={'card-cost' + (silver ? ' wt-cost-sale' : '')}>
+    <div className={'card-cost' + (silver ? ' wt-cost-sale' : '') + (rp != null && (silver ? silver.now : sl ?? 0) >= 1e6 ? ' wt-cost-wide' : '')}>
       {rp != null && amount('rp', rp, rp === 0 ? uiText('免费') : formatNumber(rp))}
       {sl != null && amount('sl', silver ? silver.now : sl, formatNumber(silver ? silver.now : sl), silver)}
     </div>
@@ -48,7 +49,7 @@ interface Props {
   names: NameIndex | null;
   chinese: boolean;
   mode: Mode;
-  selected: Set<string>;
+  selected: ReadonlySet<string>;
   expanded: Set<string>;
   zoom: number;
   maxRank: number;
@@ -169,17 +170,22 @@ export default function TechTree({
         {!floating && card.groupCount > 1 && card.groupLead && (
           <button
             className="group-toggle"
+            data-right={card.tagRight || undefined}
             ref={(element) => {
               if (element) anchors.current.set(card.groupId!, element);
               else anchors.current.delete(card.groupId!);
             }}
             aria-expanded={expanded.has(card.groupId!)}
             aria-label={uiText(`${expanded.has(card.groupId!) ? '折叠' : '展开'} ${name} 载具组`)}
+            title={groupedSelected > 0 ? `${uiText('已选择')} ${groupedSelected}/${card.groupCount}` : undefined}
             onClick={() => onGroup(card.groupId!)}
           >
-            <Folder size={12} />
+            {/* Two figures say how many of the group are chosen: no word for that fits below the narrowest card. */}
+            {groupedSelected > 0 ? <Check size={12} className="group-chosen" /> : <Folder size={12} />}
             <span>
-              {card.groupCount}{uiText(" 辆")}{uiText(groupedSelected > 0 ? ` · 已选 ${groupedSelected}` : '')}
+              {groupedSelected > 0
+                ? `${groupedSelected}/${card.groupCount}`
+                : `${card.groupCount}${countText(tree.vehicle_type, uiText(" 辆"))}`}
             </span>
             {expanded.has(card.groupId!) ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
           </button>
@@ -214,9 +220,9 @@ export default function TechTree({
               <strong>{uiText(rank.rank)}</strong>
             </div>
             <div className="rank-rule">
-              {uiText(rank.number === maxRank
-                ? '当前最高等级'
-                : `解锁下一级需 ${unlockRequirement(tree.vehicle_type, rank.number, tree.unlock_requirements)} 辆`)}
+              {rank.number === maxRank
+                ? uiText('当前最高等级')
+                : countText(tree.vehicle_type, uiText(`解锁下一级需 ${unlockRequirement(tree.vehicle_type, rank.number, tree.unlock_requirements)} 辆`))}
             </div>
             {index === 0 && (
               <div className="legend">
@@ -258,12 +264,12 @@ export default function TechTree({
         <GroupPopover
           anchor={anchors.current.get(openGroup.groupId!) ?? null}
           label={uiText(`${vehicleName(openGroup.vehicle, names, chinese)} 载具组`)}
-          count={openGroup.groupCount}
           zoom={zoom}
           cardWidth={layout.metrics.width}
           onClose={() => onGroup(openGroup.groupId!)}
         >
-          {openGroup.members.slice(1).map((vehicle) => (
+          {/* The first one too, though its card is in view: the tag counts it. */}
+          {openGroup.members.map((vehicle) => (
             <div
               key={vehicle.unit_id}
               className="floating-card-slot"

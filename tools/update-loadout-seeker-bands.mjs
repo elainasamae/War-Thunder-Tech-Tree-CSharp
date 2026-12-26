@@ -3,12 +3,13 @@
 // missiles such as the LD-10 or AGM-88 lock onto emitters across E–J (game file band: [4…9]); the
 // wiki shows only "E" (user report, 2026-11-07). The game's band numbers are the NATO bands A–M
 // (radar-bands.mjs). Loadout names come from the wiki and are matched by the same keys as the
-// seeker ranges; a name whose munitions disagree keeps the wiki's value.
+// seeker ranges, unless the parameter step recorded the row's exact weapon files; a name whose munitions
+// disagree keeps the wiki's value.
 //
 //   node tools/update-loadout-seeker-bands.mjs [site root, default Data]
 import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
-import { seekerNameKey } from './loadout-seeker-ranges.mjs';
+import { seekerNameKey, exactProjectiles } from './loadout-seeker-ranges.mjs';
 import { bandText } from './radar-bands.mjs';
 
 /** The bands of a projectile's radar seeker, or null. */
@@ -32,12 +33,13 @@ export function applySeekerBand(weapon, text) {
 export async function updateSeekerBands(root) {
   const index = JSON.parse(await readFile(`${root}/datamine/ammunition/index.json`, 'utf8'));
   const files = new Map();
+  const load = async (url) => files.get(url) ?? files.set(url, JSON.parse(await readFile(root + url, 'utf8'))).get(url);
+  const exact = exactProjectiles(index, load);
   // name key -> the band text of every radar-guided munition with that name.
   const catalog = new Map();
   for (const entry of index.entries) {
     if (entry.guidanceType !== 'radar' || !entry.detailUrl) continue;
-    if (!files.has(entry.detailUrl)) files.set(entry.detailUrl, JSON.parse(await readFile(root + entry.detailUrl, 'utf8')));
-    let projectile = files.get(entry.detailUrl);
+    let projectile = await load(entry.detailUrl);
     for (const key of entry.path) projectile = projectile?.[key];
     const text = seekerBands(projectile?.rocket ?? projectile);
     for (const key of new Set([entry.nameEn, entry.name, entry.weapon].map(seekerNameKey).filter(Boolean)))
@@ -53,7 +55,8 @@ export async function updateSeekerBands(root) {
         weapon.parameters = (weapon.parameters ?? []).filter(p => p.label !== 'Band' || p.value !== weapon.seeker_band_source.value);
         delete weapon.seeker_band_source;
       }
-      const candidates = catalog.get(seekerNameKey(weapon.name));
+      const own = await exact(weapon);
+      const candidates = own?.map(({ projectile }) => projectile.guidanceType === 'radar' ? seekerBands(projectile) : null) ?? catalog.get(seekerNameKey(weapon.name));
       // Only when every munition of that name has the same known bands.
       if (!candidates?.length || !candidates[0] || candidates.some((c) => c !== candidates[0])) continue;
       applySeekerBand(weapon, candidates[0]);

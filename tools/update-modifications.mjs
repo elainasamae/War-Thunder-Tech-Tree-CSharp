@@ -3,9 +3,10 @@
 //                                                 purchase (SL) and Golden Eagle costs, prerequisite;
 //   char.vromfs.bin_u/config/modifications.blkx   class (category) and picture of each modification;
 //   lang.vromfs.bin_u/lang/units_modifications.csv names (English and Chinese).
-// Entries first taken from the official wiki keep their names; their category, column, tiers
-// and costs follow the game, including its layout-only prevModification links. Vehicles without a wiki page (gift and event vehicles,
+// Entries first taken from the official wiki follow the game too: names, category, column, tiers and costs,
+// including its layout-only prevModification links. Vehicles without a wiki page (gift and event vehicles,
 // new ones) get the whole tree from the game files. Prerequisites go to modification-dependencies.json.
+// Names are formed the way the client does it (getModificationInfo in scripts/weaponry/bulletsinfo.nut).
 // Tier 0 items (ammunition, expendables, premium extras) are not modifications of the tree.
 // Runs in the nightly datamine update after update-new-vehicles-wiki.mjs (SITE_DATA):
 //   node tools/update-modifications.mjs
@@ -39,6 +40,38 @@ export function costs(game) {
     purchase_display: sl == null ? null : format(sl), purchase_sl: sl,
     ge_display: ge == null ? null : `or ${format(ge)}`, ge_cost: ge,
   };
+}
+const tidy = (text) => String(text ?? '').replace(/\\[nt]/g, ' ').replace(/\s+/g, ' ').trim();
+const isPack = (id) => id.includes('_ammo_pack');
+/** Finds a language row by exact id, else (unless `exact`) by id in lower case; { en, zh } or undefined. */
+const localeFinder = (locales, exact = false) => (...keys) => {
+  for (const key of keys) { const row = locales.get(key) ?? (exact ? undefined : locales.get(key.toLowerCase())); if (row?.en && !/%[sd]/.test(row.en + row.zh)) return { en: tidy(row.en), zh: tidy(row.zh) }; }
+};
+/** Guns' belts and barrels share one text with the caliber in it: "Offensive 12.7 mm belts", "New 20 mm cannons (turret)". */
+export function patternName(modId, caliber, locales) {
+  const [, turret = '', kind] = /_(turret_)?(belt_pack|new_gun)$/.exec(modId) ?? [];
+  if (!kind || !(caliber > 0)) return;
+  const key = `modification/_${turret}${kind}`, row = (caliber >= 15 && locales.get(`${key}/cannon`)?.en && locales.get(`${key}/cannon`)) || locales.get(key);
+  return row?.en ? { en: tidy(row.en.replace('%s', caliber)), zh: tidy(row.zh.replace('%s', caliber)) } : undefined;
+}
+/** The first round of each belt: "<weapon file>|<belt>" → its index entry. */
+export function firstRounds(entries) {
+  const rounds = new Map();
+  for (const entry of entries) for (const { file, path } of entry.usedBy ?? [])
+    if (path[1] === 'bullet' && (path[2] ?? 0) === 0) rounds.set(`${file.toLowerCase()}|${path[0]}`, entry);
+  return rounds;
+}
+/** An ammunition pack has the name of the first round it opens, else of the belt: M61 shot, 3BM60, .50 API. */
+export function packName(modId, model, definitions, guns, rounds, locale, belts = locale) {
+  const own = model.modifications ?? {};
+  for (const [child, override] of Object.entries(own)) {
+    const shared = definitions[child];
+    if (!list(override?.reqModification ?? shared?.reqModification).includes(modId)) continue;
+    const key = list({ ...shared?.effects, ...override?.effects }.additiveBulletMod)[0];
+    if (!key) continue;
+    const bullet = [...guns].map((file) => rounds.get(`${file}|${key}`)).find(Boolean)?.bulletName;
+    return (bullet && locale(bullet, `weapons/${bullet}/short`)) || belts(`${child}/name`);
+  }
 }
 /** "!#ui/gameuiskin#new_tank_engine.avif" → the encyclopedia's picture of it. */
 export const iconUrl = (image) => {
@@ -321,7 +354,7 @@ export async function modificationStores(model, modIds, readPreset, resolveStore
   return {stores,podGuns};
 }
 
-export async function refreshModificationAmmunition(dataDirectory, snapshotDirectory, definitions) {
+export async function refreshModificationAmmunition(dataDirectory, snapshotDirectory, definitions, modificationLocales) {
   const read=async name=>JSON.parse(await fs.readFile(name,'utf8'));
   const [vehicles,ammunition]=await Promise.all(['vehicles','ammunition'].map(kind=>read(snapshotDirectory+'/datamine/'+kind+'/index.json')));
   if (vehicles.commit!==ammunition.commit) throw Error('Vehicle and ammunition snapshots differ');
@@ -342,6 +375,7 @@ export async function refreshModificationAmmunition(dataDirectory, snapshotDirec
     }
   }
   const locales = weaponLocales(await source.text('lang.vromfs.bin_u/lang/units_weaponry.csv'));
+  const allLocales = new Map([...(modificationLocales ?? []), ...locales]), roundLocale = localeFinder(allLocales), beltLocale = localeFinder(allLocales, true), rounds = firstRounds(ammunition.entries);
   for (const gun of weapons.values()) if (gun.group === 'aircraft') {
     const detail = await read(`${snapshotDirectory}/datamine/ammunition/${vehicles.commit}/${gun.detailId}.json`);
     gun.upgradeKeys = new Set(Object.keys(detail));
@@ -368,7 +402,7 @@ export async function refreshModificationAmmunition(dataDirectory, snapshotDirec
     resolved.set(file,item);
     return item;
   }
-  const stats={vehicles:0,modifications:0,files:[]};
+  const stats={vehicles:0,modifications:0,renamed:0,files:[]};
   for (const tree of TREE_FILES) {
     const name=tree.replace('.json','-mods.json'), path=dataDirectory+'/'+name;
     const data=await read(path);
@@ -384,7 +418,10 @@ export async function refreshModificationAmmunition(dataDirectory, snapshotDirec
         blk=>lookup(weaponPath(/\.blkx?$/i.test(blk) ? blk : blk+'.blk')));
       const matches=modificationAmmunition(model,definitions,weapons,modIds,podGuns);
       if (matches.size || stores.size) stats.vehicles++;
+      const guns=mountedGuns(model,weapons);
       for (const mod of mods) {
+        const label=isPack(mod.mod_id) && packName(mod.mod_id,model,definitions,guns,rounds,roundLocale,beltLocale);
+        if (label && rename(mod,label)) { stats.renamed++; changed=true; }
         const next=matches.get(mod.mod_id);
         const choices=stores.get(mod.mod_id);
         if (next || choices) stats.modifications++;
@@ -402,7 +439,15 @@ export async function refreshModificationAmmunition(dataDirectory, snapshotDirec
   return {...stats,missingFiles:[...missingFiles]};
 }
 
-export async function main({ dataDirectory = 'Data', snapshotDirectory=dataDirectory, layoutOnly = false, ammunitionOnly=false } = {}) {
+/** Gives a modification the game's present name; the Chinese one only where the entry carries it (the others come from mod-names-zh.json). */
+export function rename(mod, label) {
+  const before = `${mod.name}|${mod.name_zh}`;
+  if (tidy(mod.name) !== label.en) mod.name = label.en;
+  if (mod.name_zh !== undefined && label.zh && tidy(mod.name_zh) !== label.zh) mod.name_zh = label.zh;
+  return before !== `${mod.name}|${mod.name_zh}`;
+}
+
+export async function main({ dataDirectory = 'Data', snapshotDirectory=dataDirectory, layoutOnly = false, ammunitionOnly=false, treeOnly=false } = {}) {
   const read = async (file) => JSON.parse(await fs.readFile(file, 'utf8'));
   const index = await read(`${snapshotDirectory}/datamine/vehicles/index.json`).catch(() => ({}));
   const commit = process.env.DATAMINE_COMMIT || index.commit;
@@ -430,7 +475,8 @@ export async function main({ dataDirectory = 'Data', snapshotDirectory=dataDirec
   }
   if (ammunitionOnly) {
     const file=await raw('char.vromfs.bin_u/config/modifications.blkx');
-    const stats=await refreshModificationAmmunition(dataDirectory,snapshotDirectory,file.modifications ?? file);
+    const names=weaponLocales(await raw('lang.vromfs.bin_u/lang/units_modifications.csv',true));
+    const stats=await refreshModificationAmmunition(dataDirectory,snapshotDirectory,file.modifications ?? file,names);
     console.log(JSON.stringify(stats));
     return stats;
   }
@@ -484,12 +530,12 @@ export async function main({ dataDirectory = 'Data', snapshotDirectory=dataDirec
   ]);
   const definitions = definitionsFile.modifications ?? definitionsFile;
   const units = new Map(Object.entries(wpcost).map(([id, value]) => [id.toLowerCase(), value]));
-  const locales = new Map([...weaponLocales(weaponryText), ...weaponLocales(namesText)]);
-  const usable = (value) => (value?.en && !/%[sd]/.test(value.en + value.zh) ? value : undefined);
-  const locale = (...keys) => keys.map((key) => usable(locales.get(key) ?? locales.get(key.toLowerCase()))).find(Boolean);
+  const modificationLocales = weaponLocales(namesText);
+  const locales = new Map([...weaponLocales(weaponryText), ...modificationLocales]);
+  const locale = localeFinder(locales);
   const dependencies = await read(`${dataDirectory}/modification-dependencies.json`);
 
-  const stats = { vehicles: 0, built: 0, costs: 0, tiers: 0, added: 0, removed: 0 };
+  const stats = { vehicles: 0, built: 0, costs: 0, tiers: 0, names: 0, added: 0, removed: 0 };
   for (const file of TREE_FILES) {
     const type = file.replace('.json', '').split('-')[1];
     const modsFile = `${dataDirectory}/${file.replace('.json', '-mods.json')}`;
@@ -503,7 +549,7 @@ export async function main({ dataDirectory = 'Data', snapshotDirectory=dataDirec
       const gameMods = Object.entries(game).filter(([, v]) => v && typeof v === 'object' && v.tier > 0);
       if (!gameMods.length) continue;
       const nameOf = (modId) => {
-        const own = locale(`modification/${modId}`, `modification/${modId}/short`);
+        const own = locale(`modification/${modId}`, `modification/${modId}/short`) ?? patternName(modId, game[modId]?.caliber ?? definitions[modId]?.caliber, locales);
         if (own) return own;
         // Ammunition packs are named after the ammunition they open.
         const opened = gameMods.concat(Object.entries(game)).find(([, v]) => list(v?.reqModification).includes(modId))?.[0];
@@ -538,12 +584,13 @@ export async function main({ dataDirectory = 'Data', snapshotDirectory=dataDirec
             const v = known.get(mod.mod_id);
             if (mod.tier !== v.tier) stats.tiers++;
             mod.tier = v.tier;
+            // Also where the game asks nothing (premium vehicles, the free man-in-the-loop part of a missile).
             const c = costs(v);
-            // Premium vehicles: the game asks nothing, as the wiki entry says.
-            if (c.research_rp != null || c.purchase_sl != null) {
-              if (mod.research_rp !== c.research_rp || mod.purchase_sl !== c.purchase_sl) stats.costs++;
-              Object.assign(mod, c);
-            }
+            if (Object.entries(c).some(([key, value]) => (mod[key] ?? null) !== value)) stats.costs++;
+            Object.assign(mod, c);
+            // Ammunition packs are named after their rounds, below.
+            const label = isPack(mod.mod_id) ? null : nameOf(mod.mod_id);
+            if (label && label.en !== mod.mod_id && rename(mod, label)) stats.names++;
           }
         }
         // Keep the existing labels and costs, then rebuild positions from the complete game tree.
@@ -566,33 +613,31 @@ export async function main({ dataDirectory = 'Data', snapshotDirectory=dataDirec
       entry.total_purchase_sl = all.reduce((s, m) => s + (m.purchase_sl ?? 0), 0);
       entry.game_version = index.version;
       data.vehicles[id] = entry;
-      // Prerequisites the game states, added to the wiki's (which name the same ones); those of
-      // modifications the tree no longer has go.
-      const needs = (dependencies.vehicles[id] ??= {});
-      const ids = new Set(all.map((m) => m.mod_id));
-      for (const [target, required] of Object.entries(needs)) {
-        const kept = required.filter((r) => ids.has(r) && r !== target);
-        if (!ids.has(target) || !kept.length) delete needs[target];
-        else needs[target] = kept;
-      }
+      // The prerequisites the game states now, and no others: the wiki's were those of its day.
+      const needs = {};
       for (const [modId, v] of gameMods) {
         const required = requires(v);
-        if (required && required !== modId && !needs[modId]?.includes(required)) needs[modId] = [...(needs[modId] ?? []), required];
+        if (required && required !== modId) needs[modId] = [required];
       }
+      dependencies.vehicles[id] = needs;
       stats.vehicles++;
     }
     await fs.writeFile(modsFile, JSON.stringify(data, null, 2) + '\n');
   }
   dependencies.vehicle_count = Object.keys(dependencies.vehicles).length;
+  dependencies.source = `https://raw.githubusercontent.com/${REPO}/${commit}/char.vromfs.bin_u/config/wpcost.blkx`;
+  dependencies.game_data_version = index.version ?? dependencies.game_data_version;
+  dependencies.generated_at = new Date().toISOString();
   await fs.writeFile(`${dataDirectory}/modification-dependencies.json`, JSON.stringify(dependencies, null, 2) + '\n');
-  await refreshModificationAmmunition(dataDirectory,snapshotDirectory,definitions);
-  console.log(`modifications from the game files ${index.version}: ${stats.vehicles} vehicles (${stats.built} built from the game), ${stats.costs} costs and ${stats.tiers} tiers updated, ${stats.added} added, ${stats.removed} removed`);
+  // A local shop/economy snapshot does not contain the separate datamine catalogue.
+  if (!treeOnly) stats.names += (await refreshModificationAmmunition(dataDirectory,snapshotDirectory,definitions,modificationLocales)).renamed;
+  console.log(`modifications from the game files ${index.version}: ${stats.vehicles} vehicles (${stats.built} built from the game), ${stats.costs} costs and ${stats.tiers} tiers updated, ${stats.names} renamed, ${stats.added} added, ${stats.removed} removed`);
   return stats;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2);
   const directoryAt = args.indexOf('--data-dir');
   const snapshotAt=args.indexOf('--snapshot-dir');
-  await main({ layoutOnly: args.includes('--layout-only'), ammunitionOnly:args.includes('--ammunition-only'),
+  await main({ layoutOnly: args.includes('--layout-only'), ammunitionOnly:args.includes('--ammunition-only'), treeOnly:args.includes('--tree-only'),
     dataDirectory: directoryAt < 0 ? 'Data' : args[directoryAt + 1], snapshotDirectory:snapshotAt<0 ? undefined : args[snapshotAt+1] });
 }

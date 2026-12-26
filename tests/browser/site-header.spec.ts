@@ -160,7 +160,7 @@ test('the menu closes on outside click and when the window grows to desktop widt
   await page.setViewportSize({ width: 1440, height: 900 });
   await expect(page.locator('#site-menu-panel')).toBeHidden();
   await page.locator('.site-header-nav').getByRole('link', { name: '科技树', exact: true }).click();
-  await expect(page).toHaveURL(/\/tree\/$/);
+  await expect(page).toHaveURL(/\/tree\/(\?|$)/);
   await expect(page.locator('.vehicle-card').first()).toBeVisible();
 });
 

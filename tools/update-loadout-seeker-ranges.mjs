@@ -1,13 +1,14 @@
 import { readFile, writeFile } from 'node:fs/promises';
-import { groundSeekerRanges, seekerNameKey, uniqueSeekerCandidates, applySeekerRanges, clearSeekerRanges } from './loadout-seeker-ranges.mjs';
+import { groundSeekerRanges, seekerNameKey, uniqueSeekerCandidates, applySeekerRanges, clearSeekerRanges, exactProjectiles } from './loadout-seeker-ranges.mjs';
 
 const index = JSON.parse(await readFile('Data/datamine/ammunition/index.json', 'utf8'));
 const catalog = new Map();
 const files = new Map();
+const load = async (url) => files.get(url) ?? files.set(url, JSON.parse(await readFile(`Data${url}`, 'utf8'))).get(url);
+const exact = exactProjectiles(index, load);
 for (const entry of index.entries) {
   if (!['optical', 'tv'].includes(entry.guidanceType)) continue;
-  if (!files.has(entry.detailUrl)) files.set(entry.detailUrl, JSON.parse(await readFile(`Data${entry.detailUrl}`, 'utf8')));
-  let projectile = files.get(entry.detailUrl);
+  let projectile = await load(entry.detailUrl);
   for (const key of entry.path) projectile = projectile?.[key];
   projectile = projectile?.rocket ?? projectile;
   const candidate = { ranges: groundSeekerRanges(projectile), source: entry.source };
@@ -27,7 +28,9 @@ for (const [file, list, field] of [
     let count = 0;
     for (const weapon of vehicle[list] ?? []) {
       clearSeekerRanges(weapon, field);
-      const candidates = catalog.get(seekerNameKey(weapon.name));
+      const own = await exact(weapon);
+      const candidates = own?.map(({ file, projectile }) => ({ ranges: groundSeekerRanges(projectile), source: `${index.repository}/blob/${index.commit}/${file}` }))
+        ?? catalog.get(seekerNameKey(weapon.name));
       if (!candidates) continue;
       const ranges = uniqueSeekerCandidates(candidates);
       if (!ranges) continue;

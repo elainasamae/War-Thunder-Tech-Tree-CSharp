@@ -46,9 +46,3 @@
   .air-mount-options { max-height: min(20dvh, 10rem); }
   .air-layout .shot-scene { min-height: 300px; height: min(60dvh, 560px); }
 }
-
-.garage-switcher { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 16px; }
-.garage-switcher .air-kinds { margin: 0; }
-.garage-paint-link { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border: 1px solid var(--accent-line); border-radius: var(--radius);
-  color: var(--accent); background: var(--accent-soft); text-decoration: none; font-size: 13px; }
-.garage-paint-link:hover { background: var(--accent); color: var(--accent-contrast); }

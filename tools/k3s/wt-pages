@@ -1,0 +1,192 @@
+#!/usr/bin/python3
+"""Deploy and validate the public page entries. Other assets stay on the origin."""
+import base64, concurrent.futures, fcntl, gzip, hashlib, json, os, re, subprocess, sys, time, urllib.request
+from pathlib import Path
+BASE=Path('/var/www/war-thunder-tech-tree')
+CONF=Path('/etc/nginx/wtwiki-main-34/wt-pages-location.conf')
+STATE=Path('/var/lib/wt-k3s-pages')
+NS='wt-prod'
+IMAGE='docker.io/library/nginx@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8'
+PAGES=['','tree','replays','player','winrates','market','missiles','missiles/3d','models','map','gamedata','blacklist','account','feedback']
+LANG=['','de/','en/','es/','fr/','ja/','ko/','pl/','pt/','ru/','zh-tw/']
+NGINX="""worker_processes 1;
+pid /tmp/nginx.pid;
+error_log stderr warn;
+events {worker_connections 512;}
+http {
+  access_log off;
+  server_tokens off;
+  client_body_temp_path /tmp/client;
+  proxy_temp_path /tmp/proxy;
+  fastcgi_temp_path /tmp/fastcgi;
+  uwsgi_temp_path /tmp/uwsgi;
+  scgi_temp_path /tmp/scgi;
+  server {
+    listen 8080;
+    root /config/www;
+    default_type text/html;
+    charset utf-8;
+    gzip_static on;
+    gzip_vary on;
+    index index.html;
+    location / { try_files $uri $uri/ =404; }
+  }
+}
+"""
+def run(*args,**kw):
+ return subprocess.run(args,check=True,**kw)
+def k(*args,data=None):
+ return subprocess.check_output(['/usr/local/bin/k3s','kubectl','--request-timeout=90s','-n',NS,*args],input=data)
+def obj(kind,name,spec,labels=None):
+ return {'apiVersion':'apps/v1' if kind=='Deployment' else 'networking.k8s.io/v1' if kind=='NetworkPolicy' else 'v1','kind':kind,'metadata':{'name':name,'labels':labels or {}},**spec}
+def apply(items):
+ k('apply','-f','-',data=json.dumps(dict(kind='List',apiVersion='v1',items=items)).encode())
+def name(page):return page.replace('/','-') or 'home'
+def suffix(page):return page+'/' if page else ''
+def files(page):return [lang+suffix(page)+'index.html' for lang in LANG]
+def resource(page):
+ n=name(page)
+ label={'app':n,'site':'wtwiki'}
+ values={'nginx.conf':NGINX.encode()}
+ mounts=[dict(key='nginx.conf',path='nginx.conf')]
+ for i,file in enumerate(files(page)):
+  html=(root/file).read_bytes()
+  assert b'</html>' in html and (root/file).resolve()==root/file
+  gz=(root/(file+'.gz')).read_bytes() if (root/(file+'.gz')).exists() else gzip.compress(html,mtime=0)
+  assert gzip.decompress(gz)==html
+  for ext,content in [('',html),('.gz',gz)]:
+   key='p%d'%i+ext
+   values[key]=content
+   mounts.append(dict(key=key,path='www/'+file+ext))
+ version=n+'-'+hashlib.sha256(b''.join(values.values())).hexdigest()[:16]
+ cm=obj('ConfigMap',version,{'immutable':True,'binaryData':{a:base64.b64encode(b).decode() for a,b in values.items()}},label)
+ svc=obj('Service',n,{'spec':{'type':'ClusterIP','selector':label,'ports':[dict(name='http',port=8080,targetPort=8080)]}},label)
+ probe={'httpGet':{'path':'/'+files(page)[0],'port':8080},'periodSeconds':10,'timeoutSeconds':2,'failureThreshold':3}
+ c=dict(name='page',image=IMAGE,imagePullPolicy='IfNotPresent',command=['/usr/sbin/nginx','-c','/config/nginx.conf','-g','daemon off;'],
+   ports=[dict(containerPort=8080)],securityContext=dict(allowPrivilegeEscalation=False,readOnlyRootFilesystem=True,capabilities={'drop':['ALL']}),
+   resources={'requests':{'cpu':'5m','memory':'8Mi'},'limits':{'cpu':'250m','memory':'48Mi'}},
+   readinessProbe={**probe,'periodSeconds':4},livenessProbe={**probe,'periodSeconds':30},
+   volumeMounts=[dict(name='pages',mountPath='/config',readOnly=True),dict(name='temp',mountPath='/tmp')])
+ pod=dict(automountServiceAccountToken=False,enableServiceLinks=False,terminationGracePeriodSeconds=8,
+   securityContext=dict(runAsNonRoot=True,runAsUser=101,runAsGroup=101,fsGroup=101,seccompProfile={'type':'RuntimeDefault'}),
+   containers=[c],volumes=[dict(name='pages',configMap=dict(name=version,items=mounts)),dict(name='temp',emptyDir={'sizeLimit':'8Mi'})])
+ dep=obj('Deployment',n,{'spec':dict(replicas=1,revisionHistoryLimit=3,selector=dict(matchLabels=label),strategy=dict(type='RollingUpdate',rollingUpdate=dict(maxUnavailable=0,maxSurge=1)),template=dict(metadata=dict(labels=label),spec=pod))},label)
+ return [cm,svc,dep]
+def services():
+ return {item['metadata']['name']:item['spec']['clusterIP'] for item in json.loads(k('get','services','-l','site=wtwiki','-o','json'))['items']}
+def public_body_end():
+ # The main nginx injects the assistant after reading the static HTML.
+ site=(CONF.parent/'site.conf').read_text()
+ tags=re.findall(r"""^\s*sub_filter\s+'</body>'\s+'(<script src="https://chat\.wtwiki\.pw/widget\.js(?:\?v=[\w.-]+)?" data-endpoint="https://chat\.wtwiki\.pw/chat" defer></script></body>)';\s*$""",site,re.M)
+ if re.search(r"""^\s*sub_filter\s+'</body>'\s+'\$wt_chat_widget</body>';\s*$""",site,re.M):
+  # The URI map selects the widget for public site pages. Continue checking
+  # every response against the exact injected markup, including the version.
+  mapping=(CONF.parent/'wt-chat-map.conf').read_text()
+  widgets=re.findall(r"""^\s*"~[^"]+"\s+'(<script src="https://chat\.wtwiki\.pw/widget\.js(?:\?v=[\w.-]+)?" data-endpoint="https://chat\.wtwiki\.pw/chat" defer></script>)';\s*$""",mapping,re.M)
+  tags.extend(widget+'</body>' for widget in widgets)
+ if len(tags)!=1:raise ValueError('Check assistant sub_filter in site.conf')
+ return tags[0].encode()
+def check(addr,public=False,expected='k3s'):
+ body_end=public_body_end() if public else None
+ def one(task):
+  page,file,enc,short=task
+  uri='/'+(file[:-10] if short else file)
+  url='http://'+('127.0.0.1:11444' if public else addr[name(page)]+':8080')+uri
+  req=urllib.request.Request(url,headers={'Host':'wtwiki.pw','Accept-Encoding':enc})
+  with urllib.request.urlopen(req,timeout=6) as r:
+   raw=r.read()
+   if r.headers.get('Content-Encoding')=='gzip':raw=gzip.decompress(raw)
+   content=(root/file).read_bytes()
+   if public:
+    if content.count(b'</body>')!=1 or b'chat.wtwiki.pw/widget.js' in content:raise ValueError(file)
+    content=content.replace(b'</body>',body_end,1)
+   if r.status!=200 or r.url!=url or raw!=content or 'text/html' not in r.headers['Content-Type']:raise ValueError(url)
+   if public and r.headers.get('X-WT-Page')!=expected+'-'+name(page):raise ValueError((url,r.headers.get('X-WT-Page')))
+ tasks=[(p,f,e,s) for p in PAGES for f in files(p) for e,s in [('gzip',True),('identity',False)]]
+ with concurrent.futures.ThreadPoolExecutor(6) as pool:list(pool.map(one,tasks))
+ print('checked',len(tasks),expected,'origin' if public else 'cluster',flush=True)
+def routes(addr):
+ out=['# Generated by wt-pages. Manual changes will be replaced.']
+ headers='add_header Cache-Control "no-cache"; add_header CDN-Cache-Control "public, max-age=180, stale-while-revalidate=3600"; add_header X-WTWIKI-Main-Origin "34" always;'
+ for page in PAGES:
+  n=name(page)
+  ip=addr[n]
+  assert re.fullmatch(r'10\.43\.\d+\.\d+',ip)
+  pat='^/((?:(?:de|en|es|fr|ja|ko|pl|pt|ru|zh-tw)/)?'+suffix(page)+')(?:index[.]html)?$'
+  out.append(f"""location ~ {pat} {{
+    set $wt_path /$1index.html;
+    error_page 403 404 418 500 502 503 504 = @wt_{n};
+    if ($realpath_root != "{root}") {{ return 418; }}
+    proxy_intercept_errors on;
+    proxy_connect_timeout 500ms;
+    proxy_read_timeout 3s;
+    proxy_set_header Host wtwiki.pw;
+    proxy_set_header Accept-Encoding "";
+    proxy_pass http://{ip}:8080;
+    {headers}
+    add_header X-WT-Page k3s-{n};
+}}
+location @wt_{n} {{
+    default_type text/html;
+    # Filter HTML before dynamic gzip, including during release switches.
+    gzip_static off;
+    gzip_vary on;
+    try_files $wt_path =404;
+    {headers}
+    add_header X-WT-Page origin-{n};
+}}""")
+ return '\n'.join(out).encode()+b'\n'
+def install(data):
+ if data:
+  tmp=CONF.with_suffix('.new')
+  tmp.write_bytes(data)
+  tmp.chmod(0o644)
+  run('restorecon',str(tmp))
+  tmp.replace(CONF)
+ else:CONF.unlink(missing_ok=True)
+ run('/usr/sbin/nginx','-t','-c','/etc/nginx/wtwiki-main-34.conf')
+ run('systemctl','reload','wtwiki-main-34-nginx')
+ time.sleep(1)
+def main():
+ global root
+ STATE.mkdir(mode=0o700,exist_ok=True)
+ lock=open(STATE/'lock','a')
+ fcntl.flock(lock,fcntl.LOCK_EX)
+ action=sys.argv[1] if len(sys.argv)>1 else 'status'
+ if action=='off':
+  (STATE/'paused').touch()
+  install(None)
+  return
+ if action=='sync' and (STATE/'paused').exists():return
+ root=(BASE/'current').resolve(strict=True)
+ assert root.parent==BASE/'releases' and re.fullmatch('[A-Za-z0-9._-]+',root.name)
+ if action=='status':
+  print(root.name,'routing',CONF.exists(),'paused',(STATE/'paused').exists())
+  print(k('get','deploy,svc','-o','wide').decode())
+  return
+ if action=='verify':
+  check(services(),True)
+  return
+ assert action in ('stage','sync','on')
+ if action=='sync' and CONF.exists() and str(root).encode() in CONF.read_bytes():return
+ items=[obj('NetworkPolicy','static-pages',{'spec':dict(podSelector=dict(matchLabels={'site':'wtwiki'}),policyTypes=['Ingress','Egress'],ingress=[],egress=[])})]
+ for p in PAGES:items.extend(resource(p))
+ apply(items)
+ print('applied',root.name,flush=True)
+ k('rollout','status','deployment','-l','site=wtwiki','--timeout=80s')
+ addr=services()
+ check(addr)
+ if action=='stage':return
+ with open('/run/wt-release.lock','r') as lock2:
+  fcntl.flock(lock2,fcntl.LOCK_SH)
+  assert (BASE/'current').resolve()==root
+  old=CONF.read_bytes() if CONF.exists() else None
+  try:
+   install(routes(addr))
+   check(addr,True)
+  except BaseException:
+   install(old)
+   raise
+  (STATE/'paused').unlink(missing_ok=True)
+  print('active',root.name)
+if __name__=='__main__':main()

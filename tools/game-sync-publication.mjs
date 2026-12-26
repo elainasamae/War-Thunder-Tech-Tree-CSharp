@@ -16,19 +16,20 @@ export async function refreshCompressed(file) {
   try { await fs.access(file + '.br'); await fs.writeFile(file + '.br', await promisify(brotliCompress)(bytes)); }
   catch (error) { if (error.code !== 'ENOENT') throw error; }
 }
-export async function writeSyncManifest(release, { commit, version, files, steps }) {
+/** `kept`: files of the live release that a skipped step left as they were; they may come from an older game version. */
+export async function writeSyncManifest(release, { commit, version, files, steps, kept = [] }) {
   const outputs = {};
   for (const file of [...new Set(files)].sort()) {
     const bytes = await fs.readFile(path.join(release, file));
     const data = JSON.parse(bytes.toString('utf8'));
-    assertProvenance(data, commit, file);
+    if (!kept.includes(file)) assertProvenance(data, commit, file);
     outputs[file] = sha256(bytes);
   }
   const specs = JSON.parse(await fs.readFile(path.join(release, 'vehicle-specifications.json'), 'utf8'));
   const manifest = {
     schema: 1, policy_revision: POLICY, policy: 'game-first-wiki-fallback',
     repository: 'gszabi99/War-Thunder-Datamine', commit, version,
-    published_at: new Date().toISOString(), steps, outputs,
+    published_at: new Date().toISOString(), steps, outputs, ...(kept.length ? { kept: [...kept].sort() } : {}),
     specification_sources: Object.values(specs.vehicles).reduce((out, v) => { const key = v.source || 'wiki'; out[key] = (out[key] || 0) + 1; return out; }, {}),
     notes: ['游戏配置中可可靠提取的参数优先，缺少的项目保留官方 Wiki 数据。',
       '官方 Wiki 分批刷新；飞行性能等引擎相关数值不作无依据推算。',

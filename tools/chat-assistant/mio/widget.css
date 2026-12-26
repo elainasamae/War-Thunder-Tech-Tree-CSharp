@@ -1,0 +1,44 @@
+.fab.mio {
+ --mio-inset:env(safe-area-inset-bottom,0px);
+ right:auto!important;bottom:auto!important;border:0;padding:0;margin:0;
+ line-height:0;display:block;position:fixed;background:transparent!important;
+ box-shadow:none;transition:none;transform:none!important;cursor:grab;touch-action:none;
+ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;
+ border-radius:36%;outline-offset:2px
+}
+.fab.mio[hidden]{display:none}
+.mio-art,.mio-art canvas{width:100%;height:100%;display:block;pointer-events:none}
+.mio-art{transform-origin:50% 92%;transition:transform .18s cubic-bezier(.22,.68,.25,1.35);filter:drop-shadow(0 2px 2px #34396624)}
+.fab.mio>svg{display:none}
+.fab.mio:before{content:'';position:absolute;bottom:2.5%;height:6%;width:44%;left:27%;border-radius:50%;background:radial-gradient(ellipse,#27397445 0%,transparent 70%);pointer-events:none}
+.fab.mio-grab{cursor:grabbing}
+.fab.mio-carry:before{
+ opacity:calc(1 - .68 * var(--mio-air,0));
+ transform:translateY(var(--mio-floor,0px)) scale(calc(1 - .43 * var(--mio-air,0)));
+}
+.fab.mio-carry .mio-art{transform-origin:var(--mio-grip);transition:none;filter:drop-shadow(0 3px 3px #24386b38)}
+.fab.mio-carry canvas{transform-origin:var(--mio-grip);transform:rotate(var(--mio-sway,0deg))}
+.fab.mio-edge:before{opacity:0}
+.fab.mio.mio-edge{
+ transform:none!important;cursor:pointer;overflow:visible;
+ left:var(--mio-edge-x)!important;top:var(--mio-edge-y)!important;
+ width:var(--mio-edge-width)!important;height:var(--mio-edge-height)!important;
+ border-radius:20%;
+}
+.fab.mio.mio-edge.mio-pinned{cursor:grab}
+.fab.mio.mio-edge .mio-art{
+ position:absolute;transition:none;left:var(--mio-art-x);top:var(--mio-art-y);
+ width:var(--mio-art-size);height:var(--mio-art-size);
+ transform-origin:48.7% 36%;transform:rotate(var(--mio-lean));
+}
+.fab.mio:focus-visible,.mio-avatar:focus-visible{outline:2px solid var(--c-accent)}
+.mio-avatar{flex:none;width:46px;height:46px;border:1px solid var(--c-accent-line);border-radius:50%;padding:0;background:var(--c-accent-soft);overflow:hidden;position:relative;display:grid;place-items:center}
+.mio-avatar .mio-art{position:absolute;inset:0 auto auto 50%;width:152%;height:152%;transform:translate(-50%,-4%);filter:none}
+@media (hover:hover) {
+ .fab.mio:not(.mio-grab):not(.mio-carry):not(.mio-edge):hover .mio-art{transform:scale(1.035)}
+ .mio-avatar:hover{background:var(--c-hover)}
+}
+@media (prefers-reduced-motion:reduce) {
+ .fab.mio:not(.mio-edge) .mio-art{transition:none!important;transform:none!important}
+}
+@media print{.fab.mio{display:none}}

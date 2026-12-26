@@ -1,0 +1,14 @@
+table inet wt_k3s_guard
+flush table inet wt_k3s_guard
+table inet wt_k3s_guard {
+ chain input {
+  type filter hook input priority -100; policy accept;
+  iifname "eth0" tcp dport { 6443, 6444, 10250, 10256, 10257, 10259, 2379, 2380 } drop
+  iifname "cni0" ip daddr 169.254.169.254 drop
+ }
+ chain forward {
+  type filter hook forward priority -100; policy accept;
+  iifname "eth0" ct state new drop
+  iifname "cni0" ip daddr 169.254.169.254 drop
+ }
+}

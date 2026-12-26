@@ -4,7 +4,7 @@
   @keyframes wt-fallback { from { visibility: hidden } to { visibility: visible } }
 }
 :root body:has(.feedback-page) {min-height:100dvh}
-:root .account-main:has(.account-tabs) {max-width:544px;margin-inline:auto}
+:root .account-main[data-account=guest] {max-width:544px;margin-inline:auto}
 :root .account-login {margin-inline:auto}
 :root .account-tabs button {height:auto;align-self:stretch}
 :root .uid-id :is(button,.uid-official) {min-width:40px;min-height:40px;display:inline-grid;place-items:center}
@@ -113,7 +113,11 @@
   .wt-cards tbody tr > :first-child {grid-column:1/-1;font-weight:600}
   .wt-cards [data-label]::before {content:attr(data-label);display:block;color:var(--muted,var(--text-secondary));font-size:12px;font-weight:500;margin-bottom:4px}
   :root .missile-app .telemetry .wt-cards tbody tr {grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}
+  /* Six short values fill their rows; why the simulation ended is long and has a row of its own. */
+  :root .missile-app .telemetry .wt-cards td:last-child {grid-column:1/-1}
+  .telemetry .wt-cards [data-label]::before {white-space:normal}
 }
+@media(min-width:421px) and (max-width:1100px){:root .missile-app .telemetry .wt-cards tbody tr {grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:1100px){
   :root .datamine-list .wt-cards tbody tr {grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
   :root .datamine-list .wt-cards tbody td:first-child {padding-right:98px;min-height:44px}

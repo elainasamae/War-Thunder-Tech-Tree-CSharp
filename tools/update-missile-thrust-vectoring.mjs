@@ -1,8 +1,10 @@
 // Marks guided rounds (ground vehicle ammunition) and missiles (aircraft loadouts) whose game data
 // has thrust vector control: a thrustVectoringAngle above zero (jet vanes or a vectoring nozzle).
 // Ground rounds are matched through the vehicle's own weapon files, since the same missile can
-// differ between launchers; aircraft missiles through the missile catalogs by English name.
+// differ between launchers; aircraft missiles through the exact weapon files update-loadout-parameters.mjs
+// recorded for the row, else through the missile catalogs by English name.
 import fs from 'node:fs/promises';
+import { exactProjectiles } from './loadout-seeker-ranges.mjs';
 
 const list = (x) => (x == null ? [] : Array.isArray(x) ? x : [x]);
 const key = (s = '') => s.normalize('NFKC').replaceAll('М', 'M').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -129,6 +131,7 @@ if (process.argv[1]?.endsWith('update-missile-thrust-vectoring.mjs')) {
     }
   const loadoutFile = 'Data/aircraft-loadouts.json';
   const loadouts = JSON.parse(await fs.readFile(loadoutFile, 'utf8'));
+  const exact = exactProjectiles(ammoIndex, (detailUrl) => doc({ detailUrl }));
   let air = 0;
   for (const vehicle of Object.values(loadouts.vehicles))
     for (const weapon of vehicle.weapons ?? []) {
@@ -139,9 +142,10 @@ if (process.argv[1]?.endsWith('update-missile-thrust-vectoring.mjs')) {
         /\s+(?:air-to-air|air-to-ground|air-to-surface|surface-to-air|anti-ship|anti-tank|anti-radiation|guided)?\s*(?:missiles?|rockets?|bombs?)$/i,
         '',
       );
-      const has = [full, full.replace(/missile$/i, 'missiles'), bare]
-        .map((n) => catalog.get(key(n)))
-        .find((h) => h != null);
+      const files = await exact(weapon);
+      const own = files?.every(({ file }) => file.includes('/rocketguns/')) ? files.map(({ projectile }) => vectoringAngle(projectile, []) > 0) : null;
+      const has = own ? (own.every((h) => h === own[0]) ? own[0] : null)
+        : [full, full.replace(/missile$/i, 'missiles'), bare].map((n) => catalog.get(key(n))).find((h) => h != null);
       weapon.parameters = weapon.parameters.filter((p) => p.label !== 'Thrust vectoring');
       if (has == null) continue;
       afterGuidance(weapon.parameters, { label: 'Thrust vectoring', value: has });

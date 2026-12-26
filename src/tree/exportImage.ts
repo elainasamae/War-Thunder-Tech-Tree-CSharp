@@ -197,7 +197,7 @@ export async function renderTreeImage(input: TreeImage): Promise<Blob> {
   context.drawImage(content, 0, HEADER, width, contentHeight);
   context.fillStyle = muted;
   context.font = `400 13px ${FONT}`;
-  const site = 'WTWIKI 战争雷霆中文工具站 · wtwiki.pw/tree/';
+  const site = 'WTWIKI 战争雷霆中文工具站 · wtwikiapp.com/tree/';
   context.fillText(site, width - PAD - context.measureText(site).width, height - 25);
 
   // A whole tree is tall: as PNG it runs to tens of megabytes, as a high-quality JPEG about two.

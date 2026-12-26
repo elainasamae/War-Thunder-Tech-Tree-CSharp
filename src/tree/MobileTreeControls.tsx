@@ -53,10 +53,13 @@ export default function MobileTreeControls(props: Props) {
     };
     const close = () => setPanel(null);
     const view = main?.querySelector('.tree-viewport');
-    view?.addEventListener('pointerdown', close);
+    // Closing moves the tree up: only once the tap has reached its card, or when the finger starts to scroll.
+    view?.addEventListener('click', close, true);
+    view?.addEventListener('pointercancel', close);
     window.addEventListener('keydown', escape);
     return () => {
-      view?.removeEventListener('pointerdown', close);
+      view?.removeEventListener('click', close, true);
+      view?.removeEventListener('pointercancel', close);
       window.removeEventListener('keydown', escape);
     };
   }, [panel]);

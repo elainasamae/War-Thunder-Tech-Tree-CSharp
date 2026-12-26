@@ -47,3 +47,12 @@ test('gaps are filled only while nothing else gives the field', () => {
   assert.deepEqual(wiki.value.reload, { basic: 6, aces: 6, unit: 's' });
   assert.equal(mergeGameRecord(wiki.value, game, wiki.overrides).value.reload, null);
 });
+test('a field the game says is absent hides the Wiki value and gives it back when that changes', () => {
+  const wiki = { reload: { basic: 13, aces: 10, unit: 's' }, main_gun: { first_order: 30 } };
+  const first = mergeGameRecord(wiki, { crew: 4 }, [], [], [['reload'], ['main_gun', 'first_order'], ['turret_vertical']]);
+  assert.equal(first.value.reload, null);
+  assert.equal(first.value.main_gun.first_order, null);
+  assert.equal('turret_vertical' in first.value, false);
+  assert.deepEqual(mergeGameRecord(first.value, { crew: 4 }, first.overrides, [], [['reload'], ['main_gun', 'first_order'], ['turret_vertical']]), first);
+  assert.deepEqual(mergeGameRecord(first.value, { crew: 4 }, first.overrides).value.reload, wiki.reload);
+});

@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import urllib.error
 import urllib.request
 
 releases=Path('/var/www/war-thunder-tech-tree/releases')
@@ -20,7 +21,7 @@ marker='.wtwiki-model-set'
 ssh=['ssh','-F','/dev/null','-T','-o','BatchMode=yes','-o','IdentitiesOnly=yes','-o','StrictHostKeyChecking=yes',
      '-o','UserKnownHostsFile=/etc/wtwiki-models/known_hosts','-o','ConnectTimeout=15',
      '-o','ServerAliveInterval=20','-o','ServerAliveCountMax=4','-i','/etc/wtwiki-models/publish_ed25519',
-     'wtmodels@worker.example.invalid']
+     'wtmodels@34.84.135.50']
 
 
 def reference(folder):
@@ -123,9 +124,17 @@ def main():
             raise ValueError('Missing model reference')
         out=Path(sys.argv[3])/'shot'
         out.mkdir(exist_ok=True,parents=True)
-        for name in ('targets.json','attackers.json','damage-model.json'):
-            with urllib.request.urlopen(f'http://127.0.0.1:18443/{revision}/shot/{name}',timeout=90) as src:
-                (out/name).write_bytes(src.read())
+        for name in ('targets.json','attackers.json','damage-model.json','geometry/index.json',
+                     'rollback-20261111/targets.json','rollback-20261111/attackers.json',
+                     'rollback-20261111/damage-model.json','rollback-20261111/geometry/index.json'):
+            dest=out/name
+            dest.parent.mkdir(exist_ok=True,parents=True)
+            try:
+                with urllib.request.urlopen(f'http://127.0.0.1:18443/{revision}/shot/{name}',timeout=90) as src:
+                    dest.write_bytes(src.read())
+            except urllib.error.HTTPError as err:
+                if err.code!=404 or name in ('targets.json','attackers.json','damage-model.json'):
+                    raise
         return
     if command not in ('mark','publish'):
         raise ValueError('Unknown publish operation')

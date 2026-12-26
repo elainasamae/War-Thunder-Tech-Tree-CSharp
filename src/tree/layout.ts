@@ -23,7 +23,7 @@ export const TALL_CARDS: TreeMetrics = {
 /** The page's flat cards: the picture beside the name, as wide as seven columns can be beside the sidebar. */
 export function pageCards(): TreeMetrics {
   const sidebar = innerWidth >= 1280 ? 216 : 0;
-  const width = innerWidth < 760 ? 158 : Math.max(146, Math.min(172, Math.floor((innerWidth - sidebar - 126) / 7)));
+  const width = innerWidth < 760 ? 158 : Math.max(sidebar ? 138 : 146, Math.min(172, Math.floor((innerWidth - sidebar - 126) / 7)));
   return { width, height: 76, gap: 8, rowGap: 24, left: 8, right: 8, sectionGap: 12, compactGap: 24, rankTop: 42 };
 }
 // A full tree has five research columns and two for special vehicles.
@@ -40,6 +40,8 @@ export interface CardLayout {
   groupCount: number;
   groupId: string | null;
   groupLead: boolean;
+  /** The group's tag hangs at the right: a connector turns left below the card. */
+  tagRight?: boolean;
   members: Vehicle[];
 }
 export interface RankLayout {
@@ -158,6 +160,7 @@ export function buildLayout(tree: TreeData, availableWidth = 0, metrics: TreeMet
     ranks.push({ rank: vehicles[0].rank, number: rank, y, height: bottom - y + RANK_BOTTOM });
     y = bottom + RANK_BOTTOM + RANK_SPACING;
   }
+  const turns: { y: number; left: number; right: number }[] = [];
   const edges = cards.flatMap((card) => {
     const from = card.vehicle.requirement_id ? nodes.get(card.vehicle.requirement_id) : null;
     if (!from || (from.x === card.x && from.y === card.y)) return [];
@@ -166,7 +169,15 @@ export function buildLayout(tree: TreeData, availableWidth = 0, metrics: TreeMet
     const ex = card.x + metrics.width / 2,
       ey = card.y - 3,
       mid = (sy + ey) / 2;
+    if (sx !== ex) turns.push({ y: mid, left: Math.min(sx, ex), right: Math.max(sx, ex) });
     return [{ id: card.vehicle.unit_id, path: `M ${sx} ${sy} V ${mid} H ${ex} V ${ey}` }];
   });
+  for (const card of cards) {
+    if (!card.groupLead || card.groupCount < 2) continue;
+    const bottom = card.y + metrics.height, middle = card.x + metrics.width / 2;
+    const near = turns.filter((turn) => turn.y > bottom && turn.y < bottom + 18
+      && turn.left < card.x + metrics.width && turn.right > card.x);
+    card.tagRight = near.some((turn) => turn.left < middle) && !near.some((turn) => turn.right > middle);
+  }
   return { cards, ranks, edges, width, height: y + 20, dividerX, specialStart, metrics };
 }

@@ -1,6 +1,5 @@
-/** Scroll the tree itself, leaving the keyboard and page in place. */
-export function revealMatch(viewport: HTMLElement | null) {
-  const card = viewport?.querySelector('.vehicle-card')
+/** Scroll the tree itself, leaving the keyboard and page in place: to the first card or to the one given. */
+export function revealMatch(viewport: HTMLElement | null, card = viewport?.querySelector('.vehicle-card')) {
   if (!card || !viewport) return
   const bounds = viewport.getBoundingClientRect()
   const item = card.getBoundingClientRect()

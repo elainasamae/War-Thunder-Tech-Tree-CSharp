@@ -3,11 +3,13 @@
 // game's Chinese ones (mods[].name_zh, ammunition, stores); all other languages come from the game's own tables
 // (units_modifications.csv, units_weaponry.csv). A name the game does not translate is left out: the page then
 // shows the English one.
+// mod-names-zh.json is keyed by English name, or by mod_id where vehicles share an English name for different things.
+// The site's own Chinese wording stays only where the game has no Chinese text (TUSK → 城市生存套件).
 //   { mods: { "<English name>": "…" }, ids: { "<mod_id>": "…" (where a shared name has another translation) },
 //     terms: { "<Chinese name>": "…" } }
-// Run by hand after a game update that brings new kinds of modifications:
+// Runs in the nightly datamine update after update-modifications.mjs (SITE_DATA), by hand:
 //   node tools/build-mod-names.mjs [folder with the two CSV files]
-import { readFile, readdir, writeFile } from 'node:fs/promises';
+import { readFile, readdir, rename, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { isRound, ordinary, singleForms } from './build-traditional-names.mjs';
@@ -37,9 +39,10 @@ export const traditionalName = (text, modification = false) => { const name = [.
 const PATTERNS = ['_belt_pack', '_turret_belt_pack', '_new_gun', '_new_gun/cannon', '_turret_new_gun', '_turret_new_gun/cannon'].map((id) => `modification/${id}`);
 const literal = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-/** name(mod_id, English name) → the game's row for a modification, or undefined. */
-export function modificationNames(rows) {
-  const byEnglish = new Map(), byId = new Map();
+/** name(mod_id, English name) → the game's row for a modification, or undefined. Ammunition packs have names of rounds (M61 shot), rows of `weaponRows`. */
+export function modificationNames(rows, weaponRows = new Map()) {
+  const byEnglish = new Map(), byId = new Map(), rounds = new Map();
+  for (const [key, row] of weaponRows) if (row.en && !/\/(?:short|desc)$/.test(key) && !rounds.has(row.en)) rounds.set(row.en, row);
   for (const [key, row] of rows) {
     byId.set(key.toLowerCase(), row);
     if (row.en && (key.startsWith('modification/') || key.endsWith('/name')) && !byEnglish.has(row.en)) byEnglish.set(row.en, row);
@@ -52,7 +55,24 @@ export function modificationNames(rows) {
       const caliber = test.exec(name)?.[1];
       if (caliber) return Object.fromEntries(Object.entries(row).map(([code, text]) => [code, text.replace('%s', caliber)]));
     }
+    return rounds.get(name);
   };
+}
+
+/** mod-names-zh.json: the page looks for the English name first, then for the mod_id. */
+export function chineseNames(vehicles, modificationRows, weaponRows, previous) {
+  const nameOf = modificationNames(modificationRows, weaponRows), found = new Map(), mods = { ...previous.mods };
+  for (const vehicle of vehicles) for (const category of vehicle.categories ?? []) for (const { mod_id, name } of category.mods ?? []) {
+    const text = nameOf(mod_id, name)?.zh;
+    if (text && han.test(text)) (found.get(name) ?? found.set(name, new Map()).get(name)).set(mod_id, text);
+  }
+  for (const [name, byId] of found) {
+    if (new Set(byId.values()).size === 1) { mods[name] = [...byId.values()][0]; continue; }
+    delete mods[name];
+    for (const [id, text] of byId) mods[id] = text;
+  }
+  const { commit, ...rest } = previous;
+  return { ...rest, keepEnglish: (previous.keepEnglish ?? []).filter((name) => !Object.hasOwn(mods, name)), mods: Object.fromEntries(Object.entries(mods).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) };
 }
 
 const chinese = (list) => list.filter((text) => typeof text === 'string').map((text) => text.trim()).filter((text) => han.test(text));
@@ -73,7 +93,7 @@ const MILLIMETRES = { ru: 'мм', 'zh-TW': '毫米' };
 
 /** `words`: the site's own Simplified → Traditional strings; ordinary words have their form (推土铲, in the game's column 鏟鏟; 夜视仪: NVD), rounds the game's (碎甲弹: 黏著榴彈). */
 export function build(vehicles, modificationRows, weaponRows, words = {}) {
-  const nameOf = modificationNames(modificationRows), names = new Map(), terms = new Set(), rounds = new Set(), modificationTerms = new Set();
+  const nameOf = modificationNames(modificationRows, weaponRows), names = new Map(), terms = new Set(), rounds = new Set(), modificationTerms = new Set();
   for (const vehicle of vehicles) for (const category of vehicle.categories ?? []) for (const mod of category.mods ?? []) {
     const byId = names.get(mod.name) ?? names.set(mod.name, new Map()).get(mod.name);
     byId.set(mod.mod_id, (byId.get(mod.mod_id) ?? 0) + 1);
@@ -121,7 +141,7 @@ export function build(vehicles, modificationRows, weaponRows, words = {}) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const { commit } = JSON.parse(await readFile('Data/datamine/vehicles/index.json', 'utf8')), folder = process.argv[2];
+  const commit = process.env.DATAMINE_COMMIT || JSON.parse(await readFile('Data/datamine/vehicles/index.json', 'utf8')).commit, folder = process.argv[2];
   const table = async (name) => {
     if (folder) return languageRows(await readFile(`${folder}/${name}`, 'utf8'));
     const response = await fetch(`https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/${commit}/lang.vromfs.bin_u/lang/${name}`);
@@ -131,8 +151,13 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const dir = process.env.MOD_DATA_DIR || 'Data', vehicles = [];
   for (const file of (await readdir(dir)).filter((name) => name.endsWith('-mods.json'))) vehicles.push(...Object.values(JSON.parse(await readFile(`${dir}/${file}`, 'utf8')).vehicles));
   const messages = existsSync('src/shared/site-messages.zh-TW.json') ? 'src/shared/site-messages.zh-TW.json' : new URL('./site-messages.zh-TW.json', import.meta.url);
-  const { result, unknown } = build(vehicles, await table('units_modifications.csv'), await table('units_weaponry.csv'), JSON.parse(await readFile(messages, 'utf8')));
-  for (const [code, names] of Object.entries(result)) await writeFile(`Data/mod-names-${code}.json`, JSON.stringify({ source: 'units_modifications.csv, units_weaponry.csv', commit, ...names }, null, 1) + '\n');
+  const rows = [await table('units_modifications.csv'), await table('units_weaponry.csv')];
+  const { result, unknown } = build(vehicles, ...rows, JSON.parse(await readFile(messages, 'utf8')));
+  const write = async (code, data) => { const target = `Data/mod-names-${code}.json`; await writeFile(`${target}.next`, JSON.stringify(data, null, 1) + '\n'); await rename(`${target}.next`, target); };
+  for (const [code, names] of Object.entries(result)) await write(code, { source: 'units_modifications.csv, units_weaponry.csv', commit, ...names });
+  const chinese = chineseNames(vehicles, ...rows, JSON.parse(await readFile('Data/mod-names-zh.json', 'utf8')));
+  await write('zh', { ...chinese, commit });
+  console.log(`zh: ${Object.keys(chinese.mods).length} modifications`);
   console.log(Object.entries(result).map(([code, names]) => `${code}: ${Object.keys(names.mods).length} modifications, ${Object.keys(names.ids).length} by id, ${Object.keys(names.terms).length} other names`).join('\n'));
   console.log(`without an official name: ${unknown.length}: ${unknown.slice(0, 40).join(' | ')}`);
 }

@@ -4,23 +4,21 @@ export function missileCategory(file, r) {
   if (/_event(?:_|\.)/.test(file)) return null;
   if (file === 'fr_mm_38_exocet.blkx') return null; // Naval-only MM38, not air-launched AM39.
   const seeker = r.guidance?.radarSeeker;
-  if (r.bulletType === 'aam') {
+  // The Apache's Starstreak keeps the type of the ground launcher's.
+  if (r.bulletType === 'aam' || r.bulletType === 'sam_tank') {
     return seeker?.aircraftAsTarget === false && seeker?.groundVehiclesAsTarget === true
       ? 'air-to-ground'
       : 'air-to-air';
   }
-  if (/missile_air_to_uni|guided_missile_air_to_surface/.test(r.iconType ?? ''))
-    return 'air-to-ground';
-  // Helicopter ATGMs and guided rockets often reuse land-weapon icons. Keep an
-  // explicit launch-family list rather than importing every tank missile.
-  if (
-    /^(cn_(akd_|ba_|cm_502kg|fire_snake_|hj_8)|euro_(hot|atgw3|trigat)|spike_(er|nlos)|zt_6_mokopa|sa_zt_35_ingwe|su_(9m(114|120|123|127|17)|s_25l|lmur)|tr_(cirit|l_umtas|umtas)|us_(hellfire_agm_|bgm_71_tow.*_heli|apkws_|agm_)|uk_(brimstone|martlet|alarm)|fr_fz275|il_gatr|dragonfly_atgm)/i.test(
-      file,
-    )
-  )
-    return 'air-to-ground';
-  return null;
+  // Tank and coastal launchers kept in the aircraft folder, and missiles only ground vehicles fire. Every
+  // other guided weapon is listed, so a new one appears by itself (a list of known families missed the
+  // Kh-59MK2, Kh-69, GB6A, 9M14M and TOW of the HKP 9A).
+  if (/launcher|^(?:cn_hj_9|su_3m11|su_9m133|us_127mm_tow)/i.test(file)) return null;
+  return 'air-to-ground';
 }
+/** A guided bomb with a rocket motor (AASM, PGM 500/2000, AGM-130): bombguns files that hold a `rocket`. */
+export const boostedBomb = (r) =>
+  !!r?.guidance && (r.force > 0 || Object.keys(r).some((key) => /^propulsion\d+$/.test(key)));
 export function uniqueMissiles(missiles) {
   const packaged = (m) => /default|bol_pod|_group|_left|_right|_cwp|_heli/.test(m.file);
   const rank = (m) =>
@@ -52,17 +50,26 @@ export function uniqueMissiles(missiles) {
     ]);
   const groups = new Map(),
     result = [];
+  // `files`: the variants a record stands for (rail, ejection and "default" racks of the same missile), so
+  // build-missile-carriers.mjs counts their aircraft too.
+  const stand = (record, m) => {
+    if (m.file !== record.file && !record.files?.includes(m.file)) (record.files ??= []).push(m.file);
+  };
   for (const m of missiles.sort((a, b) => rank(a) - rank(b) || a.file.localeCompare(b.file))) {
     const group = groups.get(m.id) ?? [];
     const signature = fingerprint(m);
-    if (group.length && (packaged(m) || group.includes(signature))) continue;
+    const same = group.find((g) => g.signature === signature);
+    if (group.length && (packaged(m) || same)) {
+      stand((same ?? group[0]).record, m);
+      continue;
+    }
     const model = group.length
       ? { ...m, id: m.file.replace(/\.blkx$/, '') + (m.variant ? `_${m.variant}` : '') }
       : m;
     // bulletName can be reused by completely different missiles (e.g. AM39 and
     // Rb 15F, Spike ER and NLOS, AIM-4D and G). Retain their distinct ballistics.
     result.push(model);
-    group.push(signature);
+    group.push({ signature, record: model });
     groups.set(m.id, group);
   }
   return result.sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
@@ -204,9 +211,11 @@ export function weaponNames(locales, file, id) {
     const en = designation(id);
     return { name: en, nameZh: chinesePrefixes(locales).get(en.split('-')[0]) ? en.replace(/^[^-]+/, (p) => chinesePrefixes(locales).get(p)) : undefined, nameEn: en, nameSource: undefined };
   }
+  // The game leaves these two warheads in English in the Chinese table.
+  const warhead = (s) => s?.replace(/ penetrating warhead$/i, ' 侵彻弹头').replace(/ cluster$/i, ' 集束弹头');
   return {
     name: strip(short?.en || full?.en),
-    nameZh: strip(full?.zh || short?.zh) || undefined,
+    nameZh: warhead(strip(full?.zh || short?.zh)) || undefined,
     nameEn: strip(full?.en || short?.en),
     nameSource: 'units_weaponry.csv',
   };

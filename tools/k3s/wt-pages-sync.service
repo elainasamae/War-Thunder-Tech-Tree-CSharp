@@ -1,0 +1,10 @@
+[Unit]
+Description=Sync WTWIKI page deployments with the active release
+After=k3s.service wtwiki-main-34-nginx.service
+ConditionPathExists=!/var/lib/wt-k3s-pages/paused
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/wt-pages sync
+TimeoutStartSec=5min
+UMask=0077
+LimitNOFILE=65536
