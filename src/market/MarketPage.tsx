@@ -57,6 +57,14 @@ type Detail = {
   candles: Candle[];
 };
 
+const nullableNumber = (value: unknown) => value === null || Number.isFinite(value);
+function validQuote(item: Item) {
+  return Number.isSafeInteger(item?.id) && typeof item.name === 'string' && typeof item.hash === 'string' &&
+    (item.icon == null || typeof item.icon === 'string') &&
+    [item.price, item.buyPrice, item.change24, item.change7d].every(nullableNumber) &&
+    Number.isFinite(item.depth) && Number.isFinite(item.buyDepth) &&
+    [item.spark, item.spark7].every((series) => Array.isArray(series) && series.every(nullableNumber));
+}
 const PAGE = 100;
 // Kinds of items, as the market tags them; vehicles of every branch are one kind.
 const VEHICLES = ['tank', 'aircraft', 'helicopter', 'ship'];
@@ -450,9 +458,7 @@ export default function MarketPage() {
         const response = await fetch('/api/market/items', { signal });
         if (!response.ok) throw Error();
         const list = await response.json();
-        if (!Array.isArray(list?.items) || list.items.some((item: Item) =>
-          !Number.isSafeInteger(item?.id) || typeof item.name !== 'string' || typeof item.hash !== 'string' ||
-          !Array.isArray(item.spark) || !Array.isArray(item.spark7))) throw Error();
+        if (!Array.isArray(list?.items) || !list.items.every(validQuote)) throw Error();
         if (controller.signal.aborted) return;
         // Mark a poll complete only after both parts of this sample arrived.
         lastRun.current = ov.status.lastRun;
@@ -489,7 +495,9 @@ export default function MarketPage() {
     fetch(`/api/market/item?id=${selected}&bucket=${bucket}`, { signal })
       .then((r) => (r.ok ? r.json() : null))
       .then((d: Detail | null) => {
-        if (d?.item?.id !== selected || !Array.isArray(d.candles)) throw Error();
+        if (d?.item?.id !== selected || !Array.isArray(d.candles) ||
+            !d.candles.every((c) => Number.isFinite(c?.time) &&
+              nullableNumber(c.open) && nullableNumber(c.close))) throw Error();
         if (!controller.signal.aborted) setDetail(d);
       })
       .catch(() => {
@@ -850,7 +858,7 @@ export default function MarketPage() {
                         </td>
                         <td className="market-name" title={withoutMark(uiText(it.name))}>
                           <Thumb id={it.id} color={it.color} type={it.type} />
-                          {uiText(it.name)}
+                          <button type="button" className="market-open">{uiText(it.name)}</button>
                         </td>
                         <td className={cls}>
                           {uiText(it.price === null ? (

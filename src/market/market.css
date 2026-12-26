@@ -285,6 +285,20 @@
   text-overflow: ellipsis;
   font-weight: 600;
 }
+.market-name .market-open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  white-space: inherit;
+  cursor: pointer;
+}
+.market-name .market-open:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
 .market-thumb {
   display: inline-block;
   flex: none;

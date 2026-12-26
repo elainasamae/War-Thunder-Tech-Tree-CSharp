@@ -54,7 +54,10 @@ export function indexInLanguage(table: SiteNames, index: VehicleIndex) {
 /** Premium vehicles of /api/stats/nation-winrates carry a Chinese and an English name: the language's own one, else the English one. */
 export function winratesInLanguage<T>(table: SiteNames | null, data: T): T {
   type Row = { id: string; name: string; english?: string };
-  for (const vehicle of (data as { premiums?: { vehicles?: Row[] } } | null)?.premiums?.vehicles ?? []) {
+  const vehicles = (data as { premiums?: { vehicles?: Row[] } } | null)?.premiums?.vehicles;
+  if (!Array.isArray(vehicles)) return data;
+  for (const vehicle of vehicles) {
+    if (typeof vehicle?.id !== 'string') continue;
     const id = vehicle.id.toLowerCase();
     vehicle.name = (table && Object.hasOwn(table.vehicles, id) ? table.vehicles[id] : vehicle.english) ?? vehicle.name;
   }

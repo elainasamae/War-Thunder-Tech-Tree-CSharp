@@ -262,11 +262,16 @@ interface Winrates {
   premiums?: { vehicles?: { id: string; name: string; nation: string | null; image: string | null; br: number | null; wins: number; games: number; winRate: number | null }[] };
 }
 
+const validRate = (value: number | null): value is number =>
+  value !== null && Number.isFinite(value) && value >= 0 && value <= 1;
+
 export function WinratesTile() {
   const data = useData<Winrates>(winrates);
   // The whole month at every battle rating (the first entry), as on /winrates/.
-  const nations = (data?.brackets?.[0]?.nations ?? [])
-    .flatMap(({ nation, winRate }) => (winRate != null && Number.isFinite(winRate) ? [{ nation, winRate }] : []))
+  const rows = data?.brackets?.[0]?.nations;
+  const nations = (Array.isArray(rows) ? rows : [])
+    .flatMap((row) => typeof row?.nation === 'string' && row.nation && validRate(row.winRate)
+      ? [{ nation: row.nation, winRate: row.winRate }] : [])
     .sort((a, b) => b.winRate - a.winRate);
   return (
     <Tile name="winrates" href="/winrates/" title="胜率统计" icon={Trophy} description="各系胜率、主战坦克排行与玩家载具胜率">
@@ -293,8 +298,12 @@ export function VehiclesTile() {
   const data = useData<Winrates>(winrates);
   // Not the Chinese names for a moment: in other languages the page's own texts are there before the names (main.tsx).
   const waiting = document.documentElement.dataset.siteTexts === 'own';
-  const vehicles = (waiting ? [] : data?.premiums?.vehicles ?? [])
-    .flatMap(({ winRate, ...vehicle }) => (winRate != null && Number.isFinite(winRate) && vehicle.games >= MIN_GAMES ? [{ ...vehicle, winRate }] : []))
+  const rows = data?.premiums?.vehicles;
+  const vehicles = (!waiting && Array.isArray(rows) ? rows : [])
+    .flatMap((row) => typeof row?.id === 'string' && row.id && typeof row.name === 'string' &&
+      validRate(row.winRate) && Number.isFinite(row.games) && row.games >= MIN_GAMES &&
+      Number.isFinite(row.wins) && (row.br == null || Number.isFinite(row.br))
+      ? [{ ...row, winRate: row.winRate }] : [])
     .slice(0, 10);
   return (
     <Tile name="vehicles" href="/winrates/?view=tanks" title="车辆胜率" icon={Medal} description="11.7 及以上金币（礼包）车辆的胜率排行">

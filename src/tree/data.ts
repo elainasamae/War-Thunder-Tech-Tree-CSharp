@@ -14,12 +14,15 @@ import { loadSales } from './sales';
 import { addSiteMessages, siteLanguage } from '../shared/site-language';
 
 const cache = new Map<string, Promise<unknown>>();
-export function readJson<T>(file: string): Promise<T> {
+export function readJson<T>(file: string, valid?: (data: T) => boolean): Promise<T> {
   if (!cache.has(file)) {
     const request = fetch(`${import.meta.env.BASE_URL}${file}`)
       .then(async (response) => {
         if (!response.ok) throw new Error(`读取 ${file} 失败（${response.status}）`);
-        return response.json();
+        const data = await response.json();
+        // Reject incomplete 200 responses inside the cached promise so Retry can fetch them again.
+        if (valid && !valid(data)) throw new Error(file);
+        return data;
       })
       .catch((error) => {
         cache.delete(file); // A network failure must remain retryable.
@@ -29,8 +32,22 @@ export function readJson<T>(file: string): Promise<T> {
   }
   return cache.get(file) as Promise<T>;
 }
-export const loadCountries = () => readJson<CountriesIndex>('countries.json');
-export const loadNames = () => readJson<NameIndex>('vehicle-names-zh.json');
+const text = (value: unknown) => typeof value === 'string' && !!value.trim();
+const record = (value: unknown): value is Record<string, unknown> =>
+  !!value && typeof value === 'object' && !Array.isArray(value);
+const nameTable = (value: unknown) =>
+  record(value) && Object.values(value).every((name) => typeof name === 'string');
+export const loadCountries = () =>
+  readJson<CountriesIndex>('countries.json', (index) =>
+    Array.isArray(index?.countries) && index.countries.length > 0 &&
+    index.countries.every((nation) => text(nation?.code) && text(nation.name) &&
+      (nation.types === undefined || record(nation.types))),
+  );
+export const loadNames = () =>
+  readJson<NameIndex>('vehicle-names-zh.json', (index) =>
+    nameTable(index?.vehicles) && nameTable(index.groups) &&
+    (index.english === undefined || nameTable(index.english)),
+  );
 /** Modification names in the page's language (tools/build-mod-names.mjs), with the weapons and rounds they mention. */
 export const loadModNames = () => readJson<ModNames>(`mod-names-${siteLanguage}.json`).then((names) => {
   // Here these words name belts; the site also has 穿甲 for penetration.
@@ -38,7 +55,13 @@ export const loadModNames = () => readJson<ModNames>(`mod-names-${siteLanguage}.
   return names;
 });
 export async function loadTree(country: string, type: VehicleType): Promise<TreeData> {
-  const treeRequest = Promise.all([readJson<TreeData>(`${country}-${type}.json`), loadSales()]).then(([tree]) => tree);
+  const data = readJson<TreeData>(`${country}-${type}.json`, (tree) =>
+    tree?.country_code === country && tree.vehicle_type === type &&
+    Array.isArray(tree.vehicles) && tree.vehicles.length > 0 &&
+    tree.vehicles.every((vehicle) => text(vehicle?.unit_id) && text(vehicle.vehicle) &&
+      text(vehicle.rank) && Number.isInteger(vehicle.rank_number)),
+  );
+  const treeRequest = Promise.all([data, loadSales()]).then(([tree]) => tree);
   if (type !== 'aviation') return treeRequest;
   const [tree, ratings] = await Promise.all([
     treeRequest,

@@ -1,4 +1,4 @@
-import { uiText } from '../shared/site-language';
+import { localizedSiteHref, uiText } from '../shared/site-language';
 import { SiteHeader } from '../shared/SiteHeader';
 import { useEffect, useRef, useState } from 'react';
 import { ShieldCheck, UserRound, LogOut } from 'lucide-react';
@@ -11,6 +11,11 @@ import GameBindingPanel from './GameBindingPanel';
 
 const newPasswordPattern = '(?=.*[0-9])(?=.*[\\p{Lu}\\p{Ll}\\p{P}\\p{S}]).{7,128}';
 const roles = { member: '普通用户', editor: '黑名单维护者', admin: '管理员' };
+function validIdentity(user: AccountUser | null | undefined) {
+  return typeof user?.id === 'string' && !!user.id.trim() &&
+    typeof user.username === 'string' && !!user.username.trim() &&
+    typeof user.role === 'string' && Object.hasOwn(roles, user.role);
+}
 async function request(path: string, method = 'GET', body?: unknown) {
   const response = await fetch(`/api/accounts/${path}`, {
     method,
@@ -81,6 +86,9 @@ function Users({ changed, currentUserId }: { changed: () => void; currentUserId:
     void request(`users?q=${encodeURIComponent(query)}&page=${page}`)
       .then((data) => {
         if (alive) {
+          if (!Array.isArray(data?.users) || !Number.isSafeInteger(data.total) ||
+              data.total < data.users.length || !data.users.every((row: AccountUser) =>
+                validIdentity(row) && typeof row.createdAt === 'string')) throw new TypeError();
           setUsers(data.users);
           setTotal(data.total);
           setDrafts({});
@@ -327,6 +335,7 @@ export default function AccountPage() {
     setLoading(true);
     void request('session')
       .then((data) => {
+        if (data?.user !== null && !validIdentity(data?.user)) throw new TypeError();
         if (alive) showUser(data.user);
       })
       .catch((error) => {
@@ -354,6 +363,7 @@ export default function AccountPage() {
     setBusy(true);
     try {
       const data = await request(mode, 'POST', { username, password });
+      if (!validIdentity(data?.user)) throw new TypeError();
       showUser(data.user);
       setPassword('');
       setConfirm('');
@@ -530,7 +540,7 @@ export default function AccountPage() {
               </div>
               <div className="account-actions">
                 {user.role !== 'member' && (
-                  <a className="uid-primary" href="/blacklist/?manage=1#manage">{uiText("添加黑名单")}</a>
+                  <a className="uid-primary" href={localizedSiteHref('/blacklist/?manage=1#manage')}>{uiText("添加黑名单")}</a>
                 )}
                 <button className="uid-apply-jump" disabled={busy || loading} onClick={() => void logout()}>
                   <LogOut size={16} />{uiText(" 退出登录")}</button>
