@@ -1,0 +1,91 @@
+{
+  "ussr_2s38": {
+    "name": "2S38",
+    "rank": 7,
+    "folder": "WTWIKI_2S38",
+    "file": "2s38-79773f384d91.glb",
+    "bindings": {
+      "matR0_dynamic_masked_tank": "2s38_body",
+      "matR2_dynamic_masked_tank": "2s38_gun",
+      "matR5_dynamic_masked_tank": "2s38_turret",
+      "matS2_dynamic_masked_tank": "2s38_turret"
+    },
+    "camo": "ussr_camo_green"
+  },
+  "ussr_t_80bvm": {
+    "name": "T-80BVM",
+    "rank": 8,
+    "folder": "WTWIKI_T80BVM",
+    "file": "t_80bvm-0b99354da0a5.glb",
+    "bindings": {
+      "matR0_dynamic_masked_tank": "t_80bvm_body",
+      "matR2_dynamic_masked_tank": "t_80bvm_armor",
+      "matR6_dynamic_masked_tank": "t_80bvm_gun",
+      "matR9_dynamic_masked_tank": "mg_mount_nsvt_t_80",
+      "matR11_dynamic_masked_tank": "t_80bvm_turret",
+      "matR14_dynamic_masked_tank": "t_80bvm_armor_mod",
+      "matS0_dynamic_masked_tank": "t_80bvm_armor",
+      "matS3_dynamic_masked_tank": "t_80bvm_gun",
+      "matS6_dynamic_masked_tank": "mg_mount_nsvt_t_80",
+      "matS7_dynamic_masked_tank": "t_80bvm_turret",
+      "matS8_dynamic_masked_tank": "t_80bvm_armor_mod"
+    },
+    "camo": "ussr_camo_green"
+  },
+  "us_m1a2_sep2_abrams": {
+    "name": "M1A2 SEP V2",
+    "rank": 8,
+    "folder": "WTWIKI_M1A2_SEPV2",
+    "file": "m1a2_sep2-6e5ea242fddc.glb",
+    "bindings": {
+      "matR0_dynamic_masked_tank": "m1a2_sep",
+      "matR1_dynamic_masked_tank": "m1a1_abrams_body",
+      "matR2_dynamic_masked_tank": "m1a1_abrams_body",
+      "matR8_dynamic_masked_tank": "m1a1_abrams_body_add",
+      "matR9_dynamic_masked_tank": "m1a2_sep2",
+      "matR10_dynamic_masked_tank": "m1a2_abrams_turret",
+      "matR11_dynamic_masked_tank": "m1a2_abrams_turret",
+      "matR19_dynamic_masked_tank": "m1a2_abrams_gun",
+      "matR22_dynamic_masked_tank": "m1a2_sep_add",
+      "matR24_dynamic_masked_tank": "m1a2_abrams_body_add",
+      "matS0_dynamic_masked_tank": "m1a2_sep",
+      "matS1_dynamic_masked_tank": "m1a2_sep2"
+    },
+    "camo": {
+      "matR0_dynamic_masked_tank": "us_camo_olive",
+      "matR1_dynamic_masked_tank": "us_camo_olive",
+      "matR2_dynamic_masked_tank": "ger_camo_inside_elfebein",
+      "matR8_dynamic_masked_tank": "us_camo_olive",
+      "matR9_dynamic_masked_tank": "us_camo_olive",
+      "matR10_dynamic_masked_tank": "us_camo_olive",
+      "matR11_dynamic_masked_tank": "ger_camo_inside_elfebein",
+      "matR19_dynamic_masked_tank": "us_camo_olive",
+      "matR22_dynamic_masked_tank": "us_camo_olive",
+      "matR24_dynamic_masked_tank": "us_camo_olive",
+      "matS0_dynamic_masked_tank": "us_camo_olive",
+      "matS1_dynamic_masked_tank": "us_camo_olive"
+    }
+  },
+  "uk_challenger_2_tes": {
+    "name": "挑战者 2 TES",
+    "rank": 7,
+    "folder": "WTWIKI_Challenger2_TES",
+    "file": "challenger_2_tes-d92c1d4356f5.glb",
+    "bindings": {
+      "matR0_dynamic_masked_tank": "challenger_2_body",
+      "matR1_dynamic_masked_tank": "challenger_2_dorchester",
+      "matR5_dynamic_masked_tank": "challenger_2_dorchester_net",
+      "matR8_dynamic_masked_tank": "challenger_2_gun",
+      "matR12_dynamic_masked_tank": "challenger_2_turret",
+      "matR14_dynamic_masked_tank": "challenger_2_tes_mount",
+      "matR16_dynamic_masked_tank": "challenger_2_tes",
+      "matS0_dynamic_masked_tank": "challenger_2_gun",
+      "matS1_dynamic_masked_tank": "challenger_2_turret",
+      "matS2_dynamic_masked_tank": "challenger_2_dorchester",
+      "matS4_dynamic_masked_tank": "challenger_2_tes_mount",
+      "matS8_dynamic_masked_tank": "challenger_2_body",
+      "matS9_dynamic_masked_tank": "challenger_2_tes"
+    },
+    "camo": "uk_camo_very_dark_drab"
+  }
+}

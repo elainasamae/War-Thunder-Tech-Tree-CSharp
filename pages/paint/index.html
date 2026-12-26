@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f1318" />
+    <link rel="canonical" href="https://wtwikiapp.com/paint/" />
+    <title>涂装工坊 | WTWIKI</title>
+    <!-- The site's sidebar, theme and controls (tools/paint-shell.mjs). -->
+    <!--shell-->
+    <link rel="preconnect" href="https://static.encyclopedia.warthunder.com" />
+    <link rel="stylesheet" href="/src/paint/paint.css" />
+  </head>
+  <body class="paint-page">
+    <div id="root"></div>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-brush" viewBox="0 0 24 24"><path d="m14.622 17.897-10.68-2.913" /><path d="M18.376 2.622a1 1 0 1 1 3.002 3.002L17.36 9.643a.5.5 0 0 0 0 .707l.944.944a2.41 2.41 0 0 1 0 3.408l-.944.944a.5.5 0 0 1-.707 0L8.354 7.348a.5.5 0 0 1 0-.707l.944-.944a2.41 2.41 0 0 1 3.408 0l.944.944a.5.5 0 0 0 .707 0z" /><path d="M9 8c-1.804 2.71-3.97 3.46-6.583 3.948a.507.507 0 0 0-.302.819l7.32 8.883a1 1 0 0 0 1.185.204C12.735 20.405 16 16.792 16 15" /></symbol>
+      <symbol id="i-eraser" viewBox="0 0 24 24"><path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21" /><path d="m5.082 11.09 8.828 8.828" /></symbol>
+      <symbol id="i-turn" viewBox="0 0 24 24"><path d="M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2" /><path d="m15.194 13.707 3.814 1.86-1.86 3.814" /><path d="M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4" /></symbol>
+      <symbol id="i-sticker" viewBox="0 0 24 24"><path d="M21 9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z" /><path d="M15 3v5a1 1 0 0 0 1 1h5" /><path d="M8 13h.01" /><path d="M16 13h.01" /><path d="M10 16s.8 1 2 1c1.3 0 2-1 2-1" /></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" /><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /></symbol>
+      <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5" /><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13" /></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol>
+      <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><path d="M12 17h.01" /></symbol>
+      <symbol id="i-cover" viewBox="0 0 24 24"><path d="M10.3 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10l-3.1-3.1a2 2 0 0 0-2.814.014L6 21" /><path d="m14 19 3 3v-5.5" /><path d="m17 22 3-3" /><circle cx="9" cy="9" r="2" /></symbol>
+      <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></symbol>
+      <symbol id="i-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol>
+      <symbol id="i-picture" viewBox="0 0 24 24"><path d="M16 5h6" /><path d="M19 2v6" /><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /><circle cx="9" cy="9" r="2" /></symbol>
+      <symbol id="i-type" viewBox="0 0 24 24"><path d="M12 4v16" /><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2" /><path d="M9 20h6" /></symbol>
+      <symbol id="i-out" viewBox="0 0 24 24"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></symbol>
+      <symbol id="i-fit" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><path d="M7 12h10" /></symbol>
+      <symbol id="i-drop" viewBox="0 0 24 24"><path d="m12 9-8.414 8.414A2 2 0 0 0 3 18.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 3.828 21h1.344a2 2 0 0 0 1.414-.586L15 12" /><path d="m18 9 .4.4a1 1 0 1 1-3 3l-3.8-3.8a1 1 0 1 1 3-3l.4.4 3.4-3.4a1 1 0 1 1 3 3z" /><path d="m2 22 .414-.414" /></symbol>
+      <symbol id="i-sides" viewBox="0 0 24 24"><path d="m3 7 5 5-5 5V7" /><path d="m21 7-5 5 5 5V7" /><path d="M12 20v2" /><path d="M12 14v2" /><path d="M12 8v2" /><path d="M12 2v2" /></symbol>
+    </svg>
+    <main class="paint-app">
+      <header class="paint-bar">
+        <h1>涂装工坊</h1>
+        <button id="vehicle" type="button" aria-label="搜索并切换载具" aria-haspopup="dialog">
+          <img alt="" width="64" height="30" hidden /><span class="wt-vehicle-name">选择载具</span><svg class="i" aria-hidden="true"><use href="#i-down" /></svg>
+        </button>
+        <div class="paint-history" role="group" aria-label="编辑记录">
+          <button id="undo" type="button" title="撤销（Ctrl + Z）" aria-label="撤销" disabled><svg class="i" aria-hidden="true"><use href="#i-undo" /></svg></button>
+          <button id="redo" type="button" title="重做（Ctrl + Shift + Z）" aria-label="重做" disabled><svg class="i" aria-hidden="true"><use href="#i-redo" /></svg></button>
+          <button id="clear" type="button" title="清空" aria-label="清空" disabled><svg class="i" aria-hidden="true"><use href="#i-trash" /></svg></button>
+        </div>
+        <div class="paint-actions">
+          <button id="guide" type="button" title="使用说明" aria-haspopup="dialog"><svg class="i" aria-hidden="true"><use href="#i-help" /></svg><span>使用说明</span></button>
+          <button id="import" type="button" title="打开导出过的 ZIP 继续编辑，也可以把文件拖到画面里" disabled><svg class="i" aria-hidden="true"><use href="#i-open" /></svg><span>导入涂装</span></button>
+          <input id="importFile" type="file" accept=".zip,.wtpaint" hidden />
+          <button id="cover" type="button" title="按当前角度导出 1920 × 1080 的 PNG" disabled><svg class="i" aria-hidden="true"><use href="#i-cover" /></svg><span>导出封面</span></button>
+          <button id="save" type="button" class="paint-primary" disabled><svg class="i" aria-hidden="true"><use href="#i-save" /></svg><span>导出<span class="paint-long">涂装</span></span></button>
+        </div>
+      </header>
+
+      <div id="stage" data-state="loading">
+        <div class="paint-views">
+          <div id="views" class="view-tabs" role="group" aria-label="视角">
+            <button type="button">斜侧</button><button type="button">左侧</button><button type="button">右侧</button
+            ><button type="button">正面</button><button type="button">俯视</button><button type="button" hidden>仰视</button>
+          </div>
+        </div>
+        <div id="lockChip" class="paint-lock" hidden>
+          <svg class="i" aria-hidden="true"><use href="#i-lock" /></svg><span id="lockName"></span>
+          <button id="lockWide" type="button"></button>
+          <button id="lockOther" type="button">更换</button>
+          <button id="lockOff" type="button" aria-label="解除锁定" title="解除锁定（Esc）"><svg class="i" aria-hidden="true"><use href="#i-close" /></svg></button>
+        </div>
+        <div class="paint-opposite paint-opposite-back"></div>
+        <div id="opposite" class="paint-opposite">对侧</div>
+        <p id="notice" role="status"></p>
+      </div>
+      <div class="paint-dock">
+        <div id="tools" class="view-tabs" role="group" aria-label="工具">
+          <button type="button" title="画笔（B）" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-brush" /></svg><span>画笔</span></button>
+          <button type="button" title="橡皮擦（E）" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-eraser" /></svg><span>橡皮擦</span></button>
+          <button type="button" title="转动（R）" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-turn" /></svg><span>转动</span></button>
+          <button type="button" title="贴花（T）" aria-pressed="false" id="decalMode"><svg class="i" aria-hidden="true"><use href="#i-sticker" /></svg><span>贴花</span></button>
+        </div>
+      </div>
+      <div class="paint-status">
+        <span id="zone" data-kind="unknown"></span>
+        <span id="key" hidden><i data-kind="single">独立</i><i data-kind="mirror">镜像共用</i><i data-kind="shared">重复</i></span>
+        <output id="status">正在加载外观模型…</output>
+      </div>
+
+      <aside class="paint-panel" aria-label="属性">
+        <section id="brushBox">
+          <h2 id="brushTitle">画笔</h2>
+          <div id="inkRow">
+            <label class="paint-well"><input type="color" id="color" value="#ff5043" aria-label="自选颜色" /></label>
+            <input type="text" id="hex" maxlength="18" aria-label="颜色代码" title="可以直接输入 #RRGGBB 或 200, 16, 46" autocomplete="off" spellcheck="false" />
+            <div id="swatches" role="group" aria-label="常用颜色"></div>
+          </div>
+          <div class="paint-slide"><label for="size">直径</label><input type="range" id="size" min="1" max="80" value="12" /><output id="value">12 cm</output></div>
+          <div class="paint-slide" id="opacityRow"><label for="opacity">不透明度</label><input type="range" id="opacity" min="5" max="100" step="1" value="100" /><output id="opacityText">100%</output></div>
+          <div class="paint-slide" id="softRow" title="边缘由浓到淡，像喷枪喷出来的"><label for="soft">羽化</label><input type="range" id="soft" min="0" max="100" step="1" value="0" /><output id="softText">0%</output></div>
+          <div class="paint-slide" id="roughRow" title="边缘不规则，像手喷的迷彩斑块；笔越粗越明显"><label for="rough">起伏</label><input type="range" id="rough" min="0" max="100" step="1" value="0" /><output id="roughText">0%</output></div>
+          <div class="paint-pair" id="baseRow">
+            <button id="baseFill" type="button" title="用当前颜色换掉整车的底色，车顶、车底和缝隙里都会变，不用逐面去涂">用这个颜色铺底</button>
+            <button id="baseBack" type="button" hidden>恢复原底色</button>
+          </div>
+          <div class="paint-slide" id="rubRow" hidden><label for="rub">不透明度</label><input type="range" id="rub" min="5" max="100" step="1" value="100" /><output id="rubText">100%</output></div>
+        </section>
+
+        <section id="camoBox" hidden>
+          <h2>整车迷彩</h2>
+          <div id="camoKinds" role="group" aria-label="现成的迷彩"></div>
+          <div id="camoTune" hidden>
+            <div class="camo-row">
+              <div id="camoInks" role="group" aria-label="迷彩颜色，第一个是底色">
+                <label class="paint-well" title="底色"><input type="color" aria-label="底色" /></label>
+                <label class="paint-well"><input type="color" aria-label="第二种颜色" /></label>
+                <label class="paint-well" hidden><input type="color" aria-label="第三种颜色" /></label>
+                <label class="paint-well" hidden><input type="color" aria-label="第四种颜色" /></label>
+              </div>
+              <button id="camoLess" type="button" aria-label="少一种颜色" title="少一种颜色">−</button>
+              <button id="camoMore" type="button" aria-label="多一种颜色" title="多一种颜色">+</button>
+              <select id="camoStyle" aria-label="花纹"></select>
+            </div>
+            <div class="paint-slide"><label for="camoSize">大小</label><input type="range" id="camoSize" min="0.2" max="4" step="0.1" /><output id="camoSizeText"></output></div>
+            <div class="paint-slide"><label for="camoShare">覆盖</label><input type="range" id="camoShare" min="0" max="100" step="1" /><output id="camoShareText"></output></div>
+            <div class="paint-slide" id="camoSoftRow"><label for="camoSoft">羽化</label><input type="range" id="camoSoft" min="0" max="100" step="1" /><output id="camoSoftText"></output></div>
+            <label class="paint-switch"><span>两侧对称</span><input id="camoMirror" type="checkbox" role="switch" /></label>
+            <div class="paint-pair">
+              <button id="camoAgain" type="button" title="颜色和大小不变，斑块换一种分布">换一种排布</button>
+              <button id="camoOff" type="button">恢复原迷彩</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="turnBox" hidden>
+          <h2>转动</h2>
+          <dl class="paint-keys">
+            <dt>转动</dt><dd>拖动</dd>
+            <dt>缩放</dt><dd>滚轮或双指</dd>
+            <dt>平移</dt><dd>中键拖动</dd>
+          </dl>
+        </section>
+
+        <section>
+          <h2>贴花</h2>
+          <input id="file" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden />
+          <div class="paint-pair">
+            <button id="upload" type="button" title="可以一次选多张，也可以把图片拖到画面里" disabled><svg class="i" aria-hidden="true"><use href="#i-picture" /></svg>图片</button>
+            <button id="addText" type="button" disabled><svg class="i" aria-hidden="true"><use href="#i-type" /></svg>文字</button>
+          </div>
+          <div id="layers" role="listbox" aria-label="贴花图层"></div>
+          <button id="tidy" type="button" hidden></button>
+          <div id="decalBox" hidden>
+            <div id="textBox" hidden>
+              <input type="text" id="words" maxlength="48" aria-label="文字内容" placeholder="输入文字或编号" autocomplete="off" />
+              <div class="paint-font">
+                <select id="family" aria-label="字体">
+                  <option value="Microsoft YaHei, PingFang SC, sans-serif">微软雅黑</option>
+                  <option value="SimHei, sans-serif">黑体</option>
+                  <option value="KaiTi, STKaiti, serif">楷体</option>
+                  <option value="SimSun, Songti SC, serif">宋体</option>
+                  <option value="FangSong, serif">仿宋</option>
+                  <option value="Impact, sans-serif">Impact</option>
+                  <option value="Arial, sans-serif">Arial</option>
+                  <option value="Courier New, monospace">等宽</option>
+                </select>
+                <input type="file" id="fontFile" hidden accept=".ttf,.otf,.woff,.woff2" />
+                <button id="loadFont" type="button" title="从本机选择 TTF、OTF、WOFF 或 WOFF2 字体文件">导入字体</button>
+              </div>
+              <div class="paint-inks">
+                <label><span class="paint-well"><input type="color" id="fill" value="#fff4db" /></span>字色</label>
+                <label><span class="paint-well"><input type="color" id="outline" value="#161c23" /></span>描边</label>
+                <label class="paint-switch"><span>加粗</span><input type="checkbox" role="switch" id="bold" checked /></label>
+              </div>
+              <div class="paint-slide"><label for="thickness">描边宽度</label><input type="range" id="thickness" min="0" max="15" value="4" /><output id="strokeText"></output></div>
+            </div>
+            <div class="paint-slide"><label for="scale">宽度</label><input id="scale" type="range" min="2" max="500" step="1" value="80" /><input type="text" inputmode="numeric" id="widthText" class="paint-figure" aria-label="宽度，厘米" title="可以直接输入数字" autocomplete="off" /></div>
+            <div class="paint-slide"><label for="rotation">旋转</label><input id="rotation" type="range" min="-180" max="180" step="1" value="0" /><input type="text" inputmode="numeric" id="angleText" class="paint-figure" aria-label="旋转，度" title="可以直接输入数字" autocomplete="off" /></div>
+            <div class="paint-slide"><label for="clarity">不透明度</label><input id="clarity" type="range" min="5" max="100" step="1" value="100" /><output id="clarityText"></output></div>
+            <label class="paint-switch" id="coverRow" title="图案里的盖板、挂钩等小零件也会盖住，但车上别处的同款零件也会带上颜色"><span>盖住重复小零件</span><input id="cover-small" type="checkbox" role="switch" checked /></label>
+            <label class="paint-switch" id="flipRow" title="图案有朝向时打开：两侧都朝着车头或机头。关着时两侧看过去方向一样" hidden><span>另一侧镜像</span><input id="flip" type="checkbox" role="switch" /></label>
+            <button id="fit" type="button" title="移到最近的、能完整显示的位置，放不下时缩小" hidden><svg class="i" aria-hidden="true"><use href="#i-fit" /></svg>完整显示</button>
+            <button id="pair" type="button"><svg class="i" aria-hidden="true"><use href="#i-sides" /></svg>放到双侧正向位置</button>
+            <div class="paint-pair">
+              <button id="resetImage" type="button"><svg class="i" aria-hidden="true"><use href="#i-reset" /></svg>重置</button>
+              <button id="removeImage" type="button"><svg class="i" aria-hidden="true"><use href="#i-trash" /></svg>删除</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="armor" hidden>
+          <h2>改装件</h2>
+          <div id="refits"></div>
+          <template id="refit">
+            <div class="paint-refit">
+              <label class="paint-switch"><span></span><input type="checkbox" role="switch" checked /></label>
+              <button type="button">单独画</button>
+            </div>
+          </template>
+          <p id="warnings" class="paint-warning" role="status"></p>
+        </section>
+
+        <section>
+          <h2>绘制与显示</h2>
+          <div class="paint-toggles">
+          <label class="paint-switch" title="画一笔或放贴花，另一侧同样的位置也会出现；贴花和文字两侧都是正的"><span>两侧同步</span><input id="both" type="checkbox" role="switch" /></label>
+          <label class="paint-switch" title="只画在选中的部件上，不会碰到旁边（L）"><span>锁定部件</span><input id="lock" type="checkbox" role="switch" /></label>
+          <label class="paint-switch" title="画一个车轮，其他同款车轮也会带上同样的图案"><span>同款部件一起涂</span><input id="linked" type="checkbox" role="switch" /></label>
+          <label class="paint-switch"><span>对侧实时预览</span><input id="preview" type="checkbox" role="switch" checked /></label>
+          <label class="paint-switch"><span>高亮贴图区域</span><input id="highlight" type="checkbox" role="switch" /></label>
+          <label id="trimRow" class="paint-switch" hidden title="会串到别处的颜色改写进零件自己的贴图，笔迹保持完整。只影响导出的副本。"><span>自动避让串色</span><input type="checkbox" role="switch" id="trimSpill" checked /></label>
+          <label id="wayRow" class="paint-switch" hidden title="镜像：位置一一对应，适合迷彩。正向：手写的字两侧都能读。自动：20 cm 以上的粗笔镜像，细笔正向"><span>另一侧笔迹</span><select id="way"><option value="auto">自动</option><option value="mirror">镜像</option><option value="upright">正向</option></select></label>
+          </div>
+          <small id="atlasInfo"></small>
+          <button id="inspect" type="button" aria-pressed="false" disabled>检查导出冲突</button>
+          <div id="riskReport" role="status" hidden></div>
+        </section>
+
+        <a id="live" target="_blank" rel="noopener noreferrer" href="https://live.warthunder.com/feed/camouflages/?lang=en&amp;vehicle=ussr_2s38"><span>WT Live 涂装</span><svg class="i" aria-hidden="true"><use href="#i-out" /></svg></a>
+      </aside>
+    </main>
+
+    <div id="ink" class="paint-ink" role="dialog" aria-label="选择颜色" hidden>
+      <div class="ink-field" tabindex="0" role="slider" aria-label="饱和度和明度"><span class="ink-knob"></span></div>
+      <input class="ink-hue" type="range" min="0" max="359" step="1" aria-label="色相" />
+      <div class="ink-values">
+        <input class="ink-hex" type="text" maxlength="18" aria-label="颜色代码" autocomplete="off" spellcheck="false" />
+        <span class="ink-rgb"><input type="number" min="0" max="255" aria-label="红" /><input type="number" min="0" max="255" aria-label="绿" /><input type="number" min="0" max="255" aria-label="蓝" /></span>
+        <button class="ink-drop" type="button" title="从屏幕上取色" aria-label="从屏幕上取色" hidden><svg class="i" aria-hidden="true"><use href="#i-drop" /></svg></button>
+      </div>
+      <div class="ink-chips" role="group" aria-label="常用颜色"></div>
+    </div>
+
+    <dialog id="fleet" class="paint-dialog" aria-label="选择载具">
+      <div class="paint-find">
+        <label><svg class="i" aria-hidden="true"><use href="#i-search" /></svg><input type="search" aria-label="搜索载具" placeholder="名称、型号或载具 ID" /></label>
+        <button type="button" class="paint-close" aria-label="关闭"><svg class="i" aria-hidden="true"><use href="#i-close" /></svg></button>
+      </div>
+      <div id="kinds" role="group" aria-label="类型"></div>
+      <div id="nations" role="group" aria-label="国家"></div>
+      <div id="ranks" role="group" aria-label="等级"></div>
+      <div id="matches"></div>
+      <output></output>
+    </dialog>
+
+    <dialog id="help" class="paint-dialog" aria-labelledby="helpTitle">
+      <div class="paint-find">
+        <h2 id="helpTitle">使用说明</h2>
+        <button type="button" class="paint-close" aria-label="关闭"><svg class="i" aria-hidden="true"><use href="#i-close" /></svg></button>
+      </div>
+      <h3>操作</h3>
+      <dl class="paint-keys">
+        <dt>绘制、放置贴花</dt><dd>左键拖动</dd>
+        <dt>转动车辆</dt><dd>右键拖动，触屏用“转动”工具</dd>
+        <dt>缩放、平移</dt><dd>滚轮、中键拖动</dd>
+        <dt>添加图片</dt><dd>可以一次选多张，或拖到画面里</dd>
+        <dt>贴花大小、角度</dt><dd>滚轮、Shift + 滚轮</dd>
+        <dt>画笔、橡皮擦、转动、贴花</dt><dd><kbd>B</kbd><kbd>E</kbd><kbd>R</kbd><kbd>T</kbd></dd>
+        <dt>画笔粗细</dt><dd><kbd>[</kbd><kbd>]</kbd></dd>
+        <dt>锁定部件、解除</dt><dd><kbd>L</kbd><kbd>Esc</kbd></dd>
+        <dt>撤销、重做</dt><dd><kbd>Ctrl Z</kbd><kbd>Ctrl Shift Z</kbd></dd>
+      </dl>
+      <h3>贴图区域</h3>
+      <dl class="paint-keys paint-zones">
+        <dt data-kind="single">独立</dt><dd>只影响这一处，适合文字</dd>
+        <dt data-kind="mirror">镜像共用</dt><dd>两侧一起变，文字会反向</dd>
+        <dt data-kind="shared">重复</dt><dd>须打开“同款部件一起涂”</dd>
+      </dl>
+      <p id="helpParts">每个车轮、每一侧都可以单独画。想让同款部件一起上色，打开“同款部件一起涂”。履带、镜片和车轮的橡胶不能单独上色。</p>
+      <h3>继续编辑</h3>
+      <p>没画完的涂装存在这个浏览器里，下次打开同一辆载具时自动恢复，最多保留最近 8 辆。导出的 ZIP 可以用“导入涂装”重新打开，里面的 <code>.wtpaint</code> 是工程文件，游戏不读取，删掉也不影响使用。</p>
+      <h3>在游戏中使用</h3>
+      <ol>
+        <li>导出涂装，把 ZIP 里的 <code>WTWIKI_2S38</code> 文件夹解压到游戏目录的 <code>UserSkins</code>。</li>
+        <li>在该载具的自定义外观中刷新用户涂装，选择 <code>WTWIKI_2S38</code>。</li>
+        <li>导出时提示了涂装大小的，确认游戏里“涂装大小”为 200%、“涂装旋转”为 0，否则图案会错位。</li>
+      </ol>
+      <p>只有你自己能看到。导出包含所有防护配置下的图案，光照和磨损效果可能与预览不同。</p>
+    </dialog>
+
+    <dialog id="leave" class="paint-dialog paint-ask" aria-labelledby="leaveTitle">
+      <h2 id="leaveTitle">浏览器没能存下草稿，直接切换会丢失当前涂装</h2>
+      <div class="paint-pair">
+        <button type="button" value="file" class="paint-primary paint-both">下载工程文件并切换</button>
+        <button type="button" value="stay">继续编辑</button><button type="button" value="go">直接切换</button>
+      </div>
+    </dialog>
+
+    <dialog id="empty" class="paint-dialog paint-ask" aria-labelledby="emptyTitle">
+      <h2 id="emptyTitle">清空全部笔迹和贴花？</h2>
+      <div class="paint-pair">
+        <button type="button" value="stay">取消</button><button type="button" class="paint-primary" value="go">清空</button>
+      </div>
+    </dialog>
+    <dialog id="bring" class="paint-dialog paint-ask" aria-labelledby="bringTitle">
+      <h2 id="bringTitle"></h2>
+      <div class="paint-pair">
+        <button type="button" value="stay">取消</button><button id="bringGo" type="button" class="paint-primary" value="go"></button>
+      </div>
+    </dialog>
+    <script type="module" src="/src/paint/main.ts"></script>
+  </body>
+</html>
