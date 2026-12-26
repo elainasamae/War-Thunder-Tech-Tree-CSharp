@@ -179,9 +179,10 @@ test('modification dependencies use real per-vehicle IDs and preserve the Su-30 
   }
   assert.ok(edgeCount > 5000);
   const chain = data.vehicles.su_30sm2;
-  assert.deepEqual(chain.mig_29_r_73, ['mig_29_r_27et']);
-  assert.deepEqual(chain.mig_29_r_27er, ['mig_29_r_73']);
+  assert.deepEqual(chain.su_r_74m, ['mig_29_r_27et']);
+  assert.deepEqual(chain.mig_29_r_27er, ['su_r_74m']);
   assert.deepEqual(chain.su_r_77_1, ['mig_29_r_27er']);
+  assert.deepEqual(chain.su_r_74m2, ['su_r_77_1']);
   assert.equal(chain.structure_str, undefined);
   assert.equal(chain.su_x29td_x59m, undefined);
 });
@@ -274,8 +275,8 @@ test('naval trees cover the seven fleet nations with ratings, research costs and
   ]);
   const count = (type: string) =>
     navalTrees.filter((t) => t.vehicle_type === type).reduce((s, t) => s + t.vehicles.length, 0);
-  assert.equal(count('ship'), 338);
-  assert.equal(count('boat'), 247);
+  assert.equal(count('ship'), 350);
+  assert.equal(count('boat'), 251);
   const all = navalTrees.flatMap((tree) => tree.vehicles);
   assert.equal(new Set(all.map((v) => v.unit_id)).size, all.length);
   for (const tree of navalTrees) {

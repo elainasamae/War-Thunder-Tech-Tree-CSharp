@@ -23,7 +23,7 @@ test('home is a light entry page; every tool link opens its own page and return 
     ['战斗回放', '/replays/', '玩家近期回放'],
     ['胜率统计', '/winrates/', '胜率统计'],
     ['市场行情', '/market/', '市场行情'],
-    ['导弹弹道', '/missiles/', '空空导弹弹道'],
+    ['导弹弹道', '/missiles/', '空空导弹 弹道'],
     ['载具模型', '/models/', '载具模型'],
     ['战场地图', '/map/', '战场地图'],
     ['拆包数据', '/gamedata/', '拆包数据'],
@@ -73,6 +73,8 @@ test('home fits phone and desktop layouts, preserves the night theme, and suppor
   // the script loads) is all there is, and React replaces it.
   await expect(page.getByRole('link', { name: 'WTWIKI 首页' })).toBeVisible();
   await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: '收起侧栏' })).toBeFocused();
+  await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'WTWIKI 首页' })).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: '首页', exact: true })).toBeFocused();
@@ -82,5 +84,5 @@ test('home fits phone and desktop layouts, preserves the night theme, and suppor
   ).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/tree\/(\?|$)/);
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });

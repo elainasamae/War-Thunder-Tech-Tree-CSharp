@@ -5,11 +5,17 @@ const profile = (nickname: string) => ({ status: 'available', profile: {
   squadron: { tag: 'TEST', name: 'Test Squadron', url: 'https://warthunder.com/zh/community/claninfo/TEST' },
   sourceUrl: `https://warthunder.com/zh/community/userinfo/?nick=${encodeURIComponent(nickname)}`, fetchedAt: '2026-11-11T10:00:00Z',
 } });
-async function battles(page: Page) {
+async function battles(page: Page, withHistory = false) {
+  // With no battles and no public profile the page deliberately shows a single empty state.
+  const records = withHistory ? [{
+    replayId: '1', startTime: 1790000000, status: 'available', outcome: 'victory',
+    sortieVehiclesComplete: true, sortieVehicles: [{ id: 'f_15a', name: 'F-15A' }],
+    kills: 1, airKills: 1, groundKills: 0, navalKills: 0, aiKills: 0, assists: 0, deaths: 0, score: 100,
+  }] : [];
   await page.route('**/api/replays?**', route => {
     const params = new URL(route.request().url()).searchParams;
     return route.fulfill({ json: params.get('history') === '1'
-      ? { nickname: params.get('nickname'), total: 0, since: null, battles: [] }
+      ? { nickname: params.get('nickname'), total: records.length, since: records[0]?.startTime ?? null, battles: records }
       : { nickname: params.get('nickname'), fetchedAt: '2026-11-11T10:00:00Z', items: [] } });
   });
 }
@@ -69,7 +75,7 @@ test('slow old identity cannot replace the next profile and image failures are h
 
 for (const failure of ['unavailable', 'case-mismatch', 'empty']) {
   test(`profile ${failure} does not claim a missing player or block battle results`, async ({ page }) => {
-    await battles(page);
+    await battles(page, true);
     await page.route('**/api/player-profile?**', route => route.fulfill({
       status: failure === 'unavailable' ? 503 : 200,
       json: failure === 'case-mismatch' ? profile('pilot') : { status: failure === 'empty' ? 'available' : 'unavailable', profile: null, error: 'temporary' },
@@ -79,7 +85,8 @@ for (const failure of ['unavailable', 'case-mismatch', 'empty']) {
     await expect(card).toContainText('官网资料暂不可用');
     await expect(card).not.toContainText('不存在');
     await expect(card.getByRole('link', { name: '查看官网' })).toBeVisible();
-    await expect(page.getByRole('region', { name: '玩家数据' })).toContainText('本站还没有这名玩家的对局');
+    await expect(page.getByRole('region', { name: '玩家数据' })).toContainText('本站保存 1 局');
+    await expect(page.locator('.player-data tbody tr')).toContainText('F-15A');
   });
 }
 

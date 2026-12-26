@@ -15,7 +15,7 @@ test('new missiles support Chinese and English searches, comparison and persiste
     if (!localStorage.getItem('wt-settings'))
       localStorage.setItem(
         'wt-settings',
-        JSON.stringify({ country: 'china', type: 'aviation', chinese: true }),
+        JSON.stringify({ country: 'china', type: 'aviation', chinese: false }),
       );
   });
   await page.goto('/missiles/');
@@ -23,39 +23,51 @@ test('new missiles support Chinese and English searches, comparison and persiste
   const list = page.locator('.missile-list');
   const selected = page.getByRole('region', { name: '已选导弹' });
   await search.fill('pl5b');
-  const pl = list.getByRole('button').filter({ hasText: '霹雳-5B' });
+  const pl = list.getByRole('button').filter({ hasText: /霹雳-\u2060?5B/ });
+  await expect(pl).toHaveCount(1);
+  const copied = await pl.locator('strong').innerText();
+  await search.fill(copied);
   await expect(pl).toHaveCount(1);
   await pl.click();
-  await expect(selected).toContainText('霹雳-5B');
+  await expect(selected).toContainText(copied);
   await search.fill('霹雳5b');
   await expect(pl).toBeDisabled();
-  await page.getByRole('button', { name: '切换导弹名称语言' }).click();
-  await expect(selected).toContainText('PL-5B');
-  await expect(list).toContainText('PL-5B');
+  // Names follow the site language and do not overwrite old tree preferences.
+  await page.locator('.site-language-button').click();
+  await page.getByRole('option', { name: 'English' }).click();
+  await expect(page).toHaveURL(/\/en\/missiles\//);
+  await page.locator('.search input').fill('霹雳5b');
+  await expect(list).toContainText(/PL-\u2060?5B/);
   const settings = await page.evaluate(() => JSON.parse(localStorage.getItem('wt-settings')!));
-  expect(settings).toMatchObject({ country: 'china', type: 'aviation', chinese: false });
-  await page.getByRole('button', { name: '切换导弹名称语言' }).click();
+  expect(settings).toMatchObject({ country: 'china', type: 'aviation' });
+  expect(settings).not.toHaveProperty('chinese');
+  await page.locator('.site-language-button').click();
+  await page.getByRole('option', { name: '简体中文' }).click();
+  await expect(page).toHaveURL(/\/missiles\/$/);
   await search.fill('Fakour');
-  await expect(list).toContainText('思想-90');
+  await expect(list).toContainText(/思想-\u2060?90/);
   await page.getByRole('button', { name: '空对地导弹', exact: true }).click();
   await search.fill('小牛');
-  await expect(list).toContainText('AGM-65D 小牛');
+  await expect(list).toContainText(/AGM-\u2060?65D 小牛/);
   await search.fill('Kh31A');
   await list
     .getByRole('button')
-    .filter({ has: page.getByText('Kh-31A', { exact: true }) })
+    .filter({ has: page.getByText(/^Kh-\u2060?31A$/) })
     .click();
-  await expect(selected).toContainText('Kh-31A');
+  await expect(selected).toContainText(/Kh-\u2060?31A/);
   await page.goto('/missiles/3d/');
   const picker = page.locator('#missile');
   await expect(picker.locator('option')).toHaveCount(count);
   await page.getByRole('searchbox').fill('霹雳5b');
   await picker.selectOption('su_pl5b');
   await expect(picker.locator('option:checked')).toHaveText('霹雳-5B');
-  await page.getByRole('button', { name: '切换导弹名称语言' }).click();
+  await page.locator('.site-language-button').click();
+  await page.getByRole('option', { name: 'English' }).click();
+  await expect(page).toHaveURL(/\/en\/missiles\/3d\//);
+  await picker.selectOption('su_pl5b');
   await expect(picker.locator('option:checked')).toHaveText('PL-5B');
   await page.reload();
-  await expect(page.getByRole('button', { name: '切换导弹名称语言' })).toHaveText('English names');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole('searchbox').fill('Sidewinder');
   await expect(picker.locator('option[value="us_aim9l_sidewinder"]')).toHaveText('AIM-9L');
@@ -70,6 +82,7 @@ test('new missiles support Chinese and English searches, comparison and persiste
 
 test('the boxes of the launch conditions stand in line at every width', async ({ page }) => {
   await page.goto('/missiles/');
+  await expect(page.locator('.missile-option').first()).toBeVisible();
   await page.locator('.category-tabs > *').nth(2).click();
   const fields = page.locator('.conditions-grid label');
   await expect(fields.filter({ hasText: '发射平台速度' })).toBeVisible();

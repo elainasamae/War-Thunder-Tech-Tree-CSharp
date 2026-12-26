@@ -104,6 +104,10 @@ test('classic tracks play on the clicked model, stay when it rotates, replay and
 });
 
 test('vehicles without interior data still show classic tracks and reduced motion opens the final frame', async ({ page }) => {
+  // The catalogue now includes the Leopard 2A8 interior. Exercise the no-interior path explicitly.
+  await page.route('**/shot/geometry/index.json', (route) =>
+    route.fulfill({ json: { vehicles: ['sw_leopard_2a6nl'] } }),
+  );
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/models/?t=germ_leopard_2a8&tNation=all');
   const exterior = page.locator('wt-vehicle-exterior[data-ready="true"]');
@@ -126,10 +130,14 @@ test('vehicles without interior data still show classic tracks and reduced motio
 });
 
 
-test('all selectable targets have an exterior and switching vehicles loads the matching asset', async ({ page }) => {
+test('all selectable targets have an exterior', () => {
   const catalogue: Record<string, string> = JSON.parse(readFileSync('Data/shot/exterior/index.json', 'utf8'));
   const targets: { id: string; rank?: number }[] = JSON.parse(readFileSync('Data/shot/targets.json', 'utf8')).targets;
   expect(Object.keys(catalogue).sort()).toEqual(targets.filter(t => (t.rank ?? 0) >= 7).map(t => t.id).sort());
+});
+
+test('switching vehicles loads the matching asset', async ({ page }) => {
+  const catalogue: Record<string, string> = JSON.parse(readFileSync('Data/shot/exterior/index.json', 'utf8'));
   await page.goto('/models/?t=us_m1a2_abrams&tNation=all');
   const exterior = page.locator('wt-vehicle-exterior[data-ready="true"]');
   await expect(exterior).toHaveAttribute('src', '/shot/exterior/' + catalogue.us_m1a2_abrams);

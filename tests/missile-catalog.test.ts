@@ -35,6 +35,8 @@ test('game Chinese names retain English/designation searches and safely fall bac
   assert.equal(missileName(pl), '霹雳-5B');
   assert.equal(missileName(pl, false), 'PL-5B');
   assert.ok(matchesMissile(pl,'霹雳5b'));
+  assert.ok(matchesMissile(pl, '霹雳-\u20605B'));
+  assert.ok(matchesMissile(pl, 'PL-\u20605B'));
   assert.ok(matchesMissile(pl,'pl5b'));
   assert.ok(matchesMissile(get('us_aim9l_sidewinder'),'Sidewinder'));
   assert.ok(matchesMissile(get('us_agm_65d',ground),'小牛'));

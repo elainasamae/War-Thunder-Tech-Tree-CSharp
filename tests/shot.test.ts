@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { buildModel, defaultSlopes, type DamageMesh, type Geometry, type Target, type Vec3 } from '../src/shot/model';
 import { firstPlate, intersectBox, moduleRange, penetration, shellKindLabel, simulate, simulateMany, type Shell } from '../src/shot/sim';
 import { buildTimeline } from '../src/shot/effects';
@@ -153,10 +153,19 @@ test('layered turret fronts stack wedge, main block and backing plate (Leopard 2
   assert.ok(target('勒克莱尔 S2').armor.turretFront!.volumetric, 'unmeasurable volumetric armour is flagged');
 });
 
+const measuredIds: string[] = JSON.parse(readFileSync('Data/shot/geometry/index.json', 'utf8')).vehicles;
+const missingGeometry = new Set(measuredIds.filter(id => !existsSync(`Data/shot/geometry/${id}.json`)));
+
+test('every indexed vehicle has a geometry file', () => {
+  assert.ok(measuredIds.length >= 240);
+  assert.equal(missingGeometry.size, 0, `Missing ${missingGeometry.size} geometry files, starting with ${[...missingGeometry].slice(0, 5).join(', ')}`);
+});
+
 test('measured vehicles use the game-derived layout and protection maps, and stay closed', () => {
-  const { vehicles } = JSON.parse(readFileSync('Data/shot/geometry/index.json', 'utf8')) as { vehicles: string[] };
-  assert.ok(vehicles.length >= 240);
-  for (const id of vehicles) {
+  // Missing files still fail the integrity test above, without masking errors in the models we have.
+  const available = measuredIds.filter(id => !missingGeometry.has(id));
+  assert.ok(available.length >= 240);
+  for (const id of available) {
     const vehicle = targets.find((t) => t.id === id)!;
     const geometry: Geometry = JSON.parse(readFileSync(`Data/shot/geometry/${id}.json`, 'utf8'));
     const model = buildModel(vehicle, defaultSlopes(vehicle, geometry), geometry);

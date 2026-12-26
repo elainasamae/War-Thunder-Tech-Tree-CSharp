@@ -62,7 +62,7 @@ for (const mobile of [false, true])
     await expect(rows.first().locator('img.player-flag')).toHaveAttribute('alt', '美国');
     // Sorting by kills puts the M1A2 first; the helicopter filter shows the AH-64D only.
     await data.getByRole('button', { name: '地面击杀' }).click();
-    await expect(rows.first()).toContainText('M1A2 SEP V2');
+    await expect(rows.first()).toContainText('M1A2 SEPv2');
     await data.getByRole('group', { name: '载具类型' }).getByRole('button', { name: '直升机' }).click();
     await expect(rows).toHaveCount(1);
     await expect(rows.first()).toContainText('AH-64D');

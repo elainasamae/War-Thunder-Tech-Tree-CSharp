@@ -55,7 +55,7 @@ test('ERA position values, linked preset and Chinese search survive navigation',
   await page.getByLabel('搜索爆反', { exact: true }).fill('接触1');
   await page.getByLabel('爆反分类').selectOption('material');
   await expect(page.locator('.datamine-list tbody tr')).toHaveCount(1);
-  await expect(page.locator('.datamine-list')).toContainText('接触-1');
+  await expect(page.locator('.datamine-list')).toContainText('“接触”-1 爆炸反应装甲');
 });
 
 test('new data categories stay usable on phone and report missing source model', async ({

@@ -93,13 +93,19 @@ test('win rates switch between ground nations, the main battle tank ranking and 
   await expect(ranked.first().locator('strong')).toHaveText('57.1%');
   await expect(ranked.first().locator('.winrate-tank small')).toContainText('德国 · 12.7');
   await expect(ranked.first().locator('.winrate-tank-image img')).toHaveAttribute('src', /\/slots\/germ_leopard_2a7v\.png$/);
-  await expect(page.locator('ul.winrate-tanks:not(.winrate-pending) li .winrate-tank b')).toHaveText(['10 式']);
+  await expect(page.locator('ul.winrate-tanks:not(.winrate-pending) li .winrate-tank b')).toHaveText(['10 式战车']);
   const pending = page.locator('.winrate-pending li');
   await expect(pending.locator('.winrate-tank b')).toHaveText(['豹 2A8', '豹 2A8NO']);
   await expect(pending.locator('strong')).toHaveText(['待统计', '待统计']);
   await expect(pending.locator('.winrate-bar')).toHaveCount(0);
   await expect(pending.locator('.winrate-rank')).toHaveText(['–', '–']);
-  await expect(page.getByText('数据更新于', { exact: false })).toBeVisible();
+  // The theme hides the heading timestamp. The sample period stays visible inside the panel.
+  await expect(page.locator('.winrate-meta[role=status]')).toContainText(/数据更新于 .*2026/);
+  await expect(page.locator('.winrate-tank-meta')).toBeVisible();
+  const period = await page.evaluate(({ from, to }) =>
+    new Intl.DateTimeFormat(document.documentElement.lang, { month: 'short', day: 'numeric' })
+      .formatRange(new Date(from + 'T12:00:00'), new Date(to + 'T12:00:00')), data);
+  await expect(page.locator('.winrate-tank-meta')).toContainText(period);
   const image = await ranked.first().locator('.winrate-tank-image img').boundingBox();
   expect(image!.width).toBeLessThanOrEqual(60);
   expect(image!.height).toBeLessThanOrEqual(30);

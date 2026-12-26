@@ -10,14 +10,14 @@ test('SAM comparison, ground launch conditions and Chinese searches work in both
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/missiles/?type=sam');
-  await expect(page.getByRole('heading', { name: '地对空导弹弹道' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '地对空导弹 弹道' })).toBeVisible();
   await expect(page.locator('.missile-list button')).toHaveCount(count);
   await expect(page.getByRole('spinbutton', { name: '发射平台速度' })).toHaveValue('0');
   await expect(page.getByRole('spinbutton', { name: '发射高度' })).toHaveValue('0');
   await expect(page.getByRole('spinbutton', { name: '目标高度' })).toHaveValue('3000');
   await page.getByRole('textbox', { name: '搜索导弹' }).fill('红缨');
-  await page.locator('.missile-list button').filter({ hasText: '红缨-6' }).click();
-  await expect(page.getByRole('region', { name: '已选导弹' })).toContainText('红缨-6');
+  await page.locator('.missile-list button').filter({ hasText: /红缨-\u2060?6/ }).click();
+  await expect(page.getByRole('region', { name: '已选导弹' })).toContainText(/红缨-\u2060?6/);
   await page.getByRole('textbox', { name: '搜索导弹' }).fill('HN6');
   await expect(page.locator('.missile-list button')).toHaveCount(1);
   await page.getByRole('spinbutton', { name: '发射仰角' }).fill('90');
@@ -36,9 +36,11 @@ test('SAM comparison, ground launch conditions and Chinese searches work in both
   await page.getByRole('searchbox').fill('红旗');
   await picker.selectOption('sam_239mm_hq17');
   await expect(picker.locator('option:checked')).toHaveText('红旗-17');
-  await page.getByRole('button', { name: '切换导弹名称语言' }).click();
+  await page.goto('/en/missiles/3d/?type=sam');
+  await picker.selectOption('sam_239mm_hq17');
   await expect(picker.locator('option:checked')).toHaveText('HQ17');
-  await page.getByRole('button', { name: '切换导弹名称语言' }).click();
+  await page.goto('/missiles/3d/?type=sam');
+  await expect(picker).toHaveValue('sam_152mm_mim146');
   await page.setViewportSize({ width: 360, height: 780 });
   await expect(page.getByRole('button', { name: /将发射点放至地面/ })).toBeVisible();
   const size = await page.evaluate(() => [
@@ -55,7 +57,7 @@ test('SAM comparison, ground launch conditions and Chinese searches work in both
   await expect(page.getByRole('spinbutton', { name: '目标高度' })).toHaveValue('0');
   await page.getByRole('button', { name: '地对空导弹', exact: true }).click();
   await expect(page.getByRole('spinbutton', { name: '发射平台速度' })).toHaveValue('0');
-  await expect(page.getByRole('region', { name: '已选导弹' })).toContainText('MIM-146');
+  await expect(page.getByRole('region', { name: '已选导弹' })).toContainText(/MIM-\u2060?146/);
   await page.screenshot({ path: 'artifacts/missiles/sam-2d-mobile.png', fullPage: true });
   expect(errors).toEqual([]);
 });

@@ -235,7 +235,8 @@ export function missileName(m: Missile, chinese = true) {
     .replace(/(R-77) 1/, '$1-1');
 }
 export function matchesMissile(m: Missile, query: string) {
-  const normalize = (s: string) => s.toLocaleLowerCase().replace(/[\s_\-\u200b-\u200d]/g, '');
+  // Designations copied from the comparison list contain word joiners after hyphens.
+  const normalize = (s: string) => s.toLocaleLowerCase().replace(/[\s_\-\u200b-\u200d\u2060]/g, '');
   return normalize(
     [m.name, m.nameZh, m.nameEn, m.id, missileName(m, false)].filter(Boolean).join(' '),
   ).includes(normalize(query));

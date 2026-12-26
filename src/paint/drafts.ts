@@ -192,6 +192,9 @@ export function draftStore(vehicle: string) {
     backedUp = false;
   }
   let backedUp = false;
+  const packedSize = (packed: Packed) => [packed.strokes, packed.pictures, packed.fonts]
+    .flat()
+    .reduce((sum, { length }) => sum + length, packed.head.length);
   function backup({ head, strokes, pictures, fonts }: Packed, size: number) {
     if (size > 3_500_000) return false;
     try {
@@ -274,9 +277,7 @@ export function draftStore(vehicle: string) {
     },
     /** Whether the draft is stored now. */
     async save(packed: Packed): Promise<boolean> {
-      const size = [packed.strokes, packed.pictures, packed.fonts]
-        .flat()
-        .reduce((sum, { length }) => sum + length, packed.head.length);
+      const size = packedSize(packed);
       if (size > BYTES) return false;
       try {
         if (!seen) {
@@ -303,7 +304,9 @@ export function draftStore(vehicle: string) {
     },
     /** The same while the page is closing: everything is handed over at once and nobody waits for an answer. */
     flush(packed: Packed): boolean {
-      if (!ready || !seen) return false;
+      // Reload can beat the idle save. A fallback draft needs a synchronous
+      // update even when IndexedDB opened but its writes failed.
+      if (backedUp || !ready || !seen) return backup(packed, packedSize(packed));
       try {
         const { draft, pieces } = draftOf(packed),
           work = ready.transaction([DRAFTS, PIECES], 'readwrite');
@@ -317,7 +320,7 @@ export function draftStore(vehicle: string) {
         };
         return true;
       } catch {
-        return false;
+        return backup(packed, packedSize(packed));
       }
     },
     /** Whether another tab went on with the painting since. */
